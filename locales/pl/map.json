@@ -139,6 +139,11 @@
 			"companion": ["companion", "companiony", "companionów"]
 		}
 	},
+	"nodeUnit": [
+		"węzeł",
+		"węzły",
+		"węzłów"
+	],
 	"newNodeUnit": [
 		"nowy węzeł",
 		"nowe węzły",

@@ -139,6 +139,10 @@
 			"companion": ["companion", "companions"]
 		}
 	},
+	"nodeUnit": [
+		"node",
+		"nodes"
+	],
 	"newNodeUnit": [
 		"new node",
 		"new nodes"

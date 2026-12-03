@@ -1,6 +1,6 @@
 /* global L */
 import { unpack } from '../vendor/msgpackr/msgpackr.js';
-import { toCanvas as qrToCanvas } from '../vendor/qrcode/qrcode.js';
+import { renderSVG as renderQrSvg } from '../vendor/uqr/uqr.mjs';
 import * as ntools from './node-utils.js';
 import { collectFilteredNodes as collectFilteredNodesCore, createNodeIndex, countByType, createStatusThresholds, indexNode, prepareNode, searchNodes } from '/core/nodes.js';
 import { t, tRaw, plural } from './i18n.js';
@@ -91,15 +91,11 @@ map.on('zoomend', () => popupPane.classList.remove('leaflet-zoom-anim'));
 const renderQrCode = qrEl => {
 	if (!qrEl) return;
 
-	qrEl.innerHTML = '';
-	const canvas = document.createElement('canvas');
-	qrEl.appendChild(canvas);
-	qrToCanvas(canvas, qrEl.dataset.qrValue, {
-		width: 256,
-		margin: 1,
-		color: { dark: '#000', light: '#fff' },
-		errorCorrectionLevel: 'M',
-	}).catch(err => console.error('Failed to generate QR code:', err));
+	try {
+		qrEl.innerHTML = renderQrSvg(qrEl.dataset.qrValue, { ecc: 'M', border: 1, pixelSize: 1, blackColor: '#000', whiteColor: '#fff' });
+	} catch (err) {
+		console.error('Failed to generate QR code:', err);
+	}
 };
 
 const statsBar = document.getElementById('stats-bar');
@@ -307,10 +303,18 @@ fromInsertDateInput.value = state.fromInsertDate;
 clusteringZoomInput.value = state.clusteringZoom;
 updateClusteringSlider();
 
-let markerClusterGroup = L.markerClusterGroup({
+const clusterLabel = cluster => {
+	const count = cluster.getChildCount();
+	return `${count} ${plural(count, tRaw('map:nodeUnit'))}`;
+};
+
+const createClusterGroup = () => L.markerClusterGroup({
 	disableClusteringAtZoom: state.clusteringZoom,
 	chunkedLoading: true,
+	clusterLabel,
 });
+
+let markerClusterGroup = createClusterGroup();
 
 // A shown set of nodes replaces the whole map (the rest is hidden); clearing it brings the filtered nodes back.
 let focusedNodes = null;
@@ -532,10 +536,7 @@ function refreshMap() {
 	map.removeLayer(markerClusterGroup);
 
 	if (markerClusterGroup.options.disableClusteringAtZoom !== state.clusteringZoom) {
-		markerClusterGroup = L.markerClusterGroup({
-			disableClusteringAtZoom: state.clusteringZoom,
-			chunkedLoading: true,
-		});
+		markerClusterGroup = createClusterGroup();
 		attachClusterClickHandler(markerClusterGroup);
 	}
 

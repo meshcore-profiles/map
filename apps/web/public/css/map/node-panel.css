@@ -48,9 +48,10 @@
 	line-height: 0;
 }
 
-.node-qr canvas, .node-qr img {
-	width: 96px!important;
-	height: 96px!important;
+.node-qr svg {
+	width: 96px;
+	height: 96px;
+	shape-rendering: crispEdges;
 }
 
 .node-header-info {
