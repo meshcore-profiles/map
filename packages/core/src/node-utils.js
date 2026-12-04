@@ -63,14 +63,33 @@ export const formatBytes = bytes => {
 	return `${value.toFixed(1)} ${units[unitIndex]}`;
 };
 
+const lowerNames = new WeakMap();
+
+// Lowercased once per node: searches run over every node of the map, on each keystroke or for each point of a route.
+export const lowerName = node => {
+	let name = lowerNames.get(node);
+	if (name === undefined) lowerNames.set(node, name = node.adv_name.toLowerCase());
+
+	return name;
+};
+
+// The node a typed text means: the one with that name, else the first whose key starts with it, else the first whose name contains it.
 export const resolveNodeByQuery = (query, nodes) => {
 	const lower = query.trim().toLowerCase();
 	if (!lower) return null;
 
-	return nodes.find(n => n.adv_name.toLowerCase() === lower)
-		|| nodes.find(n => n.public_key.toLowerCase().startsWith(lower))
-		|| nodes.find(n => n.adv_name.toLowerCase().includes(lower))
-		|| null;
+	let byKey = null;
+	let byName = null;
+	for (const node of nodes) {
+		const name = lowerName(node);
+		if (name === lower) return node;
+		if (byKey) continue;
+
+		if (node.public_key.startsWith(lower)) byKey = node;
+		else if (!byName && name.includes(lower)) byName = node;
+	}
+
+	return byKey ?? byName;
 };
 
 const URL_POINT_MATCH_TOLERANCE = 0.0001;

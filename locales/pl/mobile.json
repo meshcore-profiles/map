@@ -168,7 +168,7 @@
 			"fixStatus": "Pozycja",
 			"fixAvailable": "Ustalona",
 			"fixPending": "Ustalanie...",
-			"precisePermissionRequired": "Wymaga dokładnej lokalizacji",
+			"precisePermissionRequired": "Wymaga dostępu do dokładnej lokalizacji",
 			"count": "Satelity",
 			"countValue": "{{used}} z {{visible}}",
 			"signal": "Sygnał",
@@ -176,7 +176,7 @@
 		},
 		"fromDevice": "Z urządzenia",
 		"onMap": "Na mapie",
-		"searchingShort": "Szukanie...",
+		"searchingShort": "Ustalanie...",
 		"about": "Prywatność i dokładność",
 		"title": "Moja lokalizacja",
 		"useDevice": "Użyj lokalizacji urządzenia",
@@ -322,30 +322,30 @@
 	"legend": {
 		"types": "Typy węzłów",
 		"updates": "Ostatnia aktualizacja",
-		"updatesNote": "Kolor repeatera, room serwera i czujnika pokazuje, kiedy węzeł był ostatnio aktualizowany. Typ rozpoznasz po symbolu.",
+		"updatesNote": "Kolor znacznika wskazuje, kiedy ostatnio zaktualizowano dane repeatera, room serwera lub czujnika. Symbol oznacza typ węzła.",
 		"age": {
 			"none": "Bez automatycznych aktualizacji",
 			"recent": "Do {{to}} dni temu",
-			"stale": "Od {{from}} do {{to}} dni temu",
-			"old": "Od {{from}} do {{to}} dni temu",
+			"stale": "{{from}}-{{to}} dni temu",
+			"old": "{{from}}-{{to}} dni temu",
 			"extinct": "Ponad {{from}} dni temu"
 		},
-		"clientColor": "Kolor i napis wynikają z nazwy, nie z daty aktualizacji.",
+		"clientColor": "Kolor i napis na znaczniku zależą od nazwy węzła, a nie od daty aktualizacji.",
 		"onMap": "Na mapie",
 		"cluster": {
 			"title": "Grupa węzłów",
-			"info": "Liczba węzłów w pobliżu. Dotknij, aby przybliżyć."
+			"info": "Liczba zgrupowanych węzłów. Dotknij, aby przybliżyć mapę."
 		},
 		"device": {
 			"title": "Twoja lokalizacja",
-			"info": "Odczytana z urządzenia."
+			"info": "Lokalizacja odczytana z urządzenia."
 		},
 		"manual": {
 			"title": "Wybrany punkt",
 			"info": "Lokalizacja wskazana na mapie."
 		},
 		"about": "Informacje",
-		"dataUpdate": "Aktualizacja danych",
+		"dataUpdate": "Ostatnie pobranie danych",
 		"appVersion": "Wersja aplikacji",
 		"back": "Wróć do legendy"
 	}

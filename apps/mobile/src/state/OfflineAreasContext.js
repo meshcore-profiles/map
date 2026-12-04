@@ -97,7 +97,11 @@ export const OfflineAreasProvider = ({ children }) => {
 				await finish();
 			} else if (status.completedResourceSize > OFFLINE_DOWNLOAD.maxBytes) {
 				stopped = true;
-				await pauseArea(activeId);
+				// A download that could not be paused goes on, so the next poll tries again.
+				await pauseArea(activeId).catch(err => {
+					stopped = false;
+					throw err;
+				});
 				report(t('mobile:offlineAreas.tooLargeStopped'));
 				await finish();
 			} else {

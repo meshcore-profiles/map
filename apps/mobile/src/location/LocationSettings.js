@@ -1,4 +1,4 @@
-import { StyleSheet, Text, View } from 'react-native';
+import { Platform, StyleSheet, Text, View } from 'react-native';
 import { useI18n } from '../i18n';
 import { useSettings } from '../state/SettingsContext';
 import { colors, MIN_TOUCH, spacing, typography } from '../theme';
@@ -53,7 +53,7 @@ export const LocationSettings = ({ position, onPickOnMap, onLocated }) => {
 			</ActionRow>
 			<Collapsible title={t('mobile:location.about')}>
 				<Hint>{t('mobile:location.privacy')}</Hint>
-				<Hint>{t('mobile:location.gnss.note')}</Hint>
+				{Platform.OS === 'android' && <Hint>{t('mobile:location.gnss.note')}</Hint>}
 			</Collapsible>
 			{location && (
 				<Touchable style={styles.remove} onPress={remove}>

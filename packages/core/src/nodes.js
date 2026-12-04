@@ -1,4 +1,4 @@
-import { bytesToHex } from './node-utils.js';
+import { bytesToHex, lowerName } from './node-utils.js';
 import { createRadioMatcher, RADIO_FILTER_KEYS, radioValue } from './radio-filter-utils.js';
 
 export const NODE_TYPES = ['1', '2', '3', '4'];
@@ -207,16 +207,6 @@ export const collectFilteredNodes = (filters, byType) => {
 const nameCollator = new Intl.Collator();
 
 // The first `limit` matches in name order. Keeps a small sorted window instead of sorting every match (a one-letter query hits most of the map).
-// Lowercased once per node: a search runs over every node on each keystroke.
-const lowerNames = new WeakMap();
-
-const lowerName = node => {
-	let name = lowerNames.get(node);
-	if (name === undefined) lowerNames.set(node, name = node.adv_name.toLowerCase());
-
-	return name;
-};
-
 export const searchNodes = (nodes, query, limit = 20) => {
 	const lower = query.toLowerCase();
 	if (!lower || limit < 1) return [];

@@ -38,7 +38,7 @@
     "react": "19.3.0"
   },
   "allowScripts": {
-    "@bugsnag/cli@3.10.7": true,
+    "@bugsnag/cli@3.10.8": true,
     "msgpackr-extract@3.0.7": true
   },
   "devDependencies": {

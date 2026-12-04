@@ -50,8 +50,14 @@ test('node-utils', () => {
 	assert.ok(!clientIconSvg('<', 'red').includes('><</text>'));
 	assert.equal(clientIconFontSize('🐱'), CLIENT_ICON.emojiFontSize);
 	assert.equal(clientIconFontSize('FB'), CLIENT_ICON.fontSize);
-	const nodes = [{ adv_name: 'Alpha', public_key: 'AB12' }, { adv_name: 'Beta', public_key: 'CD34' }];
-	assert.equal(resolveNodeByQuery('cd', nodes), nodes[1]);
+	const nodes = [{ adv_name: 'Alpha', public_key: 'ab12' }, { adv_name: 'Beta', public_key: 'cd34' }];
+	assert.equal(resolveNodeByQuery('CD', nodes), nodes[1]);
+	// An exact name wins over the start of a key, which wins over a part of a name, wherever each of them stands in the list.
+	const ranked = [{ adv_name: 'my ab node', public_key: '0001' }, { adv_name: 'Other', public_key: 'ab02' }, { adv_name: 'AB', public_key: '0003' }];
+	assert.equal(resolveNodeByQuery(' ab ', ranked), ranked[2]);
+	assert.equal(resolveNodeByQuery('ab', ranked.slice(0, 2)), ranked[1]);
+	assert.equal(resolveNodeByQuery('ab', ranked.slice(0, 1)), ranked[0]);
+	assert.equal(resolveNodeByQuery('zz', ranked), null);
 	assert.equal(resolveNodeByQuery('', nodes), null);
 });
 

@@ -1,6 +1,7 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useEffectEvent, useMemo, useRef, useState } from 'react';
 import { basemapFailureKey, failuresByName, mergeApiKeys, OPENFREEMAP_NAME, resolveBasemap, withBasemapFailure } from '@meshcore-map/core/basemaps';
 import { localizeMapStyle } from '@meshcore-map/core/map-language';
+import { loadWithSavedCopy } from '@meshcore-map/core/saved-fallback';
 import { SITES } from '@meshcore-map/core/sites';
 import { tidyEsriStyle, toUnstoredStyle } from '@meshcore-map/core/vector-styles';
 import { createBasemaps, GLYPHS_URL } from '../data/basemaps';
@@ -10,12 +11,15 @@ import { useOfflineAreas } from '../state/OfflineAreasContext';
 import { readJson, writeJson } from '../storage/files';
 import { useToast } from '../ui/Toast';
 
+// How long a slow connection may keep the map from showing the style it already has.
+const SAVED_STYLE_GRACE_MS = 2000;
+
 const styleFile = name => `basemap-style-${name.toLowerCase().replace(/[^a-z0-9]+/g, '-')}.json`;
 
 // Vector styles are fetched here, not by the native map: a rejected key (403) is then known before the map is mounted, instead of an empty map
 // sitting there until the native side reports the failure and the busy JS thread gets to react.
-// The last style that loaded is kept so the app can start offline (the tiles come from the native map cache). Only a network failure falls back to it:
-// a refused request (e.g. a revoked key) must not be answered with an old copy.
+// The last style that loaded is kept so the app can start offline or on a poor connection (the tiles come from the native map cache). When it stands in
+// for the answer: packages/core/src/saved-fallback.js.
 const fetchStyle = async (url, options) => {
 	const style = await fetchMapDocument(url, options);
 	if (!Array.isArray(style?.layers) || !style.sources) throw new Error('Invalid map style');
@@ -30,19 +34,21 @@ const loadUnstoredStyle = async ({ provider, url }) => {
 	return toUnstoredStyle(provider === 'esri' ? tidyEsriStyle(style) : style, { glyphs: GLYPHS_URL, loadDocument: source => fetchMapDocument(source, { noStore: true }) });
 };
 
-const loadStoredStyle = async (name, url) => {
-	try {
-		const style = await fetchStyle(url);
-		writeJson(styleFile(name), style).catch(err => console.warn('Basemap style not saved:', err.message));
+// A copy is saved with its address, which changes with the key, the region and, for some maps, the language. Earlier versions saved the bare style.
+const readSavedStyle = async (name, url) => {
+	const saved = await readJson(styleFile(name));
+	if (!saved) return null;
 
-		return style;
-	} catch (err) {
-		const saved = err.status ? null : await readJson(styleFile(name));
-		if (saved) return saved;
-
-		throw err;
-	}
+	return saved.style ? { value: saved.style, current: saved.url === url } : { value: saved, current: false };
 };
+
+const loadStoredStyle = (name, url, onLateRefusal) => loadWithSavedCopy({
+	load: () => fetchStyle(url),
+	readSaved: () => readSavedStyle(name, url),
+	save: style => writeJson(styleFile(name), { url, style }).catch(err => console.warn('Basemap style not saved:', err.message)),
+	graceMs: SAVED_STYLE_GRACE_MS,
+	onLateRefusal,
+});
 
 // enabled: false holds back fetching a style while no map is shown.
 export const useBasemap = ({ config, settings, update, enabled = true }) => {
@@ -64,12 +70,21 @@ export const useBasemap = ({ config, settings, update, enabled = true }) => {
 		setFailureLog(log);
 	}, []);
 	const failures = useMemo(() => failuresByName(basemaps, failureLog), [basemaps, failureLog]);
+	// The styles loaded in this session, by address.
+	const [fetched, setFetched] = useState({});
+	// Addresses refused only after their saved style was already in use: asking for such a map again has to fetch it again.
+	const refused = useRef(new Set());
+	const forgetRefused = useCallback(urls => {
+		const stale = urls.filter(url => refused.current.delete(url));
+		if (stale.length) setFetched(current => Object.fromEntries(Object.entries(current).filter(([url]) => !stale.includes(url))));
+	}, []);
 
 	// A new config or new keys change what can load, so earlier failures no longer apply.
 	useEffect(() => {
 		announced.current.clear();
 		saveFailureLog({});
-	}, [config, settings.apiKeys, saveFailureLog]);
+		forgetRefused([...refused.current]);
+	}, [config, settings.apiKeys, saveFailureLog, forgetRefused]);
 
 	// A map just chosen is saved only once it can be shown, as on the website; until then the choice lives here. undefined: nothing waits.
 	const [choice, setChoice] = useState(undefined);
@@ -85,8 +100,6 @@ export const useBasemap = ({ config, settings, update, enabled = true }) => {
 	const offlineAreas = useOfflineAreas();
 	const savedStyle = active === OPENFREEMAP_NAME ? offlineAreas.style : null;
 	const url = !savedStyle && typeof activeBasemap.style === 'string' ? activeBasemap.style : null;
-
-	const [fetched, setFetched] = useState({});
 
 	const failureText = useCallback((name, status) => t(basemapFailureKey(basemaps, name, status), { status }), [basemaps, t]);
 	const describeFailure = useCallback(name => failures[name] ? failureText(name, failures[name].status) : null, [failures, failureText]);
@@ -109,7 +122,8 @@ export const useBasemap = ({ config, settings, update, enabled = true }) => {
 		const retried = basemaps.byName(name)?.url;
 		announced.current.delete(name);
 		saveFailureLog(Object.fromEntries(Object.entries(failureLogRef.current).filter(([failed]) => failed !== retried)));
-	}, [basemaps, saveFailureLog]);
+		forgetRefused([retried]);
+	}, [basemaps, saveFailureLog, forgetRefused]);
 
 	// null ends the preview. Asking for a map again retries it.
 	const previewBasemap = useCallback(name => {
@@ -125,11 +139,19 @@ export const useBasemap = ({ config, settings, update, enabled = true }) => {
 		if (name === null) update({ basemap: null });
 	}, [basemaps, retry, update]);
 
+	// The map fails like any other, though its saved style was shown in the meantime. By then the address may belong to no map any more.
+	const refuseLate = useEffectEvent((name, address, status) => {
+		if (basemaps.byName(name)?.url !== address) return;
+
+		refused.current.add(address);
+		fail(name, status);
+	});
+
 	useEffect(() => {
 		if (!enabled || !offlineAreas.loaded || !url || fetched[url]) return undefined;
 
 		let canceled = false;
-		(activeBasemap.onlineOnly ? loadUnstoredStyle(activeBasemap) : loadStoredStyle(active, url))
+		(activeBasemap.onlineOnly ? loadUnstoredStyle(activeBasemap) : loadStoredStyle(active, url, err => refuseLate(active, url, err.status)))
 			.then(style => !canceled && setFetched(current => ({ ...current, [url]: style })))
 			.catch(err => {
 				if (canceled) return;
