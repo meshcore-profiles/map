@@ -168,6 +168,7 @@
 			"fixStatus": "Pozycja GNSS",
 			"fixAvailable": "Ustalona",
 			"fixPending": "Ustalanie...",
+			"precisePermissionRequired": "Wymaga dokładnej lokalizacji",
 			"count": "Satelity w użyciu",
 			"countValue": "{{used}} z {{visible}}",
 			"signal": "Średnia siła sygnału",

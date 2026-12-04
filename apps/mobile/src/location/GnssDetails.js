@@ -15,9 +15,13 @@ const styles = StyleSheet.create({
 // Every row stays while there is nothing to report: a panel changing its height with each reading would be hard to use.
 export const GnssDetails = ({ active }) => {
 	const { formatNumber, t } = useI18n();
-	const status = useGnssStatus(active);
+	const { status, hasPrecisePermission } = useGnssStatus(active);
 
 	if (!active || !gnssAvailable) return null;
+
+	let fixStatus = UNKNOWN;
+	if (hasPrecisePermission === false) fixStatus = t('mobile:location.gnss.precisePermissionRequired');
+	else if (hasPrecisePermission) fixStatus = t(status?.gpsFix ? 'mobile:location.gnss.fixAvailable' : 'mobile:location.gnss.fixPending');
 
 	const count = status ? t('mobile:location.gnss.countValue', { used: status.used, visible: status.visible }) : UNKNOWN;
 	const signal = status?.signal != null ? `${formatNumber(Math.round(status.signal))} dB-Hz` : UNKNOWN;
@@ -25,7 +29,7 @@ export const GnssDetails = ({ active }) => {
 
 	return (
 		<View style={styles.root}>
-			<ValueRow label={t('mobile:location.gnss.fixStatus')} value={t(status?.gpsFix ? 'mobile:location.gnss.fixAvailable' : 'mobile:location.gnss.fixPending')} />
+			<ValueRow label={t('mobile:location.gnss.fixStatus')} value={fixStatus} />
 			<ValueRow label={t('mobile:location.gnss.count')} value={count} />
 			<ValueRow label={t('mobile:location.gnss.signal')} value={signal} />
 			<Hint>{t('mobile:location.gnss.systems', { systems: systems || UNKNOWN })}</Hint>

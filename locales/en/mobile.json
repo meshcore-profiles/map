@@ -168,6 +168,7 @@
 			"fixStatus": "GNSS fix",
 			"fixAvailable": "Acquired",
 			"fixPending": "Acquiring...",
+			"precisePermissionRequired": "Precise location required",
 			"count": "Satellites in use",
 			"countValue": "{{used}} of {{visible}}",
 			"signal": "Average signal strength",

@@ -5,7 +5,7 @@ const styles = StyleSheet.create({
 	actions: { flexDirection: 'row', gap: spacing.sm },
 	row: { flexDirection: 'row', justifyContent: 'space-between', gap: spacing.md },
 	label: { ...typography.body, flexShrink: 1 },
-	value: { ...typography.body, color: colors.textMuted },
+	value: { ...typography.body, color: colors.textMuted, flexShrink: 1, textAlign: 'right' },
 	error: { color: colors.redBright },
 });
 
