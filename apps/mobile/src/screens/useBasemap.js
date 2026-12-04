@@ -1,40 +1,24 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { basemapFailureReason, mergeApiKeys, resolveBasemap, withBasemapFailure } from '@meshcore-map/core/basemaps';
-import { API_BASE } from '../config';
+import { basemapFailureKey, mergeApiKeys, OPENFREEMAP_NAME, resolveBasemap, withBasemapFailure } from '@meshcore-map/core/basemaps';
+import { localizeMapStyle } from '@meshcore-map/core/map-language';
+import { SITES } from '@meshcore-map/core/sites';
 import { createBasemaps } from '../data/basemaps';
-import { apiFetch } from '../data/http';
+import { fetchMapDocument } from '../data/basemapStyle';
 import { useI18n } from '../i18n';
+import { useOfflineAreas } from '../state/OfflineAreasContext';
 import { readJson, writeJson } from '../storage/files';
 import { useToast } from '../ui/Toast';
 
-const STYLE_TIMEOUT_MS = 10000;
-
-// Vector styles are fetched here, not by the native map: a rejected key (403) is then known before the map is mounted, instead of an empty map
-// sitting there until the native side reports the failure and the busy JS thread gets to react. The keys are restricted to the site's origin, hence the Referer.
-const fetchStyle = async url => {
-	const controller = new AbortController();
-	const timer = setTimeout(() => controller.abort(), STYLE_TIMEOUT_MS);
-
-	try {
-		const res = await apiFetch(url, { signal: controller.signal, headers: { Referer: `${API_BASE}/` } });
-		if (!res.ok) throw Object.assign(new Error(`Style request returned ${res.status}`), { status: res.status });
-
-		return await res.json();
-	} catch (err) {
-		// status 0: the request got no answer (offline, timeout); the fallback message explains the failure with it.
-		throw err.status ? err : Object.assign(err, { status: 0 });
-	} finally {
-		clearTimeout(timer);
-	}
-};
-
 const styleFile = name => `basemap-style-${name.toLowerCase().replace(/[^a-z0-9]+/g, '-')}.json`;
 
+// Vector styles are fetched here, not by the native map: a rejected key (403) is then known before the map is mounted, instead of an empty map
+// sitting there until the native side reports the failure and the busy JS thread gets to react.
 // The last style that loaded is kept so the app can start offline (the tiles come from the native map cache). Only a network failure falls back to it:
 // a refused request (e.g. a revoked key) must not be answered with an old copy.
 const loadStyle = async (name, url) => {
 	try {
-		const style = await fetchStyle(url);
+		const style = await fetchMapDocument(url);
+		if (!Array.isArray(style?.layers)) throw new Error('Invalid map style');
 		writeJson(styleFile(name), style).catch(err => console.warn('Basemap style not saved:', err.message));
 
 		return style;
@@ -65,17 +49,23 @@ export const useBasemap = ({ config, settings, update }) => {
 	useEffect(() => {
 		failuresRef.current = {};
 		setFailures({});
-	}, [settings.apiKeys, settings.region]);
+	}, [config, settings.apiKeys, settings.region]);
 
-	const { wanted, active, usingFallback, followsDefault } = useMemo(() => resolveBasemap({ catalog: basemaps, selected: settings.basemap, failures }), [basemaps, settings.basemap, failures]);
+	// A map just chosen is saved only once it can be shown, as on the website; until then the choice lives here. undefined: nothing waits.
+	const [choice, setChoice] = useState(undefined);
+	const selected = choice === undefined ? settings.basemap : choice;
+	const { wanted, active, usingFallback, followsDefault } = useMemo(() => resolveBasemap({ catalog: basemaps, selected, failures }), [basemaps, selected, failures]);
 	// What the default comes to right now, after the fallbacks.
 	const defaultResolved = useMemo(() => resolveBasemap({ catalog: basemaps, selected: null, failures }).active, [basemaps, failures]);
 	const activeBasemap = basemaps.byName(active);
-	const url = typeof activeBasemap.style === 'string' ? activeBasemap.style : null;
+	// With saved areas OpenFreeMap is drawn with the style they were saved with, which needs no request.
+	const offlineAreas = useOfflineAreas();
+	const savedStyle = active === OPENFREEMAP_NAME ? offlineAreas.style : null;
+	const url = !savedStyle && typeof activeBasemap.style === 'string' ? activeBasemap.style : null;
 
 	const [fetched, setFetched] = useState({});
 
-	const failureText = useCallback((name, status) => t(`map:basemapFailure.${basemapFailureReason(status, { requiresKey: Boolean(basemaps.byName(name)?.requires) })}`, { status }), [basemaps, t]);
+	const failureText = useCallback((name, status) => t(basemapFailureKey(basemaps, name, status), { status }), [basemaps, t]);
 	const describeFailure = useCallback(name => failures[name] ? failureText(name, failures[name].status) : null, [failures, failureText]);
 
 	const fail = useCallback((name, status) => {
@@ -86,10 +76,10 @@ export const useBasemap = ({ config, settings, update }) => {
 		setFailures(next);
 
 		const reason = failureText(name, status);
-		const { active: fallback } = resolveBasemap({ catalog: basemaps, selected: settings.basemap, failures: next });
+		const { active: fallback } = resolveBasemap({ catalog: basemaps, selected, failures: next });
 		const message = fallback === name ? t('map:basemapAllFailed', { reason }) : t('map:basemapFallback', { failed: name, reason, fallback });
 		showToast(message, { status: 'error', group: 'basemap' });
-	}, [basemaps, settings.basemap, failureText, showToast, t]);
+	}, [basemaps, selected, failureText, showToast, t]);
 
 	// Choosing a map also retries it if it failed earlier. null follows the default, so the user gets a new default if it ever changes.
 	const selectBasemap = useCallback(name => {
@@ -97,11 +87,13 @@ export const useBasemap = ({ config, settings, update }) => {
 		const next = Object.fromEntries(Object.entries(failuresRef.current).filter(([failed]) => failed !== target));
 		failuresRef.current = next;
 		setFailures(next);
-		update({ basemap: name });
+		// Following the default pins nothing, so it is saved at once.
+		setChoice(name ?? undefined);
+		if (name === null) update({ basemap: null });
 	}, [basemaps.defaultName, update]);
 
 	useEffect(() => {
-		if (!url || fetched[url]) return undefined;
+		if (!offlineAreas.loaded || !url || fetched[url]) return undefined;
 
 		let canceled = false;
 		loadStyle(active, url)
@@ -116,16 +108,34 @@ export const useBasemap = ({ config, settings, update }) => {
 		return () => {
 			canceled = true;
 		};
-	}, [url, fetched, active, fail]);
+	}, [offlineAreas.loaded, url, fetched, active, fail]);
 
 	// Raster styles are built locally; comparing the serialized form keeps the map from reloading an identical one when the config arrives.
-	const rasterKey = url ? null : JSON.stringify(activeBasemap.style);
+	const rasterKey = typeof activeBasemap.style === 'string' ? null : JSON.stringify(activeBasemap.style);
 	const rasterStyle = useMemo(() => activeBasemap.style, [rasterKey]);
-	const mapStyle = url ? fetched[url] ?? null : rasterStyle;
+	// Nothing is shown until it is known whether there are saved areas: the map would otherwise start with a style it then has to replace.
+	const readyStyle = offlineAreas.loaded ? savedStyle ?? (url ? fetched[url] ?? null : rasterStyle) : null;
+
+	useEffect(() => {
+		if (!choice || active !== choice || !readyStyle) return;
+
+		update({ basemap: choice });
+		setChoice(undefined);
+	}, [choice, active, readyStyle, update]);
+
+	// Vector maps get their labels in the chosen language (raster tiles come with the names drawn in).
+	const language = settings.mapLanguage ?? SITES[settings.region].mapLanguage;
+	const isVector = Boolean(savedStyle) || typeof activeBasemap.style === 'string';
+	const localizedStyle = useMemo(() => readyStyle && isVector ? localizeMapStyle(readyStyle, language) : readyStyle, [readyStyle, isVector, language]);
+
+	// While the next style is being fetched the previous one stays: without a style the map would be unmounted and come back at its launch position.
+	const shownStyle = useRef(null);
+	if (localizedStyle) shownStyle.current = localizedStyle;
+	const mapStyle = localizedStyle ?? shownStyle.current;
 
 	// A saved map whose key is gone is dropped (with a note), instead of failing on every launch.
 	useEffect(() => {
-		if (config && basemaps.isMissingKey(settings.basemap)) {
+		if (config && !config.isFallback && basemaps.isMissingKey(settings.basemap)) {
 			showToast(t('map:basemapMissingApiKey', { name: settings.basemap }), { status: 'error', group: 'basemap' });
 			update({ basemap: null });
 		}
@@ -134,5 +144,5 @@ export const useBasemap = ({ config, settings, update }) => {
 	// A tile or glyph request failing later reaches us from the native map, without a status.
 	const handleStyleFailed = useCallback(() => fail(active), [fail, active]);
 
-	return { basemaps, mapStyle, attribution: attributions[active], handleStyleFailed, selectBasemap, basemapView: { wanted, active, usingFallback, followsDefault, defaultResolved, describeFailure } };
+	return { basemaps, mapStyle, attribution: attributions[active], handleStyleFailed, selectBasemap, basemapView: { wanted, active, usingFallback, followsDefault, defaultResolved, failures, describeFailure } };
 };

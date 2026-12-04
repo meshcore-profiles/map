@@ -9,14 +9,15 @@ const styles = StyleSheet.create({
 	secondary: { backgroundColor: colors.chip, borderWidth: 1, borderColor: colors.border },
 	ghost: { backgroundColor: 'transparent', borderWidth: 1, borderColor: colors.borderStrong },
 	danger: { backgroundColor: colors.red },
+	grow: { flex: 1, paddingHorizontal: spacing.sm },
 	pressed: { opacity: 0.8 },
 	disabled: { opacity: 0.45 },
 	text: { color: '#fff', fontWeight: '700', fontSize: 16 },
 	ghostText: { color: colors.text },
 });
 
-// variant: primary (theme accent), danger, secondary, ghost.
-export const Button = ({ label, onPress, variant = 'primary', disabled, style, icon }) => {
+// variant: primary (theme accent), danger, secondary, ghost. grow: takes an equal share of a row.
+export const Button = ({ label, onPress, variant = 'primary', disabled, grow, icon }) => {
 	const { accent } = useTheme();
 	const filled = variant === 'primary' || variant === 'danger';
 
@@ -25,7 +26,7 @@ export const Button = ({ label, onPress, variant = 'primary', disabled, style, i
 			onPress={onPress}
 			disabled={disabled}
 			accessibilityState={{ disabled }}
-			style={({ pressed }) => [styles.button, styles[variant], variant === 'primary' && { backgroundColor: accent }, pressed && styles.pressed, disabled && styles.disabled, style]}
+			style={({ pressed }) => [styles.button, styles[variant], variant === 'primary' && { backgroundColor: accent }, pressed && styles.pressed, disabled && styles.disabled, grow && styles.grow]}
 		>
 			{icon && <Icon name={icon} size={18} color={filled ? '#fff' : colors.text} />}
 			<Text style={[styles.text, !filled && styles.ghostText]}>{label}</Text>

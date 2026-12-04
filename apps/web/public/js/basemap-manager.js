@@ -1,4 +1,4 @@
-import { BASEMAP_CATEGORIES, basemapFailureReason, normalizeBasemapSelection, resolveBasemap, withBasemapFailure } from '/core/basemaps.js';
+import { BASEMAP_CATEGORIES, basemapFailureKey, basemapItemState, normalizeBasemapSelection, resolveBasemap, withBasemapFailure } from '/core/basemaps.js';
 import { baseMapAttributions, baseMapInfo, catalog, getMaplibreBaseMapLayer, maplibreBaseMapOptions, maplibreBaseMaps, tileBaseMaps } from './basemaps.js';
 import { t } from './i18n.js';
 import { escapeHtml } from './pathtools.js';
@@ -26,7 +26,7 @@ const writeStored = name => {
 // Without a status from the layer, a lost connection is told apart from a rejected key by the browser's own state.
 const failureStatus = err => err?.status ?? (navigator.onLine ? undefined : 0);
 
-const failureReason = (name, status) => t(`map:basemapFailure.${basemapFailureReason(status, { requiresKey: Boolean(catalog.byName(name)?.requires) })}`, { status });
+const failureReason = (name, status) => t(basemapFailureKey(catalog, name, status), { status });
 
 // Resolves when the layer has loaded; rejects with the HTTP status of the failing request when the layer reports one (0 = no answer).
 const waitForLoad = (layer, name) => new Promise((resolve, reject) => {
@@ -208,14 +208,11 @@ export const initBasemapManager = ({ map, toggle, menu, onOpenKeys }) => {
 			return `<li class="locked" role="option" aria-disabled="true" data-action="keys" title="${escapeHtml(t('map:basemapNeedsKey'))}"><span>${label}</span><span class="basemap-badges"><small class="basemap-badge">${escapeHtml(t('map:basemapNeedsKeyShort'))}</small>${typeBadge(group)}</span></li>`;
 		}
 
-		// The highlight is the visitor's selection (the default has its own entry above); a replacement shown because the selection failed is only marked.
-		const { wanted, active, usingFallback, followsDefault } = state();
-		const current = !followsDefault && name === wanted;
-		const failed = Object.hasOwn(failures, name);
-		const shown = usingFallback && name === active;
-		const badges = `${failed ? `<small class="basemap-badge basemap-badge-warn">${escapeHtml(t('map:basemapUnavailable'))}</small>` : ''}${shown ? `<small class="basemap-badge basemap-badge-shown">${escapeHtml(t('map:basemapShown'))}</small>` : ''}${typeBadge(group)}`;
+		// The highlight is the visitor's selection (the default has its own entry above); a replacement shown because the selection failed only gets a marked frame.
+		const { current, failed, shownInstead } = basemapItemState(name, state(), failures);
+		const badges = `${failed ? `<small class="basemap-badge basemap-badge-warn">${escapeHtml(t('map:basemapUnavailable'))}</small>` : ''}${typeBadge(group)}`;
 
-		return `<li role="option" data-basemap="${label}" class="${['basemap-option', current ? 'active' : '', failed ? 'unavailable' : ''].join(' ').trim()}" aria-selected="${current}" title="${escapeHtml(baseMapInfo[name] ?? '')}"><span>${label}</span><span class="basemap-badges">${badges}</span></li>`;
+		return `<li role="option" data-basemap="${label}" class="${['basemap-option', current && 'active', shownInstead && 'shown', failed && 'unavailable'].filter(Boolean).join(' ')}" aria-selected="${current}" title="${escapeHtml(baseMapInfo[name] ?? '')}"><span>${label}</span><span class="basemap-badges">${badges}</span></li>`;
 	};
 
 	function render() {
@@ -233,7 +230,7 @@ export const initBasemapManager = ({ map, toggle, menu, onOpenKeys }) => {
 		menu.setAttribute('role', 'listbox');
 		menu.innerHTML = status + defaultEntryHtml() + groups.join('');
 		toggle.classList.toggle('warn', usingFallback);
-		toggle.title = usingFallback ? t('map:basemapUsing', { active, failed: wanted, reason: failureReason(wanted, failures[wanted]?.status) }) : t('map:basemapToggleTitle');
+		toggle.title = usingFallback ? t('map:basemapUsing', { active, failed: wanted, reason: failureReason(wanted, failures[wanted]?.status) }) : t('map:changeMapLabel');
 	}
 
 	menu.addEventListener('click', event => {

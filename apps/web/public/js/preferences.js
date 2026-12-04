@@ -1,6 +1,7 @@
+import { normalizeMapLanguage } from '/core/map-language.js';
+
 const VIEW_KEY = 'lastView';
 const MAP_LANGUAGE_KEY = 'mapLanguage';
-export const MAP_LANGUAGES = ['local', 'pl', 'en'];
 
 // Keys restored by "Reset settings" (filters and tool data stay).
 export const SETTING_KEYS = ['closeFiltersOnApply', 'elevationSource', 'coverageStyle', 'customApiKeys', 'baseMapSelected', 'haptics', 'rememberView', 'showScale', 'showAddButton', MAP_LANGUAGE_KEY, VIEW_KEY];
@@ -39,10 +40,7 @@ export const readSavedView = () => {
 export const saveView = (center, zoom) => write(VIEW_KEY, JSON.stringify({ lat: Number(center.lat.toFixed(5)), lon: Number(center.lng.toFixed(5)), zoom }));
 
 // null = the site's default language
-export const readMapLanguage = () => {
-	const value = read(MAP_LANGUAGE_KEY);
-	return MAP_LANGUAGES.includes(value) ? value : null;
-};
+export const readMapLanguage = () => normalizeMapLanguage(read(MAP_LANGUAGE_KEY));
 
 // Vector maps build their styles at startup, so the page reloads after a language change.
 export const initMapLanguageSetting = select => {

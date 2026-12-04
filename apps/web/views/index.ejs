@@ -68,7 +68,7 @@ const seo = buildSeo(locals); %>
 			<span id="region-toggle-label"><%= t('map:polandOnlyLabel') %></span>
 		</button>
 	<% } %>
-	<button type="button" class="region-toggle-btn" id="basemap-toggle" title="<%= t('map:basemapToggleTitle') %>" aria-label="<%= t('map:basemapToggleTitle') %>">
+	<button type="button" class="region-toggle-btn" id="basemap-toggle" title="<%= t('map:changeMapLabel') %>" aria-label="<%= t('map:changeMapLabel') %>">
 		<svg class="icon" aria-hidden="true"><use href="/icons/icons.svg#layers"></use></svg>
 		<span id="basemap-toggle-label"><%= t('map:changeMapLabel') %></span>
 	</button>
@@ -331,9 +331,9 @@ const seo = buildSeo(locals); %>
 						<label for="setting-elevation-source" class="settings-row-label"><%= t('settings:elevationSourceLabel') %></label>
 						<p class="setting-desc" id="setting-elevation-desc"><%= t('settings:elevationDesc') %></p>
 						<select class="date-input settings-row-control" id="setting-elevation-source" aria-describedby="setting-elevation-desc">
-							<option value="sefinek" selected><%= t('settings:elevationSefinek') %></option>
-							<option value="open-elevation"><%= t('settings:elevationOpenElevation') %></option>
-							<option value="open-meteo"><%= t('settings:elevationOpenMeteo') %></option>
+							<% toolForms.ELEVATION_SOURCES.forEach(source => { %>
+								<option value="<%= source.id %>"<%= source.id === toolForms.DEFAULT_ELEVATION_SOURCE ? ' selected' : '' %>><%= t(source.labelKey) %></option>
+							<% }); %>
 						</select>
 					</div>
 					<div class="settings-row settings-row-stack">
@@ -539,24 +539,24 @@ const seo = buildSeo(locals); %>
 		<div id="terrain-point-row">
 			<div class="terrain-point" data-point="a">
 				<span class="terrain-point-label" id="terrain-point-label-a">A</span>
-				<input type="text" class="text-input terrain-point-input" id="terrain-point-a-input" placeholder="<%= t('terrain:nodeNamePlaceholder') %>" autocomplete="off">
-				<button type="button" class="btn btn-outline terrain-pick-btn" id="terrain-pick-a-btn" data-point="a"><%= t('terrain:pickOnMap') %></button>
+				<input type="text" class="text-input terrain-point-input" id="terrain-point-a-input" placeholder="<%= t('common:nodeNamePlaceholder') %>" autocomplete="off">
+				<button type="button" class="btn btn-outline terrain-pick-btn" id="terrain-pick-a-btn" data-point="a"><%= t('common:pickOnMap') %></button>
 			</div>
 			<div class="terrain-point" data-point="b">
 				<span class="terrain-point-label" id="terrain-point-label-b">B</span>
-				<input type="text" class="text-input terrain-point-input" id="terrain-point-b-input" placeholder="<%= t('terrain:nodeNamePlaceholder') %>" autocomplete="off">
-				<button type="button" class="btn btn-outline terrain-pick-btn" id="terrain-pick-b-btn" data-point="b"><%= t('terrain:pickOnMap') %></button>
+				<input type="text" class="text-input terrain-point-input" id="terrain-point-b-input" placeholder="<%= t('common:nodeNamePlaceholder') %>" autocomplete="off">
+				<button type="button" class="btn btn-outline terrain-pick-btn" id="terrain-pick-b-btn" data-point="b"><%= t('common:pickOnMap') %></button>
 			</div>
 		</div>
 
 		<div id="terrain-height-row">
 			<label class="field-group terrain-height-field">
 				<span><%= t('terrain:antennaHeightA') %></span>
-				<input type="number" class="text-input" id="terrain-height-a" value="7" min="0" max="200" step="0.5">
+				<input type="number" class="text-input" id="terrain-height-a" value="<%= toolForms.DEFAULT_ANTENNA_HEIGHTS.a %>" min="0" max="200" step="0.5">
 			</label>
 			<label class="field-group terrain-height-field">
 				<span><%= t('terrain:antennaHeightB') %></span>
-				<input type="number" class="text-input" id="terrain-height-b" value="2" min="0" max="200" step="0.5">
+				<input type="number" class="text-input" id="terrain-height-b" value="<%= toolForms.DEFAULT_ANTENNA_HEIGHTS.b %>" min="0" max="200" step="0.5">
 			</label>
 		</div>
 
@@ -583,23 +583,23 @@ const seo = buildSeo(locals); %>
 				<span class="terrain-point-label coverage-point-icon" id="coverage-point-icon" hidden>
 					<svg class="coverage-point-icon-svg" aria-hidden="true"><use id="coverage-point-icon-use" href=""></use></svg>
 				</span>
-				<input type="text" class="text-input terrain-point-input" id="coverage-point-input" placeholder="<%= t('coverage:nodeNamePlaceholder') %>" autocomplete="off">
-				<button type="button" class="btn btn-outline terrain-pick-btn" id="coverage-pick-btn"><%= t('coverage:pickOnMap') %></button>
+				<input type="text" class="text-input terrain-point-input" id="coverage-point-input" placeholder="<%= t('common:nodeNamePlaceholder') %>" autocomplete="off">
+				<button type="button" class="btn btn-outline terrain-pick-btn" id="coverage-pick-btn"><%= t('common:pickOnMap') %></button>
 			</div>
 		</div>
 
 		<div class="coverage-field-row">
 			<label class="field-group">
 				<span><%= t('coverage:txHeight') %></span>
-				<input type="number" class="date-input" id="coverage-tx-height" value="7" min="0" max="200" step="0.5">
+				<input type="number" class="date-input" id="coverage-tx-height" value="<%= toolForms.COVERAGE_DEFAULTS.txHeight %>" min="0" max="200" step="0.5">
 			</label>
 			<label class="field-group">
 				<span><%= t('coverage:rxHeight') %></span>
-				<input type="number" class="date-input" id="coverage-rx-height" value="2" min="0" max="200" step="0.5">
+				<input type="number" class="date-input" id="coverage-rx-height" value="<%= toolForms.COVERAGE_DEFAULTS.rxHeight %>" min="0" max="200" step="0.5">
 			</label>
 			<label class="field-group" title="<%= t('coverage:erpDesc') %>">
 				<span><%= t('coverage:erp') %></span>
-				<input type="number" class="date-input" id="coverage-erp" value="27" min="-10" max="40" step="1">
+				<input type="number" class="date-input" id="coverage-erp" value="<%= toolForms.COVERAGE_DEFAULTS.erp %>" min="-10" max="40" step="1">
 			</label>
 		</div>
 
@@ -607,14 +607,14 @@ const seo = buildSeo(locals); %>
 			<label class="field-group">
 				<span><%= t('coverage:resolution') %></span>
 				<select class="date-input" id="coverage-resolution">
-					<option value="fast"><%= t('coverage:resolutionFast') %></option>
-					<option value="standard"><%= t('coverage:resolutionStandard') %></option>
-					<option value="high" selected><%= t('coverage:resolutionHigh') %></option>
+					<% Object.entries(toolForms.RESOLUTION_LABEL_KEYS).forEach(([value, labelKey]) => { %>
+						<option value="<%= value %>"<%= value === toolForms.COVERAGE_DEFAULTS.resolution ? ' selected' : '' %>><%= t(labelKey) %></option>
+					<% }); %>
 				</select>
 			</label>
 			<label class="field-group" title="<%= t('coverage:terrainMarginDesc') %>">
 				<span><%= t('coverage:terrainMargin') %></span>
-				<input type="number" class="date-input" id="coverage-terrain-margin" value="7" min="0" max="20" step="0.5">
+				<input type="number" class="date-input" id="coverage-terrain-margin" value="<%= toolForms.COVERAGE_DEFAULTS.margin %>" min="0" max="20" step="0.5">
 			</label>
 		</div>
 
@@ -635,14 +635,14 @@ const seo = buildSeo(locals); %>
 			<label class="field-group">
 				<span><%= t('coverage:bandwidth') %></span>
 				<select class="date-input" id="coverage-bw">
-					<% [7.8, 10.4, 15.6, 20.8, 31.25, 41.7, 62.5, 125, 250, 500].forEach(bw => { %>
-						<option value="<%= bw %>"><%= bw %></option>
+					<% toolForms.BANDWIDTHS.forEach(bw => { %>
+						<option value="<%= bw %>"<%= bw === toolForms.COVERAGE_DEFAULTS.bw ? ' selected' : '' %>><%= bw %></option>
 					<% }); %>
 				</select>
 			</label>
 			<label class="field-group">
 				<span><%= t('coverage:spreadingFactor') %></span>
-				<input type="number" class="date-input" id="coverage-sf" min="5" max="12" step="1">
+				<input type="number" class="date-input" id="coverage-sf" value="<%= toolForms.COVERAGE_DEFAULTS.sf %>" min="5" max="12" step="1">
 			</label>
 		</div>
 

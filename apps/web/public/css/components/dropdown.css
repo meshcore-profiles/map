@@ -103,9 +103,9 @@
 	color: rgba(255, 255, 255, 0.75);
 }
 
-.basemap-badge-shown {
-	background: rgba(77, 171, 247, 0.18);
-	color: var(--blue-bright);
+#basemap-menu li.basemap-option.shown {
+	outline: 1px dashed var(--amber-bright);
+	outline-offset: -1px;
 }
 
 .basemap-badge-type {

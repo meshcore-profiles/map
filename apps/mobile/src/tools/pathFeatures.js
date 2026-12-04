@@ -1,6 +1,6 @@
 import { formatDistance, haversineDistance } from '@meshcore-map/core/geo';
 
-const point = (p, color, label) => ({
+export const pointFeature = (p, color, label) => ({
 	type: 'Feature',
 	geometry: { type: 'Point', coordinates: [p.lng, p.lat] },
 	properties: { kind: 'point', color, label },
@@ -9,7 +9,7 @@ const point = (p, color, label) => ({
 const LABEL_ONLY = 'label';
 
 export const buildPathFeatures = (points, { color, labelFor, segmentLabels = true }) => {
-	const features = points.map((p, i) => point(p, color, labelFor(p, i)));
+	const features = points.map((p, i) => pointFeature(p, color, labelFor(p, i)));
 	if (points.length < 2) return features;
 
 	features.push({

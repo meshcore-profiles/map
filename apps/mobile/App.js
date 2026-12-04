@@ -4,7 +4,9 @@ import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { installMapRequestHeaders } from './src/data/mapRequests';
 import { I18nProvider } from './src/i18n';
 import { MapScreen } from './src/screens/MapScreen';
+import { AppConfigProvider } from './src/state/AppConfigContext';
 import { NodesProvider } from './src/state/NodesContext';
+import { OfflineAreasProvider } from './src/state/OfflineAreasContext';
 import { SettingsProvider } from './src/state/SettingsContext';
 import { ThemeProvider } from './src/state/ThemeContext';
 import { DialogProvider } from './src/ui/Dialog';
@@ -25,10 +27,14 @@ export default function App() {
 						<I18nProvider>
 							<DialogProvider>
 								<ToastProvider>
-									<NodesProvider>
-										<MapScreen />
-										<StatusBar style="light" />
-									</NodesProvider>
+									<AppConfigProvider>
+										<NodesProvider>
+											<OfflineAreasProvider>
+												<MapScreen />
+												<StatusBar style="light" />
+											</OfflineAreasProvider>
+										</NodesProvider>
+									</AppConfigProvider>
 								</ToastProvider>
 							</DialogProvider>
 						</I18nProvider>

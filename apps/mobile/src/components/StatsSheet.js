@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
-import { formatTimeAgo, nodesInsertedSince, STATS_PERIOD_DAYS } from '@meshcore-map/core/nodes';
+import { formatTimeAgo, MS_PER_DAY, nodesInsertedSince, parseDay, STATS_PERIOD_DAYS } from '@meshcore-map/core/nodes';
 import { useI18n } from '../i18n';
 import { useTheme } from '../state/ThemeContext';
 import { colors, MIN_TOUCH, radius, spacing } from '../theme';
@@ -11,10 +11,6 @@ import { Icon } from '../ui/Icon';
 import { Sheet } from '../ui/Sheet';
 
 const LIST_CHUNK = 30;
-const DAY_MS = 86400000;
-
-// A day typed as YYYY-MM-DD, or NaN while the text is not a date yet.
-const parseDay = text => (/^\d{4}-\d{2}-\d{2}$/).test(text) ? Date.parse(text) : NaN;
 
 const styles = StyleSheet.create({
 	chips: { flexDirection: 'row', gap: spacing.sm },
@@ -47,7 +43,7 @@ export const StatsSheet = ({ visible, onClose, nodes, repeaters, onSelectNode, o
 		const to = parseDay(range.to);
 		// The end day counts as a whole day; an unset bound leaves that side open.
 		return repeaters
-			.filter(node => (Number.isNaN(from) || node.insertDate.getTime() >= from) && (Number.isNaN(to) || node.insertDate.getTime() < to + DAY_MS))
+			.filter(node => (Number.isNaN(from) || node.insertDate.getTime() >= from) && (Number.isNaN(to) || node.insertDate.getTime() < to + MS_PER_DAY))
 			.sort((a, b) => b.insertDate - a.insertDate);
 	}, [visible, repeaters, period, range]);
 

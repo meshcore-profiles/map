@@ -1,5 +1,6 @@
 /* global L */
 import { createBasemapCatalog, ESRI_HYBRID_NAME, mergeApiKeys } from '/core/basemaps.js';
+import { localizeMapStyle } from '/core/map-language.js';
 import { loadCustomApiKeys } from './api-keys.js';
 import { readMapLanguage } from './preferences.js';
 import { t, tRaw } from './i18n.js';
@@ -88,27 +89,6 @@ const loadEsriStyle = async url => {
 	for (const source of Object.values(style.sources)) {
 		if (source.tiles?.length) delete source.url;
 		delete source.copyrightText;
-	}
-	return style;
-};
-
-const localizeMapStyle = (style, language) => {
-	if (!Array.isArray(style.layers)) throw new Error('Invalid map style');
-	const translate = expression => {
-		if (!Array.isArray(expression) || expression[0] === 'literal') return expression;
-		if (expression[0] === 'get' && (/^name(?::[\w-]+|_[\w-]+)?$/).test(expression[1])) {
-			return ['coalesce', ['get', `name:${language}`], ['get', `name_${language}`], expression];
-		}
-		return expression.map(translate);
-	};
-	for (const layer of style.layers) {
-		const field = layer.layout?.['text-field'];
-		if (!field) continue;
-		if (typeof field === 'string' && (/\{name(?::[\w-]+|_[\w-]+)?\}/).test(field)) {
-			layer.layout['text-field'] = ['coalesce', ['get', `name:${language}`], ['get', `name_${language}`], ['get', 'name'], ''];
-		} else if (Array.isArray(field)) {
-			layer.layout['text-field'] = translate(field);
-		}
 	}
 	return style;
 };

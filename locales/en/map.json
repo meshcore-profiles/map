@@ -70,7 +70,6 @@
 	"infoStatus": "Status",
 	"loadingAriaLabel": "Loading nodes",
 	"searchPlaceholder": "Search nodes...",
-	"basemapToggleTitle": "Switch map layer",
 	"changeMapLabel": "Change map",
 	"addNodeTitle": "Add a node to the map",
 	"nodeDetailsAria": "Node details",
@@ -187,7 +186,6 @@
 		"maps": "Maps",
 		"satellite": "Satellite"
 	},
-	"basemapShown": "active",
 	"basemapUnavailable": "unavailable",
 	"basemapUsing": "Map \"{{failed}}\" is unavailable: {{reason}}. Showing \"{{active}}\".",
 	"basemapAllFailed": "No map could be loaded: {{reason}}.",

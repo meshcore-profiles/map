@@ -3,7 +3,9 @@ import assert from 'node:assert/strict';
 import { haversineDistance, destinationPoint, parseLatLng, formatDistance, curvatureDrop } from '../src/geo.js';
 import { escapeHtml, truncateKey, formatBytes, resolveNodeByQuery, getNameIconLabel, clientIconSvg, clientIconFontSize, CLIENT_ICON } from '../src/node-utils.js';
 import { radioValue, createRadioMatcher, updateRadioSelection } from '../src/radio-filter-utils.js';
-import { createDefaultFilters, collectFilteredNodes, prepareNodes, prepareNodesAsync, searchNodes, timeAgoParts } from '../src/nodes.js';
+import { createDefaultFilters, collectFilteredNodes, parseDay, prepareNodes, prepareNodesAsync, searchNodes, timeAgoParts } from '../src/nodes.js';
+import { getColourForName } from '../src/node-utils.js';
+import { findPreset } from '../src/presets.js';
 import { createI18n } from '../src/i18n.js';
 import { regionForLocale } from '../src/sites.js';
 import { parseMapLink } from '../src/links.js';
@@ -127,6 +129,36 @@ test('fetchElevationsChunked dzieli na paczki', async () => {
 	const out = await fetchElevationsChunked(providers, [1, 2, 3, 4, 5], 'sefinek');
 	assert.deepEqual(calls, [2, 2, 1]);
 	assert.equal(out.length, 5);
+});
+
+test('fetchElevationsChunked przekazuje sygnal i konczy po anulowaniu', async () => {
+	const controller = new AbortController();
+	const signals = [];
+	const fetch = async (points, signal) => {
+		signals.push(signal);
+		controller.abort();
+		return points;
+	};
+
+	await assert.rejects(() => fetchElevationsChunked({ sefinek: { maxBatchSize: 1, fetch } }, [1, 2], 'sefinek', undefined, controller.signal), /canceled/);
+	assert.deepEqual(signals, [controller.signal]);
+});
+
+test('getColourForName: kolor wynika z nazwy i nie zmienia sie miedzy wersjami', () => {
+	assert.deepEqual(['', 'a', 'Repeater 🛰', 'Zażółć gęślą', 'Node 12345'].map(name => getColourForName(name)), [61, 340, 10, 212, 118].map(hue => `hsl(${hue}deg, 60%, 50%)`));
+});
+
+test('searchNodes: klucz publiczny mozna wpisac wielkimi literami', () => {
+	assert.equal(searchNodes([{ adv_name: 'X', public_key: 'abcdef' }], 'ABCD').length, 1);
+});
+
+test('parseDay i findPreset', () => {
+	assert.equal(parseDay('2026-01-02'), Date.parse('2026-01-02'));
+	assert.ok(Number.isNaN(parseDay('2026-1-2')));
+
+	const presets = [{ name: 'EU', params: { freq: 869.618, sf: 8, bw: 62.5, cr: 8 } }];
+	assert.equal(findPreset(presets, { freq: 869.618, sf: 8, bw: 62.5, cr: 5 })?.name, 'EU');
+	assert.equal(findPreset(presets, { freq: 869.618, sf: 9, bw: 62.5 }), undefined);
 });
 
 test('prepareNodesAsync: ten sam wynik co prepareNodes i oddaje watek co chunk', async () => {

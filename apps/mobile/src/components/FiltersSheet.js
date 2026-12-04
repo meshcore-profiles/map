@@ -1,32 +1,28 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
-import * as Clipboard from 'expo-clipboard';
 import { NODE_TYPE_COLORS } from '@meshcore-map/core/colors';
 import { buildFilterParams } from '@meshcore-map/core/filter-share';
-import { collectFilteredNodes, createDefaultFilters, NODE_TYPES, NODE_TYPE_KEYS } from '@meshcore-map/core/nodes';
+import { CLUSTERING_ZOOM, collectFilteredNodes, createDefaultFilters, MS_PER_DAY, NODE_TYPES, NODE_TYPE_KEYS, parseDay } from '@meshcore-map/core/nodes';
 import { isRadioValueSelected, RADIO_FILTER_KEYS, updateRadioSelection } from '@meshcore-map/core/radio-filter-utils';
-import { API_BASE } from '../config';
 import { useI18n } from '../i18n';
 import { useSettings } from '../state/SettingsContext';
+import { useShareLink } from '../state/useShareLink';
 import { useTheme } from '../state/ThemeContext';
 import { colors, NODE_TYPE_ICONS, spacing } from '../theme';
 import { Button } from '../ui/Button';
 import { Chip, ChipRow } from '../ui/Chip';
 import { Stepper } from '../ui/Choice';
 import { Field, Hint } from '../ui/Field';
+import { ActionRow } from '../ui/Layout';
 import { Collapsible, Divider, Heading } from '../ui/Section';
-import { haptics } from '../ui/haptics';
 import { Icon } from '../ui/Icon';
 import { Sheet } from '../ui/Sheet';
-import { useToast } from '../ui/Toast';
 
 const styles = StyleSheet.create({
 	top: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: spacing.md },
 	summary: { flex: 1, color: colors.textMuted, fontSize: 14 },
 	link: { flexDirection: 'row', alignItems: 'center', gap: 6, paddingVertical: spacing.xs },
 	linkText: { fontSize: 14, fontWeight: '600' },
-	footer: { flexDirection: 'row', gap: spacing.sm },
-	footerButton: { flex: 1 },
 	section: { gap: spacing.sm },
 	bulk: { flexDirection: 'row', gap: spacing.lg },
 	bulkText: { fontSize: 14, fontWeight: '600', paddingVertical: spacing.xs },
@@ -36,10 +32,8 @@ const styles = StyleSheet.create({
 
 const RADIO_LABEL_KEYS = { freq: 'frequency', sf: 'sf', cr: 'cr', bw: 'bw' };
 const DAY_PRESETS = [0, 1, 7, 30, 90];
-const DAY_MS = 86400000;
-const DATE_PATTERN = /^\d{4}-\d{2}-\d{2}$/;
 
-const toDateString = days => (days ? new Date(Date.now() - days * DAY_MS).toISOString().slice(0, 10) : '');
+const toDateString = days => (days ? new Date(Date.now() - days * MS_PER_DAY).toISOString().slice(0, 10) : '');
 
 const sortValues = values => [...values].sort((a, b) => a === 'unknown' ? 1 : b === 'unknown' ? -1 : Number(a) - Number(b));
 
@@ -51,8 +45,7 @@ const DateFilter = ({ label, value, onChange }) => {
 
 	const edit = next => {
 		setText(next);
-		if (next === '') onChange('');
-		else if (DATE_PATTERN.test(next) && !Number.isNaN(Date.parse(next))) onChange(next);
+		if (next === '' || !Number.isNaN(parseDay(next))) onChange(next);
 	};
 
 	return (
@@ -104,13 +97,14 @@ const RadioGroup = ({ title, values, shown, selection, search, hint, onToggle, o
 // Filters are edited on a draft copy; the match count updates live and settings change only on "Apply".
 export const FiltersSheet = ({ visible, filters, byType, radioOptions, total, onApply, onClose }) => {
 	const { t } = useI18n();
-	const showToast = useToast();
+	const share = useShareLink();
 	const { accentBright } = useTheme();
 	const { settings } = useSettings();
 	const [draft, setDraft] = useState(filters);
 	const [freqQuery, setFreqQuery] = useState('');
 
-	const matching = useMemo(() => collectFilteredNodes(draft, byType).length, [draft, byType]);
+	const { nodeFilter: types, radioFilters: radio, fromDate: updatedSince, fromInsertDate: addedSince } = draft;
+	const matching = useMemo(() => collectFilteredNodes({ nodeFilter: types, radioFilters: radio, fromDate: updatedSince, fromInsertDate: addedSince }, byType).length, [types, radio, updatedSince, addedSince, byType]);
 
 	const toggleType = type => setDraft(current => ({
 		...current,
@@ -125,12 +119,7 @@ export const FiltersSheet = ({ visible, filters, byType, radioOptions, total, on
 
 	const setRadio = (key, selection) => setDraft(current => ({ ...current, radioFilters: { ...current.radioFilters, [key]: selection } }));
 
-	const copyLink = async () => {
-		const params = buildFilterParams({ ...draft, region: settings.region }, { includeRegion: true });
-		await Clipboard.setStringAsync(`${API_BASE}/?${params}`);
-		haptics.success();
-		showToast(t('filters:linkCopied'));
-	};
+	const copyLink = () => share(buildFilterParams({ ...draft, region: settings.region }, { includeRegion: true }), t('filters:linkCopied'));
 
 	const searchFrequencies = values => {
 		const query = freqQuery.trim();
@@ -143,10 +132,10 @@ export const FiltersSheet = ({ visible, filters, byType, radioOptions, total, on
 			title={t('filters:title')}
 			onClose={onClose}
 			footer={(
-				<View style={styles.footer}>
-					<Button style={styles.footerButton} variant="ghost" label={t('filters:clearFilters')} onPress={() => setDraft({ ...createDefaultFilters(), clusteringZoom: draft.clusteringZoom })} />
-					<Button style={styles.footerButton} label={t('filters:apply')} onPress={() => onApply(draft)} />
-				</View>
+				<ActionRow>
+					<Button grow variant="ghost" label={t('filters:clearFilters')} onPress={() => setDraft({ ...createDefaultFilters(), clusteringZoom: draft.clusteringZoom })} />
+					<Button grow label={t('filters:apply')} onPress={() => onApply(draft)} />
+				</ActionRow>
 			)}
 		>
 			<View style={styles.top}>
@@ -200,7 +189,7 @@ export const FiltersSheet = ({ visible, filters, byType, radioOptions, total, on
 			<Divider />
 			<View style={styles.zoomRow}>
 				<Text style={styles.zoomLabel}>{t('filters:clusteringZoom')}</Text>
-				<Stepper label={t('filters:clusteringZoom')} min={10} max={17} value={draft.clusteringZoom} onChange={clusteringZoom => setDraft(current => ({ ...current, clusteringZoom }))} />
+				<Stepper label={t('filters:clusteringZoom')} min={CLUSTERING_ZOOM.min} max={CLUSTERING_ZOOM.max} value={draft.clusteringZoom} onChange={clusteringZoom => setDraft(current => ({ ...current, clusteringZoom }))} />
 			</View>
 		</Sheet>
 	);

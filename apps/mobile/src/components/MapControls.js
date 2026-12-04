@@ -32,7 +32,7 @@ export const MapControls = ({ region, features, showAddButton, toolsOpen, onTogg
 				))}
 				<Fab icon={toolsOpen ? 'close' : 'wrench'} label={t('settings:tabTools')} onPress={onToggleTools} />
 				<Fab icon="info" label={t('legend:toggleTitle')} onPress={onOpenLegend} />
-				<Fab icon="layers" label={t('map:basemapToggleTitle')} onPress={onOpenBasemap} />
+				<Fab icon="layers" label={t('map:changeMapLabel')} onPress={onOpenBasemap} />
 				{showAddButton && <Fab primary icon="plus" label={t('map:addNodeTitle')} onPress={() => openLink(SITES[region].addNodeUrl)} />}
 			</View>
 			<View style={[styles.status, { bottom, right: spacing.md * 2 + FAB_SIZE }]}>

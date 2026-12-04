@@ -1,10 +1,9 @@
 import { memo, useMemo } from 'react';
-import { GeoJSONSource, Images, Layer } from '@maplibre/maplibre-react-native';
+import { GeoJSONSource, Layer } from '@maplibre/maplibre-react-native';
 import { getColourForName } from '@meshcore-map/core/node-utils';
 import { useTheme } from '../state/ThemeContext';
 import { NODE_TYPE_ICON_NAMES } from '@meshcore-map/core/colors';
 import { CLIENT_CIRCLE_DP, CLIENT_LABEL_DP, GLYPH_ICON_SIZE, glyphImageName, splitClientLabel } from './clientGlyphs';
-import { NODE_IMAGES } from './nodeImages';
 
 const featureCache = new WeakMap();
 
@@ -96,17 +95,15 @@ const BADGE_LAYOUT = {
 
 const WHITE = { 'text-color': '#fff' };
 
-// scope: unique per loaded style, so a freshly mounted copy never shares source or layer ids with the previous one (the native side would drop them together).
-export const NodeLayer = memo(({ scope, nodes, glyphImages, selected, clusteringZoom, sourceRef, onPress }) => {
+// scope: unique per loaded style and clustering zoom, so a freshly mounted copy never shares source or layer ids with the previous one (the native side would drop them together).
+export const NodeLayer = memo(({ scope, nodes, selected, clusteringZoom, sourceRef, onPress }) => {
 	const theme = useTheme();
 	const data = useMemo(() => ({ type: 'FeatureCollection', features: nodes.map(toFeature) }), [nodes]);
 	const paints = useMemo(() => createThemedPaints(theme), [theme]);
-	const images = useMemo(() => ({ ...NODE_IMAGES, ...glyphImages }), [glyphImages]);
 	const highlight = useMemo(() => ({ type: 'FeatureCollection', features: selected ? [toFeature(selected)] : [] }), [selected]);
 
 	return (
 		<>
-			<Images images={images} />
 			<GeoJSONSource id={`nodes-${scope}`} ref={sourceRef} data={data} cluster clusterRadius={50} clusterMaxZoom={clusteringZoom - 1} onPress={onPress}>
 				<Layer id={`node-clusters-halo-${scope}`} type="circle" filter={CLUSTERS} paint={paints.clusterHalo} />
 				<Layer id={`node-clusters-${scope}`} type="circle" filter={CLUSTERS} paint={paints.cluster} />

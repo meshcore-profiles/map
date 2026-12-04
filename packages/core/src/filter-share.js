@@ -1,11 +1,7 @@
+import { CLUSTERING_ZOOM, NODE_TYPES, parseDay } from './nodes.js';
 import { RADIO_FILTER_KEYS } from './radio-filter-utils.js';
 
-const NODE_TYPES = ['1', '2', '3', '4'];
-const DEFAULT_CLUSTERING_ZOOM = 11;
-const MIN_CLUSTERING_ZOOM = 10;
-const MAX_CLUSTERING_ZOOM = 17;
 const MAX_LIST_ITEMS = 200;
-const DATE_PATTERN = /^\d{4}-\d{2}-\d{2}$/;
 const RADIO_TOKEN_PATTERN = /^(?:\d{1,5}(?:\.\d{1,3})?|unknown)$/;
 const REGIONS = ['pl', 'all'];
 
@@ -17,11 +13,7 @@ const parseList = (value, isValid) => {
 	return [...new Set(items)].slice(0, MAX_LIST_ITEMS);
 };
 
-const parseDate = value => {
-	if (!DATE_PATTERN.test(value) || Number.isNaN(Date.parse(value))) return '';
-
-	return value;
-};
+const parseDate = value => Number.isNaN(parseDay(value)) ? '' : value;
 
 export const buildFilterParams = (state, { includeRegion = false } = {}) => {
 	const params = new URLSearchParams();
@@ -35,7 +27,7 @@ export const buildFilterParams = (state, { includeRegion = false } = {}) => {
 
 	if (state.fromDate) params.set('updated', state.fromDate);
 	if (state.fromInsertDate) params.set('added', state.fromInsertDate);
-	if (state.clusteringZoom !== DEFAULT_CLUSTERING_ZOOM) params.set('cluster', state.clusteringZoom);
+	if (state.clusteringZoom !== CLUSTERING_ZOOM.default) params.set('cluster', state.clusteringZoom);
 	if (includeRegion) params.set('region', state.region);
 
 	return params;
@@ -51,15 +43,15 @@ export const parseSharedFilters = params => {
 
 	const clusteringZoom = Number(params.cluster);
 	const validZoom = Number.isInteger(clusteringZoom)
-		&& clusteringZoom >= MIN_CLUSTERING_ZOOM
-		&& clusteringZoom <= MAX_CLUSTERING_ZOOM;
+		&& clusteringZoom >= CLUSTERING_ZOOM.min
+		&& clusteringZoom <= CLUSTERING_ZOOM.max;
 
 	return {
 		nodeFilter: 'types' in params ? parseList(params.types, item => NODE_TYPES.includes(item)) : [...NODE_TYPES],
 		radioFilters,
 		fromDate: parseDate(params.updated ?? ''),
 		fromInsertDate: parseDate(params.added ?? ''),
-		clusteringZoom: validZoom ? clusteringZoom : DEFAULT_CLUSTERING_ZOOM,
+		clusteringZoom: validZoom ? clusteringZoom : CLUSTERING_ZOOM.default,
 		region: REGIONS.includes(params.region) ? params.region : null,
 	};
 };

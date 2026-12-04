@@ -6,6 +6,10 @@
 	"copiedToClipboard": "Copied to clipboard",
 	"langLabel": "Language",
 	"mapWord": "Map",
+	"nodeNamePlaceholder": "Node name or coordinates (lat, lon)",
+	"pickOnMap": "Pick on map",
+	"fetchingElevation": "Fetching elevation data...",
+	"fetchElevationFailed": "Failed to fetch elevation data. Please try again.",
 	"pointFallback": "Point {{n}}",
 	"githubRepoTitle": "Go to the GitHub repository",
 	"timeUnits": {

@@ -1,5 +1,10 @@
 import { curvatureDrop, haversineDistance, interpolate } from './geo.js';
 
+// Points sampled along the profile, the shortest distance worth analyzing, and the antenna heights (m above ground) a form starts with.
+export const LOS_SAMPLE_COUNT = 48;
+export const LOS_MIN_DISTANCE_M = 10;
+export const DEFAULT_ANTENNA_HEIGHTS = { a: 7, b: 2 };
+
 export const sampleLine = (a, b, count) => Array.from({ length: count }, (_, i) => interpolate(a, b, i / (count - 1)));
 
 export const sightLineAt = (elevA, elevB, d, total) => elevA + (elevB - elevA) * (d / total);

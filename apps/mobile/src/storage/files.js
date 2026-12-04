@@ -18,6 +18,11 @@ export const readJson = async name => {
 	}
 };
 
+export const deleteFile = name => {
+	const file = fileOf(name);
+	if (file.exists) file.delete();
+};
+
 export const writeJson = async (name, value) => {
 	const file = fileOf(name);
 	if (!file.exists) file.create();

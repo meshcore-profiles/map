@@ -17,6 +17,7 @@ import { NODE_TYPE_ICON_NAMES } from '/core/colors.js';
 import { loadRadioFilters } from '/core/radio-filter-utils.js';
 import { buildFilterParams, parseSharedFilters } from '/core/filter-share.js';
 import { MAX_EMBED_NODES } from '/core/embed.js';
+import { normalizeElevationSource } from '/core/elevation-providers.js';
 import { initLegendPanel } from './legend.js';
 import { initLoadingOverlay } from './loading.js';
 import { initRegionWarning } from './region-warning.js';
@@ -376,7 +377,7 @@ document.getElementById('settings-version').addEventListener('click', () => {
 });
 const measureTool = initMeasureTool({ map, setPicker, escapeHtml, getNodes: () => state.nodes, showToast });
 const routeTool = initRouteTool({ map, getNodes: () => state.nodes, escapeHtml });
-let elevationSource = localStorage.getItem('elevationSource') || 'sefinek';
+let elevationSource = normalizeElevationSource(localStorage.getItem('elevationSource'));
 const terrainTool = initTerrainTool({ map, setPicker, getNodes: () => state.nodes, showToast, getElevationSource: () => elevationSource });
 const COVERAGE_STYLES = ['tiles', 'lines'];
 const savedCoverageStyle = localStorage.getItem('coverageStyle');

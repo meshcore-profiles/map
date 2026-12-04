@@ -6,6 +6,10 @@
 	"copiedToClipboard": "Skopiowano do schowka",
 	"langLabel": "Język",
 	"mapWord": "mapa",
+	"nodeNamePlaceholder": "Nazwa węzła lub współrzędne (lat, lon)",
+	"pickOnMap": "Wskaż na mapie",
+	"fetchingElevation": "Pobieranie danych wysokościowych...",
+	"fetchElevationFailed": "Nie udało się pobrać danych wysokościowych. Spróbuj ponownie.",
 	"pointFallback": "Punkt {{n}}",
 	"githubRepoTitle": "Przejdź do repozytorium GitHub",
 	"timeUnits": {

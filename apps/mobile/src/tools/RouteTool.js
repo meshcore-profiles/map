@@ -1,22 +1,18 @@
-import { useEffect, useState } from 'react';
-import { StyleSheet, Text, View } from 'react-native';
+import { useState } from 'react';
+import { StyleSheet, Text } from 'react-native';
 import { formatDistance } from '@meshcore-map/core/geo';
 import { buildRoute } from '@meshcore-map/core/route';
 import { useI18n } from '../i18n';
 import { Button } from '../ui/Button';
 import { Field, Hint } from '../ui/Field';
+import { ActionRow, ValueRow } from '../ui/Layout';
 import { ToolPanel } from '../ui/ToolPanel';
-import { colors, spacing } from '../theme';
+import { colors } from '../theme';
 import { boundsOf, buildPathFeatures } from './pathFeatures';
+import { useOverlayCleanup } from './useOverlayCleanup';
 
 const styles = StyleSheet.create({
-	row: { flexDirection: 'row', justifyContent: 'space-between', gap: spacing.md },
-	rowText: { color: colors.text, flexShrink: 1 },
-	rowValue: { color: colors.textMuted },
-	rowError: { color: colors.redBright },
 	total: { color: colors.text, fontSize: 18, fontWeight: '700' },
-	actions: { flexDirection: 'row', gap: spacing.sm },
-	action: { flex: 1 },
 	input: { minHeight: 64, textAlignVertical: 'top' },
 });
 
@@ -28,7 +24,7 @@ export const RouteTool = ({ ctx }) => {
 	const [input, setInput] = useState('');
 	const [route, setRoute] = useState(null);
 
-	useEffect(() => () => setOverlay(null), [setOverlay]);
+	useOverlayCleanup(setOverlay);
 
 	const draw = () => {
 		const result = buildRoute(input, nodes);
@@ -49,27 +45,15 @@ export const RouteTool = ({ ctx }) => {
 		<ToolPanel icon="route" title={t('route:title')} onClose={onClose}>
 			<Hint>{t('route:desc')}</Hint>
 			<Field value={input} onChangeText={setInput} placeholder={t('route:inputPlaceholder')} multiline style={styles.input} />
-			<View style={styles.actions}>
-				<Button style={styles.action} label={t('route:draw')} disabled={!input.trim()} onPress={draw} />
-				<Button style={styles.action} variant="ghost" label={t('common:clear')} onPress={clear} />
-			</View>
+			<ActionRow>
+				<Button grow label={t('route:draw')} disabled={!input.trim()} onPress={draw} />
+				<Button grow variant="ghost" label={t('common:clear')} onPress={clear} />
+			</ActionRow>
 			{route?.tokens.map((token, i) => {
-				if (!token.node) {
-					return (
-						<View key={i} style={styles.row}>
-							<Text style={[styles.rowText, styles.rowError]} numberOfLines={1}>{token.raw}</Text>
-							<Text style={styles.rowError}>{t('route:notFound')}</Text>
-						</View>
-					);
-				}
+				if (!token.node) return <ValueRow key={i} error label={token.raw} value={t('route:notFound')} />;
 
 				const segment = route.segments[segmentIndex++];
-				return (
-					<View key={i} style={styles.row}>
-						<Text style={styles.rowText} numberOfLines={1}>{token.node.adv_name}</Text>
-						<Text style={styles.rowValue}>{segment ? formatDistance(segment.distance) : ''}</Text>
-					</View>
-				);
+				return <ValueRow key={i} label={token.node.adv_name} value={segment ? formatDistance(segment.distance) : ''} />;
 			})}
 			{route && route.segments.length > 0 && <Text style={styles.total}>{t('route:total', { distance: formatDistance(route.total) })}</Text>}
 		</ToolPanel>

@@ -1,10 +1,8 @@
-import { useEffect } from 'react';
 import { ActivityIndicator, Pressable, StyleSheet, Text, View } from 'react-native';
 import { useI18n } from '../i18n';
 import { useNodes, useNodesStatus } from '../state/NodesContext';
 import { useTheme } from '../state/ThemeContext';
 import { colors, pill, shadow, spacing } from '../theme';
-import { useToast } from '../ui/Toast';
 
 const styles = StyleSheet.create({
 	status: { ...pill, alignSelf: 'flex-start', maxWidth: '100%', overflow: 'hidden', ...shadow },
@@ -18,12 +16,6 @@ export const StatusBanner = () => {
 	const { accent, accentBright } = useTheme();
 	const { refresh, cancel, nodes } = useNodes();
 	const { phase, progress: percent, error } = useNodesStatus();
-	const showToast = useToast();
-	const usingCache = Boolean(error) && nodes.length > 0;
-
-	useEffect(() => {
-		if (usingCache) showToast(t('mobile:offline.usingCache'), { status: 'error', group: 'offline' });
-	}, [usingCache, showToast, t]);
 
 	if (phase === 'loading' || phase === 'downloading') {
 		const downloading = phase === 'downloading';
@@ -42,7 +34,8 @@ export const StatusBanner = () => {
 		);
 	}
 
-	if (!error || usingCache) return null;
+	// With nodes on the map a failure is only worth a passing note (OfflineNotice).
+	if (!error || nodes.length > 0) return null;
 
 	return (
 		<View style={styles.status} accessibilityLiveRegion="polite">

@@ -1,6 +1,16 @@
 {
 	"entries": [
 		{
+			"version": "0.15.3",
+			"date": "2026-12-03",
+			"changes": [
+				"Faster node clustering on the map with lower memory usage (Leaflet.markercluster 2.0.0).",
+				"Better accessibility of node clusters: screen reader labels, and the Escape key closes an expanded cluster.",
+				"Replaced the qrcode QR library with uqr; contact codes are now generated as sharp vector graphics.",
+				"Updated MapLibre GL JS to 6.20.0 and other dependencies."
+			]
+		},
+		{
 			"version": "0.15.2",
 			"date": "2026-11-27",
 			"changes": [

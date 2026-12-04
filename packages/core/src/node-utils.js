@@ -9,14 +9,12 @@ export const bytesToHex = bytes => {
 	return octets.join('');
 };
 
+// Math.imul keeps the multiplication in 32 bits without BigInt, which matters when every client node on the map is hashed.
 const fnv1aHash = str => {
-	let hash = 0x811c9dc5n;
-	for (let i = 0; i < str.length; i++) {
-		hash = BigInt.asIntN(32, hash ^ BigInt(str.charCodeAt(i)));
-		hash = BigInt.asIntN(32, hash * 0x01000193n);
-	}
+	let hash = 0x811c9dc5;
+	for (let i = 0; i < str.length; i++) hash = Math.imul(hash ^ str.charCodeAt(i), 0x01000193);
 
-	return Number(hash & 0xFFFFFFFFn);
+	return hash >>> 0;
 };
 
 export const getColourForName = (name, saturation = 60, lightness = 50) => {

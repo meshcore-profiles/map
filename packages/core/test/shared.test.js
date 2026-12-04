@@ -2,12 +2,27 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { global, poland } from '../../../apps/web/config/sites.js';
 import { appIdentityHeaders, normalizeCertSha1 } from '../src/app-identity.js';
+import { BASEMAP_DEFINITIONS, BASEMAP_PRIORITY, MAP_PROVIDERS } from '../src/basemap-config.js';
 import { buildAndroidIntentUrl, isAndroid, isMapLink } from '../src/app-link.js';
 import { BASEMAP_CATEGORIES, basemapFailureReason, CARTO_DARK_NAME, createBasemapCatalog, ESRI_HYBRID_NAME, MAPTILER_HYBRID_NAME, mergeApiKeys, normalizeBasemapSelection, OPENFREEMAP_NAME, OPENSTREETMAP_NAME, resolveBasemap, sanitizeApiKey, sanitizeCustomApiKeys, withBasemapFailure } from '../src/basemaps.js';
 import { countByType, nodesInsertedSince, STATS_PERIOD_DAYS } from '../src/nodes.js';
 import { SITES, toMaplibreView } from '../src/sites.js';
 import { toastDuration } from '../src/toast.js';
 import { parseAppVersion } from '../src/version.js';
+
+test('basemap config: every map has a known provider, and only a cacheable one may be offered offline', () => {
+	for (const definition of BASEMAP_DEFINITIONS) assert.ok(MAP_PROVIDERS[definition.provider], definition.name);
+	for (const [id, provider] of Object.entries(MAP_PROVIDERS)) assert.ok(provider.permanentCache || !provider.offline, id);
+	for (const name of BASEMAP_PRIORITY) assert.ok(BASEMAP_DEFINITIONS.some(definition => definition.name === name), name);
+});
+
+test('the offline mark follows the provider terms and only applies to a client that keeps tiles', () => {
+	const keys = { maptilerApiKey: 'abcdefgh', cartoApiKey: 'abcdefgh' };
+	const offline = createBasemapCatalog({ ...keys, cachesTiles: true }).listed.filter(item => item.offline).map(item => item.name);
+	assert.deepEqual(offline.sort(), [MAPTILER_HYBRID_NAME, 'MapTiler Outdoor', OPENFREEMAP_NAME].sort());
+	assert.ok(!offline.includes(OPENSTREETMAP_NAME));
+	assert.ok(createBasemapCatalog(keys).listed.every(item => !item.offline));
+});
 
 test('basemap catalog without keys defaults to the keyless OpenStreetMap', () => {
 	const catalog = createBasemapCatalog({});
@@ -20,7 +35,7 @@ test('basemap catalog without keys defaults to the keyless OpenStreetMap', () =>
 
 	const esri = catalog.listed.find(item => item.name === ESRI_HYBRID_NAME);
 	assert.deepEqual([esri.disabled, esri.reason], [true, 'key']);
-	assert.deepEqual(catalog.listed.find(item => item.name === OPENFREEMAP_NAME), { name: OPENFREEMAP_NAME, group: 'vector', category: 'maps', disabled: false, reason: null, isDefault: false });
+	assert.deepEqual(catalog.listed.find(item => item.name === OPENFREEMAP_NAME), { name: OPENFREEMAP_NAME, group: 'vector', category: 'maps', offline: false, onlineOnly: false, disabled: false, reason: null, isDefault: false });
 });
 
 test('the default is the first available map by priority: Esri, MapTiler Hybrid, CARTO Dark, OpenStreetMap, OpenFreeMap', () => {
@@ -33,7 +48,7 @@ test('the default is the first available map by priority: Esri, MapTiler Hybrid,
 	assert.equal(createBasemapCatalog({ cartoApiKey: 'abcdefgh' }).defaultName, CARTO_DARK_NAME);
 	assert.equal(createBasemapCatalog({ maptilerApiKey: 'abcdefgh' }).defaultName, MAPTILER_HYBRID_NAME);
 	assert.equal(createBasemapCatalog({ maptilerApiKey: 'abcdefgh', cartoApiKey: 'abcdefgh', cachesTiles: true }).defaultName, MAPTILER_HYBRID_NAME);
-	assert.equal(createBasemapCatalog({ esriApiKey: 'abcdefgh', cartoApiKey: 'abcdefgh', cachesTiles: true }).defaultName, CARTO_DARK_NAME);
+	assert.equal(createBasemapCatalog({ esriApiKey: 'abcdefgh', cartoApiKey: 'abcdefgh', cachesTiles: true }).defaultName, OPENSTREETMAP_NAME);
 });
 
 test('a map that fails is replaced by the next one by priority', () => {
@@ -64,14 +79,19 @@ test('maps are grouped by what they show and an empty selection means no choice'
 	assert.equal(normalizeBasemapSelection(OPENSTREETMAP_NAME), OPENSTREETMAP_NAME);
 });
 
-test('a client that caches tiles leaves out the maps whose terms forbid storing them', () => {
-	const options = { esriApiKey: 'abcdefgh', maptilerApiKey: 'abcdefgh' };
+test('a client that keeps tiles stores nothing it may not keep: such raster maps are online only, vector ones are left out', () => {
+	const options = { esriApiKey: 'abcdefgh', maptilerApiKey: 'abcdefgh', cartoApiKey: 'abcdefgh' };
 	assert.ok(createBasemapCatalog(options).byName(ESRI_HYBRID_NAME));
 
 	const cached = createBasemapCatalog({ ...options, cachesTiles: true });
 	assert.equal(cached.byName(ESRI_HYBRID_NAME), undefined);
 	assert.equal(cached.isMissingKey(ESRI_HYBRID_NAME), false);
 	assert.equal(cached.listed.find(item => item.name === ESRI_HYBRID_NAME).reason, 'caching');
+	assert.deepEqual([cached.byName(CARTO_DARK_NAME).onlineOnly, cached.byName(CARTO_DARK_NAME).offline], [true, false]);
+	assert.equal(cached.byName(MAPTILER_HYBRID_NAME).onlineOnly, false);
+	// An online-only map never comes before one that can be kept, so it is not the default while there is another.
+	assert.deepEqual(cached.fallbackChain, [MAPTILER_HYBRID_NAME, OPENSTREETMAP_NAME, OPENFREEMAP_NAME, CARTO_DARK_NAME]);
+	assert.ok(createBasemapCatalog(options).basemaps.every(basemap => !basemap.onlineOnly));
 	assert.ok(cached.byName(MAPTILER_HYBRID_NAME));
 });
 

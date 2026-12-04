@@ -18,7 +18,9 @@ export const PointField = ({ label, value, placeholder, picking, pickLabel, onCh
 			<View style={styles.field}>
 				<Field label={label} value={value} onChangeText={onChangeText} onEndEditing={onEndEditing} placeholder={placeholder} />
 			</View>
-			<Button style={styles.pick} variant={picking ? 'primary' : 'secondary'} label={picking ? t('mobile:tools.picking') : pickLabel} onPress={onTogglePick} />
+			<View style={styles.pick}>
+				<Button variant={picking ? 'primary' : 'secondary'} label={picking ? t('mobile:tools.picking') : pickLabel} onPress={onTogglePick} />
+			</View>
 		</View>
 	);
 };

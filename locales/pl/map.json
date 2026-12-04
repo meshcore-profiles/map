@@ -70,7 +70,6 @@
 	"infoStatus": "Aktualność",
 	"loadingAriaLabel": "Ładowanie węzłów",
 	"searchPlaceholder": "Szukaj węzłów...",
-	"basemapToggleTitle": "Przełącz warstwę mapy",
 	"changeMapLabel": "Zmień mapę",
 	"addNodeTitle": "Dodaj węzeł do mapy",
 	"nodeDetailsAria": "Szczegóły węzła",
@@ -189,7 +188,6 @@
 		"maps": "Mapy",
 		"satellite": "Satelitarne"
 	},
-	"basemapShown": "aktywna",
 	"basemapUnavailable": "niedostępna",
 	"basemapUsing": "Mapa \"{{failed}}\" jest niedostępna: {{reason}}. Wyświetlamy \"{{active}}\".",
 	"basemapAllFailed": "Nie udało się wczytać żadnej mapy: {{reason}}.",

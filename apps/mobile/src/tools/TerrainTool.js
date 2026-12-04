@@ -1,23 +1,24 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import Svg, { Circle, Line, Polygon } from 'react-native-svg';
 import { formatDistance, haversineDistance } from '@meshcore-map/core/geo';
-import { analyzeLineOfSight, clearanceAt, sampleLine } from '@meshcore-map/core/los';
+import { analyzeLineOfSight, clearanceAt, DEFAULT_ANTENNA_HEIGHTS, LOS_MIN_DISTANCE_M, LOS_SAMPLE_COUNT, sampleLine } from '@meshcore-map/core/los';
 import { getElevations } from '../data/appConfig';
 import { useI18n } from '../i18n';
+import { useShareLink } from '../state/useShareLink';
 import { Button } from '../ui/Button';
-import { Field, Hint } from '../ui/Field';
+import { ErrorText, Field, Hint } from '../ui/Field';
+import { ActionRow } from '../ui/Layout';
 import { Stat } from '../ui/Section';
 import { ToolPanel } from '../ui/ToolPanel';
 import { colors, radius, spacing } from '../theme';
 import { boundsOf, buildPathFeatures } from './pathFeatures';
 import { PointField } from './PointField';
-import { describePoint, pointFromText } from './points';
 import { useMapPicker } from './useMapPicker';
-import { useMounted } from './useMounted';
-import { useShareLink } from './useShareLink';
+import { useOverlayCleanup } from './useOverlayCleanup';
+import { usePointInput } from './usePointInput';
+import { useTask } from './useTask';
 
-const SAMPLE_COUNT = 48;
 const CHART_WIDTH = 320;
 const CHART_HEIGHT = 120;
 const CHART_PAD = 8;
@@ -26,13 +27,10 @@ const COLOR = colors.amber;
 const styles = StyleSheet.create({
 	heights: { flexDirection: 'row', gap: spacing.sm },
 	heightField: { flex: 1 },
-	actions: { flexDirection: 'row', gap: spacing.sm },
-	action: { flex: 1, paddingHorizontal: spacing.sm },
 	stats: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm },
 	chart: { backgroundColor: colors.bg, borderRadius: radius.sm, overflow: 'hidden' },
 	legend: { flexDirection: 'row', justifyContent: 'space-between' },
 	legendText: { color: colors.textMuted, fontWeight: '700' },
-	error: { color: colors.redBright },
 });
 
 const ElevationProfile = ({ result }) => {
@@ -47,13 +45,12 @@ const ElevationProfile = ({ result }) => {
 
 	const terrain = elevations.map((e, i) => `${x(distances[i]).toFixed(1)},${y(e).toFixed(1)}`).join(' ');
 	const area = `${x(0)},${CHART_PAD + plotH} ${terrain} ${x(total)},${CHART_PAD + plotH}`;
-	const blocked = result.obstructed;
 
 	return (
 		<View style={styles.chart} accessibilityRole="image">
 			<Svg width="100%" height={CHART_HEIGHT} viewBox={`0 0 ${CHART_WIDTH} ${CHART_HEIGHT}`}>
 				<Polygon points={area} fill={colors.textMuted} fillOpacity={0.2} stroke={colors.textMuted} strokeWidth={1.5} />
-				<Line x1={x(0)} y1={y(elevA)} x2={x(total)} y2={y(elevB)} stroke={blocked ? colors.redBright : colors.green} strokeWidth={2} strokeDasharray="5 4" />
+				<Line x1={x(0)} y1={y(elevA)} x2={x(total)} y2={y(elevB)} stroke={result.obstructed ? colors.redBright : colors.green} strokeWidth={2} strokeDasharray="5 4" />
 				{elevations.map((elevation, i) => clearanceAt({ elevation, d: distances[i], total, elevA, elevB }) < 0 && (
 					<Circle key={i} cx={x(distances[i])} cy={y(elevation)} r={3} fill={colors.redBright} />
 				))}
@@ -67,112 +64,115 @@ const ElevationProfile = ({ result }) => {
 export const TerrainTool = ({ ctx }) => {
 	const { t } = useI18n();
 	const { nodes, config, elevationSource, setOverlay, setPicker, fitTo, onClose } = ctx;
-	const [points, setPoints] = useState({ a: null, b: null });
-	const [texts, setTexts] = useState({ a: '', b: '' });
-	const [heights, setHeights] = useState({ a: '7', b: '2' });
+	const [heights, setHeights] = useState({ a: String(DEFAULT_ANTENNA_HEIGHTS.a), b: String(DEFAULT_ANTENNA_HEIGHTS.b) });
 	const [picking, setPicking] = useState(null);
-	const [busy, setBusy] = useState(false);
 	const [result, setResult] = useState(null);
-	const [error, setError] = useState(null);
+	const task = useTask();
 	const share = useShareLink();
-	const mounted = useMounted();
 
-	const setPoint = (key, point) => {
-		setPoints(current => ({ ...current, [key]: point }));
-		setTexts(current => ({ ...current, [key]: describePoint(point) }));
+	// A new point makes the running analysis and its result obsolete.
+	const discardResult = () => {
+		task.cancel();
 		setResult(null);
 	};
+	const points = { a: usePointInput(nodes, discardResult), b: usePointInput(nodes, discardResult) };
+	const { point: a } = points.a;
+	const { point: b } = points.b;
 
 	useMapPicker(setPicker, picking !== null, point => {
-		setPoint(picking, point);
-		setPicking(current => current === 'a' ? 'b' : null);
+		points[picking].assign(point);
+		setPicking(picking === 'a' ? 'b' : null);
 	});
 
-	useEffect(() => () => setOverlay(null), [setOverlay]);
+	useOverlayCleanup(setOverlay);
 
 	useEffect(() => {
-		const list = [points.a && { ...points.a, label: 'A' }, points.b && { ...points.b, label: 'B' }].filter(Boolean);
+		const list = [a && { ...a, label: 'A' }, b && { ...b, label: 'B' }].filter(Boolean);
 		setOverlay(buildPathFeatures(list, { color: COLOR, labelFor: p => p.label, segmentLabels: false }));
-	}, [points, setOverlay]);
+	}, [a, b, setOverlay]);
 
-	const syncFromText = key => {
-		const point = pointFromText(texts[key], nodes);
-		if (point) setPoint(key, point);
+	// Both points as the fields say now, or null with an explanation shown.
+	const resolvePoints = () => {
+		const resolved = [points.a.resolve(), points.b.resolve()];
+		if (resolved.every(Boolean)) return resolved;
+
+		task.setError(t('terrain:selectBothPoints'));
+		return null;
 	};
 
-	const analyze = async () => {
-		if (!points.a || !points.b) return setError(t('terrain:selectBothPoints'));
-		if (haversineDistance(points.a, points.b) < 10) return setError(t('terrain:pointsTooClose'));
+	const analyze = () => {
+		const resolved = resolvePoints();
+		if (!resolved) return undefined;
 
-		setBusy(true);
-		setError(null);
-		try {
-			const samplePoints = sampleLine(points.a, points.b, SAMPLE_COUNT);
-			const elevations = await getElevations(config.sefinekApi, samplePoints, elevationSource);
-			if (!mounted.current) return;
+		const [from, to] = resolved;
+		if (haversineDistance(from, to) < LOS_MIN_DISTANCE_M) return task.setError(t('terrain:pointsTooClose'));
 
-			const analysis = analyzeLineOfSight({ pointA: points.a, samplePoints, elevations, heightA: Number(heights.a) || 0, heightB: Number(heights.b) || 0 });
-			setResult({ ...analysis, elevations });
-			fitTo(boundsOf([points.a, points.b]));
-		} catch (err) {
-			console.error('Terrain analysis failed:', err);
-			setError(t('terrain:fetchElevationFailed'));
-		} finally {
-			if (mounted.current) setBusy(false);
-		}
+		return task.run(async signal => {
+			const samplePoints = sampleLine(from, to, LOS_SAMPLE_COUNT);
+			const elevations = await getElevations(config.sefinekApi, samplePoints, { source: elevationSource, signal });
+
+			setResult({ ...analyzeLineOfSight({ pointA: from, samplePoints, elevations, heightA: Number(heights.a) || 0, heightB: Number(heights.b) || 0 }), elevations });
+			fitTo(boundsOf(resolved));
+		}, t('common:fetchElevationFailed'));
+	};
+
+	const sharePoints = () => {
+		const resolved = resolvePoints();
+		if (resolved) share(`terrain=${resolved.map((p, i) => `${p.lat.toFixed(5)},${p.lng.toFixed(5)},${i === 0 ? heights.a : heights.b}`).join(';')}`);
 	};
 
 	const reset = () => {
+		discardResult();
 		setPicking(null);
-		setPoints({ a: null, b: null });
-		setTexts({ a: '', b: '' });
-		setResult(null);
-		setError(null);
+		points.a.clear();
+		points.b.clear();
 	};
 
 	const renderPoint = key => (
 		<PointField
 			label={key.toUpperCase()}
-			value={texts[key]}
-			placeholder={t('terrain:nodeNamePlaceholder')}
+			value={points[key].text}
+			placeholder={t('common:nodeNamePlaceholder')}
 			picking={picking === key}
-			pickLabel={t('terrain:pickOnMap')}
-			onChangeText={text => setTexts(current => ({ ...current, [key]: text }))}
-			onEndEditing={() => syncFromText(key)}
+			pickLabel={t('common:pickOnMap')}
+			onChangeText={points[key].setText}
+			onEndEditing={points[key].resolve}
 			onTogglePick={() => setPicking(picking === key ? null : key)}
 		/>
 	);
 
+	const heightField = key => (
+		<View style={styles.heightField}>
+			<Field label={t(`terrain:antennaHeight${key.toUpperCase()}`)} value={heights[key]} onChangeText={text => setHeights(current => ({ ...current, [key]: text }))} keyboardType="numeric" />
+		</View>
+	);
+
 	const unavailable = !config?.features?.terrain || !config?.sefinekApi;
-	const summary = useMemo(() => result && {
-		distance: formatDistance(result.total),
-		clear: !result.obstructed,
-		clearance: `${Math.round(result.worstClearance)} m`,
-	}, [result]);
 
 	return (
 		<ToolPanel icon="terrain" title={t('terrain:title')} onClose={onClose}>
 			{unavailable ? <Hint>{t('common:toolUnavailable')}</Hint> : (
 				<>
 					<Hint>{t('terrain:desc')}</Hint>
+					<Hint>{t('mobile:tools.needsConnection')}</Hint>
 					{renderPoint('a')}
 					{renderPoint('b')}
 					<View style={styles.heights}>
-						<View style={styles.heightField}><Field label={t('terrain:antennaHeightA')} value={heights.a} onChangeText={text => setHeights(current => ({ ...current, a: text }))} keyboardType="numeric" /></View>
-						<View style={styles.heightField}><Field label={t('terrain:antennaHeightB')} value={heights.b} onChangeText={text => setHeights(current => ({ ...current, b: text }))} keyboardType="numeric" /></View>
+						{heightField('a')}
+						{heightField('b')}
 					</View>
-					{error && <Text style={styles.error}>{error}</Text>}
-					<View style={styles.actions}>
-						<Button style={styles.action} label={busy ? t('terrain:fetchingElevation') : t('terrain:analyze')} disabled={busy} onPress={analyze} />
-						<Button style={styles.action} variant="secondary" label={t('common:share')} disabled={!points.a || !points.b} onPress={() => share(`terrain=${points.a.lat.toFixed(5)},${points.a.lng.toFixed(5)},${heights.a};${points.b.lat.toFixed(5)},${points.b.lng.toFixed(5)},${heights.b}`)} />
-						<Button style={styles.action} variant="ghost" label={t('common:clear')} onPress={reset} />
-					</View>
-					{summary && (
+					{task.error && <ErrorText>{task.error}</ErrorText>}
+					<ActionRow>
+						<Button grow label={task.busy ? t('common:fetchingElevation') : t('terrain:analyze')} disabled={task.busy} onPress={analyze} />
+						<Button grow variant="secondary" label={t('common:share')} disabled={!points.a.text || !points.b.text} onPress={sharePoints} />
+						<Button grow variant="ghost" label={t('common:clear')} onPress={reset} />
+					</ActionRow>
+					{result && (
 						<>
 							<View style={styles.stats}>
-								<Stat label={t('terrain:distance')} value={summary.distance} />
-								<Stat label={t('terrain:opticalVisibility')} value={summary.clear ? t('terrain:lineOfSightClear') : t('terrain:blocked')} tone={summary.clear ? 'good' : 'bad'} />
-								<Stat label={t('terrain:smallestClearance')} value={summary.clearance} />
+								<Stat label={t('terrain:distance')} value={formatDistance(result.total)} />
+								<Stat label={t('terrain:opticalVisibility')} value={result.obstructed ? t('terrain:blocked') : t('terrain:lineOfSightClear')} tone={result.obstructed ? 'bad' : 'good'} />
+								<Stat label={t('terrain:smallestClearance')} value={`${Math.round(result.worstClearance)} m`} />
 							</View>
 							<ElevationProfile result={result} />
 							<View style={styles.legend}>

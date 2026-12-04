@@ -14,8 +14,8 @@ export const fetchElevationsChunked = (points, source, onProgress) => providers.
 // terrain.js/coverage.js only actually query the sefinek backend - the other providers are unreliable
 // public APIs (batch limits, rate limits), kept selectable only so a future fix can re-enable them.
 export const requireSefinekElevationSource = (getElevationSource, showToast) => {
-	const source = getElevationSource ? getElevationSource() : 'sefinek';
-	if (source === 'sefinek') return true;
+	const source = getElevationSource ? getElevationSource() : providers.DEFAULT_ELEVATION_SOURCE;
+	if (source === providers.DEFAULT_ELEVATION_SOURCE) return true;
 
 	showToast(t('common:elevationSourceUnsupported'), { status: 'error' });
 	return false;

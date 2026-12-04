@@ -1,0 +1,25 @@
+plugins {
+	id 'com.android.library'
+	id 'expo-module-gradle-plugin'
+}
+
+group = 'expo.modules.mapoffline'
+version = '1.0.0'
+
+android {
+	namespace 'expo.modules.mapoffline'
+	defaultConfig {
+		versionCode 1
+		versionName '1.0.0'
+	}
+}
+
+// The same native libraries, in the same versions, as the React Native binding of MapLibre brings in.
+def mapLibreBinding = project(':maplibre_maplibre-react-native')
+def mapLibreProperty = { name -> mapLibreBinding.property("org.maplibre.reactnative.${name}") }
+
+dependencies {
+	implementation mapLibreBinding
+	implementation "org.maplibre.gl:android-sdk-${mapLibreProperty('nativeVariant')}:${mapLibreProperty('nativeVersion')}"
+	implementation "com.squareup.okhttp3:okhttp:${mapLibreProperty('okhttpVersion')}"
+}

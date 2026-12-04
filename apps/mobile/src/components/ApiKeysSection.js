@@ -3,9 +3,8 @@ import { StyleSheet, Text } from 'react-native';
 import { API_KEY_PROVIDERS, sanitizeApiKey } from '@meshcore-map/core/basemaps';
 import { useI18n } from '../i18n';
 import { useSettings } from '../state/SettingsContext';
-import { colors } from '../theme';
 import { Button } from '../ui/Button';
-import { Field, Hint, Label } from '../ui/Field';
+import { ErrorText, Field, Hint, Label } from '../ui/Field';
 import { Section } from '../ui/Section';
 import { haptics } from '../ui/haptics';
 import { useToast } from '../ui/Toast';
@@ -13,12 +12,11 @@ import { openLink } from '../ui/openLink';
 import { useTheme } from '../state/ThemeContext';
 
 const styles = StyleSheet.create({
-	error: { color: colors.redBright },
 	getKey: { fontSize: 14, fontWeight: '400' },
 });
 
-// The app caches tiles on disk, which Esri's terms do not allow, so there is no field for it.
-const PROVIDERS = API_KEY_PROVIDERS.filter(provider => !provider.forbidsCaching);
+// Only for the providers whose maps the app offers.
+const PROVIDERS = API_KEY_PROVIDERS.filter(provider => provider.fitsTileCache);
 
 const fromSettings = apiKeys => Object.fromEntries(PROVIDERS.map(({ id }) => [id, apiKeys[id] ?? '']));
 
@@ -75,7 +73,7 @@ export const ApiKeysSection = () => {
 						importantForAutofill="no"
 					/>
 					{invalid[id]
-						? <Hint style={styles.error}>{t('settings:apiKeysInvalid')}</Hint>
+						? <ErrorText>{t('settings:apiKeysInvalid')}</ErrorText>
 						: settings.apiKeys[id] && drafts[id].trim() === settings.apiKeys[id] ? <Hint>{t('settings:apiKeysActive')}</Hint> : null}
 				</Section>
 			))}

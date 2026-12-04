@@ -2,10 +2,9 @@ import { t } from './i18n.js';
 import { initModal } from './modal.js';
 import { createPathLayer, findNodeNearLatLng, formatDistance, loadJson, resolveNodeByQuery } from './pathtools.js';
 import { PALETTE } from '/core/colors.js';
-import { analyzeLineOfSight, clearanceAt, sampleLine } from '/core/los.js';
+import { analyzeLineOfSight, clearanceAt, LOS_MIN_DISTANCE_M, LOS_SAMPLE_COUNT, sampleLine } from '/core/los.js';
 import { ELEVATION_PROVIDERS, fetchElevations, haversineDistance, parseLatLng, requireFeature, requireSefinekElevationSource } from './elevation.js';
 
-const SAMPLE_COUNT = 48;
 
 const getCssVar = (name, fallback) => getComputedStyle(document.documentElement).getPropertyValue(name).trim() || fallback;
 
@@ -255,16 +254,16 @@ export const initTerrainTool = ({ map, setPicker, getNodes, showToast, getElevat
 		const heightA = Number(heightAInput.value) || 0;
 		const heightB = Number(heightBInput.value) || 0;
 		const total = haversineDistance(points.a, points.b);
-		if (total < 10) {
+		if (total < LOS_MIN_DISTANCE_M) {
 			showToast(t('terrain:pointsTooClose'), { status: 'warning' });
 			return;
 		}
 
 		analyzeBtn.disabled = true;
-		const loadingToast = showToast(t('terrain:fetchingElevation'), { duration: 0, status: 'loading' });
+		const loadingToast = showToast(t('common:fetchingElevation'), { duration: 0, status: 'loading' });
 
 		try {
-			const samplePoints = sampleLine(points.a, points.b, SAMPLE_COUNT);
+			const samplePoints = sampleLine(points.a, points.b, LOS_SAMPLE_COUNT);
 			const elevations = await fetchElevations(samplePoints, 'sefinek');
 			const { distances, elevA, elevB, obstructed, worstClearance } = analyzeLineOfSight({ pointA: points.a, samplePoints, elevations, heightA, heightB });
 
@@ -293,7 +292,7 @@ export const initTerrainTool = ({ map, setPicker, getNodes, showToast, getElevat
 		} catch (err) {
 			console.error('Failed to run terrain analysis:', err);
 			loadingToast.remove();
-			showToast(t('terrain:fetchElevationFailed'), { status: 'error' });
+			showToast(t('common:fetchElevationFailed'), { status: 'error' });
 		} finally {
 			analyzeBtn.disabled = false;
 		}

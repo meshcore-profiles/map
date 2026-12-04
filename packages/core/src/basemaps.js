@@ -1,17 +1,17 @@
-// Base map catalog shared by the website (Leaflet) and the mobile app (MapLibre Native): names, URLs, key requirements, default and fallback order.
-// Each renderer turns the plain descriptors into its own layer type.
-// What a map shows, which is how the maps are grouped for the user (not how they are rendered): street and terrain maps are one group.
-export const BASEMAP_CATEGORIES = ['maps', 'satellite'];
+// Base map catalog shared by the website (Leaflet) and the mobile app (MapLibre Native): key requirements, default and fallback order, failures.
+// Each renderer turns the plain descriptors into its own layer type. The maps and what their providers allow are listed in basemap-config.js.
+import { BASEMAP_CATEGORIES, BASEMAP_DEFINITIONS, BASEMAP_PRIORITY, fitsTileCache, MAP_PROVIDERS } from './basemap-config.js';
+
+export { BASEMAP_CATEGORIES, CARTO_DARK_NAME, CARTO_POSITRON_NAME, ESRI_HYBRID_NAME, MAPTILER_HYBRID_NAME, MAPTILER_OUTDOOR_NAME, OPENFREEMAP_NAME, OPENSTREETMAP_NAME } from './basemap-config.js';
 
 export const normalizeBasemapSelection = value => (typeof value === 'string' && value ? value : null);
 
 // Providers whose maps need a key. A visitor can enter their own (website: localStorage, app: settings); it replaces the one the server hands out,
 // so a shared key that ran out of quota, or one the visitor's plan does not cover, does not lock the map.
-export const API_KEY_PROVIDERS = [
-	{ id: 'esriApiKey', name: 'Esri', url: 'https://location.arcgis.com', forbidsCaching: true },
-	{ id: 'maptilerApiKey', name: 'MapTiler', url: 'https://cloud.maptiler.com/account/keys' },
-	{ id: 'cartoApiKey', name: 'CARTO', url: 'https://carto.com/basemaps/apikey' },
-];
+// fitsTileCache: a client that keeps tiles offers at least one map of this provider.
+export const API_KEY_PROVIDERS = Object.entries(MAP_PROVIDERS)
+	.filter(([, provider]) => provider.apiKey)
+	.map(([id, provider]) => ({ ...provider.apiKey, fitsTileCache: BASEMAP_DEFINITIONS.some(definition => definition.provider === id && fitsTileCache(definition)) }));
 
 // Why a map failed, from the HTTP status of the failing request: 0 is a request that never got an answer (offline, timeout), undefined a failure
 // without any status (e.g. the native map or a tile layer only says "failed"). Used to pick the explanation shown to the user.
@@ -23,6 +23,17 @@ export const basemapFailureReason = (status, { requiresKey = false } = {}) => {
 	if (status >= 500) return 'server';
 	return status === undefined && requiresKey ? 'keyRejected' : 'unknown';
 };
+
+// The translation key explaining why a map of the catalog failed.
+export const basemapFailureKey = (catalog, name, status) => `map:basemapFailure.${basemapFailureReason(status, { requiresKey: Boolean(catalog.byName(name)?.requires) })}`;
+
+// How a switcher marks one map. current: the user's own choice (following the default has its own entry); shownInstead: drawn because the wanted
+// map failed. view: the result of resolveBasemap.
+export const basemapItemState = (name, { wanted, active, usingFallback, followsDefault }, failures) => ({
+	current: !followsDefault && name === wanted,
+	failed: Object.hasOwn(failures, name),
+	shownInstead: usingFallback && name === active,
+});
 
 // Keys end up in URLs, so only the characters providers actually issue are accepted.
 const API_KEY_PATTERN = /^[\w.~-]{8,512}$/;
@@ -39,35 +50,6 @@ export const sanitizeCustomApiKeys = raw => Object.fromEntries(API_KEY_PROVIDERS
 // The visitor's own keys win over the server's.
 export const mergeApiKeys = (serverKeys, customKeys) => ({ ...serverKeys, ...sanitizeCustomApiKeys(customKeys) });
 
-export const ESRI_HYBRID_NAME = 'Esri Hybrid';
-export const MAPTILER_HYBRID_NAME = 'MapTiler Hybrid';
-export const MAPTILER_OUTDOOR_NAME = 'MapTiler Outdoor';
-export const CARTO_DARK_NAME = 'CartoDB Dark';
-export const CARTO_POSITRON_NAME = 'CartoDB Positron';
-export const OPENSTREETMAP_NAME = 'OpenStreetMap';
-export const OPENFREEMAP_NAME = 'OpenFreeMap';
-
-// group 'tiles': raster tiles (tileSize 512 means "@2x" tiles addressed one zoom level lower), group 'vector': a style document URL.
-// "forbidsCaching": the provider's terms do not allow storing its map data, so a client that caches tiles on disk (the app) leaves the map out.
-// "requires" names the key in the catalog options that has to be present. {r} is the optional retina suffix of Leaflet.
-const DEFINITIONS = [
-	{ name: CARTO_DARK_NAME, category: 'maps', group: 'tiles', requires: 'cartoApiKey', maxZoom: 20, subdomains: 'abcd', url: ({ cartoApiKey }) => `https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png?key=${encodeURIComponent(cartoApiKey)}` },
-	{ name: CARTO_POSITRON_NAME, category: 'maps', group: 'tiles', requires: 'cartoApiKey', maxZoom: 20, subdomains: 'abcd', url: ({ cartoApiKey }) => `https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png?key=${encodeURIComponent(cartoApiKey)}` },
-	{ name: OPENSTREETMAP_NAME, category: 'maps', group: 'tiles', maxZoom: 19, url: () => 'https://tile.openstreetmap.org/{z}/{x}/{y}.png' },
-	{ name: 'OpenTopoMap', category: 'maps', group: 'tiles', maxZoom: 17, subdomains: 'abc', url: () => 'https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png' },
-	{ name: MAPTILER_OUTDOOR_NAME, category: 'maps', group: 'tiles', requires: 'maptilerApiKey', maxZoom: 20, tileSize: 512, url: ({ maptilerApiKey }) => `https://api.maptiler.com/maps/outdoor-v4/{z}/{x}/{y}.jpg?key=${encodeURIComponent(maptilerApiKey)}` },
-	{ name: 'CyclOSM', category: 'maps', group: 'tiles', maxZoom: 20, subdomains: 'abc', url: () => 'https://{s}.tile-cyclosm.openstreetmap.fr/cyclosm/{z}/{x}/{y}.png' },
-	{ name: 'Humanitarian OSM', category: 'maps', group: 'tiles', maxZoom: 20, subdomains: 'abc', url: () => 'https://{s}.tile.openstreetmap.fr/hot/{z}/{x}/{y}.png' },
-	{ name: ESRI_HYBRID_NAME, category: 'satellite', group: 'vector', requires: 'esriApiKey', forbidsCaching: true, maxZoom: 18, url: ({ esriApiKey, mapLanguage }) => `https://basemapstyles-api.arcgis.com/arcgis/rest/services/styles/v2/styles/arcgis/imagery?language=${encodeURIComponent(mapLanguage)}&token=${encodeURIComponent(esriApiKey)}` },
-	{ name: MAPTILER_HYBRID_NAME, category: 'satellite', group: 'vector', requires: 'maptilerApiKey', maxZoom: 20, url: ({ maptilerHybridMapId, maptilerApiKey }) => `https://api.maptiler.com/maps/${maptilerHybridMapId}/style.json?key=${encodeURIComponent(maptilerApiKey)}` },
-	{ name: OPENFREEMAP_NAME, category: 'maps', group: 'vector', maxZoom: 20, url: () => 'https://tiles.openfreemap.org/styles/liberty' },
-];
-
-// The order of preference: the first available map is the default, and a map that fails is replaced by the next one. The keyed maps come first and
-// the keyless ones last (OpenStreetMap: allowed for interactive viewing with an identifying User-Agent; OpenFreeMap: free, no key, apps allowed),
-// so a rejected key or an exhausted quota never leaves the map empty.
-const PRIORITY_ORDER = [ESRI_HYBRID_NAME, MAPTILER_HYBRID_NAME, CARTO_DARK_NAME, OPENSTREETMAP_NAME, OPENFREEMAP_NAME];
-
 // options: { esriApiKey, cartoApiKey, maptilerApiKey, maptilerHybridMapId, mapLanguage, cachesTiles }. Maps whose key is missing are left out of "basemaps",
 // and so are those that forbid caching when the client caches tiles (cachesTiles).
 export const createBasemapCatalog = (options = {}) => {
@@ -77,20 +59,29 @@ export const createBasemapCatalog = (options = {}) => {
 		mapLanguage: options.mapLanguage || 'local',
 	};
 
-	const isExcluded = definition => Boolean(options.cachesTiles && definition.forbidsCaching);
-	const isAvailable = definition => !isExcluded(definition) && (!definition.requires || Boolean(keys[definition.requires]));
-	const basemaps = DEFINITIONS.filter(isAvailable).map(definition => ({ ...definition, url: definition.url(keys) }));
+	const providerOf = definition => MAP_PROVIDERS[definition.provider];
+	const keyOf = definition => providerOf(definition).apiKey?.id;
+	const isExcluded = definition => Boolean(options.cachesTiles && !fitsTileCache(definition));
+	const isOnlineOnly = definition => Boolean(options.cachesTiles && !providerOf(definition).permanentCache && !isExcluded(definition));
+	const isAvailable = definition => !isExcluded(definition) && (!keyOf(definition) || Boolean(keys[keyOf(definition)]));
+	// Only a client that keeps tiles can offer a map offline.
+	const isOffline = definition => Boolean(options.cachesTiles && providerOf(definition).offline);
+	const basemaps = BASEMAP_DEFINITIONS.filter(isAvailable).map(definition => ({ ...definition, requires: keyOf(definition), offline: isOffline(definition), onlineOnly: isOnlineOnly(definition), url: definition.url(keys) }));
 	const names = new Set(basemaps.map(basemap => basemap.name));
 
-	const fallbackChain = PRIORITY_ORDER.filter(name => names.has(name));
+	// A client that keeps tiles prefers the maps it can keep: the default must not be one that vanishes with the connection. (The sort is stable.)
+	const onlineOnly = new Set(basemaps.filter(basemap => basemap.onlineOnly).map(basemap => basemap.name));
+	const fallbackChain = BASEMAP_PRIORITY.filter(name => names.has(name)).sort((a, b) => onlineOnly.has(a) - onlineOnly.has(b));
 	const defaultName = fallbackChain[0];
 
 	// Every known map, the unavailable ones included, so a UI can list them as disabled instead of hiding them, grouped by category.
-	// reason: 'key' (no API key) or 'caching' (left out by the client).
-	const listed = DEFINITIONS.map(definition => ({
+	// reason: 'key' (no API key) or 'caching' (left out by the client). offline: places already seen work without a connection; onlineOnly: nothing of the map is stored.
+	const listed = BASEMAP_DEFINITIONS.map(definition => ({
 		name: definition.name,
 		group: definition.group,
 		category: definition.category,
+		offline: isOffline(definition),
+		onlineOnly: isOnlineOnly(definition),
 		disabled: !isAvailable(definition),
 		reason: isExcluded(definition) ? 'caching' : isAvailable(definition) ? null : 'key',
 		isDefault: definition.name === defaultName,
@@ -103,7 +94,7 @@ export const createBasemapCatalog = (options = {}) => {
 		fallbackChain,
 		byName: name => basemaps.find(basemap => basemap.name === name),
 		// A known map that exists only with an API key the server did not provide.
-		isMissingKey: name => DEFINITIONS.some(definition => definition.name === name && !isExcluded(definition) && !isAvailable(definition)),
+		isMissingKey: name => BASEMAP_DEFINITIONS.some(definition => definition.name === name && !isExcluded(definition) && !isAvailable(definition)),
 	};
 };
 

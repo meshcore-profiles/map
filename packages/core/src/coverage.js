@@ -1,9 +1,15 @@
 import { destinationPoint, curvatureDrop } from './geo.js';
+import { DEFAULT_ANTENNA_HEIGHTS } from './los.js';
 
 export const SPEED_OF_LIGHT = 299792458;
 export const FRESNEL_CLEARANCE_FACTOR = 0.6;
 export const MAX_RANGE_M = 30000;
 export const RESOLUTIONS = { fast: 36, standard: 72, high: 144 };
+export const RESOLUTION_LABEL_KEYS = { fast: 'coverage:resolutionFast', standard: 'coverage:resolutionStandard', high: 'coverage:resolutionHigh' };
+// LoRa channel bandwidths in kHz.
+export const BANDWIDTHS = [7.8, 10.4, 15.6, 20.8, 31.25, 41.7, 62.5, 125, 250, 500];
+// What the form starts with (a region's radio preset replaces freq, sf and bw once loaded).
+export const COVERAGE_DEFAULTS = { txHeight: DEFAULT_ANTENNA_HEIGHTS.a, rxHeight: DEFAULT_ANTENNA_HEIGHTS.b, margin: 7, erp: 27, freq: 869.618, sf: 8, bw: 62.5, resolution: 'high' };
 
 const MAX_TOTAL_POINTS = 9000;
 const SAMPLE_SPACING_TARGET = 300;
@@ -32,6 +38,29 @@ export const computeLinkBudgetRangeM = (erpDbm, freqMHz, sf, bwKHz) => {
 	const budgetDb = erpDbm - sensitivity - LINK_FADE_MARGIN_DB;
 	const rangeKm = 10 ** ((budgetDb - 20 * Math.log10(freqMHz) - 32.44) / 20);
 	return Math.max(0, rangeKm * 1000);
+};
+
+// Form values (strings) as numbers. An empty or unreadable height, margin or power counts as 0, an empty SF or bandwidth as the default one;
+// freqMHz is returned as typed, so the form can refuse to compute without it.
+export const parseCoverageForm = form => ({
+	freqMHz: Number(form.freq),
+	txHeight: Number(form.txHeight) || 0,
+	rxHeight: Number(form.rxHeight) || 0,
+	margin: Number(form.margin) || 0,
+	erpDbm: Number(form.erp) || 0,
+	sf: Number(form.sf) || COVERAGE_DEFAULTS.sf,
+	bwKHz: Number(form.bw) || COVERAGE_DEFAULTS.bw,
+});
+
+// What a computation with this form involves: the link budget range, how far the rays reach and how densely they are sampled.
+export const planCoverage = form => {
+	const { erpDbm, freqMHz, sf, bwKHz } = parseCoverageForm(form);
+	const linkBudgetRangeM = computeLinkBudgetRangeM(erpDbm, freqMHz || COVERAGE_DEFAULTS.freq, sf, bwKHz);
+	const searchRangeM = Math.min(MAX_RANGE_M, linkBudgetRangeM);
+	const bearings = RESOLUTIONS[form.resolution] ?? RESOLUTIONS.high;
+	const samplesPerRay = computeSamplesPerRay(searchRangeM, bearings);
+
+	return { linkBudgetRangeM, searchRangeM, bearings, samplesPerRay, totalPoints: bearings * samplesPerRay + 1 };
 };
 
 export const buildRayPoints = (origin, bearings, samplesPerRay, searchRangeM) => {

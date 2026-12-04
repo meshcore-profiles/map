@@ -20,6 +20,8 @@
 		"yes": "Tak, jestem"
 	},
 	"settings": {
+		"mapLanguageAuto": "Domyślny dla regionu",
+		"mapLanguageDesc": "Język nazw miejsc na mapach wektorowych (OpenFreeMap, MapTiler).",
 		"languageAuto": "Automatyczny",
 		"haptics": "Wibracje",
 		"hapticsDesc": "Krótkie wibracje przy dotykaniu przycisków, wybieraniu opcji i wskazywaniu punktów.",
@@ -41,9 +43,49 @@
 		"lastDays": "{{count}} dni"
 	},
 	"tools": {
-		"picking": "Dotknij mapy..."
+		"picking": "Dotknij mapy...",
+		"needsConnection": "Wymaga połączenia z internetem: dane wysokościowe są pobierane z serwera."
 	},
 	"basemap": {
-		"noCache": "Ta mapa jest niedostępna w aplikacji, ponieważ jej dostawca nie zezwala na zapisywanie danych mapowych."
+		"noCache": "Ta mapa jest niedostępna w aplikacji, ponieważ jej dostawca nie pozwala na trwałe przechowywanie danych mapowych.",
+		"offline": "Działa offline",
+		"onlineOnly": "Tylko online",
+		"offlineHint": "Mapy z oznaczeniem „Działa offline” pokazują bez internetu obszary oglądane wcześniej. Gdy zabraknie miejsca w pamięci map, najdawniej używane obszary ustępują nowym."
+	},
+	"offlineAreas": {
+		"title": "Mapy offline",
+		"desc": "Pobrane obszary mapy OpenFreeMap działają bez internetu. Większy teren zapisz jako kilka osobnych obszarów.",
+		"otherBasemap": "Zapisane obszary są widoczne na mapie OpenFreeMap.",
+		"useOpenFreeMap": "Przełącz na OpenFreeMap",
+		"visibleArea": "Widoczny obszar",
+		"estimate": "Około {{size}} MB",
+		"detail": {
+			"full": "pełne szczegóły",
+			"roads": "drogi bez szczegółów ulic",
+			"overview": "tylko przegląd terenu"
+		},
+		"name": "Nazwa obszaru",
+		"defaultName": "Obszar {{number}}",
+		"download": "Pobierz ten obszar",
+		"keepOpen": "Do zakończenia pobierania nie zamykaj aplikacji.",
+		"tooLarge": "Obszar jest zbyt duży. Przybliż mapę.",
+		"unsupported": "Pobieranie obszarów nie jest dostępne w tej wersji aplikacji.",
+		"preparing": "Przygotowywanie pobierania...",
+		"saved": "Zapisane obszary",
+		"size": "{{size}} MB",
+		"downloading": "pobieranie {{percent}}%",
+		"incomplete": "niepełny ({{percent}}%)",
+		"waiting": "Brak odpowiedzi serwera map. Pobieranie jest ponawiane.",
+		"pause": "Wstrzymaj",
+		"resume": "Wznów",
+		"show": "Pokaż",
+		"delete": "Usuń",
+		"deleteTitle": "Usunąć obszar?",
+		"deleteMessage": "Obszar „{{name}}” przestanie być dostępny bez internetu.",
+		"dataDate": "Dane map w zapisanych obszarach pochodzą z {{date}}. Aby je zaktualizować, mając internet usuń wszystkie obszary i pobierz je ponownie.",
+		"done": "Obszar zapisany. Działa bez internetu.",
+		"failed": "Nie udało się pobrać obszaru. Sprawdź połączenie z internetem.",
+		"tooLargeStopped": "Pobieranie przerwane: obszar przekroczył limit 50 MB. Usuń go i wybierz mniejszy.",
+		"deleteFailed": "Nie udało się usunąć obszaru."
 	}
 }

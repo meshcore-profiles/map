@@ -16,7 +16,6 @@ const styles = StyleSheet.create({
 	message: { color: colors.text, fontSize: 15, lineHeight: 22 },
 	row: { flexDirection: 'row', gap: spacing.sm },
 	column: { gap: spacing.sm },
-	action: { flex: 1 },
 });
 
 // A centered dialog over a dimmed screen. actions: [{ label, onPress, variant }] in reading order, the last one is the main action;
@@ -36,7 +35,7 @@ export const Dialog = ({ visible, title, onClose, children, actions = [] }) => {
 					<ScrollView style={{ maxHeight: height * 0.6 }} contentContainerStyle={styles.body} keyboardShouldPersistTaps="handled">{children}</ScrollView>
 					{actions.length > 0 && (
 						<View style={stacked ? styles.column : styles.row}>
-							{ordered.map(action => <Button key={action.label} style={stacked ? undefined : styles.action} variant={action.variant ?? 'secondary'} label={action.label} onPress={action.onPress} />)}
+							{ordered.map(action => <Button key={action.label} grow={!stacked} variant={action.variant ?? 'secondary'} label={action.label} onPress={action.onPress} />)}
 						</View>
 					)}
 				</View>

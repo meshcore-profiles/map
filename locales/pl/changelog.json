@@ -1,6 +1,16 @@
 {
 	"entries": [
 		{
+			"version": "0.15.3",
+			"date": "03.12.2026",
+			"changes": [
+				"Szybsze grupowanie węzłów na mapie i mniejsze zużycie pamięci (Leaflet.markercluster 2.0.0).",
+				"Lepsza dostępność grup węzłów: opisy dla czytników ekranu i zamykanie rozsuniętej grupy klawiszem Escape.",
+				"Zmieniono bibliotekę do kodów QR z qrcode na uqr; kody kontaktów są teraz generowane jako ostra grafika wektorowa.",
+				"Zaktualizowano MapLibre GL JS do wersji 6.20.0 i pozostałe zależności."
+			]
+		},
+		{
 			"version": "0.15.2",
 			"date": "27.11.2026",
 			"changes": [

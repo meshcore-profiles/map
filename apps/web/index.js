@@ -7,6 +7,9 @@ import path from 'node:path';
 // The version lives in the root package.json only (the shared global/ code reads it too).
 import pkg from '../../package.json' with { type: 'json' };
 import { parseAppVersion } from '@meshcore-map/core/version';
+import { BANDWIDTHS, COVERAGE_DEFAULTS, RESOLUTION_LABEL_KEYS } from '@meshcore-map/core/coverage';
+import { DEFAULT_ELEVATION_SOURCE, ELEVATION_SOURCES } from '@meshcore-map/core/elevation-providers';
+import { DEFAULT_ANTENNA_HEIGHTS } from '@meshcore-map/core/los';
 
 import MongooseConnection from '../../global/database/mongoose.js';
 import RedisClient from '../../global/services/redis.js';
@@ -54,6 +57,8 @@ const release = parseAppVersion(version);
 app.locals.v = release.version;
 app.locals.releaseDate = release.date;
 app.locals.features = features;
+// Choices and starting values of the tool forms, shared with the app
+app.locals.toolForms = { BANDWIDTHS, COVERAGE_DEFAULTS, RESOLUTION_LABEL_KEYS, DEFAULT_ANTENNA_HEIGHTS, DEFAULT_ELEVATION_SOURCE, ELEVATION_SOURCES };
 app.locals.buildSeo = buildSeo;
 
 // Safe origins allowed to read this app's resources cross-origin (e.g. the flasher app loading static JS)

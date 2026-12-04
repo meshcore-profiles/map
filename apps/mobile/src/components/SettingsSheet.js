@@ -1,14 +1,15 @@
 import { StyleSheet, Text } from 'react-native';
+import { ELEVATION_SOURCES } from '@meshcore-map/core/elevation-providers';
+import { MAP_LANGUAGES } from '@meshcore-map/core/map-language';
 import { GITHUB_URL } from '@meshcore-map/core/sites';
 import Constants from 'expo-constants';
 import { BUILD } from '../config';
-import { useAppConfig } from '../data/appConfig';
 import { useI18n } from '../i18n';
 import { ApiKeysSection } from './ApiKeysSection';
+import { useAppConfig } from '../state/AppConfigContext';
 import { useNodes, useNodesStatus } from '../state/NodesContext';
 import { useSettings } from '../state/SettingsContext';
 import { useRegionSwitch } from '../state/useRegionSwitch';
-import { ELEVATION_SOURCES } from '../storage/settings';
 import { Button } from '../ui/Button';
 import { SegmentedControl, SwitchRow } from '../ui/Choice';
 import { Dropdown } from '../ui/Dropdown';
@@ -18,11 +19,8 @@ import { Sheet } from '../ui/Sheet';
 import { openLink } from '../ui/openLink';
 import { colors } from '../theme';
 
-const ELEVATION_KEYS = {
-	'sefinek': ['settings:elevationSefinek', 'settings:elevationSefinekDesc'],
-	'open-elevation': ['settings:elevationOpenElevation', 'settings:elevationOpenElevationDesc'],
-	'open-meteo': ['settings:elevationOpenMeteo', 'settings:elevationOpenMeteoDesc'],
-};
+// Languages are listed under their own names.
+const LANGUAGE_NAMES = { pl: 'Polski', en: 'English' };
 
 const pad = value => String(value).padStart(2, '0');
 const formatBuildTime = date => `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())} ${pad(date.getHours())}:${pad(date.getMinutes())}`;
@@ -39,6 +37,7 @@ export const SettingsSheet = ({ visible, onClose }) => {
 	const { phase } = useNodesStatus();
 	const switchRegion = useRegionSwitch();
 	const config = useAppConfig();
+	const elevation = ELEVATION_SOURCES.find(source => source.id === settings.elevationSource);
 
 	return (
 		<Sheet visible={visible} title={t('settings:title')} onClose={onClose}>
@@ -63,20 +62,34 @@ export const SettingsSheet = ({ visible, onClose }) => {
 				<SegmentedControl
 					value={settings.language}
 					onChange={language => update({ language })}
-					options={[{ value: 'auto', label: t('mobile:settings.languageAuto') }, { value: 'pl', label: 'Polski' }, { value: 'en', label: 'English' }]}
+					options={[{ value: 'auto', label: t('mobile:settings.languageAuto') }, ...Object.entries(LANGUAGE_NAMES).map(([value, label]) => ({ value, label }))]}
 				/>
+			</Section>
+
+			<Divider />
+			<Section title={t('settings:mapLanguageLabel')}>
+				<Dropdown
+					options={[
+						{ value: 'auto', label: t('mobile:settings.mapLanguageAuto') },
+						...MAP_LANGUAGES.map(language => ({ value: language, label: LANGUAGE_NAMES[language] ?? t('settings:mapLanguageLocal') })),
+					]}
+					value={settings.mapLanguage ?? 'auto'}
+					onChange={value => update({ mapLanguage: value === 'auto' ? null : value })}
+					accessibilityLabel={t('settings:mapLanguageLabel')}
+				/>
+				<Hint>{t('mobile:settings.mapLanguageDesc')}</Hint>
 			</Section>
 
 			<Divider />
 			<Section title={t('settings:tabTools')}>
 				<Label>{t('settings:elevationSourceLabel')}</Label>
 				<Dropdown
-					options={ELEVATION_SOURCES.map(source => ({ value: source, label: t(ELEVATION_KEYS[source][0]) }))}
+					options={ELEVATION_SOURCES.map(source => ({ value: source.id, label: t(source.labelKey) }))}
 					value={settings.elevationSource}
 					onChange={elevationSource => update({ elevationSource })}
 					accessibilityLabel={t('settings:elevationSourceLabel')}
 				/>
-				<Hint>{t(ELEVATION_KEYS[settings.elevationSource][1])}</Hint>
+				<Hint>{t(elevation.descriptionKey)}</Hint>
 				<Label>{t('settings:coverageStyleLabel')}</Label>
 				<SegmentedControl
 					value={settings.coverageStyle}

@@ -19,8 +19,10 @@ const styles = StyleSheet.create({
 	stepText: { color: colors.text, fontSize: 22 },
 	stepValue: { color: colors.text, fontSize: 18, fontWeight: '700', minWidth: 36, textAlign: 'center' },
 	option: { minHeight: MIN_TOUCH, flexDirection: 'row', alignItems: 'center', gap: spacing.md, paddingHorizontal: spacing.md, paddingVertical: spacing.sm, borderRadius: radius.sm, borderWidth: 1, borderColor: colors.border, backgroundColor: colors.chip },
+	optionMarked: { borderStyle: 'dashed', borderColor: colors.amber },
 	optionDisabled: { opacity: 0.5 },
 	optionText: { flex: 1, gap: 2 },
+	optionTitle: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: spacing.sm },
 	optionLabel: { color: colors.text, fontSize: 15 },
 	optionInfo: { color: colors.textMuted, fontSize: 13, lineHeight: 18 },
 });
@@ -84,20 +86,24 @@ export const Stepper = ({ value, min, max, onChange, label }) => {
 	);
 };
 
-export const Option = ({ label, info, selected, disabled, onPress }) => {
+// marked: shown in place of the selected option. dimmed: looks unavailable, but may still react to a tap.
+export const Option = ({ label, badge, info, selected, marked, dimmed, disabled, onPress }) => {
 	const { accent, accentBright } = useTheme();
 
 	return (
 		<Touchable
 			haptic="select"
-			style={[styles.option, selected && { borderColor: accentBright, backgroundColor: `${accent}33` }, disabled && styles.optionDisabled]}
+			style={[styles.option, selected && { borderColor: accentBright, backgroundColor: `${accent}33` }, marked && styles.optionMarked, (disabled || dimmed) && styles.optionDisabled]}
 			disabled={disabled}
 			onPress={onPress}
 			accessibilityRole="radio"
 			accessibilityState={{ selected, disabled: Boolean(disabled) }}
 		>
 			<View style={styles.optionText}>
-				<Text style={styles.optionLabel}>{label}</Text>
+				<View style={styles.optionTitle}>
+					<Text style={styles.optionLabel}>{label}</Text>
+					{badge}
+				</View>
 				{info ? <Text style={styles.optionInfo}>{info}</Text> : null}
 			</View>
 			{selected && <Icon name="check" size={20} color={accentBright} />}

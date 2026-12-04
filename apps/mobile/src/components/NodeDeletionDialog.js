@@ -5,12 +5,12 @@ import { API_BASE } from '../config';
 import { useI18n } from '../i18n';
 import { colors, radius, spacing } from '../theme';
 import { Dialog, DialogText } from '../ui/Dialog';
+import { ErrorText } from '../ui/Field';
 
 const styles = StyleSheet.create({
 	identity: { backgroundColor: colors.bg, borderRadius: radius.sm, padding: spacing.md, gap: 4 },
 	name: { color: colors.text, fontSize: 16, fontWeight: '600' },
 	key: { color: colors.textMuted, fontFamily: 'monospace', fontSize: 12 },
-	error: { color: colors.redBright, fontSize: 14 },
 });
 
 const SITE_HOST = new URL(API_BASE).host;
@@ -56,7 +56,7 @@ export const NodeDeletionDialog = ({ node, visible, onClose }) => {
 				</View>
 			)}
 			<DialogText>{t(STEP_TEXT[step])}</DialogText>
-			{failed && <Text style={styles.error}>{t('map:deletion.errors.request')}</Text>}
+			{failed && <ErrorText>{t('map:deletion.errors.request')}</ErrorText>}
 		</Dialog>
 	);
 };

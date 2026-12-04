@@ -6,7 +6,8 @@ import { SITES } from '@meshcore-map/core/sites';
 const GLYPHS_URL = 'https://tiles.openfreemap.org/fonts/{fontstack}/{range}.pbf';
 
 // A template with {r} has "@2x" tiles: they are 512 px, which MapLibre addresses one zoom level lower, so on a phone screen (2-3x density) they stay sharp.
-const rasterStyle = ({ url, maxZoom, tileSize = 256, subdomains }, attribution) => {
+// "volatile": the native map neither stores these tiles nor reads them from its cache, for maps whose data may not stay on the device.
+const rasterStyle = ({ url, maxZoom, tileSize = 256, subdomains, onlineOnly }, attribution) => {
 	const retina = url.includes('{r}');
 	const template = url.replace('{r}', retina ? '@2x' : '');
 	const tiles = subdomains ? [...subdomains].map(s => template.replace('{s}', s)) : [template];
@@ -14,13 +15,14 @@ const rasterStyle = ({ url, maxZoom, tileSize = 256, subdomains }, attribution) 
 	return {
 		version: 8,
 		glyphs: GLYPHS_URL,
-		sources: { base: { type: 'raster', tiles, tileSize: retina ? 512 : tileSize, maxzoom: retina ? maxZoom - 1 : maxZoom, attribution } },
+		sources: { base: { type: 'raster', tiles, tileSize: retina ? 512 : tileSize, maxzoom: retina ? maxZoom - 1 : maxZoom, attribution, volatile: onlineOnly } },
 		layers: [{ id: 'base', type: 'raster', source: 'base' }],
 	};
 };
 
 // The catalog (names, URLs, key requirements, default and fallback order) is shared with the website; here each entry only gets a MapLibre style.
-// keys: the user's own basemap API keys (none means only the maps that need no key). The native map caches tiles on disk, so maps whose terms forbid storing them (Esri) are left out.
+// keys: the user's own basemap API keys (none means only the maps that need no key). The native map caches tiles on disk: maps whose data may not stay there
+// are shown without storing (CARTO) or left out (Esri).
 // attributions: credits per map name (the website's "map:tilesAttribution"); the map's attribution button shows them, which the tile providers require.
 export const createBasemaps = (keys, region, attributions = {}) => {
 	const site = SITES[region];

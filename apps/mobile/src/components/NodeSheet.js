@@ -5,9 +5,10 @@ import { NODE_TYPE_COLORS, STATUS_COLORS } from '@meshcore-map/core/colors';
 import { buildContactUrl } from '@meshcore-map/core/contact';
 import { CONTACT_ADDABLE_TYPES, NODE_TYPE_KEYS, formatTimeAgo } from '@meshcore-map/core/nodes';
 import { truncateKey } from '@meshcore-map/core/node-utils';
+import { radioPresetName } from '@meshcore-map/core/presets';
 import { COPY_FEEDBACK_MS } from '@meshcore-map/core/toast';
 import { API_BASE } from '../config';
-import { loadRadioPresets } from '../data/appConfig';
+import { useRadioPresets } from '../data/appConfig';
 import { useI18n } from '../i18n';
 import { NodeDeletionDialog } from './NodeDeletionDialog';
 import { useTheme } from '../state/ThemeContext';
@@ -16,6 +17,7 @@ import { Button } from '../ui/Button';
 import { useDialog } from '../ui/Dialog';
 import { haptics } from '../ui/haptics';
 import { Icon } from '../ui/Icon';
+import { ActionRow } from '../ui/Layout';
 import { QrCode } from '../ui/QrCode';
 import { Tooltip } from '../ui/Tooltip';
 import { DockedSheet } from '../ui/Sheet';
@@ -38,10 +40,8 @@ const styles = StyleSheet.create({
 	key: { flexDirection: 'row', alignItems: 'center', gap: spacing.md, backgroundColor: colors.bg, borderRadius: radius.sm, paddingLeft: spacing.md, minHeight: 44 },
 	keyText: { flex: 1, color: colors.text, fontFamily: 'monospace', fontSize: 13 },
 	copy: { width: 44, height: 44, alignItems: 'center', justifyContent: 'center' },
-	actions: { flexDirection: 'row', gap: spacing.sm },
 	report: { alignSelf: 'flex-start', minHeight: 44, justifyContent: 'center' },
 	reportText: { color: colors.redBright, fontSize: 14, fontWeight: '600' },
-	action: { flex: 1 },
 });
 
 const QR_SIZE = 128;
@@ -80,12 +80,8 @@ const InfoRow = ({ label, value, sub }) => (
 );
 
 // The preset is matched by frequency, bandwidth and spreading factor, like on the website; null while the preset list is loading.
-const getPresetLabel = (node, presets, t) => {
-	if (['freq', 'sf', 'bw'].some(key => node.radio[key] === 'unknown')) return t('map:noRadioData');
-	if (!presets) return null;
-
-	return presets.find(p => p.params.freq === node.params.freq && p.params.sf === node.params.sf && p.params.bw === node.params.bw)?.name ?? t('map:customPreset');
-};
+// null until the presets arrive.
+const getPresetLabel = (node, presets, t) => presets ? radioPresetName(presets, node.params, t) : null;
 
 const Info = ({ node }) => {
 	const { t, tRaw, plural } = useI18n();
@@ -101,20 +97,7 @@ const Info = ({ node }) => {
 
 const Preset = ({ node }) => {
 	const { t } = useI18n();
-	const [presets, setPresets] = useState(null);
-
-	useEffect(() => {
-		let canceled = false;
-		loadRadioPresets().then(list => !canceled && setPresets(list)).catch(err => {
-			console.error('Failed to load radio presets:', err);
-			if (!canceled) setPresets([]);
-		});
-
-		return () => {
-			canceled = true;
-		};
-	}, []);
-
+	const presets = useRadioPresets();
 	const preset = getPresetLabel(node, presets, t);
 
 	return preset && <InfoRow label={t('map:columns.preset')} value={preset} />;
@@ -165,10 +148,10 @@ const NodePanel = ({ node, visible, onClose, onExited }) => {
 				onClose={onClose}
 				onExited={onExited}
 				footer={(
-					<View style={styles.actions}>
-						<Button style={styles.action} variant="secondary" icon="link" label={t('common:share')} onPress={share} />
-						{CONTACT_ADDABLE_TYPES.includes(node.type) && <Button style={styles.action} icon="plus" label={t('map:addContact')} onPress={addContact} />}
-					</View>
+					<ActionRow>
+						<Button grow variant="secondary" icon="link" label={t('common:share')} onPress={share} />
+						{CONTACT_ADDABLE_TYPES.includes(node.type) && <Button grow icon="plus" label={t('map:addContact')} onPress={addContact} />}
+					</ActionRow>
 				)}
 			>
 				<Meta node={node} />

@@ -5,8 +5,10 @@ export const NODE_TYPES = ['1', '2', '3', '4'];
 export const NODE_TYPE_KEYS = { 1: 'client', 2: 'repeater', 3: 'roomServer', 4: 'sensor' };
 export const CONTACT_ADDABLE_TYPES = [1, 2, 3];
 export const NODE_STATUSES = ['none', 'recent', 'stale', 'old', 'extinct'];
+export const CLUSTERING_ZOOM = { min: 10, max: 17, default: 11 };
+export const MS_PER_DAY = 86400000;
 
-const DAY_MS = 24 * 60 * 60 * 1000;
+const DATE_PATTERN = /^\d{4}-\d{2}-\d{2}$/;
 const STALE_DAYS = 5;
 const OLD_DAYS = 10;
 const EXTINCT_DAYS = 20;
@@ -35,9 +37,9 @@ export const inflateNode = node => {
 };
 
 export const createStatusThresholds = (now = Date.now()) => ({
-	stale: now - STALE_DAYS * DAY_MS,
-	old: now - OLD_DAYS * DAY_MS,
-	extinct: now - EXTINCT_DAYS * DAY_MS,
+	stale: now - STALE_DAYS * MS_PER_DAY,
+	old: now - OLD_DAYS * MS_PER_DAY,
+	extinct: now - EXTINCT_DAYS * MS_PER_DAY,
 });
 
 // Status only applies to nodes from an automatic source (source starts with "u").
@@ -105,12 +107,15 @@ export const prepareNodesAsync = async (rawNodes, { now = Date.now(), chunkSize 
 	return { nodes: rawNodes, ...index };
 };
 
+// A day written as YYYY-MM-DD in milliseconds, or NaN while the text is not a date.
+export const parseDay = text => DATE_PATTERN.test(text) ? Date.parse(text) : NaN;
+
 export const createDefaultFilters = () => ({
 	nodeFilter: [...NODE_TYPES],
 	radioFilters: Object.fromEntries(RADIO_FILTER_KEYS.map(key => [key, null])),
 	fromDate: '',
 	fromInsertDate: '',
-	clusteringZoom: 11,
+	clusteringZoom: CLUSTERING_ZOOM.default,
 });
 
 export const collectFilteredNodes = (filters, byType) => {
@@ -143,7 +148,7 @@ export const searchNodes = (nodes, query, limit = 20) => {
 
 	const top = [];
 	for (const node of nodes) {
-		if (!node.adv_name.toLowerCase().includes(lower) && !node.public_key.startsWith(query)) continue;
+		if (!node.adv_name.toLowerCase().includes(lower) && !node.public_key.startsWith(lower)) continue;
 		if (top.length === limit && nameCollator.compare(node.adv_name, top[limit - 1].adv_name) >= 0) continue;
 
 		let index = top.length;
@@ -183,8 +188,6 @@ export const formatTimeAgo = (msec, { t, tRaw, plural }) => {
 
 	return t('common:timeAgo', { count: ago.count, unit: plural(ago.count, tRaw(`common:timeUnits.${ago.unit}`)) });
 };
-
-export const MS_PER_DAY = 86400000;
 
 // Periods of the "new nodes" statistics (24h, 7d, 30d), in days.
 export const STATS_PERIOD_DAYS = { '24h': 1, '7d': 7, '30d': 30 };

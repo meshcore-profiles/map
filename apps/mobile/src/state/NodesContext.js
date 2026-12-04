@@ -4,6 +4,7 @@ import { API_BASE, NODES_REFRESH_AFTER_MS } from '../config';
 import { downloadRegion, readCachedRegion } from '../data/nodesRepository';
 import { haptics } from '../ui/haptics';
 import { useSettings } from './SettingsContext';
+import { useOnResume } from './useOnResume';
 
 const NodesContext = createContext(null);
 const NodesStatusContext = createContext(null);
@@ -19,68 +20,92 @@ export const NodesProvider = ({ children }) => {
 	const [phase, setPhase] = useState('idle');
 	const [progress, setProgress] = useState(0);
 	const [error, setError] = useState(null);
-	const abortRef = useRef(null);
+	// The running load, null when there is none.
+	const loadRef = useRef(null);
+	// Which region's copy is in `data`, and from when. A copy already in memory is not read and decoded again.
+	const shownRef = useRef(null);
+
+	const show = useCallback((shownRegion, next) => {
+		shownRef.current = { region: shownRegion, fetchedAt: next.fetchedAt };
+		setData(next);
+		setPhase('ready');
+	}, []);
 
 	const refresh = useCallback(async ({ force = false } = {}) => {
 		if (!region) return;
 
-		abortRef.current?.abort();
+		loadRef.current?.abort();
 		const controller = new AbortController();
-		abortRef.current = controller;
+		loadRef.current = controller;
+		const { signal } = controller;
+		const copyInMemory = () => (shownRef.current?.region === region ? shownRef.current : null);
 
 		setError(null);
-		setPhase('loading');
-		const cached = await readCachedRegion(region);
-		if (controller.signal.aborted) return;
-		// Without a cached copy the previous region's nodes stay on the map until the download finishes (or fails), instead of flashing an empty map.
-		if (cached) {
-			setData(cached);
-			setPhase('ready');
-		}
-
-		const fresh = cached && Date.now() - cached.fetchedAt < NODES_REFRESH_AFTER_MS;
-		if (fresh && !force) return;
-
-		setPhase(cached ? 'ready' : 'downloading');
-		setProgress(0);
 		try {
+			if (!copyInMemory()) {
+				setPhase('loading');
+				const cached = await readCachedRegion(region);
+				if (signal.aborted) return;
+				// Without a cached copy the previous region's nodes stay on the map until the download finishes (or fails), instead of flashing an empty map.
+				if (cached) show(region, cached);
+			}
+
+			const copy = copyInMemory();
+			if (copy && !force && Date.now() - copy.fetchedAt < NODES_REFRESH_AFTER_MS) {
+				setPhase('ready');
+				return;
+			}
+
+			setPhase(copy ? 'ready' : 'downloading');
+			setProgress(0);
 			const downloaded = await downloadRegion(API_BASE, region, {
-				signal: controller.signal,
+				signal,
 				// Whole percents only: identical values bail out of the state update, so a large download does not re-render once per chunk.
 				onProgress: ({ bytesWritten, totalBytes }) => totalBytes > 0 && setProgress(Math.round(bytesWritten / totalBytes * 100)),
 			});
-			if (controller.signal.aborted) return;
-			setData(downloaded);
-			setPhase('ready');
+			if (signal.aborted) return;
+			show(region, downloaded);
 			if (force) haptics.success();
 		} catch (err) {
-			if (controller.signal.aborted) return;
-			console.error('Failed to download nodes:', err);
+			if (signal.aborted) return;
+			console.error('Failed to load nodes:', err);
 			if (force) haptics.error();
 			setError(err);
-			if (!cached) setData(EMPTY);
-			setPhase(cached ? 'ready' : 'error');
+			if (copyInMemory()) {
+				setPhase('ready');
+			} else {
+				shownRef.current = null;
+				setData(EMPTY);
+				setPhase('error');
+			}
+		} finally {
+			if (loadRef.current === controller) loadRef.current = null;
 		}
-	}, [region]);
+	}, [region, show]);
 
 	const cancel = useCallback(() => {
-		abortRef.current?.abort();
+		loadRef.current?.abort();
+		loadRef.current = null;
 		setProgress(0);
 		setError(Object.assign(new Error('Download canceled'), { canceled: true }));
-		setPhase(current => current === 'downloading' ? 'error' : 'ready');
+		setPhase('error');
 	}, []);
 
 	useEffect(() => {
 		if (!ready) return undefined;
 
 		void refresh();
-		return () => abortRef.current?.abort();
+		return () => loadRef.current?.abort();
 	}, [ready, refresh]);
 
-	// Only the filters that decide which nodes match are a dependency: changing the clustering zoom must not rebuild the whole node list.
+	// The app can stay in the background for days, so the age of the data is checked again on return. A load already running is left alone.
+	useOnResume(() => {
+		if (ready && !loadRef.current) void refresh();
+	});
+
+	// The clustering zoom is left out on purpose: changing it must not rebuild the whole node list.
 	const { nodeFilter, radioFilters, fromDate, fromInsertDate } = settings.filters;
-	const filterKey = JSON.stringify([nodeFilter, radioFilters, fromDate, fromInsertDate]);
-	const filtered = useMemo(() => collectFilteredNodes({ nodeFilter, radioFilters, fromDate, fromInsertDate }, data.byType), [filterKey, data.byType]);
+	const filtered = useMemo(() => collectFilteredNodes({ nodeFilter, radioFilters, fromDate, fromInsertDate }, data.byType), [nodeFilter, radioFilters, fromDate, fromInsertDate, data.byType]);
 
 	const value = useMemo(() => ({ ...data, filtered, refresh, cancel }), [data, filtered, refresh, cancel]);
 	const status = useMemo(() => ({ phase, progress, error }), [phase, progress, error]);

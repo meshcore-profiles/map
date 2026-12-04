@@ -1,20 +1,11 @@
 import { t } from './i18n.js';
 import { createPathLayer, findNodeNearLatLng, formatDistance, loadJson } from './pathtools.js';
-import { truncateKey } from './node-utils.js';
 import { PALETTE } from '/core/colors.js';
+import { MEASURE_LABEL_MODES, measureLabelModeKey, measurePointLabel } from '/core/measure.js';
 
 const STORAGE_KEY = 'measureToolPoints';
 const LABEL_MODE_STORAGE_KEY = 'measureLabelMode';
 const POINT_HIT_RADIUS_PX = 14;
-
-const LABEL_MODES = ['name', '1', '2', '3', 'mid'];
-const LABEL_MODE_TEXT = {
-	name: t('measure:labelModes.name'),
-	1: t('measure:labelModes.bytes1'),
-	2: t('measure:labelModes.bytes2'),
-	3: t('measure:labelModes.bytes3'),
-	mid: t('measure:labelModes.mid'),
-};
 
 const loadSavedPoints = () => {
 	const raw = loadJson(STORAGE_KEY);
@@ -36,14 +27,10 @@ export const initMeasureTool = ({ map, setPicker, escapeHtml, getNodes, showToas
 	let active = false;
 	let clearPicker = null;
 	const savedLabelMode = localStorage.getItem(LABEL_MODE_STORAGE_KEY);
-	let labelMode = savedLabelMode === 'bytes' ? '2' : LABEL_MODES.includes(savedLabelMode) ? savedLabelMode : 'name';
+	let labelMode = savedLabelMode === 'bytes' ? '2' : MEASURE_LABEL_MODES.includes(savedLabelMode) ? savedLabelMode : 'name';
 	let shareUrl = '';
 
-	const getPointLabel = (point, fallback) => {
-		if (labelMode === 'mid' && point.nodeKey) return truncateKey(point.nodeKey, 6);
-		if (labelMode !== 'name' && point.nodeKey) return point.nodeKey.slice(0, Number(labelMode) * 2);
-		return point.label || fallback;
-	};
+	const getPointLabel = (point, fallback) => measurePointLabel({ mode: labelMode, key: point.nodeKey, name: point.label, fallback });
 
 	const renderList = () => {
 		const segments = path.getSegments();
@@ -133,8 +120,8 @@ export const initMeasureTool = ({ map, setPicker, escapeHtml, getNodes, showToas
 	});
 
 	labelModeBtn.addEventListener('click', () => {
-		labelMode = LABEL_MODES[(LABEL_MODES.indexOf(labelMode) + 1) % LABEL_MODES.length];
-		labelModeBtn.textContent = LABEL_MODE_TEXT[labelMode];
+		labelMode = MEASURE_LABEL_MODES[(MEASURE_LABEL_MODES.indexOf(labelMode) + 1) % MEASURE_LABEL_MODES.length];
+		labelModeBtn.textContent = t(measureLabelModeKey(labelMode));
 		localStorage.setItem(LABEL_MODE_STORAGE_KEY, labelMode);
 		renderList();
 	});
@@ -143,7 +130,7 @@ export const initMeasureTool = ({ map, setPicker, escapeHtml, getNodes, showToas
 		if (shareUrl) void navigator.clipboard.writeText(shareUrl).then(() => showToast(t('common:copiedToClipboard')));
 	});
 
-	labelModeBtn.textContent = LABEL_MODE_TEXT[labelMode];
+	labelModeBtn.textContent = t(measureLabelModeKey(labelMode));
 
 	const savedPoints = loadSavedPoints();
 	if (savedPoints.length) path.setPoints(savedPoints);

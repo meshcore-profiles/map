@@ -1,0 +1,66 @@
+// The configuration of the base maps shared by the website and the mobile app: who provides them, what their terms allow, and the maps themselves.
+// The logic that works on it is in basemaps.js.
+
+// "permanentCache": the map data a client has shown may stay on the device for good. A client that keeps tiles (the app) never deletes them, so without this
+//                   flag it either shows the map without storing anything (raster maps, online only) or leaves the map out (vector maps).
+// "offline": the app may present places already seen as available without a connection. Only providers whose terms allow it, or permit a device cache without
+//            ruling offline use out, get true; terms that forbid offline use or say nothing about stored data get false, even though viewed tiles are cached.
+// "terms": where the flags come from, last checked in December 2026. Check there again before changing a flag.
+export const MAP_PROVIDERS = {
+	// The app has never stored Esri data, and its map here is a vector one, so the app does not offer it. The product terms (E300, November 2026) grant no
+	// right to keep basemap data.
+	esri: { permanentCache: false, offline: false, hosts: ['arcgis.com'], terms: 'https://www.esri.com/legal/scope-of-use', apiKey: { id: 'esriApiKey', name: 'Esri', url: 'https://location.arcgis.com' } },
+	// Section 5.7: a temporary cache on the end user's device is allowed, with no stated time limit; bulk downloading is not (6.3). Offline use is not mentioned.
+	// The free plan is for non-commercial use only (1.2).
+	maptiler: { permanentCache: true, offline: true, hosts: ['maptiler.com'], terms: 'https://www.maptiler.com/terms/cloud/', apiKey: { id: 'maptilerApiKey', name: 'MapTiler', url: 'https://cloud.maptiler.com/account/keys' } },
+	// Section 9.c: map content may stay on a device for 30 days at most, so the app does not store it at all.
+	carto: { permanentCache: false, offline: false, hosts: ['cartocdn.com'], terms: 'https://carto.com/legal/basemap-terms/', apiKey: { id: 'cartoApiKey', name: 'CARTO', url: 'https://carto.com/basemaps/apikey' } },
+	// Viewed tiles must be cached as their headers say, but "offline use is not permitted".
+	osm: { permanentCache: true, offline: false, hosts: ['openstreetmap.org'], terms: 'https://operations.osmfoundation.org/policies/tiles/' },
+	// Free, non-profit apps with their own User-Agent; nothing about offline use.
+	osmFrance: { permanentCache: true, offline: false, hosts: ['openstreetmap.fr'], terms: 'https://www.openstreetmap.fr/usage/' },
+	// Apps are fine without bulk downloading; nothing about offline use.
+	openTopoMap: { permanentCache: true, offline: false, hosts: ['opentopomap.org'], terms: 'https://opentopomap.org/about' },
+	// Allows even deliberate offline downloads: started by the user, each within "offlineDownload", with a User-Agent identifying the app. Larger areas are
+	// saved as several separate downloads.
+	openFreeMap: { permanentCache: true, offline: true, hosts: ['openfreemap.org'], terms: 'https://openfreemap.org/tos/', offlineDownload: { maxTiles: 3000, maxBytes: 50_000_000, parallelRequests: 4 } },
+};
+
+// Whether a client that keeps tiles can offer the map: its data may stay on the device, or it is a raster map whose style can tell the client not to store it.
+export const fitsTileCache = definition => MAP_PROVIDERS[definition.provider].permanentCache || definition.group === 'tiles';
+
+// What a map shows, which is how the maps are grouped for the user (not how they are rendered): street and terrain maps are one group.
+export const BASEMAP_CATEGORIES = ['maps', 'satellite'];
+
+export const ESRI_HYBRID_NAME = 'Esri Hybrid';
+export const MAPTILER_HYBRID_NAME = 'MapTiler Hybrid';
+export const MAPTILER_OUTDOOR_NAME = 'MapTiler Outdoor';
+export const CARTO_DARK_NAME = 'CartoDB Dark';
+export const CARTO_POSITRON_NAME = 'CartoDB Positron';
+export const OPENSTREETMAP_NAME = 'OpenStreetMap';
+export const OPENFREEMAP_NAME = 'OpenFreeMap';
+
+export const OPENFREEMAP_STYLE_URL = 'https://tiles.openfreemap.org/styles/liberty';
+// The TileJSON behind the "openmaptiles" source of that style; the tile address in it carries the data version and changes every week.
+export const OPENFREEMAP_TILEJSON_URL = 'https://tiles.openfreemap.org/planet';
+export const OPENFREEMAP_TILE_SOURCE = 'openmaptiles';
+
+// group 'tiles': raster tiles (tileSize 512 means "@2x" tiles addressed one zoom level lower), group 'vector': a style document URL.
+// A map of a provider with an apiKey needs that key among the catalog options. {r} is the optional retina suffix of Leaflet.
+export const BASEMAP_DEFINITIONS = [
+	{ name: CARTO_DARK_NAME, provider: 'carto', category: 'maps', group: 'tiles', maxZoom: 20, subdomains: 'abcd', url: ({ cartoApiKey }) => `https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png?key=${encodeURIComponent(cartoApiKey)}` },
+	{ name: CARTO_POSITRON_NAME, provider: 'carto', category: 'maps', group: 'tiles', maxZoom: 20, subdomains: 'abcd', url: ({ cartoApiKey }) => `https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png?key=${encodeURIComponent(cartoApiKey)}` },
+	{ name: OPENSTREETMAP_NAME, provider: 'osm', category: 'maps', group: 'tiles', maxZoom: 19, url: () => 'https://tile.openstreetmap.org/{z}/{x}/{y}.png' },
+	{ name: 'OpenTopoMap', provider: 'openTopoMap', category: 'maps', group: 'tiles', maxZoom: 17, subdomains: 'abc', url: () => 'https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png' },
+	{ name: MAPTILER_OUTDOOR_NAME, provider: 'maptiler', category: 'maps', group: 'tiles', maxZoom: 20, tileSize: 512, url: ({ maptilerApiKey }) => `https://api.maptiler.com/maps/outdoor-v4/{z}/{x}/{y}.jpg?key=${encodeURIComponent(maptilerApiKey)}` },
+	{ name: 'CyclOSM', provider: 'osmFrance', category: 'maps', group: 'tiles', maxZoom: 20, subdomains: 'abc', url: () => 'https://{s}.tile-cyclosm.openstreetmap.fr/cyclosm/{z}/{x}/{y}.png' },
+	{ name: 'Humanitarian OSM', provider: 'osmFrance', category: 'maps', group: 'tiles', maxZoom: 20, subdomains: 'abc', url: () => 'https://{s}.tile.openstreetmap.fr/hot/{z}/{x}/{y}.png' },
+	{ name: ESRI_HYBRID_NAME, provider: 'esri', category: 'satellite', group: 'vector', maxZoom: 18, url: ({ esriApiKey, mapLanguage }) => `https://basemapstyles-api.arcgis.com/arcgis/rest/services/styles/v2/styles/arcgis/imagery?language=${encodeURIComponent(mapLanguage)}&token=${encodeURIComponent(esriApiKey)}` },
+	{ name: MAPTILER_HYBRID_NAME, provider: 'maptiler', category: 'satellite', group: 'vector', maxZoom: 20, url: ({ maptilerHybridMapId, maptilerApiKey }) => `https://api.maptiler.com/maps/${maptilerHybridMapId}/style.json?key=${encodeURIComponent(maptilerApiKey)}` },
+	{ name: OPENFREEMAP_NAME, provider: 'openFreeMap', category: 'maps', group: 'vector', maxZoom: 20, url: () => OPENFREEMAP_STYLE_URL },
+];
+
+// The order of preference: the first available map is the default, and a map that fails is replaced by the next one. The keyed maps come first and
+// the keyless ones last (OpenStreetMap: allowed for interactive viewing with an identifying User-Agent; OpenFreeMap: free, no key, apps allowed),
+// so a rejected key or an exhausted quota never leaves the map empty.
+export const BASEMAP_PRIORITY = [ESRI_HYBRID_NAME, MAPTILER_HYBRID_NAME, CARTO_DARK_NAME, OPENSTREETMAP_NAME, OPENFREEMAP_NAME];

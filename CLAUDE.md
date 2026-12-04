@@ -44,12 +44,14 @@ Shared verbatim by every MeshCore backend repo (`cronjobs`, `meshcoreprofiles.co
 - Tools that pick a point on the map share one picker slot (`setPicker` in `map.js`).
 - Marker clustering is rebuilt from scratch when the clustering zoom threshold changes (the option is immutable).
 - Desktop node popups use a custom `nodePopupPane` outside `mapPane`, between `#stats-bar` and `#fab-stack`, synced by `syncPopupPane`. Popups have `autoPan: false` (`panPopupIntoView` pans), and `.node-qr` has a fixed size to keep popup height stable.
-- Basemaps are defined in `packages/core/src/basemaps.js` (`PRIORITY_ORDER` sets the default and fallback). A failing map changes only what is shown in the session; the web saves a choice only after the map loads. The app has no Esri because its terms forbid the tile caching. The MapTiler Hybrid style IDs are per site in `packages/core/src/sites.js` and are bundled into app builds.
+- Basemaps and their providers are configured in `packages/core/src/basemap-config.js` (`BASEMAP_PRIORITY` sets the default and fallback). `MAP_PROVIDERS` flags (`permanentCache`, `offline`) follow the providers' terms; check the linked terms before changing one. A failing map changes only what is shown in the session; the web and the app save a choice only after the map loads. The app shows CARTO online only (its tiles may not stay on the device, so the raster source is `volatile`) and has no Esri. The MapTiler Hybrid style IDs are per site in `packages/core/src/sites.js` and are bundled into app builds.
 - Never hand-edit `public/vendor/**`; replace files following `public/vendor/README.md`.
 
 ## Mobile app
 
 - Needs a dev build (Expo Go lacks MapLibre Native).
+- Offline areas are OpenFreeMap only (`packages/core/src/offline-areas.js`, limits of its terms in `basemap-config.js`). All saved areas share one pinned style and tile version (`src/data/offlineAreas.js`). The local Expo module `modules/map-offline` (Android only) puts them into the map database and caps parallel requests; it relies on internals of the MapLibre binding, so check it when upgrading that.
+- MeshCore must work in a crisis: the app never deletes cached map data on its own (no expiry, no periodic clearing). A map whose data may not stay on the device is not stored at all (online only) or not offered.
 - Do not hardcode colors: use `useTheme()` (`packages/core/src/themes.js`, kept equal to `apps/web/public/css/themes/*.css` by a test) and `packages/core/src/colors.js`.
 - Styles go above the components (`no-use-before-define`).
 - Generated files: after changing `apps/web/public/icons/*.svg` run `npm run icons` (`src/ui/iconData.js`); marker badges come from `npm run badges`.

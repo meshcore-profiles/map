@@ -11,14 +11,17 @@ const IMAGE_SIZE = 192;
 // The client disc on the map and the text on it keep the proportions of the website marker (CLIENT_ICON), so the label looks the same relative to the disc on both.
 export const CLIENT_CIRCLE_DP = 26;
 export const CLIENT_LABEL_DP = CLIENT_CIRCLE_DP * CLIENT_ICON.fontSize / CLIENT_ICON.size;
-const BATCH = 12;
+const BATCH_SIZE = 12;
 const SETTLE_MS = 60;
 
 // Image scale that makes the rasterized disc the same size as the client circle layer (26 dp).
 export const GLYPH_ICON_SIZE = CLIENT_CIRCLE_DP / IMAGE_SIZE;
 
-// data URIs by image name; null marks a label that failed to render, so it is not retried.
-const cache = new Map();
+// Labels already tried; a failed one is not retried.
+const attempted = new Set();
+// The rasterized images, one immutable object per batch. The map gets each batch once, instead of every image again whenever a few new ones are ready.
+let batches = [];
+let batchCount = 0;
 
 const labelCache = new WeakMap();
 
@@ -40,35 +43,28 @@ const styles = StyleSheet.create({
 	offscreen: { position: 'absolute', left: -VIEW_SIZE * 2, top: 0, width: VIEW_SIZE, opacity: 0 },
 });
 
-const Batch = ({ glyphs, onDone }) => {
+// Resolves with a PNG data URI, or null when the SVG cannot be drawn.
+const toDataUri = svg => new Promise(resolve => {
+	if (!svg) return resolve(null);
+
+	try {
+		svg.toDataURL(base64 => resolve(base64 ? `data:image/png;base64,${base64}` : null), { width: IMAGE_SIZE, height: IMAGE_SIZE });
+	} catch {
+		resolve(null);
+	}
+});
+
+const Rasterizer = ({ glyphs, onDone }) => {
 	const refs = useRef(new Map());
 
 	useEffect(() => {
-		const timer = setTimeout(() => {
-			let left = glyphs.length;
-			const finish = () => {
-				if (--left === 0) onDone();
-			};
+		const timer = setTimeout(async () => {
+			const rendered = await Promise.all(glyphs.map(async glyph => [glyphImageName(glyph), await toDataUri(refs.current.get(glyph))]));
+			const images = Object.fromEntries(rendered.filter(([, uri]) => uri));
 
-			for (const glyph of glyphs) {
-				const name = glyphImageName(glyph);
-				const svg = refs.current.get(name);
-				if (!svg) {
-					cache.set(name, null);
-					finish();
-					continue;
-				}
-
-				try {
-					svg.toDataURL(base64 => {
-						cache.set(name, base64 ? `data:image/png;base64,${base64}` : null);
-						finish();
-					}, { width: IMAGE_SIZE, height: IMAGE_SIZE });
-				} catch {
-					cache.set(name, null);
-					finish();
-				}
-			}
+			for (const glyph of glyphs) attempted.add(glyph);
+			if (Object.keys(images).length) batches = [...batches, { id: ++batchCount, images }];
+			onDone();
 		}, SETTLE_MS);
 
 		return () => clearTimeout(timer);
@@ -79,7 +75,7 @@ const Batch = ({ glyphs, onDone }) => {
 	return (
 		<View style={styles.offscreen} pointerEvents="none">
 			{glyphs.map(glyph => (
-				<Svg key={glyph} ref={svg => svg ? refs.current.set(glyphImageName(glyph), svg) : refs.current.delete(glyphImageName(glyph))} width={VIEW_SIZE} height={VIEW_SIZE} viewBox={`0 0 ${CLIENT_ICON.size} ${CLIENT_ICON.size}`}>
+				<Svg key={glyph} ref={svg => svg ? refs.current.set(glyph, svg) : refs.current.delete(glyph)} width={VIEW_SIZE} height={VIEW_SIZE} viewBox={`0 0 ${CLIENT_ICON.size} ${CLIENT_ICON.size}`}>
 					<SvgText x={center} y={center + clientIconFontSize(glyph) * 0.35} fill="#fff" fontSize={clientIconFontSize(glyph)} fontWeight="bold" textAnchor="middle">{glyph}</SvgText>
 				</Svg>
 			))}
@@ -103,17 +99,7 @@ export const useClientGlyphs = nodes => {
 		return [...set];
 	}, [nodes]);
 
-	const pending = useMemo(() => wanted.filter(glyph => !cache.has(glyphImageName(glyph))).slice(0, BATCH), [wanted, version]);
+	const pending = useMemo(() => wanted.filter(glyph => !attempted.has(glyph)).slice(0, BATCH_SIZE), [wanted, version]);
 
-	const images = useMemo(() => {
-		const result = {};
-		for (const glyph of wanted) {
-			const uri = cache.get(glyphImageName(glyph));
-			if (uri) result[glyphImageName(glyph)] = uri;
-		}
-
-		return result;
-	}, [wanted, version]);
-
-	return { images, rasterizer: pending.length > 0 ? <Batch key={pending.join('')} glyphs={pending} onDone={bump} /> : null };
+	return { batches, rasterizer: pending.length > 0 ? <Rasterizer key={pending.join('')} glyphs={pending} onDone={bump} /> : null };
 };

@@ -3,7 +3,7 @@ import { t } from './i18n.js';
 import { initModal } from './modal.js';
 import { ensurePane, escapeHtml, formatDistance, findNodeNearLatLng, loadJson, resolveNodeByQuery } from './pathtools.js';
 import { destinationPoint, ELEVATION_PROVIDERS, fetchElevationsChunked, parseLatLng, requireFeature, requireSefinekElevationSource } from './elevation.js';
-import { buildCoverageGrid, buildRayPoints, computeCoverage, computeLinkBudgetRangeM, computeSamplesPerRay, GRID_SHADES, gridAlpha, MAX_RANGE_M, RESOLUTIONS } from '/core/coverage.js';
+import { buildCoverageGrid, buildRayPoints, computeCoverage, GRID_SHADES, gridAlpha, MAX_RANGE_M, parseCoverageForm, planCoverage, RESOLUTIONS } from '/core/coverage.js';
 import { truncateKey } from './node-utils.js';
 import { NODE_TYPE_ICON_NAMES, PALETTE } from '/core/colors.js';
 import { updateToast } from './toast.js';
@@ -257,12 +257,19 @@ export const initCoverageTool = ({ map, setPicker, getNodes, showToast, getEleva
 		if (origin?.label) pointInput.value = formatPointLabel(origin);
 	});
 
+	const readForm = () => ({
+		txHeight: txHeightInput.value,
+		rxHeight: rxHeightInput.value,
+		margin: marginInput.value,
+		erp: erpInput.value,
+		freq: freqInput.value,
+		sf: sfInput.value,
+		bw: bwInput.value,
+		resolution: resolutionSelect.value,
+	});
+
 	const updateEstimate = () => {
-		const bearings = RESOLUTIONS[resolutionSelect.value] || RESOLUTIONS.high;
-		const budgetM = computeLinkBudgetRangeM(Number(erpInput.value) || 0, Number(freqInput.value) || 869, Number(sfInput.value) || 9, Number(bwInput.value) || 250);
-		const samples = computeSamplesPerRay(Math.min(MAX_RANGE_M, budgetM), bearings);
-		const totalPoints = bearings * samples + 1;
-		estimateEl.textContent = t('coverage:estimate', { points: totalPoints });
+		estimateEl.textContent = t('coverage:estimate', { points: planCoverage(readForm()).totalPoints });
 	};
 
 	[resolutionSelect, freqInput, erpInput, sfInput, bwInput].forEach(el => el.addEventListener('change', updateEstimate));
@@ -441,26 +448,17 @@ export const initCoverageTool = ({ map, setPicker, getNodes, showToast, getEleva
 
 		if (!isAvailable()) return;
 
-		const freqMHz = Number(freqInput.value);
+		const form = readForm();
+		const { freqMHz, txHeight, rxHeight, margin } = parseCoverageForm(form);
 		if (!freqMHz || freqMHz <= 0) {
 			showToast(t('coverage:invalidFrequency'), { status: 'warning' });
 			return;
 		}
 
-		const txHeight = Number(txHeightInput.value) || 0;
-		const rxHeight = Number(rxHeightInput.value) || 0;
-		const margin = Number(marginInput.value) || 0;
-		const erpDbm = Number(erpInput.value) || 0;
-		const sf = Number(sfInput.value) || 9;
-		const bwKHz = Number(bwInput.value) || 250;
-		const linkBudgetRangeM = computeLinkBudgetRangeM(erpDbm, freqMHz, sf, bwKHz);
-
-		const bearings = RESOLUTIONS[resolutionSelect.value] || RESOLUTIONS.high;
-		const searchRangeM = Math.min(MAX_RANGE_M, linkBudgetRangeM);
-		const samplesPerRay = computeSamplesPerRay(searchRangeM, bearings);
+		const { linkBudgetRangeM, searchRangeM, bearings, samplesPerRay } = planCoverage(form);
 
 		computeBtn.disabled = true;
-		const loadingToast = showToast(t('coverage:fetchingElevation'), { duration: 0, status: 'loading' });
+		const loadingToast = showToast(t('common:fetchingElevation'), { duration: 0, status: 'loading' });
 
 		try {
 			const allPoints = [origin, ...buildRayPoints(origin, bearings, samplesPerRay, searchRangeM)];
@@ -480,7 +478,7 @@ export const initCoverageTool = ({ map, setPicker, getNodes, showToast, getEleva
 		} catch (err) {
 			console.error('Failed to compute coverage:', err);
 			loadingToast.remove();
-			showToast(t('coverage:fetchElevationFailed'), { status: 'error' });
+			showToast(t('common:fetchElevationFailed'), { status: 'error' });
 		} finally {
 			computeBtn.disabled = false;
 		}
