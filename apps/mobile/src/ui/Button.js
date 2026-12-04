@@ -12,7 +12,7 @@ const styles = StyleSheet.create({
 	grow: { flex: 1, paddingHorizontal: spacing.sm },
 	pressed: { opacity: 0.8 },
 	disabled: { opacity: 0.45 },
-	text: { ...typography.body, color: '#fff', fontWeight: '700', textAlign: 'center', flexShrink: 1 },
+	text: { ...typography.body, color: colors.onAccent, fontWeight: '700', textAlign: 'center', flexShrink: 1 },
 	ghostText: { color: colors.text },
 });
 
@@ -29,7 +29,7 @@ export const Button = ({ label, onPress, variant = 'primary', disabled, grow, ic
 			accessibilityState={{ disabled }}
 			style={({ pressed }) => [styles.button, styles[variant], variant === 'primary' && { backgroundColor: accent }, pressed && styles.pressed, disabled && styles.disabled, grow && styles.grow]}
 		>
-			{icon && <Icon name={icon} size={18} color={filled ? '#fff' : colors.text} />}
+			{icon && <Icon name={icon} size={18} color={filled ? colors.onAccent : colors.text} />}
 			<Text style={[styles.text, !filled && styles.ghostText]}>{label}</Text>
 		</Touchable>
 	);

@@ -1,4 +1,4 @@
-import { createContext, useCallback, useContext, useMemo, useRef, useState } from 'react';
+import { createContext, useCallback, useContext, useMemo, useState } from 'react';
 import { ScrollView, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
 import { useI18n } from '../i18n';
 import { radius, spacing, surface, typography } from '../theme';
@@ -49,21 +49,20 @@ export const DialogText = ({ children }) => <Text style={styles.message}>{childr
 const DialogContext = createContext(null);
 
 // Replacement for Alert.alert in the app's own look: confirm() resolves true/false, notify() shows a message with a single close button.
+// One dialog is shown at a time; the ones asked for meanwhile follow in order.
 export const DialogProvider = ({ children }) => {
 	const { t } = useI18n();
-	const [current, setCurrent] = useState(null);
-	const resolver = useRef(null);
+	const [queue, setQueue] = useState([]);
+	const current = queue[0];
 
 	const open = useCallback(options => new Promise(resolve => {
-		resolver.current = resolve;
-		setCurrent(options);
+		setQueue(waiting => [...waiting, { ...options, resolve }]);
 	}), []);
 
 	const settle = useCallback(result => {
-		resolver.current?.(result);
-		resolver.current = null;
-		setCurrent(null);
-	}, []);
+		current?.resolve(result);
+		setQueue(waiting => waiting.filter(dialog => dialog !== current));
+	}, [current]);
 
 	const api = useMemo(() => ({
 		confirm: ({ title, message, confirmLabel, cancelLabel = t('common:cancel') }) => open({ title, message, confirmLabel, cancelLabel }),

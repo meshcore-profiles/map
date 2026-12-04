@@ -1,9 +1,10 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { StyleSheet, Text } from 'react-native';
 import { formatDistance, pathSegments, totalDistance } from '@meshcore-map/core/geo';
 import { buildMeasureQuery } from '@meshcore-map/core/links';
 import { MEASURE_LABEL_MODES, measureLabelModeKey, measurePointLabel } from '@meshcore-map/core/measure';
 import { truncateKey } from '@meshcore-map/core/node-utils';
+import { pointFromLink } from '@meshcore-map/core/points';
 import { useI18n } from '../i18n';
 import { useShareLink } from '../state/useShareLink';
 import { Button } from '../ui/Button';
@@ -14,8 +15,8 @@ import { Heading } from '../ui/Section';
 import { ToolPanel } from '../ui/ToolPanel';
 import { colors, typography } from '../theme';
 import { boundsOf, buildPathFeatures } from './pathFeatures';
-import { pointFromLink } from './points';
 import { useMapPicker } from './useMapPicker';
+import { useOnMount } from './useOnMount';
 import { useOverlayCleanup } from './useOverlayCleanup';
 
 const styles = StyleSheet.create({
@@ -34,15 +35,15 @@ export const MeasureTool = ({ ctx }) => {
 
 	useOverlayCleanup(setOverlay);
 
-	useEffect(() => {
+	useOnMount(() => {
 		if (initial) fitTo(boundsOf(initial));
-	}, []);
+	});
 
-	const labelOf = (point, index) => measurePointLabel({ mode: labelMode, key: point.key, name: point.label, fallback: t('common:pointFallback', { n: index + 1 }) });
+	const labelOf = useCallback((point, index) => measurePointLabel({ mode: labelMode, key: point.key, name: point.label, fallback: t('common:pointFallback', { n: index + 1 }) }), [labelMode, t]);
 
 	useEffect(() => {
 		setOverlay(buildPathFeatures(points, { color: COLOR, labelFor: (p, i) => String(labelOf(p, i)) }));
-	}, [points, labelMode, setOverlay, t]);
+	}, [points, labelOf, setOverlay]);
 
 	const segments = useMemo(() => pathSegments(points), [points]);
 	const total = totalDistance(segments);

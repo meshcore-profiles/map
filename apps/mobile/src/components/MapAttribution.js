@@ -9,7 +9,7 @@ import { MAP_LOGOS } from './mapLogos';
 
 const styles = StyleSheet.create({
 	root: { position: 'absolute', left: spacing.sm, right: 72, alignItems: 'flex-start' },
-	box: { backgroundColor: 'rgba(18, 21, 28, 0.72)', borderRadius: radius.sm, paddingHorizontal: 6, paddingVertical: 3 },
+	box: { backgroundColor: colors.attributionBg, borderRadius: radius.sm, paddingHorizontal: 6, paddingVertical: 3 },
 	logo: { marginBottom: spacing.xs },
 	text: { color: colors.textMuted, fontSize: 10.5, lineHeight: 14 },
 });

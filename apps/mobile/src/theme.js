@@ -1,15 +1,15 @@
-import { NODE_TYPE_ICON_NAMES, PALETTE } from '@meshcore-map/core/colors';
+import { NEUTRALS, NODE_TYPE_ICON_NAMES, PALETTE } from '@meshcore-map/core/colors';
 
-// Neutral palette shared by both themes (public/css/global.css). Accent colors depend on the theme: see state/ThemeContext.js.
+// The colors that do not depend on the theme; the neutrals are the website's. Accent colors: see state/ThemeContext.js.
 export const colors = {
 	bg: '#12151c',
-	panel: 'rgba(26, 29, 38, 0.92)',
-	panelSolid: '#1c2029',
-	panelHover: '#262b38',
-	chip: 'rgba(148, 166, 204, 0.12)',
-	border: 'rgba(148, 166, 204, 0.16)',
-	borderStrong: 'rgba(148, 166, 204, 0.3)',
-	text: '#eef1f8',
+	...NEUTRALS,
+	// Text and marks on a filled accent, and on the map.
+	onAccent: '#ffffff',
+	mapHalo: '#000000',
+	scrim: 'rgba(0, 0, 0, 0.6)',
+	attributionBg: 'rgba(18, 21, 28, 0.72)',
+	shadow: '#000000',
 	qrDark: '#000000',
 	qrLight: '#ffffff',
 	...PALETTE,
@@ -26,7 +26,7 @@ export const CONTROL_HEIGHT = 40;
 // Height of the search bar and the quick chips; floating notices sit below it.
 export const TOP_BAR_HEIGHT = 124;
 
-export const shadow = { elevation: 8, shadowColor: '#000', shadowOpacity: 0.4, shadowRadius: 14, shadowOffset: { width: 0, height: 4 } };
+const shadow = { elevation: 8, shadowColor: colors.shadow, shadowOpacity: 0.4, shadowRadius: 14, shadowOffset: { width: 0, height: 4 } };
 
 // The text styles of the app.
 export const typography = {

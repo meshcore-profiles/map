@@ -12,7 +12,7 @@ One codebase serves two sites, chosen by request host (`apps/web/config/sites.js
 - `packages/core` is shared plain-ESM logic without DOM or Leaflet dependencies. The browser imports it as `/core/<file>.js`, Node.js and the app as `@meshcore-map/core/*`.
 - Shared map links (what the tools put into an address and how it is read back) live in `packages/core/src/links.js`; the website and the app both go through it.
 - Pages carry only the translations `apps/web/utils/clientBundle.js` picks; a new app-only locale file or a namespace needed by `/embed` goes there.
-- From the root: `npm test` (core and web tests; web tests must not need Redis, MongoDB or a listening port), `npm run lint`, `npm run mobile:export` (verifies Android bundling).
+- From the root: `npm test` (core, web and app tests; app tests cover only modules free of React Native; web tests must not need Redis, MongoDB or a listening port), `npm run lint`, `npm run mobile:export` (verifies Android bundling).
 - The web release version (`x.y.z+YYYYMMDD`) lives in the root `package.json`, the app's in `apps/mobile/app.json`.
 - `.env` sits in the repo root and is documented in `.env.example`. Scripts reading environment variables import `loadEnv.js` first.
 - Production: PM2 process `mcmap` (`ecosystem.config.js`), deployed with `npm run update`.
@@ -61,4 +61,4 @@ Shared verbatim by every MeshCore backend repo (`cronjobs`, `meshcoreprofiles.co
 - Styles go above the components (`no-use-before-define`). Build them from the tokens in `src/theme.js` (`radius`, `typography`, `control`, `card`, `surface`, `tint`).
 - Every message over the map is a `ui/Notice.js`: toasts through `useToast`, lasting ones as children of the screen's `ToastViewport`. Messages that can be closed are swiped away upwards (`ui/SwipeUpDismiss.js`), without a close icon. `OverlayModal` has its own viewport, because a native modal covers the screen.
 - Generated files: after changing `apps/web/public/icons/*.svg` run `npm run icons` (`src/ui/iconData.js`); marker badges come from `npm run badges`.
-- Privacy invariant: error reporting (`src/bugsnag.js`) requires user consent and production, and strips user, device identity and breadcrumbs. Keep it that way.
+- Privacy invariant: error reporting (`src/bugsnag.js`) requires user consent (asked once by `src/state/useErrorReporting.js`) and production, and strips user, device identity and breadcrumbs. Keep it that way.

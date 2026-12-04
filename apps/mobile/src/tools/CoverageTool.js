@@ -1,8 +1,9 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useEffectEvent, useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import { BANDWIDTHS, buildRayPoints, computeCoverage, COVERAGE_DEFAULTS, MAX_RANGE_M, parseCoverageForm, planCoverage, RESOLUTION_LABEL_KEYS, summarizeRanges } from '@meshcore-map/core/coverage';
 import { destinationPoint, formatDistance } from '@meshcore-map/core/geo';
 import { buildCoverageQuery } from '@meshcore-map/core/links';
+import { pointFromLink } from '@meshcore-map/core/points';
 import { findPreset } from '@meshcore-map/core/presets';
 import { getElevations, useRadioPresets } from '../data/appConfig';
 import { useI18n } from '../i18n';
@@ -18,8 +19,8 @@ import { colors, spacing, typography } from '../theme';
 import { coverageTileFeatures } from './coverageTiles';
 import { boundsOf, pointFeature } from './pathFeatures';
 import { PointField } from './PointField';
-import { pointFromLink } from './points';
 import { useMapPicker } from './useMapPicker';
+import { useOnMount } from './useOnMount';
 import { useOverlayCleanup } from './useOverlayCleanup';
 import { usePointInput } from './usePointInput';
 import { useTask } from './useTask';
@@ -102,8 +103,12 @@ export const CoverageTool = ({ ctx }) => {
 	}, linked?.point);
 
 	// The region's usual preset is filled in once the list arrives; a node chosen before that keeps its own settings.
-	useEffect(() => {
+	const fillDefaultPreset = useEffectEvent(() => {
 		if (defaultPreset && !origin.point?.radio?.freq && !initial?.form.freq) setForm(current => withRadio(current, defaultPreset.params));
+	});
+
+	useEffect(() => {
+		fillDefaultPreset();
 	}, [defaultPreset?.name]);
 
 	useMapPicker(setPicker, picking, point => {
@@ -113,12 +118,12 @@ export const CoverageTool = ({ ctx }) => {
 
 	useOverlayCleanup(setOverlay);
 
-	useEffect(() => {
+	useOnMount(() => {
 		if (!linked) return;
 
 		setOverlay([originFeature(linked.point)]);
 		fitTo(boundsOf([linked.point]));
-	}, []);
+	});
 
 	const setField = key => value => setForm(current => ({ ...current, [key]: value }));
 
@@ -168,7 +173,6 @@ export const CoverageTool = ({ ctx }) => {
 	};
 
 	const unavailable = !config?.features?.coverage || !config?.sefinekApi;
-	const blocked = unavailable ? 'common:toolUnavailable' : null;
 	const plan = planCoverage(form);
 	const busyLabel = progress ? t('coverage:fetchingElevationProgress', progress) : t('common:fetchingElevation');
 
@@ -178,7 +182,7 @@ export const CoverageTool = ({ ctx }) => {
 
 	return (
 		<ToolPanel icon="coverage" title={t('coverage:title')} onClose={onClose}>
-			{blocked ? <Hint>{t(blocked)}</Hint> : (
+			{unavailable ? <Hint>{t('common:toolUnavailable')}</Hint> : (
 				<>
 					{!origin.point && <Hint>{t('coverage:desc')}</Hint>}
 					<Hint>{t('mobile:tools.needsConnection')}</Hint>

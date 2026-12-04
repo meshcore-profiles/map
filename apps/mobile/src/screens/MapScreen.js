@@ -27,9 +27,9 @@ import { TopBar } from '../components/TopBar';
 import { DEFAULT_VIEW } from '../config';
 import { configureMapCache } from '../data/mapCache';
 import { disableMapPrefetch } from '../data/mapPrefetch';
-import { syncBugsnag } from '../bugsnag';
 import { useAppConfig } from '../state/AppConfigContext';
 import { useNodes } from '../state/NodesContext';
+import { useErrorReporting } from '../state/useErrorReporting';
 import { useMapLink } from '../state/useMapLink';
 import { useRegionSwitch } from '../state/useRegionSwitch';
 import { useSettings } from '../state/SettingsContext';
@@ -54,7 +54,7 @@ const styles = StyleSheet.create({
 	root: { flex: 1, backgroundColor: colors.bg },
 	map: { flex: 1 },
 	// The native map is light until its style loads; this keeps the dark app background in the meantime.
-	curtain: { ...StyleSheet.absoluteFillObject, backgroundColor: colors.bg },
+	curtain: { ...StyleSheet.absoluteFill, backgroundColor: colors.bg },
 });
 
 const TOOLS = { measure: MeasureTool, route: RouteTool, terrain: TerrainTool, coverage: CoverageTool, offlineArea: OfflineAreaTool };
@@ -124,9 +124,7 @@ export const MapScreen = () => {
 		configureMapCache();
 	}, []);
 
-	useEffect(() => {
-		if (config) syncBugsnag(config.bugsnagApiKey, settings.errorReporting);
-	}, [config, settings.errorReporting]);
+	useErrorReporting();
 
 	const showRepeaters = useCallback(list => {
 		closeSheet();

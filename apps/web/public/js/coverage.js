@@ -1,13 +1,14 @@
 /* global L */
 import { t } from './i18n.js';
 import { initModal } from './modal.js';
-import { copyText, createModalPicker, ensurePane, escapeHtml, formatDistance, findNodeNearLatLng, resolveNodeByQuery } from './pathtools.js';
+import { copyText, createModalPicker, ensurePane, escapeHtml, formatDistance } from './pathtools.js';
 import { readStoredJson, removeStored, writeStored } from './storage.js';
 import { buildCoverageQuery } from '/core/links.js';
-import { ELEVATION_PROVIDER, fetchElevationsChunked, parseLatLng, requireFeature } from './elevation.js';
+import { ELEVATION_PROVIDER, fetchElevationsChunked, requireFeature } from './elevation.js';
 import { buildCoverageGrid, buildRayPoints, computeCoverage, coverageBounds, GRID_SHADES, gridAlpha, MAX_RANGE_M, parseCoverageForm, planCoverage, RESOLUTIONS, summarizeRanges } from '/core/coverage.js';
 import { truncateKey } from './node-utils.js';
 import { NODE_TYPE_ICON_NAMES, PALETTE } from '/core/colors.js';
+import { describePoint, pointFromCoords, pointFromLink, pointFromNode, pointFromText } from '/core/points.js';
 import { updateToast } from './toast.js';
 
 const COLOR_OPTICAL = PALETTE.blue;
@@ -180,41 +181,30 @@ export const initCoverageTool = ({ map, setPicker, getNodes, showToast, getLayer
 
 	const applyOrigin = point => {
 		origin = { lat: point.lat, lng: point.lng, label: point.label || null, type: point.type ?? null, key: point.key || null };
-		if (point.freq) freqInput.value = point.freq;
-		if (point.sf) sfInput.value = point.sf;
-		if (point.bw) bwInput.value = point.bw;
+		const { freq, sf, bw } = point.radio ?? {};
+		if (freq) freqInput.value = freq;
+		if (sf) sfInput.value = sf;
+		if (bw) bwInput.value = bw;
 		updatePointIcon(point.type);
 		updateShareButton();
 		saveState();
 	};
 
-	const formatPointLabel = point => {
-		if (!point.label) return `${point.lat.toFixed(5)}, ${point.lng.toFixed(5)}`;
-		return point.key ? `${point.label} (${truncateKey(point.key, 6)})` : point.label;
-	};
+	const formatPointLabel = point => point.label && point.key ? `${point.label} (${truncateKey(point.key, 6)})` : describePoint(point);
 
 	const setOriginFromPick = point => {
 		applyOrigin(point);
 		pointInput.value = formatPointLabel(point);
 	};
 
-	const nodePoint = node => ({ lat: node.lat, lng: node.lon, label: node.adv_name, key: node.public_key, type: node.type, freq: node.params?.freq, sf: node.params?.sf, bw: node.params?.bw });
-
 	pickBtn.addEventListener('click', () => picker.toggle(pickBtn, {
-		onMap: latlng => setOriginFromPick({ lat: latlng.lat, lng: latlng.lng, label: null }),
-		onNode: node => setOriginFromPick(nodePoint(node)),
+		onMap: latlng => setOriginFromPick(pointFromCoords(latlng)),
+		onNode: node => setOriginFromPick(pointFromNode(node)),
 	}));
 
 	const syncFromInput = () => {
-		const text = pointInput.value;
-		const coords = parseLatLng(text);
-		if (coords) {
-			applyOrigin({ ...coords, label: null });
-			return;
-		}
-
-		const node = resolveNodeByQuery(text, getNodes());
-		if (node) applyOrigin(nodePoint(node));
+		const point = pointFromText(pointInput.value, getNodes());
+		if (point) applyOrigin(point);
 	};
 
 	// Resolved when the field is committed, not per keystroke: the first digits of a coordinate would match some node by its key and take over its radio settings.
@@ -505,14 +495,8 @@ export const initCoverageTool = ({ map, setPicker, getNodes, showToast, getLayer
 	restoreState();
 	updateShareButton();
 
-	const resolveUrlPoint = (lat, lng) => {
-		const nodes = getNodes ? getNodes() : [];
-		const match = findNodeNearLatLng(nodes, lat, lng);
-		return { lat, lng, label: match ? match.adv_name : null, key: match?.public_key, type: match?.type, freq: match?.params?.freq, sf: match?.params?.sf, bw: match?.params?.bw };
-	};
-
 	const loadFromUrlState = ({ origin: { lat, lng }, form }) => {
-		setOriginFromPick(resolveUrlPoint(lat, lng));
+		setOriginFromPick(pointFromLink({ lat, lng }, getNodes()));
 		const fields = { txHeight: txHeightInput, rxHeight: rxHeightInput, freq: freqInput, margin: marginInput, erp: erpInput, sf: sfInput, bw: bwInput };
 		for (const [name, input] of Object.entries(fields)) {
 			if (name in form) input.value = form[name];

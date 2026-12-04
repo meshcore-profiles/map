@@ -1,10 +1,10 @@
 import { Animated, Modal, Pressable, StyleSheet } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { spacing } from '../theme';
+import { colors, spacing } from '../theme';
 import { ToastViewport } from './Toast';
 
 const styles = StyleSheet.create({
-	dim: { backgroundColor: 'rgba(0, 0, 0, 0.6)' },
+	dim: { backgroundColor: colors.scrim },
 });
 
 // The window every overlay (sheets, dialogs, menus, tooltips) lives in: transparent and drawn under the system bars, so the dim covers the whole screen.

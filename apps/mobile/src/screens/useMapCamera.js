@@ -3,9 +3,13 @@ import { useWindowDimensions } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { isViewInRegion, SITES } from '@meshcore-map/core/sites';
 import { DEFAULT_VIEW } from '../config';
+import { spacing, TOP_BAR_HEIGHT } from '../theme';
 import { DOCKED_MAX_HEIGHT } from '../ui/Sheet';
 
 export const NO_PADDING = { top: 0, right: 0, bottom: 0, left: 0 };
+const FIT_SIDE_PADDING = 40;
+// The least height of the map that fitted bounds get, however low the window is.
+const MIN_FIT_HEIGHT = 80;
 
 // The map camera and the moves the screen makes with it. Every returned callback is stable, so the memoised layers do not re-render when the screen does.
 export const useMapCamera = ({ mapReady, region, rotateTilt, launchView }) => {
@@ -46,8 +50,13 @@ export const useMapCamera = ({ mapReady, region, rotateTilt, launchView }) => {
 	const flyToNode = useCallback(node => cameraRef.current?.flyTo({ center: [node.lon, node.lat], zoom: 14, padding: nodePadding, duration: 800 }), [nodePadding]);
 	const easeToNode = useCallback(node => cameraRef.current?.easeTo({ center: [node.lon, node.lat], padding: nodePadding, duration: 400 }), [nodePadding]);
 	const flyToView = useCallback(({ center, zoom }) => cameraRef.current?.flyTo({ center, zoom, padding: NO_PADDING, duration: 800 }), []);
-	const fitTo = useCallback(bounds => cameraRef.current?.fitBounds(bounds, { padding: { top: insets.top + 130, bottom: 360, left: 40, right: 40 }, duration: 600 }), [insets.top]);
-	const compassPosition = useMemo(() => ({ top: insets.top + 140, right: 12 }), [insets.top]);
+	// Between the top bar and a docked panel.
+	const fitTo = useCallback(bounds => {
+		const top = insets.top + TOP_BAR_HEIGHT + spacing.sm;
+		const bottom = Math.max(0, Math.min(windowHeight * DOCKED_MAX_HEIGHT + spacing.md, windowHeight - top - MIN_FIT_HEIGHT));
+		cameraRef.current?.fitBounds(bounds, { padding: { top, bottom, left: FIT_SIDE_PADDING, right: FIT_SIDE_PADDING }, duration: 600 });
+	}, [insets.top, windowHeight]);
+	const compassPosition = useMemo(() => ({ top: insets.top + TOP_BAR_HEIGHT + spacing.lg, right: spacing.md }), [insets.top]);
 
 	return { cameraRef, trackView, flyToNode, easeToNode, flyToView, fitTo, compassPosition };
 };

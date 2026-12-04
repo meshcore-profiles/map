@@ -8,10 +8,10 @@
 		"failed": "Could not download the data. Check your internet connection.",
 		"retry": "Retry",
 		"canceled": "Download canceled.",
-		"updated": "Node data updated.",
-		"switchFailed": "Could not download the data for the new map scope. The scope has not changed.",
+		"updated": "Node list updated.",
+		"switchFailed": "Could not download nodes for the selected region.",
 		"updating": "Updating node data... {{percent}}%",
-		"downloaded": "Node data downloaded.",
+		"downloaded": "Node list downloaded.",
 		"processing": "Processing node data... {{percent}}%"
 	},
 	"link": {
@@ -22,6 +22,12 @@
 	},
 	"deletion": {
 		"yes": "Yes, I am"
+	},
+	"errorConsent": {
+		"title": "Error reports",
+		"message": "May the app send anonymous crash reports (Bugsnag)? They help fix crashes. You can change your answer in the settings.",
+		"allow": "Allow",
+		"decline": "Don’t allow"
 	},
 	"settings": {
 		"mapLanguageAuto": "Region default",
@@ -59,7 +65,7 @@
 	"basemap": {
 		"noCache": "This map is unavailable in the app because the provider does not allow its data to be stored permanently.",
 		"needsKey": "Select this map to add the required API key.",
-		"offline": "Works offline",
+		"offline": "Downloadable areas",
 		"cachedSize": "Viewed tiles on this phone: {{size}} MB",
 		"onlineOnly": "Needs internet",
 		"cachedWithAreas": "Saved on the phone: {{size}} MB (downloaded areas included: {{areas}} MB)",
@@ -79,10 +85,8 @@
 		},
 		"whyOfflineTitle": "Why doesn't every map work offline?",
 		"whyOffline": [
-			"The maps come from different providers, and each of them sets its own rules on what may be saved on your phone. Their servers cost money, so many do not allow downloading whole areas ahead of time, or give no clear permission to.",
-			"OpenFreeMap allows it. That is why on this map you can download an area of your choice and use it without the internet.",
-			"On some of the other maps the parts you have viewed stay on the phone, but they may be incomplete, so do not rely on them. CARTO maps are not saved at all.",
-			"The internet can fail right when you need it most. Download your surroundings ahead of time."
+			"OpenFreeMap is the only map that supports area downloads for offline use. Each provider sets its own rules for saving maps.",
+			"On some maps, only previously saved tiles are available offline. CARTO maps require an internet connection."
 		]
 	},
 	"offlineAreas": {
@@ -93,7 +97,7 @@
 		"areasStorage": "Downloaded areas",
 		"autoHint": "Parts of maps you view are saved automatically when the map provider allows it. Once the limit is full, the least recently used ones go. Downloaded areas stay until you delete them.",
 		"newArea": "Download a new area",
-		"empty": "You have no downloaded areas yet. Download your surroundings to have them at hand without a connection.",
+		"empty": "No downloaded areas.",
 		"pickTitle": "New offline area",
 		"pickHint": "Move and zoom the map until the area fits in the frame.",
 		"measuring": "Calculating the size...",
@@ -153,7 +157,7 @@
 		"missing": "Not downloaded",
 		"missingAll": "Not downloaded · about 6 MB",
 		"refresh": "Refresh now",
-		"auto": "Works offline. Refreshes every {{minutes}} min while the app is open.",
+		"auto": "The downloaded node list is available offline. The app refreshes it every {{minutes}} min while open and online.",
 		"cancel": "Cancel download",
 		"cancelUpdate": "Cancel update"
 	}

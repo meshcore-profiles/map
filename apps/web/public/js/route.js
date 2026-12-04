@@ -1,8 +1,8 @@
 import { t } from './i18n.js';
 import { initModal } from './modal.js';
-import { splitRouteTokens } from '/core/route.js';
+import { buildRoute } from '/core/route.js';
 import { PALETTE } from '/core/colors.js';
-import { createPathLayer, formatDistance, resolveNodeByQuery } from './pathtools.js';
+import { createPathLayer, formatDistance } from './pathtools.js';
 import { readStored, removeStored, writeStored } from './storage.js';
 
 const STORAGE_KEY = 'routeToolInput';
@@ -18,14 +18,15 @@ export const initRouteTool = ({ map, getNodes, escapeHtml }) => {
 
 	const path = createPathLayer({ map, color: PALETTE.green });
 
-	const renderResults = tokens => {
-		if (!tokens.length) {
+	// route: the result of buildRoute, or null to empty the list.
+	const renderResults = route => {
+		if (!route?.tokens.length) {
 			listEl.innerHTML = '';
 			totalEl.hidden = true;
 			return;
 		}
 
-		const segments = path.getSegments();
+		const { tokens, segments, total } = route;
 		let segmentIndex = 0;
 
 		listEl.innerHTML = tokens.map(token => {
@@ -36,16 +37,14 @@ export const initRouteTool = ({ map, getNodes, escapeHtml }) => {
 		}).join('');
 
 		totalEl.hidden = false;
-		totalEl.textContent = t('route:total', { distance: formatDistance(path.getTotalDistance(segments)) });
+		totalEl.textContent = t('route:total', { distance: formatDistance(total) });
 	};
 
 	const drawRoute = () => {
-		const nodes = getNodes();
-		const tokens = splitRouteTokens(inputEl.value).map(raw => ({ raw, node: resolveNodeByQuery(raw, nodes) }));
+		const route = buildRoute(inputEl.value, getNodes());
 
-		path.setPoints(tokens.filter(token => token.node).map(token => ({ lat: token.node.lat, lng: token.node.lon, label: token.node.adv_name })));
-		renderResults(tokens);
-		return tokens;
+		path.setPoints(route.points);
+		renderResults(route);
 	};
 
 	drawBtn.addEventListener('click', () => {
@@ -56,7 +55,7 @@ export const initRouteTool = ({ map, getNodes, escapeHtml }) => {
 	clearBtn.addEventListener('click', () => {
 		inputEl.value = '';
 		path.clear();
-		renderResults([]);
+		renderResults(null);
 		removeStored(STORAGE_KEY);
 	});
 

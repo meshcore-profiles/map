@@ -3,6 +3,7 @@ import { SITES, toMaplibreView } from '@meshcore-map/core/sites';
 
 const extra = Constants.expoConfig?.extra ?? {};
 
+export const APP_VERSION = Constants.expoConfig?.version ?? '0';
 export const API_BASE = extra.apiBase;
 export const SEFINEK_API = extra.sefinekApi ?? null;
 // SHA-1 of the release signing certificate (public); CARTO checks it for a key restricted to mobile apps.

@@ -1,8 +1,9 @@
 import { t } from './i18n.js';
-import { copyText, createPathLayer, findNodeNearLatLng, formatDistance } from './pathtools.js';
+import { copyText, createPathLayer, formatDistance } from './pathtools.js';
 import { readStored, readStoredJson, removeStored, writeStored } from './storage.js';
 import { buildMeasureQuery } from '/core/links.js';
 import { PALETTE } from '/core/colors.js';
+import { pointFromCoords, pointFromLink, pointFromNode } from '/core/points.js';
 import { MEASURE_LABEL_MODES, measureLabelModeKey, measurePointLabel } from '/core/measure.js';
 
 const STORAGE_KEY = 'measureToolPoints';
@@ -11,7 +12,8 @@ const POINT_HIT_RADIUS_PX = 14;
 
 const loadSavedPoints = () => {
 	const raw = readStoredJson(STORAGE_KEY);
-	return Array.isArray(raw) ? raw : [];
+	// Points saved by earlier versions call the node's key "nodeKey".
+	return Array.isArray(raw) ? raw.map(({ nodeKey, ...point }) => nodeKey ? { ...point, key: nodeKey } : point) : [];
 };
 
 export const initMeasureTool = ({ map, setPicker, escapeHtml, getNodes, showToast }) => {
@@ -32,7 +34,7 @@ export const initMeasureTool = ({ map, setPicker, escapeHtml, getNodes, showToas
 	let labelMode = savedLabelMode === 'bytes' ? '2' : MEASURE_LABEL_MODES.includes(savedLabelMode) ? savedLabelMode : 'name';
 	let shareUrl = '';
 
-	const getPointLabel = (point, fallback) => measurePointLabel({ mode: labelMode, key: point.nodeKey, name: point.label, fallback });
+	const getPointLabel = (point, fallback) => measurePointLabel({ mode: labelMode, key: point.key, name: point.label, fallback });
 
 	const renderList = () => {
 		const segments = path.getSegments();
@@ -64,25 +66,18 @@ export const initMeasureTool = ({ map, setPicker, escapeHtml, getNodes, showToas
 		else removeStored(STORAGE_KEY);
 	};
 
-	const addPoint = (lat, lng, label, nodeKey = null) => {
-		path.addPoint({ lat, lng, label, nodeKey });
-		renderList();
-	};
-
 	const findPointNear = (lat, lng) => {
 		const clickPx = map.latLngToContainerPoint([lat, lng]);
 		return path.getPoints().findIndex(p => clickPx.distanceTo(map.latLngToContainerPoint([p.lat, p.lng])) <= POINT_HIT_RADIUS_PX);
 	};
 
-	const toggleOrAddPoint = (lat, lng, label, nodeKey = null) => {
-		const existingIndex = findPointNear(lat, lng);
+	const toggleOrAddPoint = point => {
+		const existingIndex = findPointNear(point.lat, point.lng);
 
-		if (existingIndex !== -1) {
-			path.setPoints(path.getPoints().filter((_, i) => i !== existingIndex));
-			renderList();
-		} else {
-			addPoint(lat, lng, label, nodeKey);
-		}
+		if (existingIndex !== -1) path.setPoints(path.getPoints().filter((_, i) => i !== existingIndex));
+		else path.addPoint(point);
+
+		renderList();
 	};
 
 	const setActive = value => {
@@ -94,8 +89,8 @@ export const initMeasureTool = ({ map, setPicker, escapeHtml, getNodes, showToas
 		if (active) {
 			path.show();
 			clearPicker = setPicker({
-				onMap: latlng => toggleOrAddPoint(latlng.lat, latlng.lng, null),
-				onNode: node => toggleOrAddPoint(node.lat, node.lon, node.adv_name, node.public_key),
+				onMap: latlng => toggleOrAddPoint(pointFromCoords(latlng)),
+				onNode: node => toggleOrAddPoint(pointFromNode(node)),
 			});
 		} else {
 			clearPicker?.();
@@ -138,13 +133,8 @@ export const initMeasureTool = ({ map, setPicker, escapeHtml, getNodes, showToas
 	renderList();
 
 	const loadFromUrlPoints = coordPairs => {
-		const nodes = getNodes ? getNodes() : [];
-		const pts = coordPairs.map(({ lat, lng }) => {
-			const match = findNodeNearLatLng(nodes, lat, lng);
-			return match ? { lat, lng, label: match.adv_name, nodeKey: match.public_key } : { lat, lng, label: null, nodeKey: null };
-		});
-
-		path.setPoints(pts);
+		const nodes = getNodes();
+		path.setPoints(coordPairs.map(point => pointFromLink(point, nodes)));
 		setActive(true);
 		renderList();
 		path.fitBounds();

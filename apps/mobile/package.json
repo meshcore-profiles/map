@@ -8,7 +8,8 @@
     "badges": "node scripts/generate-badges.mjs",
     "icons": "node scripts/generate-icons.mjs",
     "ios": "expo run:ios",
-    "start": "expo start --dev-client"
+    "start": "expo start --dev-client",
+    "test": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test test/"
   },
   "dependencies": {
     "@bugsnag/expo": "^58.0.1",

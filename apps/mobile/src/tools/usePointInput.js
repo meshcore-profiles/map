@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { describePoint, pointFromText } from './points';
+import { describePoint, pointFromText } from '@meshcore-map/core/points';
 
 const EMPTY = { point: null, text: '' };
 

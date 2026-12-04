@@ -1,23 +1,19 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useEffectEvent } from 'react';
+import { pointFromCoords, pointFromNode } from '@meshcore-map/core/points';
 import { haptics } from '../ui/haptics';
-import { pointFromCoords, pointFromNode } from './points';
 
 export const useMapPicker = (setPicker, active, onPick) => {
-	const onPickRef = useRef(onPick);
-	onPickRef.current = onPick;
+	const pick = useEffectEvent(point => {
+		haptics.confirm();
+		onPick(point);
+	});
 
 	useEffect(() => {
 		if (!active) return undefined;
 
 		setPicker({
-			onMap: coords => {
-				haptics.confirm();
-				onPickRef.current(pointFromCoords(coords));
-			},
-			onNode: node => {
-				haptics.confirm();
-				onPickRef.current(pointFromNode(node));
-			},
+			onMap: coords => pick(pointFromCoords(coords)),
+			onNode: node => pick(pointFromNode(node)),
 		});
 
 		return () => setPicker(null);

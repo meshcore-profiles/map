@@ -131,7 +131,7 @@ export const useBasemap = ({ config, settings, update }) => {
 
 	// Raster styles are built locally; comparing the serialized form keeps the map from reloading an identical one when the config arrives.
 	const rasterKey = typeof activeBasemap.style === 'string' ? null : JSON.stringify(activeBasemap.style);
-	const rasterStyle = useMemo(() => activeBasemap.style, [rasterKey]);
+	const rasterStyle = useMemo(() => rasterKey && JSON.parse(rasterKey), [rasterKey]);
 	// Nothing is shown until it is known whether there are saved areas: the map would otherwise start with a style it then has to replace.
 	const readyStyle = offlineAreas.loaded ? savedStyle ?? (url ? fetched[url] ?? null : rasterStyle) : null;
 

@@ -16,7 +16,7 @@ export const Fab = ({ icon, label, onPress, primary }) => {
 
 	return (
 		<Tooltip text={label} onPress={onPress} accessibilityLabel={label} style={({ pressed }) => [styles.fab, primary && { backgroundColor: accent, borderColor: accentBright }, pressed && styles.pressed]}>
-			<Icon name={icon} size={22} color={primary ? '#fff' : colors.text} />
+			<Icon name={icon} size={22} color={primary ? colors.onAccent : colors.text} />
 		</Tooltip>
 	);
 };

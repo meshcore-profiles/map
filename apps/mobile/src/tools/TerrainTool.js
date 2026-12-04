@@ -4,6 +4,7 @@ import Svg, { Circle, Line, Polygon } from 'react-native-svg';
 import { formatDistance, haversineDistance } from '@meshcore-map/core/geo';
 import { buildTerrainQuery } from '@meshcore-map/core/links';
 import { analyzeLineOfSight, clearanceAt, DEFAULT_ANTENNA_HEIGHTS, LOS_MIN_DISTANCE_M, LOS_SAMPLE_COUNT, sampleLine } from '@meshcore-map/core/los';
+import { pointFromLink } from '@meshcore-map/core/points';
 import { getElevations } from '../data/appConfig';
 import { useI18n } from '../i18n';
 import { useShareLink } from '../state/useShareLink';
@@ -15,8 +16,8 @@ import { ToolPanel } from '../ui/ToolPanel';
 import { card, colors, spacing, typography } from '../theme';
 import { boundsOf, buildPathFeatures } from './pathFeatures';
 import { PointField } from './PointField';
-import { pointFromLink } from './points';
 import { useMapPicker } from './useMapPicker';
+import { useOnMount } from './useOnMount';
 import { useOverlayCleanup } from './useOverlayCleanup';
 import { usePointInput } from './usePointInput';
 import { useTask } from './useTask';
@@ -89,9 +90,9 @@ export const TerrainTool = ({ ctx }) => {
 
 	useOverlayCleanup(setOverlay);
 
-	useEffect(() => {
+	useOnMount(() => {
 		if (linked) fitTo(boundsOf([linked.a, linked.b]));
-	}, []);
+	});
 
 	useEffect(() => {
 		const list = [a && { ...a, label: 'A' }, b && { ...b, label: 'B' }].filter(Boolean);
@@ -155,11 +156,10 @@ export const TerrainTool = ({ ctx }) => {
 	);
 
 	const unavailable = !config?.features?.terrain || !config?.sefinekApi;
-	const blocked = unavailable ? 'common:toolUnavailable' : null;
 
 	return (
 		<ToolPanel icon="terrain" title={t('terrain:title')} onClose={onClose}>
-			{blocked ? <Hint>{t(blocked)}</Hint> : (
+			{unavailable ? <Hint>{t('common:toolUnavailable')}</Hint> : (
 				<>
 					<Hint>{t('terrain:desc')}</Hint>
 					<Hint>{t('mobile:tools.needsConnection')}</Hint>

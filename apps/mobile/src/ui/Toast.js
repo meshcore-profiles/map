@@ -72,9 +72,11 @@ export const ToastProvider = ({ children }) => {
 
 	const api = useMemo(() => ({ show, update, dismiss: remove }), [show, update, remove]);
 
+	const list = useMemo(() => ({ toasts, remove }), [toasts, remove]);
+
 	return (
 		<ApiContext.Provider value={api}>
-			<ListContext.Provider value={{ toasts, remove }}>{children}</ListContext.Provider>
+			<ListContext.Provider value={list}>{children}</ListContext.Provider>
 		</ApiContext.Provider>
 	);
 };

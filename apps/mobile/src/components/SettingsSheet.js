@@ -1,8 +1,7 @@
 import { StyleSheet, View } from 'react-native';
 import { MAP_LANGUAGES } from '@meshcore-map/core/map-language';
 import { GITHUB_URL } from '@meshcore-map/core/sites';
-import Constants from 'expo-constants';
-import { BUILD } from '../config';
+import { APP_VERSION, BUILD } from '../config';
 import { useI18n } from '../i18n';
 import { useAppConfig } from '../state/AppConfigContext';
 import { useSettings } from '../state/SettingsContext';
@@ -33,7 +32,7 @@ export const SettingsSheet = ({ visible, onClose }) => {
 	const { settings, update } = useSettings();
 	const config = useAppConfig();
 	const ownKeys = Object.keys(settings.apiKeys).length;
-	const toggle = (key, label, description) => <SwitchRow key={key} label={label} description={description} value={settings[key]} onValueChange={value => update({ [key]: value })} />;
+	const toggle = (key, label, description) => <SwitchRow key={key} label={label} description={description} value={settings[key] === true} onValueChange={value => update({ [key]: value })} />;
 
 	return (
 		<Sheet visible={visible} title={t('settings:title')} onClose={onClose}>
@@ -86,12 +85,12 @@ export const SettingsSheet = ({ visible, onClose }) => {
 				<Collapsible key="keys" title={t('settings:apiKeysLabel')} summary={ownKeys ? t('mobile:settings.ownKeys', { count: ownKeys }) : t('mobile:settings.builtInKeys')}>
 					<ApiKeysSection />
 				</Collapsible>
-				{config?.bugsnagApiKey ? toggle('errorReporting', t('mobile:settings.errorReporting'), t('mobile:settings.errorReportingDesc')) : null}
+				{config?.bugsnagApiKey ? toggle('errorReportingConsent', t('mobile:settings.errorReporting'), t('mobile:settings.errorReportingDesc')) : null}
 			</Group>
 
 			<View style={styles.about}>
 				<Button variant="ghost" icon="github" label={t('common:githubRepoTitle')} onPress={() => openLink(GITHUB_URL)} />
-				<Hint style={styles.version}>{t('mobile:settings.version', { version: Constants.expoConfig?.version ?? '' })}</Hint>
+				<Hint style={styles.version}>{t('mobile:settings.version', { version: APP_VERSION })}</Hint>
 				{BUILD.time && <Hint style={styles.version}>{t('mobile:settings.build', { time: formatBuildTime(BUILD.time), commit: BUILD.commit ?? '?' })}</Hint>}
 			</View>
 		</Sheet>

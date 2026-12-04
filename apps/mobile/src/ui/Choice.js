@@ -44,7 +44,7 @@ export const SwitchRow = ({ label, value, onValueChange, description }) => {
 			<Switch value={value} onValueChange={next => {
 				haptics.select();
 				onValueChange(next);
-			}} trackColor={{ false: colors.borderStrong, true: accent }} thumbColor={value ? '#fff' : colors.textMuted} ios_backgroundColor={colors.borderStrong} accessibilityLabel={label} />
+			}} trackColor={{ false: colors.borderStrong, true: accent }} thumbColor={value ? colors.onAccent : colors.textMuted} ios_backgroundColor={colors.borderStrong} accessibilityLabel={label} />
 		</View>
 	);
 };

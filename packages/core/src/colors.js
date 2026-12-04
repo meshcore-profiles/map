@@ -9,6 +9,16 @@ export const PALETTE = {
 	textMuted: '#99a1b5',
 };
 
+// The neutral surfaces and text of both themes (test/themes.test.js keeps them equal to public/css/global.css).
+export const NEUTRALS = {
+	panelSolid: '#1c2029',
+	panelHover: '#262b38',
+	chip: 'rgba(148, 166, 204, 0.12)',
+	border: 'rgba(148, 166, 204, 0.16)',
+	borderStrong: 'rgba(148, 166, 204, 0.3)',
+	text: '#eef1f8',
+};
+
 export const STATUS_COLORS = {
 	none: '#667b89',
 	recent: '#319712',

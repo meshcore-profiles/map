@@ -1,8 +1,8 @@
 import { useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
-import Constants from 'expo-constants';
 import { NODE_TYPE_COLORS, STATUS_COLORS } from '@meshcore-map/core/colors';
 import { NODE_STATUSES, NODE_TYPE_KEYS, NODE_TYPES } from '@meshcore-map/core/nodes';
+import { APP_VERSION } from '../config';
 import { useI18n } from '../i18n';
 import { useNodes } from '../state/NodesContext';
 import { colors, NODE_TYPE_ICONS, spacing, typography } from '../theme';
@@ -70,7 +70,7 @@ export const LegendSheet = ({ visible, onClose }) => {
 						))}
 					</View>
 					<Divider />
-					<Text style={styles.meta}>{t('mobile:settings.version', { version: Constants.expoConfig?.version ?? '' })}</Text>
+					<Text style={styles.meta}>{t('mobile:settings.version', { version: APP_VERSION })}</Text>
 					<Text style={styles.meta}>{`${t('legend:dataUpdate')}${fetchedAt ? formatDateTime(new Date(fetchedAt)) : '-'}`}</Text>
 					<Button variant="secondary" label={t('legend:changelogButton')} onPress={() => setChangelog(true)} />
 				</>

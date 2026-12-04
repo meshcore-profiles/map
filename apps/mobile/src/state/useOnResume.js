@@ -1,14 +1,13 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useEffectEvent } from 'react';
 import { AppState } from 'react-native';
 
 // Calls onResume whenever the app returns to the foreground.
 export const useOnResume = onResume => {
-	const callbackRef = useRef(onResume);
-	callbackRef.current = onResume;
+	const resume = useEffectEvent(onResume);
 
 	useEffect(() => {
 		const subscription = AppState.addEventListener('change', state => {
-			if (state === 'active') callbackRef.current();
+			if (state === 'active') resume();
 		});
 
 		return () => subscription.remove();

@@ -6,7 +6,7 @@ import { buildContactUrl } from '@meshcore-map/core/contact';
 import { CONTACT_ADDABLE_TYPES, NODE_TYPE_KEYS, formatTimeAgo } from '@meshcore-map/core/nodes';
 import { truncateKey } from '@meshcore-map/core/node-utils';
 import { radioPresetName } from '@meshcore-map/core/presets';
-import { formatRadioValue, RADIO_FILTER_KEYS } from '@meshcore-map/core/radio-filter-utils';
+import { formatRadioValue, RADIO_DISPLAY_ORDER } from '@meshcore-map/core/radio-filter-utils';
 import { COPY_FEEDBACK_MS } from '@meshcore-map/core/toast';
 import { API_BASE } from '../config';
 import { useRadioPresets } from '../data/appConfig';
@@ -73,10 +73,6 @@ const InfoRow = ({ label, value, sub }) => (
 	</View>
 );
 
-// The preset is matched by frequency, bandwidth and spreading factor, like on the website; null while the preset list is loading.
-// null until the presets arrive.
-const getPresetLabel = (node, presets, t) => presets ? radioPresetName(presets, node.params, t) : null;
-
 const Info = ({ node }) => {
 	const { formatDateTime, t, tRaw, plural } = useI18n();
 	const timeAgo = date => formatTimeAgo(date.getTime(), { t, tRaw, plural });
@@ -92,9 +88,8 @@ const Info = ({ node }) => {
 const Preset = ({ node }) => {
 	const { t } = useI18n();
 	const presets = useRadioPresets();
-	const preset = getPresetLabel(node, presets, t);
 
-	return preset && <InfoRow label={t('map:columns.preset')} value={preset} />;
+	return presets && <InfoRow label={t('map:columns.preset')} value={radioPresetName(presets, node.params, t)} />;
 };
 
 const NodePanel = ({ node, visible, onClose, onExited }) => {
@@ -116,7 +111,7 @@ const NodePanel = ({ node, visible, onClose, onExited }) => {
 		return () => clearTimeout(timer);
 	}, [copied]);
 
-	const radio = RADIO_FILTER_KEYS.filter(key => node.radio[key] !== 'unknown');
+	const radio = RADIO_DISPLAY_ORDER.filter(key => node.radio[key] !== 'unknown');
 
 	const copyKey = async () => {
 		await Clipboard.setStringAsync(node.public_key);

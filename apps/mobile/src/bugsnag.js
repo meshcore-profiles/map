@@ -6,7 +6,7 @@ const DEVICE_FIELDS = ['osName', 'osVersion', 'runtimeVersions', 'manufacturer',
 const APP_FIELDS = ['version', 'releaseStage', 'type'];
 
 let started = false;
-let enabled = true;
+let enabled = false;
 
 const pick = (source, fields) => Object.fromEntries(fields.filter(key => source?.[key] !== undefined).map(key => [key, source[key]]));
 

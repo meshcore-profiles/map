@@ -8,10 +8,10 @@
 		"failed": "Nie udało się pobrać danych. Sprawdź połączenie z internetem.",
 		"retry": "Ponów",
 		"canceled": "Anulowano pobieranie.",
-		"updated": "Baza węzłów została pomyślnie zaktualizowana.",
-		"switchFailed": "Nie udało się pobrać danych dla nowego zakresu mapy. Zakres pozostał bez zmian.",
+		"updated": "Zaktualizowano listę węzłów.",
+		"switchFailed": "Nie udało się pobrać węzłów dla wybranego regionu.",
 		"updating": "Aktualizowanie danych węzłów... {{percent}}%",
-		"downloaded": "Baza węzłów została pomyślnie pobrana.",
+		"downloaded": "Pobrano listę węzłów.",
 		"processing": "Przetwarzanie danych węzłów... {{percent}}%"
 	},
 	"link": {
@@ -22,6 +22,12 @@
 	},
 	"deletion": {
 		"yes": "Tak, jestem"
+	},
+	"errorConsent": {
+		"title": "Raporty o błędach",
+		"message": "Czy aplikacja może wysyłać anonimowe raporty o awariach (Bugsnag)? Pomagają je naprawiać. Odpowiedź możesz zmienić w ustawieniach.",
+		"allow": "Zezwól",
+		"decline": "Nie zezwalaj"
 	},
 	"settings": {
 		"mapLanguageAuto": "Domyślny dla regionu",
@@ -59,7 +65,7 @@
 	"basemap": {
 		"noCache": "Ta mapa jest niedostępna w aplikacji, ponieważ dostawca nie zezwala na zapisywanie jej danych na stałe.",
 		"needsKey": "Wybierz tę mapę, aby dodać wymagany klucz API.",
-		"offline": "Działa offline",
+		"offline": "Obszary do pobrania",
 		"cachedSize": "Obejrzane fragmenty na telefonie: {{size}} MB",
 		"onlineOnly": "Wymaga internetu",
 		"cachedWithAreas": "Zapisano na telefonie: {{size}} MB (w tym pobrane obszary: {{areas}} MB)",
@@ -79,10 +85,8 @@
 		},
 		"whyOfflineTitle": "Dlaczego nie każda mapa działa offline?",
 		"whyOffline": [
-			"Mapy pochodzą od różnych dostawców i każdy z nich sam ustala, co wolno zapisać na telefonie. Ich serwery kosztują, więc wielu nie pozwala pobierać całych obszarów na zapas albo nie daje na to wyraźnej zgody.",
-			"OpenFreeMap na to pozwala. Dlatego właśnie na tej mapie możesz pobrać wybraną okolicę i korzystać z niej bez internetu.",
-			"Na części pozostałych map obejrzane wcześniej fragmenty zostają w telefonie, ale mogą być niepełne, więc nie warto na nich polegać. Map CARTO aplikacja nie zapisuje wcale.",
-			"Internet potrafi zawieść akurat wtedy, gdy jest najbardziej potrzebny. Pobierz swoją okolicę zawczasu."
+			"Tylko OpenFreeMap pozwala pobierać obszary do użycia offline. Dostawcy ustalają zasady zapisywania swoich map.",
+			"Na niektórych mapach bez internetu widać tylko wcześniej zapisane fragmenty. Mapy CARTO wymagają połączenia z internetem."
 		]
 	},
 	"offlineAreas": {
@@ -93,7 +97,7 @@
 		"areasStorage": "Pobrane obszary",
 		"autoHint": "Fragmenty map, które oglądasz, zapisują się automatycznie, jeśli pozwala na to dostawca mapy. Po zapełnieniu limitu znikają te najdawniej używane. Pobrane obszary zostają, dopóki ich nie usuniesz.",
 		"newArea": "Pobierz nowy obszar",
-		"empty": "Nie masz jeszcze pobranych obszarów. Pobierz swoją okolicę, aby mieć ją pod ręką bez internetu.",
+		"empty": "Brak pobranych obszarów.",
 		"pickTitle": "Nowy obszar offline",
 		"pickHint": "Przesuń i przybliż mapę tak, aby obszar znalazł się w ramce.",
 		"measuring": "Obliczanie rozmiaru...",
@@ -153,7 +157,7 @@
 		"missing": "Niepobrane",
 		"missingAll": "Niepobrane · ok. 6 MB",
 		"refresh": "Odśwież teraz",
-		"auto": "Działa bez internetu. Przy otwartej aplikacji odświeża się co {{minutes}} min.",
+		"auto": "Pobrana lista węzłów jest dostępna offline. Aplikacja odświeża ją co {{minutes}} min, gdy jest otwarta i ma dostęp do internetu.",
 		"cancel": "Anuluj pobieranie",
 		"cancelUpdate": "Anuluj aktualizację"
 	}

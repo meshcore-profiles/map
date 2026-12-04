@@ -1,4 +1,6 @@
 export const RADIO_FILTER_KEYS = ['freq', 'sf', 'cr', 'bw'];
+// The order the parameters of one node are listed in.
+export const RADIO_DISPLAY_ORDER = ['freq', 'bw', 'sf', 'cr'];
 
 const UNKNOWN = 'unknown';
 

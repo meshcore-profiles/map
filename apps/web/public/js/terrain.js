@@ -1,18 +1,20 @@
 import { t } from './i18n.js';
 import { initModal } from './modal.js';
-import { copyText, createModalPicker, createPathLayer, findNodeNearLatLng, formatDistance, resolveNodeByQuery } from './pathtools.js';
+import { copyText, createModalPicker, createPathLayer, formatDistance } from './pathtools.js';
 import { readStoredJson, removeStored, writeStored } from './storage.js';
 import { buildTerrainQuery } from '/core/links.js';
-import { PALETTE } from '/core/colors.js';
+import { NEUTRALS, PALETTE } from '/core/colors.js';
+import { haversineDistance } from '/core/geo.js';
+import { describePoint, pointFromCoords, pointFromLink, pointFromNode, pointFromText } from '/core/points.js';
 import { analyzeLineOfSight, clearanceAt, LOS_MIN_DISTANCE_M, LOS_SAMPLE_COUNT, sampleLine } from '/core/los.js';
-import { ELEVATION_PROVIDER, fetchElevations, haversineDistance, parseLatLng, requireFeature } from './elevation.js';
+import { ELEVATION_PROVIDER, fetchElevations, requireFeature } from './elevation.js';
 
 
 const getCssVar = (name, fallback) => getComputedStyle(document.documentElement).getPropertyValue(name).trim() || fallback;
 
 const COLOR_TERRAIN = PALETTE.textMuted;
 const COLOR_BORDER = 'rgba(148, 166, 204, 0.25)';
-const COLOR_TEXT = '#eef1f8';
+const COLOR_TEXT = NEUTRALS.text;
 const COLOR_TEXT_MUTED = PALETTE.textMuted;
 const COLOR_GREEN = PALETTE.green;
 const COLOR_RED_BRIGHT = getCssVar('--red-bright', PALETTE.redBright);
@@ -120,35 +122,26 @@ export const initTerrainTool = ({ map, setPicker, getNodes, showToast }) => {
 
 	const setPoint = (key, point) => {
 		points[key] = point;
-		inputs[key].value = point.label || `${point.lat.toFixed(5)}, ${point.lng.toFixed(5)}`;
+		inputs[key].value = describePoint(point);
 		syncPreview();
 		updateShareButton();
 	};
 
 	const startPicking = key => picker.toggle(pickBtns[key], {
-		onMap: latlng => setPoint(key, { lat: latlng.lat, lng: latlng.lng, label: null }),
-		onNode: node => setPoint(key, { lat: node.lat, lng: node.lon, label: node.adv_name }),
+		onMap: latlng => setPoint(key, pointFromCoords(latlng)),
+		onNode: node => setPoint(key, pointFromNode(node)),
 	});
 
 	pickBtnA.addEventListener('click', () => startPicking('a'));
 	pickBtnB.addEventListener('click', () => startPicking('b'));
 
 	const syncFromInput = key => {
-		const text = inputs[key].value;
-		const coords = parseLatLng(text);
-		if (coords) {
-			points[key] = { ...coords, label: null };
-			syncPreview();
-			updateShareButton();
-			return;
-		}
+		const point = pointFromText(inputs[key].value, getNodes());
+		if (!point) return;
 
-		const node = resolveNodeByQuery(text, getNodes());
-		if (node) {
-			points[key] = { lat: node.lat, lng: node.lon, label: node.adv_name };
-			syncPreview();
-			updateShareButton();
-		}
+		points[key] = point;
+		syncPreview();
+		updateShareButton();
 	};
 
 	// Resolved when the field is committed, not per keystroke: the first digits of a coordinate would match some node by its key.
@@ -286,15 +279,9 @@ export const initTerrainTool = ({ map, setPicker, getNodes, showToast }) => {
 		void copyText(`${location.origin}${location.pathname}?${buildTerrainQuery([points.a, points.b], [heightAInput.value, heightBInput.value])}`, showToast);
 	});
 
-	const resolveUrlPoint = point => {
-		const nodes = getNodes ? getNodes() : [];
-		const match = findNodeNearLatLng(nodes, point.lat, point.lng);
-		return match ? { lat: point.lat, lng: point.lng, label: match.adv_name } : { lat: point.lat, lng: point.lng, label: null };
-	};
-
 	const loadFromUrlState = ({ a: pointA, b: pointB, heightA, heightB }) => {
-		setPoint('a', resolveUrlPoint(pointA));
-		setPoint('b', resolveUrlPoint(pointB));
+		setPoint('a', pointFromLink(pointA, getNodes()));
+		setPoint('b', pointFromLink(pointB, getNodes()));
 		if (heightA !== null) heightAInput.value = heightA;
 		if (heightB !== null) heightBInput.value = heightB;
 		modal.open();

@@ -5,7 +5,7 @@ import { escapeHtml } from '/core/node-utils.js';
 import { PALETTE } from '/core/colors.js';
 
 export { formatDistance } from '/core/geo.js';
-export { escapeHtml, resolveNodeByQuery, findNodeNearLatLng } from '/core/node-utils.js';
+export { escapeHtml } from '/core/node-utils.js';
 
 export const copyText = (text, showToast, message = t('common:copiedToClipboard')) => navigator.clipboard.writeText(text).then(
 	() => showToast(message),

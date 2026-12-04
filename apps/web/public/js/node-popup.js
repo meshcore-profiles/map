@@ -1,7 +1,7 @@
 import * as ntools from './node-utils.js';
 import { CONTACT_ADDABLE_TYPES, NODE_TYPE_KEYS, formatCoords, formatTimeAgo } from '/core/nodes.js';
 import { buildContactUrl } from '/core/contact.js';
-import { formatRadioValue, RADIO_UNITS, radioValue } from '/core/radio-filter-utils.js';
+import { formatRadioValue, RADIO_DISPLAY_ORDER, RADIO_UNITS, radioValue } from '/core/radio-filter-utils.js';
 import { readStored } from './storage.js';
 import { t, tRaw, plural } from './i18n.js';
 import { escapeHtml } from './pathtools.js';
@@ -24,10 +24,9 @@ const statusBadgeClass = {
 };
 
 const columnOrder = ['public_key', 'link', 'inserted_date', 'updated_date', 'coords', 'preset', 'params'];
-const paramOrder = ['freq', 'bw', 'sf', 'cr'];
 
 export const timeAgo = msec => formatTimeAgo(msec, { t, tRaw, plural });
-const getRadioParamKeys = params => paramOrder.filter(key => radioValue(params, key) !== 'unknown');
+const getRadioParamKeys = params => RADIO_DISPLAY_ORDER.filter(key => radioValue(params, key) !== 'unknown');
 
 const withCopyButton = (displayHtml, copyValue, btnTitle, textTitle = '') => `
 	<span class="copy-cell">

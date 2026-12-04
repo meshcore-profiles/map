@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useEffectEvent, useRef, useState } from 'react';
 import { Linking } from 'react-native';
 import { parseMapLink } from '@meshcore-map/core/links';
 import { toMaplibreView } from '@meshcore-map/core/sites';
@@ -31,14 +31,13 @@ export const useMapLink = ({ ready, settled, byKey, actions }) => {
 	const [link, setLink] = useState(null);
 	const filtersTaken = useRef(null);
 	const refreshedFor = useRef(null);
-	const actionsRef = useRef(actions);
-	actionsRef.current = actions;
+	const latestActions = useEffectEvent(() => actions);
 	useIncomingLink(setLink);
 
 	useEffect(() => {
 		if (!link || !ready) return;
 
-		const run = actionsRef.current;
+		const run = latestActions();
 		if (link.filters) {
 			if (filtersTaken.current === link) return;
 
