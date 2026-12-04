@@ -3,11 +3,12 @@ import { StatusBar } from 'expo-status-bar';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { installMapRequestHeaders } from './src/data/mapRequests';
 import { I18nProvider } from './src/i18n';
+import { OnboardingScreen } from './src/onboarding/OnboardingScreen';
 import { MapScreen } from './src/screens/MapScreen';
 import { AppConfigProvider } from './src/state/AppConfigContext';
 import { NodesProvider } from './src/state/NodesContext';
 import { OfflineAreasProvider } from './src/state/OfflineAreasContext';
-import { SettingsProvider } from './src/state/SettingsContext';
+import { SettingsProvider, useSettings } from './src/state/SettingsContext';
 import { ThemeProvider } from './src/state/ThemeContext';
 import { DialogProvider } from './src/ui/Dialog';
 import { ErrorBoundary } from './src/ui/ErrorBoundary';
@@ -17,6 +18,8 @@ installMapRequestHeaders();
 
 // A rejected basemap style is handled by the fallback chain; the dev toast for it would only cover the buttons in the bottom corner.
 LogBox.ignoreLogs(['loading style failed', 'Basemap "']);
+
+const Root = () => useSettings().settings.onboardingDone ? <MapScreen /> : <OnboardingScreen />;
 
 export default function App() {
 	return (
@@ -30,7 +33,7 @@ export default function App() {
 									<AppConfigProvider>
 										<NodesProvider>
 											<OfflineAreasProvider>
-												<MapScreen />
+												<Root />
 												<StatusBar style="light" />
 											</OfflineAreasProvider>
 										</NodesProvider>

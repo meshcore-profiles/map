@@ -32,7 +32,7 @@
 	"settings": {
 		"mapLanguageAuto": "Domyślny dla regionu",
 		"mapLanguageDesc": "Dotyczy map OpenFreeMap i MapTiler.",
-		"languageAuto": "Automatyczny",
+		"languageAuto": "Systemowy",
 		"haptics": "Wibracje",
 		"hapticsDesc": "Przy dotykaniu przycisków i wskazywaniu punktów.",
 		"rotateTilt": "Obracanie i pochylanie mapy",
@@ -51,7 +51,9 @@
 		"showAddButtonDesc": "Plus w rogu mapy z instrukcją dodania węzła.",
 		"closeFiltersDesc": "Po dotknięciu „Zastosuj filtry”.",
 		"coverageStyleDesc": "Kafelki: im ciemniejszy, tym większa szansa odbioru. Linie: granice zasięgu optycznego i strefy Fresnela.",
-		"filtersTools": "Filtry i narzędzia"
+		"filtersTools": "Filtry i narzędzia",
+		"locationBadge": "Dokładność lokalizacji na mapie",
+		"locationBadgeDesc": "Pod paskiem wyszukiwania zobaczysz źródło pozycji i dokładność odczytu."
 	},
 	"filters": {
 		"anyTime": "Bez ograniczeń",
@@ -160,5 +162,147 @@
 		"auto": "Pobrana lista węzłów jest dostępna offline. Aplikacja odświeża ją co {{minutes}} min, gdy jest otwarta i ma dostęp do internetu.",
 		"cancel": "Anuluj pobieranie",
 		"cancelUpdate": "Anuluj aktualizację"
+	},
+	"location": {
+		"title": "Moja lokalizacja",
+		"useDevice": "Użyj lokalizacji telefonu",
+		"locating": "Ustalanie lokalizacji...",
+		"pickOnMap": "Wskaż na mapie",
+		"remove": "Usuń lokalizację",
+		"openSettings": "Otwórz ustawienia aplikacji",
+		"pickTitle": "Wskaż swoją lokalizację",
+		"pickHint": "Przesuń mapę pod znacznik tak, by jego czubek wskazywał Twoją lokalizację. Przybliż mapę, jeśli chcesz wskazać ją dokładniej.",
+		"confirm": "Ustaw tutaj",
+		"privacy": "Współrzędne pozostają na urządzeniu. Dostawca mapy otrzymuje zapytania o fragmenty, które aplikacja wczytuje lub pobiera.",
+		"state": {
+			"none": "Nie ustawiono."
+		},
+		"problem": {
+			"denied": "Aplikacja potrzebuje zgody na dostęp do lokalizacji telefonu. Spróbuj ponownie lub wskaż swoją pozycję na mapie.",
+			"blocked": "Zezwól na dostęp do lokalizacji w ustawieniach aplikacji lub wskaż swoją pozycję na mapie.",
+			"servicesOff": "Włącz lokalizację w telefonie i spróbuj ponownie lub wskaż swoją pozycję na mapie.",
+			"unavailable": "Nie udało się ustalić lokalizacji. Spróbuj ponownie przy oknie lub na zewnątrz. Możesz też wskazać pozycję na mapie.",
+			"approximateOnly": "Aplikacja ma dostęp tylko do przybliżonej pozycji. Aby uzyskać dokładniejszy odczyt, zezwól na dokładną lokalizację w ustawieniach aplikacji."
+		},
+		"searching": "Ustalanie pozycji. Na otwartej przestrzeni zwykle trwa to krócej.",
+		"refining": "Szacowana dokładność to ±{{accuracy}}. Aplikacja czeka na dokładniejszy odczyt.",
+		"badge": {
+			"manual": "Wskazana na mapie",
+			"precise": "Dokładna ±{{accuracy}}",
+			"rough": "Przybliżona ±{{accuracy}}",
+			"live": "Z telefonu",
+			"saved": "Ostatnia zapisana",
+			"savedAccuracy": "Ostatnia zapisana ±{{accuracy}}"
+		}
+	},
+	"onboarding": {
+		"next": "Dalej",
+		"back": "Wstecz",
+		"skip": "Pomiń",
+		"step": "Krok {{step}} z {{count}}",
+		"welcome": {
+			"title": "Witaj w MeshCore Map",
+			"text": "Skonfiguruj mapę i wybierz, jakie dane pobrać na telefon.",
+			"start": "Rozpocznij",
+			"nodes": {
+				"title": "Węzły sieci MeshCore",
+				"info": "Znajdź repeatery, companiony, room serwery i czujniki."
+			},
+			"offline": {
+				"title": "Dostęp offline",
+				"info": "Pobrane węzły zobaczysz bez internetu."
+			},
+			"tools": {
+				"title": "Narzędzia terenowe",
+				"info": "Analizuj teren i zasięg, wyznaczaj trasy między węzłami i mierz odległości."
+			}
+		},
+		"location": {
+			"title": "Twoja lokalizacja",
+			"text": "Ten krok możesz pominąć i ustawić lokalizację później.",
+			"allow": "Użyj lokalizacji telefonu",
+			"retry": "Spróbuj ponownie",
+			"set": {
+				"gps": "Lokalizacja ustalona",
+				"manual": "Pozycja wskazana na mapie",
+				"rough": "Pozycja przybliżona"
+			},
+			"roughHint": "Aplikacja zaktualizuje pozycję, gdy telefon dostarczy dokładniejszy odczyt.",
+			"uses": {
+				"map": {
+					"title": "Twoja pozycja na mapie",
+					"info": "Jeśli użyjesz lokalizacji telefonu, pozycja będzie odświeżana w otwartej aplikacji."
+				},
+				"offline": {
+					"title": "Mapa okolicy offline",
+					"info": "Pobierz fragment mapy wokół swojej lokalizacji."
+				},
+				"nodes": {
+					"title": "Repeatery w pobliżu",
+					"info": "Po pobraniu listy węzłów zobaczysz odległość do najbliższego repeatera."
+				}
+			}
+		},
+		"region": {
+			"text": "Wybierz region, dla którego chcesz pobrać listę węzłów.",
+			"pl": {
+				"title": "Tylko Polska",
+				"info": "Pobierzesz mniej danych, a mapa może działać płynniej na starszych telefonach."
+			},
+			"all": {
+				"title": "Cały świat",
+				"info": "Pełna lista, łącznie z węzłami poza Polską."
+			},
+			"note": "Wybierz „Cały świat”, aby zobaczyć także węzły tuż za granicą. Region zmienisz później w ustawieniach, w sekcji „Węzły”.",
+			"sizes": "Do pobrania: {{transfer}} · na telefonie: {{stored}}"
+		},
+		"nodes": {
+			"title": "Lista węzłów",
+			"text": "Pobrana lista węzłów jest dostępna offline. Aplikacja odświeża ją, gdy jest otwarta i ma dostęp do internetu.",
+			"download": "Pobierz listę węzłów",
+			"later": "Kontynuuj bez węzłów",
+			"laterHint": "Po zakończeniu konfiguracji aplikacja ponowi próbę pobrania listy. Możesz też pobrać ją ręcznie w ustawieniach, w sekcji „Węzły”."
+		},
+		"offline": {
+			"title": "Mapa offline",
+			"text": "Pobrana mapa okolicy przyda się w terenie, poza zasięgiem lub podczas awarii sieci.",
+			"radius": "Ok. {{radius}} km w każdą stronę",
+			"note": "Ramka pokazuje obszar do pobrania z OpenFreeMap. Jeśli masz limit danych komórkowych, użyj Wi-Fi. Kolejne obszary możesz pobrać później w sekcji „Mapy offline”.",
+			"download": "Pobierz mapę (ok. {{size}} MB)",
+			"areaName": "Moja okolica",
+			"saved": "Obszar pobrany",
+			"savedInfo": "Wybierz mapę OpenFreeMap, aby wyświetlić ten obszar bez internetu.",
+			"received": "Zapisano {{size}}"
+		},
+		"consent": {
+			"text": "Czy aplikacja może wysyłać anonimowe raporty o awariach przez Bugsnag? Raporty pomagają nam naprawiać błędy.",
+			"note": "Aplikacja wysyła raporty tylko za Twoją zgodą. Decyzję możesz zmienić w ustawieniach.",
+			"sent": {
+				"title": "Zawartość raportu",
+				"info": "Szczegóły błędu, wersje aplikacji i systemu oraz producent i model urządzenia."
+			},
+			"notSent": {
+				"title": "Dane pomijane w raporcie",
+				"info": "Lokalizacja, identyfikatory użytkownika i urządzenia oraz historia działań w aplikacji."
+			}
+		},
+		"open": "Otwórz mapę",
+		"facts": {
+			"transfer": "Do pobrania",
+			"stored": "Na telefonie",
+			"refresh": "Odświeżanie",
+			"refreshEvery": "co {{minutes}} min",
+			"free": "Wolne miejsce",
+			"area": "Wymiary obszaru",
+			"areaSize": "ok. {{side}} × {{side}} km",
+			"tiles": "Szacowana liczba kafelków",
+			"limit": "Limit rozmiaru"
+		},
+		"summary": {
+			"total": "Węzły łącznie",
+			"nearby": "Repeatery w promieniu {{radius}} km",
+			"nearest": "Najbliższy repeater",
+			"nearestDistance": "Odległość"
+		}
 	}
 }

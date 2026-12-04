@@ -22,7 +22,7 @@ export const OfflineAreasProvider = ({ children }) => {
 	const [areas, setAreas] = useState([]);
 	// undefined while it is being read, null without saved areas.
 	const [pin, setPin] = useState(undefined);
-	// The running download: { id, name, percent, bytes, stalled }. id is null while it is being prepared.
+	// The running download: { id, name, bounds, percent, bytes, stalled }. id is null while it is being prepared.
 	const [download, setDownload] = useState(null);
 	const busy = useRef(false);
 	const activeId = download?.id ?? null;
@@ -92,6 +92,8 @@ export const OfflineAreasProvider = ({ children }) => {
 				stopped = true;
 				haptics.success();
 				showToast(t('mobile:offlineAreas.done'), { group: 'offline-areas' });
+				// Refresh the area list before clearing the active download so the UI can show the completed area immediately.
+				await reload().catch(err => console.warn('Saved areas not read:', err.message));
 				await finish();
 			} else if (status.completedResourceSize > OFFLINE_DOWNLOAD.maxBytes) {
 				stopped = true;
@@ -114,7 +116,7 @@ export const OfflineAreasProvider = ({ children }) => {
 			stopped = true;
 			clearInterval(timer);
 		};
-	}, [activeId, finish, report, showToast, t]);
+	}, [activeId, finish, reload, report, showToast, t]);
 
 	// The size limit is checked from JS, which sleeps in the background, so a download is paused on leaving the app and resumed on coming back.
 	// The ref holds a promise of the id paused that way, of null when pausing failed.
@@ -128,11 +130,11 @@ export const OfflineAreasProvider = ({ children }) => {
 	}, [finish]);
 
 	// One download at a time: the provider's limits are per download, and so is the limit on parallel requests. begin() resolves to the pack id.
-	const run = useCallback(async (name, begin) => {
+	const run = useCallback(async ({ name, bounds }, begin) => {
 		if (busy.current) return;
 
 		busy.current = true;
-		setDownload({ id: null, name, percent: 0, bytes: 0, stalled: false });
+		setDownload({ id: null, name, bounds, percent: 0, bytes: 0, stalled: false });
 		try {
 			const id = await begin();
 			setDownload(current => current && { ...current, id });
@@ -144,17 +146,17 @@ export const OfflineAreasProvider = ({ children }) => {
 		}
 	}, [reload, finish, report, suspend, t]);
 
-	const start = useCallback(area => run(area.name, async () => {
+	const start = useCallback(area => run(area, async () => {
 		const { id, pin: used } = await createArea(area, markStalled);
 		setPin(used);
 
 		return id;
 	}), [run, markStalled]);
 
-	const resume = useCallback((id, name) => run(name, async () => {
-		await resumeArea(id, markStalled);
+	const resume = useCallback(area => run(area, async () => {
+		await resumeArea(area.id, markStalled);
 
-		return id;
+		return area.id;
 	}), [run, markStalled]);
 
 	useEffect(() => {
@@ -166,7 +168,7 @@ export const OfflineAreasProvider = ({ children }) => {
 				suspended.current = null;
 				pending.then(async id => {
 					const area = id && (await reload()).find(item => item.id === id);
-					if (area && AppState.currentState === 'active') await resume(area.id, area.name);
+					if (area && AppState.currentState === 'active') await resume(area);
 				}).catch(err => console.warn('Download not resumed:', err.message));
 			}
 		});
@@ -208,5 +210,5 @@ export const OfflineAreasProvider = ({ children }) => {
 
 export const useOfflineAreas = () => useContext(OfflineAreasContext);
 
-// The running download: { id, name, percent, bytes, stalled }, null without one.
+// The running download: { id, name, bounds, percent, bytes, stalled }, null without one.
 export const useOfflineDownload = () => useContext(OfflineDownloadContext);

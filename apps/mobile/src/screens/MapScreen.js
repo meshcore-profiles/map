@@ -3,7 +3,7 @@ import { StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Camera, Map as MapView } from '@maplibre/maplibre-react-native';
 import { OPENFREEMAP_NAME } from '@meshcore-map/core/basemaps';
-import { SITES } from '@meshcore-map/core/sites';
+import { SITES, toMaplibreView } from '@meshcore-map/core/sites';
 import { ApiKeysSheet } from '../components/ApiKeysSheet';
 import { BasemapSheet } from '../components/BasemapSheet';
 import { FiltersSheet } from '../components/FiltersSheet';
@@ -27,6 +27,11 @@ import { TopBar } from '../components/TopBar';
 import { DEFAULT_VIEW } from '../config';
 import { configureMapCache } from '../data/mapCache';
 import { disableMapPrefetch } from '../data/mapPrefetch';
+import { FloatingLocationBadge } from '../location/LocationBadge';
+import { LocationMarker } from '../location/LocationMarker';
+import { LocationPickOverlay } from '../location/LocationPickOverlay';
+import { LocationSheet } from '../location/LocationSheet';
+import { useLiveLocation } from '../location/useLiveLocation';
 import { useAppConfig } from '../state/AppConfigContext';
 import { useNodes } from '../state/NodesContext';
 import { useErrorReporting } from '../state/useErrorReporting';
@@ -44,7 +49,7 @@ import { colors, TOP_BAR_HEIGHT } from '../theme';
 import { Notice } from '../ui/Notice';
 import { ToastViewport, useToast } from '../ui/Toast';
 import { useBasemap } from './useBasemap';
-import { useMapCamera } from './useMapCamera';
+import { NO_PADDING, useMapCamera } from './useMapCamera';
 import { useNodeSelection } from './useNodeSelection';
 import { usePanels } from './usePanels';
 import { useSavedCamera } from './useSavedCamera';
@@ -56,6 +61,9 @@ const styles = StyleSheet.create({
 	// The native map is light until its style loads; this keeps the dark app background in the meantime.
 	curtain: { ...StyleSheet.absoluteFill, backgroundColor: colors.bg },
 });
+
+const HOME_ZOOM = 12;
+const MY_LOCATION_ZOOM = 13;
 
 const TOOLS = { measure: MeasureTool, route: RouteTool, terrain: TerrainTool, coverage: CoverageTool, offlineArea: OfflineAreaTool };
 
@@ -71,7 +79,11 @@ export const MapScreen = () => {
 	// The map waits for the app config (it carries the basemap keys) and for a style that is known to load, so it never starts on an empty or the wrong one.
 	const mapReady = savedCamera !== undefined && config !== null && mapStyle !== null;
 
-	const camera = useMapCamera({ mapReady, region, rotateTilt: settings.rotateTilt, launchView: savedCamera });
+	// If there is no saved camera view, center the map once on the user's location at launch.
+	const [homeView] = useState(() => settings.location ? toMaplibreView({ ...settings.location, zoom: HOME_ZOOM }) : null);
+	const launchView = savedCamera ?? homeView;
+
+	const camera = useMapCamera({ mapReady, region, rotateTilt: settings.rotateTilt, launchView });
 	const { cameraRef, trackView, flyToView, fitTo, compassPosition } = camera;
 
 	const repeaters = useMemo(() => byType[2] ?? [], [byType]);
@@ -85,6 +97,8 @@ export const MapScreen = () => {
 	const showToast = useToast();
 	const switchRegion = useRegionSwitch();
 	const insets = useSafeAreaInsets();
+
+	const [placing, setPlacing] = useState(false);
 
 	// Nodes picked in one region are not on the map of the other. Declared before the link, which may show nodes in the same pass.
 	useEffect(() => {
@@ -104,16 +118,21 @@ export const MapScreen = () => {
 				if (wanted) await switchRegion(wanted);
 			},
 			showNode: node => {
+				setPlacing(false);
 				closeSheet();
 				closeTool();
 				showNode(node);
 			},
 			showNodes: list => {
+				setPlacing(false);
 				closeSheet();
 				closeTool();
 				focusNodes(list);
 			},
-			openTool,
+			openTool: (id, initial) => {
+				setPlacing(false);
+				openTool(id, initial);
+			},
 			moveTo: flyToView,
 			refreshNodes: refreshForLink,
 			reportMissingNode: () => showToast(t(region === 'all' ? 'map:linkedNodeRemoved' : 'map:linkedNodeNotInPoland'), { status: 'warning' }),
@@ -125,6 +144,38 @@ export const MapScreen = () => {
 	}, []);
 
 	useErrorReporting();
+
+	const location = useLiveLocation();
+	const startPlacing = useCallback(() => {
+		closeSheet();
+		closeTool();
+		clearSelection();
+		setPlacing(true);
+	}, [closeSheet, closeTool, clearSelection]);
+	const stopPlacing = useCallback(() => setPlacing(false), []);
+	const place = useCallback(position => {
+		update({ location: { ...position, source: 'manual' } });
+		setPlacing(false);
+	}, [update]);
+
+	useEffect(() => {
+		if (!placing) return undefined;
+
+		// Taps move the selected point under the pin, including taps on nodes.
+		const moveTo = ({ lat, lng }) => cameraRef.current?.easeTo({ center: [lng, lat], padding: NO_PADDING, duration: 300 });
+		setPicker({ onMap: moveTo, onNode: node => moveTo({ lat: node.lat, lng: node.lon }) });
+
+		return () => setPicker(null);
+	}, [placing, setPicker, cameraRef]);
+
+	const showPosition = useCallback(position => {
+		closeSheet();
+		flyToView({ center: [position.lon, position.lat], zoom: MY_LOCATION_ZOOM });
+	}, [closeSheet, flyToView]);
+	const showMyLocation = () => {
+		if (!location.position || location.unavailable) openSheet('location');
+		else showPosition(location.position);
+	};
 
 	const showRepeaters = useCallback(list => {
 		closeSheet();
@@ -186,10 +237,11 @@ export const MapScreen = () => {
 		<View style={styles.root}>
 			{mapReady && (
 				<MapView ref={mapRef} style={styles.map} mapStyle={mapStyle} logo={false} attribution={false} compass={settings.rotateTilt} compassPosition={compassPosition} onWillStartLoadingMap={disableMapPrefetch} onDidFinishLoadingStyle={handleStyleLoaded} touchRotate={settings.rotateTilt} touchPitch={settings.rotateTilt} onPress={handleMapPress} onRegionDidChange={onRegionDidChange} onDidFailLoadingMap={handleStyleFailed}>
-					<Camera ref={cameraRef} initialViewState={savedCamera ?? { center: view.center, zoom: view.zoom }} />
+					<Camera ref={cameraRef} initialViewState={launchView ?? { center: view.center, zoom: view.zoom }} />
 					{styleEpoch > 0 && <MarkerImages key={`images-${styleEpoch}`} />}
 					{styleEpoch > 0 && <NodeLayer key={`nodes-${nodeScope}`} scope={nodeScope} nodes={focused ?? filtered} selected={selected} clusteringZoom={filters.clusteringZoom} sourceRef={sourceRef} onPress={handleNodePress} />}
 					{styleEpoch > 0 && overlay && <OverlayLayer key={`overlay-${styleEpoch}`} scope={styleEpoch} features={overlay} />}
+					{styleEpoch > 0 && location.position && <LocationMarker key={`location-${styleEpoch}`} scope={styleEpoch} position={location.position} />}
 				</MapView>
 			)}
 			<ClientGlyphRasterizer nodes={focused ?? filtered} />
@@ -198,22 +250,25 @@ export const MapScreen = () => {
 			<SystemBarShade />
 			{mapReady && <MapAttribution html={attribution} logo={logo} />}
 
-			<TopBar nodes={filtered} filters={filters} onSelectNode={showNode} onOpenSheet={openSheet} />
+			{!placing && <TopBar nodes={filtered} filters={filters} onSelectNode={showNode} onOpenSheet={openSheet} />}
 
-			{!ActiveTool && !selected && (
-				<MapControls region={region} showAddButton={settings.showAddButton} features={config?.features} toolsOpen={toolsOpen} onToggleTools={toggleTools} onOpenTool={openTool} onOpenBasemap={openBasemapSheet} onOpenLegend={openLegendSheet} />
+			{!ActiveTool && !selected && !placing && (
+				<MapControls region={region} showAddButton={settings.showAddButton} features={config?.features} toolsOpen={toolsOpen} onToggleTools={toggleTools} onOpenTool={openTool} onOpenBasemap={openBasemapSheet} onOpenLegend={openLegendSheet} onShowLocation={showMyLocation} />
 			)}
 
 			{ActiveTool && <ActiveTool key={tool.session} ctx={toolContext} />}
 
 			<NodeSheet node={selected && !tool ? selected : null} onClose={clearSelection} />
 
-			<ToastViewport top={insets.top + TOP_BAR_HEIGHT}>
-				<StatusBanner />
-				<OfflineDownloadNotice onOpen={openOfflineSheet} />
-				{focused && <FocusBanner count={focused.length} onClose={clearFocus} />}
-				{linkFilters && <Notice message={t('mobile:link.filtersApplied')} action={{ label: t('filters:restore'), onPress: () => setLinkFilters(null) }} />}
-			</ToastViewport>
+			{placing ? <LocationPickOverlay mapRef={mapRef} onConfirm={place} onCancel={stopPlacing} /> : (
+				<ToastViewport top={insets.top + TOP_BAR_HEIGHT}>
+					{settings.showLocationBadge && location.position && !tool && !selected && <FloatingLocationBadge position={location.position} onPress={() => openSheet('location')} />}
+					<StatusBanner />
+					<OfflineDownloadNotice onOpen={openOfflineSheet} />
+					{focused && <FocusBanner count={focused.length} onClose={clearFocus} />}
+					{linkFilters && <Notice message={t('mobile:link.filtersApplied')} action={{ label: t('filters:restore'), onPress: () => setLinkFilters(null) }} />}
+				</ToastViewport>
+			)}
 
 			{sheet === 'filters' && (
 				<FiltersSheet visible filters={filters} byType={byType} radioOptions={radioOptions} total={nodes.length} onApply={applyFilters} onClose={closeSheet} />
@@ -223,7 +278,8 @@ export const MapScreen = () => {
 			<OfflineSheet visible={sheet === 'offline'} onClose={closeSheet} activeBasemap={basemapView.own} onPickArea={pickOfflineArea} onShowArea={showArea} onSwitchMap={switchToOfflineMap} />
 			{sheet === 'keys' && <ApiKeysSheet visible onClose={openBasemapSheet} />}
 			<LegendSheet visible={sheet === 'legend'} onClose={closeSheet} />
-			<SettingsSheet visible={sheet === 'settings'} onClose={closeSheet} />
+			<SettingsSheet visible={sheet === 'settings'} position={location.position} onClose={closeSheet} onPickLocation={startPlacing} />
+			<LocationSheet visible={sheet === 'location'} position={location.position} onClose={closeSheet} onPickOnMap={startPlacing} onLocated={showPosition} />
 		</View>
 	);
 };

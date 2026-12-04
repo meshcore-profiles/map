@@ -26,3 +26,9 @@ test('unusable saved values give way to the defaults', () => {
 	assert.equal(settings.coverageStyle, 'tiles');
 	assert.equal(settings.filters.clusteringZoom, 17);
 });
+
+test('onboarding runs on first launch and while setup is unfinished', () => {
+	assert.equal(sanitizeSettings(null, 'pl-PL').onboardingDone, false);
+	assert.equal(sanitizeSettings({ region: 'pl' }, 'pl-PL').onboardingDone, true);
+	assert.equal(sanitizeSettings({ onboardingDone: false }, 'pl-PL').onboardingDone, false);
+});

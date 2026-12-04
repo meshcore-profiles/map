@@ -48,3 +48,12 @@ export const boundsOf = points => {
 
 	return [west, south, east, north];
 };
+
+export const areaFeatures = ([west, south, east, north], color) => {
+	const ring = [[west, south], [east, south], [east, north], [west, north], [west, south]];
+
+	return [
+		{ type: 'Feature', geometry: { type: 'Polygon', coordinates: [ring] }, properties: { kind: 'fill', color, opacity: 0.15 } },
+		{ type: 'Feature', geometry: { type: 'LineString', coordinates: ring }, properties: { kind: 'line', color } },
+	];
+};

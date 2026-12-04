@@ -61,7 +61,7 @@ export const OfflineSheet = ({ visible, activeBasemap, onClose, onPickArea, onSh
 				{active && download.stalled && <Hint style={styles.warning}>{t('mobile:offlineAreas.waiting')}</Hint>}
 				{overLimit && <ErrorText>{t('mobile:offlineAreas.overLimit', { limit: toMegabytes(OFFLINE_DOWNLOAD.maxBytes) })}</ErrorText>}
 				{active && <Button variant="secondary" label={t('mobile:offlineAreas.pause')} onPress={pause} />}
-				{!area.complete && !active && !overLimit && <Button label={t('mobile:offlineAreas.resume')} disabled={Boolean(download)} onPress={() => resume(area.id, area.name)} />}
+				{!area.complete && !active && !overLimit && <Button label={t('mobile:offlineAreas.resume')} disabled={Boolean(download)} onPress={() => resume(area)} />}
 				<ActionRow>
 					<Button grow variant="secondary" label={t('mobile:offlineAreas.show')} onPress={() => onShowArea(area.bounds)} />
 					<Button grow variant="ghost" label={t('mobile:offlineAreas.delete')} disabled={Boolean(download) && !download.id} onPress={() => confirmRemove(area)} />

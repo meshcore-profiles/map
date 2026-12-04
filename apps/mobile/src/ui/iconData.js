@@ -14,6 +14,8 @@ export const ICONS = {
 	'copy': {"viewBox":"0 0 24 24","nodes":[["Rect",{"x":"8","y":"8","width":"12","height":"12","rx":"2"}],["Path",{"d":"M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"}]],"stroke":true,"strokeWidth":1.8},
 	'link': {"viewBox":"0 0 24 24","nodes":[["Path",{"d":"M10 14a4 4 0 0 0 5.66 0l3-3a4 4 0 0 0-5.66-5.66l-1 1"}],["Path",{"d":"M14 10a4 4 0 0 0-5.66 0l-3 3a4 4 0 0 0 5.66 5.66l1-1"}]],"stroke":true,"strokeWidth":1.8},
 	'check': {"viewBox":"0 0 24 24","nodes":[["Path",{"d":"M4.5 12.5l5 5 10-10"}]],"stroke":true,"strokeWidth":2.2},
+	'map-pin': {"viewBox":"0 0 24 24","nodes":[["Path",{"d":"M12 22s7-6.2 7-12.5a7 7 0 0 0-14 0C5 15.8 12 22 12 22z"}],["Circle",{"cx":"12","cy":"9.5","r":"2.5"}]],"stroke":true,"strokeWidth":1.8},
+	'locate': {"viewBox":"0 0 24 24","nodes":[["Circle",{"cx":"12","cy":"12","r":"7"}],["Circle",{"cx":"12","cy":"12","r":"2.5"}],["Path",{"d":"M12 2v3"}],["Path",{"d":"M12 19v3"}],["Path",{"d":"M2 12h3"}],["Path",{"d":"M19 12h3"}]],"stroke":true,"strokeWidth":1.8},
 	'warning': {"viewBox":"0 0 24 24","nodes":[["Path",{"d":"M12 3.5l9.5 16.5H2.5L12 3.5z"}],["Path",{"d":"M12 10v4.2"}],["Circle",{"cx":"12","cy":"17.3","r":"0.9","fill":"currentColor","stroke":"none"}]],"stroke":true,"strokeWidth":1.8},
 	'chevron-left': {"viewBox":"0 0 24 24","nodes":[["Path",{"d":"M14.5 5.5L8 12l6.5 6.5"}]],"stroke":true,"strokeWidth":1.8},
 	'chevron-right': {"viewBox":"0 0 24 24","nodes":[["Path",{"d":"M9.5 5.5L16 12l-6.5 6.5"}]],"stroke":true,"strokeWidth":1.8},

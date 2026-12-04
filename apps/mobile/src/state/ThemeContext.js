@@ -4,10 +4,11 @@ import { useSettings } from './SettingsContext';
 
 const ThemeContext = createContext(THEMES[DEFAULT_THEME]);
 
-export const ThemeProvider = ({ children }) => {
+// Onboarding overrides the saved region to keep the global theme throughout setup.
+export const ThemeProvider = ({ region, children }) => {
 	const { settings } = useSettings();
 
-	return <ThemeContext.Provider value={getTheme(settings.region)}>{children}</ThemeContext.Provider>;
+	return <ThemeContext.Provider value={getTheme(region ?? settings.region)}>{children}</ThemeContext.Provider>;
 };
 
 export const useTheme = () => useContext(ThemeContext);

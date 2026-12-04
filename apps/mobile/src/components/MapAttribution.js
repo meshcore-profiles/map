@@ -32,7 +32,8 @@ const parse = html => {
 };
 
 // Always visible credits of the active basemap, as the website shows them (the licenses of the tile providers require them); the links open the providers' terms.
-export const MapAttribution = memo(({ html, logo }) => {
+// Pass the height of a bottom panel as offset to keep the credits visible above it.
+export const MapAttribution = memo(({ html, logo, offset = 0 }) => {
 	const { accentBright } = useTheme();
 	const insets = useSafeAreaInsets();
 	const parts = useMemo(() => (html ? parse(html) : []), [html]);
@@ -40,7 +41,7 @@ export const MapAttribution = memo(({ html, logo }) => {
 	if (!parts.length) return null;
 
 	return (
-		<View style={[styles.root, { bottom: insets.bottom + spacing.sm }]} pointerEvents="box-none">
+		<View style={[styles.root, { bottom: (offset || insets.bottom) + spacing.sm }]} pointerEvents="box-none">
 			{logo && (
 				<Pressable style={styles.logo} onPress={() => openLink(logo.url)} accessibilityRole="link" accessibilityLabel={logo.alt}>
 					<SvgXml xml={MAP_LOGOS[logo.id]} width={logo.width} height={logo.height} />

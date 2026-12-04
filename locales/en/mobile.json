@@ -32,7 +32,7 @@
 	"settings": {
 		"mapLanguageAuto": "Region default",
 		"mapLanguageDesc": "Applies to OpenFreeMap and MapTiler maps.",
-		"languageAuto": "Automatic",
+		"languageAuto": "System",
 		"haptics": "Haptic feedback",
 		"hapticsDesc": "When you tap buttons and place points.",
 		"rotateTilt": "Map rotation and tilt",
@@ -51,7 +51,9 @@
 		"showAddButtonDesc": "A plus in the corner of the map that explains how to add a node.",
 		"closeFiltersDesc": "After you tap “Apply filters”.",
 		"coverageStyleDesc": "Tiles: the darker, the better the chance of reception. Lines: line of sight and Fresnel zone limits.",
-		"filtersTools": "Filters and tools"
+		"filtersTools": "Filters and tools",
+		"locationBadge": "Location accuracy on the map",
+		"locationBadgeDesc": "Show the source and accuracy of your location below the search bar."
 	},
 	"filters": {
 		"anyTime": "Any time",
@@ -160,5 +162,147 @@
 		"auto": "The downloaded node list is available offline. The app refreshes it every {{minutes}} min while open and online.",
 		"cancel": "Cancel download",
 		"cancelUpdate": "Cancel update"
+	},
+	"location": {
+		"title": "My location",
+		"useDevice": "Use device location",
+		"locating": "Finding your location...",
+		"pickOnMap": "Choose on the map",
+		"remove": "Remove location",
+		"openSettings": "Open app settings",
+		"pickTitle": "Choose your location",
+		"pickHint": "Move the map until the pin points to your location. Zoom in for more precision.",
+		"confirm": "Set here",
+		"privacy": "Your coordinates stay on your device. The map provider receives requests for the parts of the map the app loads or downloads.",
+		"state": {
+			"none": "Not set."
+		},
+		"problem": {
+			"denied": "The app needs permission to use your device location. Try again or choose your location on the map.",
+			"blocked": "Allow location access in the app settings or choose your location on the map.",
+			"servicesOff": "Turn on location services and try again, or choose your location on the map.",
+			"unavailable": "The app couldn't determine your location. Try again outside or near a window. You can also choose your location on the map.",
+			"approximateOnly": "The app only has access to your approximate location. For a more accurate reading, allow precise location in the app settings."
+		},
+		"searching": "Finding your location. This usually takes less time outdoors.",
+		"refining": "Estimated accuracy is ±{{accuracy}}. The app is waiting for a more accurate reading.",
+		"badge": {
+			"manual": "Chosen on the map",
+			"precise": "Precise ±{{accuracy}}",
+			"rough": "Approximate ±{{accuracy}}",
+			"live": "From device",
+			"saved": "Last saved",
+			"savedAccuracy": "Last saved ±{{accuracy}}"
+		}
+	},
+	"onboarding": {
+		"next": "Next",
+		"back": "Back",
+		"skip": "Skip",
+		"step": "Step {{step}} of {{count}}",
+		"welcome": {
+			"title": "Welcome to MeshCore Map",
+			"text": "Set up your map and choose what to download to your device.",
+			"start": "Get started",
+			"nodes": {
+				"title": "MeshCore network nodes",
+				"info": "Find repeaters, companions, room servers, and sensors."
+			},
+			"offline": {
+				"title": "Offline access",
+				"info": "View downloaded nodes without an internet connection."
+			},
+			"tools": {
+				"title": "Field tools",
+				"info": "Analyze terrain and coverage, find routes between nodes, and measure distances."
+			}
+		},
+		"location": {
+			"title": "Your location",
+			"text": "You can skip this step and set your location later.",
+			"allow": "Use device location",
+			"retry": "Try again",
+			"set": {
+				"gps": "Location found",
+				"manual": "Location chosen on the map",
+				"rough": "Approximate position"
+			},
+			"roughHint": "The app will update your position if your device provides a more accurate reading.",
+			"uses": {
+				"map": {
+					"title": "Your position on the map",
+					"info": "When you use device location, your position updates while the app is open."
+				},
+				"offline": {
+					"title": "Offline map of your area",
+					"info": "Download the area around your location."
+				},
+				"nodes": {
+					"title": "Repeaters nearby",
+					"info": "Download the node list to see how far away the nearest repeater is."
+				}
+			}
+		},
+		"region": {
+			"text": "Choose a region for your node list.",
+			"pl": {
+				"title": "Poland only",
+				"info": "Download less data. The map may run more smoothly on older devices."
+			},
+			"all": {
+				"title": "Worldwide",
+				"info": "The full list, including nodes outside Poland."
+			},
+			"note": "Choose Worldwide to see nodes just across the Polish border. You can change the region later under Nodes in settings.",
+			"sizes": "To download: {{transfer}} · on device: {{stored}}"
+		},
+		"nodes": {
+			"title": "Node list",
+			"text": "Once downloaded, the node list is available offline. The app refreshes it while open and online.",
+			"download": "Download node list",
+			"later": "Continue without nodes",
+			"laterHint": "The app will try downloading the list again after setup. You can also start the download under Nodes in settings."
+		},
+		"offline": {
+			"title": "Offline map",
+			"text": "A downloaded map of your area is useful in the field, outside network coverage, or during an outage.",
+			"radius": "About {{radius}} km in every direction",
+			"note": "The outline shows the area to download from OpenFreeMap. Use Wi-Fi if you have a mobile data limit. You can download more areas later under Offline maps.",
+			"download": "Download map (about {{size}} MB)",
+			"areaName": "My area",
+			"saved": "Area downloaded",
+			"savedInfo": "Select OpenFreeMap to view this area offline.",
+			"received": "{{size}} saved"
+		},
+		"consent": {
+			"text": "Allow the app to send anonymous crash reports through Bugsnag? These reports help us fix bugs.",
+			"note": "The app sends crash reports only with your permission. You can change your choice in settings.",
+			"sent": {
+				"title": "Report contents",
+				"info": "Error details, app and system versions, and the device manufacturer and model."
+			},
+			"notSent": {
+				"title": "Excluded from reports",
+				"info": "Location, user and device IDs, and activity history in the app."
+			}
+		},
+		"open": "Open map",
+		"facts": {
+			"transfer": "To download",
+			"stored": "On device",
+			"refresh": "Refresh interval",
+			"refreshEvery": "every {{minutes}} min",
+			"free": "Free space",
+			"area": "Area dimensions",
+			"areaSize": "about {{side}} × {{side}} km",
+			"tiles": "Estimated tile count",
+			"limit": "Size limit"
+		},
+		"summary": {
+			"total": "Total nodes",
+			"nearby": "Repeaters within {{radius}} km",
+			"nearest": "Closest repeater",
+			"nearestDistance": "Distance"
+		}
 	}
 }

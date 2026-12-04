@@ -44,7 +44,8 @@ const loadStoredStyle = async (name, url) => {
 	}
 };
 
-export const useBasemap = ({ config, settings, update }) => {
+// enabled: false holds back fetching a style while no map is shown.
+export const useBasemap = ({ config, settings, update, enabled = true }) => {
 	const { t, tRaw } = useI18n();
 	const showToast = useToast();
 
@@ -125,7 +126,7 @@ export const useBasemap = ({ config, settings, update }) => {
 	}, [basemaps, retry, update]);
 
 	useEffect(() => {
-		if (!offlineAreas.loaded || !url || fetched[url]) return undefined;
+		if (!enabled || !offlineAreas.loaded || !url || fetched[url]) return undefined;
 
 		let canceled = false;
 		(activeBasemap.onlineOnly ? loadUnstoredStyle(activeBasemap) : loadStoredStyle(active, url))
@@ -140,7 +141,7 @@ export const useBasemap = ({ config, settings, update }) => {
 		return () => {
 			canceled = true;
 		};
-	}, [offlineAreas.loaded, url, fetched, active, activeBasemap, fail]);
+	}, [enabled, offlineAreas.loaded, url, fetched, active, activeBasemap, fail]);
 
 	// Raster styles are built locally; comparing the serialized form keeps the map from reloading an identical one when the config arrives.
 	const rasterKey = typeof activeBasemap.style === 'string' ? null : JSON.stringify(activeBasemap.style);

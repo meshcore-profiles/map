@@ -3,6 +3,8 @@ import { MAP_LANGUAGES } from '@meshcore-map/core/map-language';
 import { GITHUB_URL } from '@meshcore-map/core/sites';
 import { APP_VERSION, BUILD } from '../config';
 import { useI18n } from '../i18n';
+import { LANGUAGE_NAMES, languageOptions } from '../i18n/languages';
+import { LocationSettings } from '../location/LocationSettings';
 import { useAppConfig } from '../state/AppConfigContext';
 import { useSettings } from '../state/SettingsContext';
 import { spacing } from '../theme';
@@ -16,9 +18,6 @@ import { openLink } from '../ui/openLink';
 import { ApiKeysSection } from './ApiKeysSection';
 import { NodeDataSettings } from './NodeDataSettings';
 
-// Languages are listed under their own names.
-const LANGUAGE_NAMES = { pl: 'Polski', en: 'English' };
-
 const pad = value => String(value).padStart(2, '0');
 const formatBuildTime = date => `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())} ${pad(date.getHours())}:${pad(date.getMinutes())}`;
 
@@ -27,7 +26,7 @@ const styles = StyleSheet.create({
 	version: { textAlign: 'center' },
 });
 
-export const SettingsSheet = ({ visible, onClose }) => {
+export const SettingsSheet = ({ visible, position, onClose, onPickLocation }) => {
 	const { t } = useI18n();
 	const { settings, update } = useSettings();
 	const config = useAppConfig();
@@ -39,7 +38,7 @@ export const SettingsSheet = ({ visible, onClose }) => {
 			<Group title={t('mobile:settings.app')}>
 				<Setting key="language" label={t('common:langLabel')}>
 					<Dropdown
-						options={[{ value: 'auto', label: t('mobile:settings.languageAuto') }, ...Object.entries(LANGUAGE_NAMES).map(([value, label]) => ({ value, label }))]}
+						options={languageOptions(t('mobile:settings.languageAuto'))}
 						value={settings.language}
 						onChange={language => update({ language })}
 						accessibilityLabel={t('common:langLabel')}
@@ -63,6 +62,11 @@ export const SettingsSheet = ({ visible, onClose }) => {
 				</Setting>
 				{toggle('rotateTilt', t('mobile:settings.rotateTilt'), t('mobile:settings.rotateTiltDesc'))}
 				{toggle('showAddButton', t('settings:showAddButtonLabel'), t('mobile:settings.showAddButtonDesc'))}
+				{toggle('showLocationBadge', t('mobile:settings.locationBadge'), t('mobile:settings.locationBadgeDesc'))}
+			</Group>
+
+			<Group title={t('mobile:location.title')}>
+				<LocationSettings key="location" position={position} onPickOnMap={onPickLocation} />
 			</Group>
 
 			<Group title={t('mobile:settings.data')}>

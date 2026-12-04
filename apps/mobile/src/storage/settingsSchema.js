@@ -1,10 +1,13 @@
 import { normalizeBasemapSelection, sanitizeCustomApiKeys } from '@meshcore-map/core/basemaps';
+import { sanitizeLocation } from '@meshcore-map/core/home-location';
 import { normalizeMapLanguage } from '@meshcore-map/core/map-language';
 import { CLUSTERING_ZOOM, createDefaultFilters } from '@meshcore-map/core/nodes';
 import { regionForLocale } from '@meshcore-map/core/sites';
 
 // What the app keeps in its settings and how a saved copy is read back. locale: the phone's BCP 47 tag.
 export const createDefaultSettings = locale => ({
+	onboardingDone: false,
+	location: null,
 	region: regionForLocale(locale),
 	language: 'auto',
 	// The map the user chose; null follows the default.
@@ -15,6 +18,8 @@ export const createDefaultSettings = locale => ({
 	rotateTilt: false,
 	haptics: true,
 	showAddButton: true,
+	// The badge on the map telling where the shown position of the user comes from.
+	showLocationBadge: false,
 	closeFiltersOnApply: true,
 	// Whether error reports may be sent; null until the user has answered, and nothing is sent until then.
 	errorReportingConsent: null,
@@ -34,6 +39,9 @@ export const sanitizeSettings = (saved, locale) => {
 	const filters = { ...defaults.filters, ...saved?.filters };
 
 	return {
+		// Existing installations without this field predate onboarding and can open the map directly.
+		onboardingDone: saved ? saved.onboardingDone !== false : false,
+		location: sanitizeLocation(saved?.location),
 		// First launch (or an unusable value): the scope follows the device region, like each site defaults to its own.
 		region: saved?.region === 'all' || saved?.region === 'pl' ? saved.region : defaults.region,
 		language: ['auto', 'pl', 'en'].includes(saved?.language) ? saved.language : 'auto',
@@ -43,6 +51,7 @@ export const sanitizeSettings = (saved, locale) => {
 		rotateTilt: saved?.rotateTilt === true,
 		haptics: saved?.haptics !== false,
 		showAddButton: saved?.showAddButton !== false,
+		showLocationBadge: saved?.showLocationBadge === true,
 		closeFiltersOnApply: saved?.closeFiltersOnApply !== false,
 		errorReportingConsent: readConsent(saved),
 		coverageStyle: saved?.coverageStyle === 'lines' ? 'lines' : 'tiles',

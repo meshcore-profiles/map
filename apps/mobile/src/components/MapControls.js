@@ -17,7 +17,7 @@ const TOOL_FABS = [
 	{ id: 'measure', icon: 'ruler', title: 'measure:toggleTitle' },
 ];
 
-export const MapControls = ({ region, features, showAddButton, toolsOpen, onToggleTools, onOpenTool, onOpenBasemap, onOpenLegend }) => {
+export const MapControls = ({ region, features, showAddButton, toolsOpen, onToggleTools, onOpenTool, onOpenBasemap, onOpenLegend, onShowLocation }) => {
 	const { t } = useI18n();
 	const insets = useSafeAreaInsets();
 	const bottom = insets.bottom + spacing.md;
@@ -30,6 +30,7 @@ export const MapControls = ({ region, features, showAddButton, toolsOpen, onTogg
 			<Fab icon={toolsOpen ? 'close' : 'wrench'} label={t('settings:tabTools')} onPress={onToggleTools} />
 			<Fab icon="info" label={t('legend:toggleTitle')} onPress={onOpenLegend} />
 			<Fab icon="layers" label={t('map:changeMapLabel')} onPress={onOpenBasemap} />
+			{!toolsOpen && <Fab icon="locate" label={t('mobile:location.title')} onPress={onShowLocation} />}
 			{showAddButton && <Fab primary icon="plus" label={t('map:addNodeTitle')} onPress={() => openLink(SITES[region].addNodeUrl)} />}
 		</View>
 	);

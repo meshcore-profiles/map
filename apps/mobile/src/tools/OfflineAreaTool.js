@@ -14,6 +14,7 @@ import { ValueRow } from '../ui/Layout';
 import { ProgressBar } from '../ui/ProgressBar';
 import { DOCKED_MAX_HEIGHT } from '../ui/Sheet';
 import { ToolPanel } from '../ui/ToolPanel';
+import { areaFeatures } from './pathFeatures';
 import { useOverlayCleanup } from './useOverlayCleanup';
 
 const MIN_FRAME_HEIGHT = 120;
@@ -25,15 +26,6 @@ const styles = StyleSheet.create({
 });
 
 const ignoreTap = () => undefined;
-
-const areaFeatures = ({ bounds: [west, south, east, north] }, color) => {
-	const ring = [[west, south], [east, south], [east, north], [west, north], [west, south]];
-
-	return [
-		{ type: 'Feature', geometry: { type: 'Polygon', coordinates: [ring] }, properties: { kind: 'fill', color, opacity: 0.15 } },
-		{ type: 'Feature', geometry: { type: 'LineString', coordinates: ring }, properties: { kind: 'line', color } },
-	];
-};
 
 // Picking a new offline area: whatever the frame covers gets downloaded. Areas saved before are drawn on the map. Only OpenFreeMap can be saved, so it
 // is shown while picking, whatever map the user has; theirs comes back on closing.
@@ -70,7 +62,7 @@ export const OfflineAreaTool = ({ ctx }) => {
 	}, [previewBasemap]);
 
 	useEffect(() => {
-		setOverlay(areas.flatMap(area => areaFeatures(area, accentBright)));
+		setOverlay(areas.flatMap(area => areaFeatures(area.bounds, accentBright)));
 	}, [areas, accentBright, setOverlay]);
 
 	useEffect(() => {
