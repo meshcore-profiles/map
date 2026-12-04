@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { basemapFailureKey, mergeApiKeys, OPENFREEMAP_NAME, resolveBasemap, withBasemapFailure } from '@meshcore-map/core/basemaps';
+import { basemapFailureKey, failuresByName, mergeApiKeys, OPENFREEMAP_NAME, resolveBasemap, withBasemapFailure } from '@meshcore-map/core/basemaps';
 import { localizeMapStyle } from '@meshcore-map/core/map-language';
 import { SITES } from '@meshcore-map/core/sites';
 import { createBasemaps } from '../data/basemaps';
@@ -37,19 +37,23 @@ export const useBasemap = ({ config, settings, update }) => {
 	const attributions = useMemo(() => tRaw('map:tilesAttribution') ?? {}, [tRaw]);
 	// The app's own keys from the server, replaced by the ones the user entered.
 	const basemaps = useMemo(() => createBasemaps(mergeApiKeys(config?.basemaps, settings.apiKeys), settings.region, attributions), [config, settings.apiKeys, settings.region, attributions]);
-	// Maps that failed to load in this session. The wanted map is replaced only for the session: saving the fallback would keep the app on it for good, even after the keys are fixed or the network is back.
-	const [failures, setFailures] = useState({});
+	// Addresses that failed to load in this session. The wanted map is replaced only for the session: saving the fallback would keep the app on it for good, even after the keys are fixed or the network is back.
+	const [failureLog, setFailureLog] = useState({});
 	// The native side can report one failing style several times, so a failure is recognized against the latest value, not the one of the last render.
-	const failuresRef = useRef(failures);
-	useEffect(() => {
-		failuresRef.current = failures;
-	}, [failures]);
+	const failureLogRef = useRef(failureLog);
+	// The maps the user has already been told about. Switching the region may fail the same map at another address, which needs no second message.
+	const announced = useRef(new Set());
+	const saveFailureLog = useCallback(log => {
+		failureLogRef.current = log;
+		setFailureLog(log);
+	}, []);
+	const failures = useMemo(() => failuresByName(basemaps, failureLog), [basemaps, failureLog]);
 
-	// New keys or a new scope change what can load, so earlier failures no longer apply.
+	// A new config or new keys change what can load, so earlier failures no longer apply.
 	useEffect(() => {
-		failuresRef.current = {};
-		setFailures({});
-	}, [config, settings.apiKeys, settings.region]);
+		announced.current.clear();
+		saveFailureLog({});
+	}, [config, settings.apiKeys, saveFailureLog]);
 
 	// A map just chosen is saved only once it can be shown, as on the website; until then the choice lives here. undefined: nothing waits.
 	const [choice, setChoice] = useState(undefined);
@@ -69,28 +73,29 @@ export const useBasemap = ({ config, settings, update }) => {
 	const describeFailure = useCallback(name => failures[name] ? failureText(name, failures[name].status) : null, [failures, failureText]);
 
 	const fail = useCallback((name, status) => {
-		const next = withBasemapFailure(failuresRef.current, name, status);
-		if (next === failuresRef.current) return;
+		const next = withBasemapFailure(failureLogRef.current, basemaps.byName(name).url, status);
+		if (next === failureLogRef.current) return;
 
-		failuresRef.current = next;
-		setFailures(next);
+		saveFailureLog(next);
+		if (announced.current.has(name)) return;
 
+		announced.current.add(name);
 		const reason = failureText(name, status);
-		const { active: fallback } = resolveBasemap({ catalog: basemaps, selected, failures: next });
+		const { active: fallback } = resolveBasemap({ catalog: basemaps, selected, failures: failuresByName(basemaps, next) });
 		const message = fallback === name ? t('map:basemapAllFailed', { reason }) : t('map:basemapFallback', { failed: name, reason, fallback });
 		showToast(message, { status: 'error', group: 'basemap' });
-	}, [basemaps, selected, failureText, showToast, t]);
+	}, [basemaps, selected, saveFailureLog, failureText, showToast, t]);
 
 	// Choosing a map also retries it if it failed earlier. null follows the default, so the user gets a new default if it ever changes.
 	const selectBasemap = useCallback(name => {
 		const target = name ?? basemaps.defaultName;
-		const next = Object.fromEntries(Object.entries(failuresRef.current).filter(([failed]) => failed !== target));
-		failuresRef.current = next;
-		setFailures(next);
+		const retried = basemaps.byName(target)?.url;
+		announced.current.delete(target);
+		saveFailureLog(Object.fromEntries(Object.entries(failureLogRef.current).filter(([failed]) => failed !== retried)));
 		// Following the default pins nothing, so it is saved at once.
 		setChoice(name ?? undefined);
 		if (name === null) update({ basemap: null });
-	}, [basemaps.defaultName, update]);
+	}, [basemaps, saveFailureLog, update]);
 
 	useEffect(() => {
 		if (!offlineAreas.loaded || !url || fetched[url]) return undefined;

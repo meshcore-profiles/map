@@ -1,7 +1,8 @@
-import { ActivityIndicator, StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, Text, View } from 'react-native';
 import { useTheme } from '../state/ThemeContext';
 import { colors, MIN_TOUCH, radius, spacing, surface, typography } from '../theme';
 import { Icon } from './Icon';
+import { Spinner } from './Spinner';
 import { Touchable } from './Touchable';
 
 const MAX_WIDTH = 480;
@@ -34,7 +35,7 @@ export const Notice = ({ message, status = 'info', loading, progress, action }) 
 		<View style={styles.notice} accessibilityLiveRegion="polite">
 			<View style={styles.row}>
 				<View style={styles.mark}>
-					{loading ? <ActivityIndicator size="small" color={accentBright} /> : <Icon name={icon} size={ICON_SIZE} color={color} />}
+					{loading ? <Spinner size={ICON_SIZE} color={accentBright} /> : <Icon name={icon} size={ICON_SIZE} color={color} />}
 				</View>
 				<Text style={styles.text}>{message}</Text>
 				{action && (

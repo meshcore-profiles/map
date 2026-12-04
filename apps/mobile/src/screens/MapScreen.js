@@ -69,8 +69,8 @@ export const MapScreen = () => {
 	// The map waits for the app config (it carries the basemap keys) and for a style that is known to load, so it never starts on an empty or the wrong one.
 	const mapReady = ready && savedCamera !== undefined && config !== null && mapStyle !== null;
 
-	const camera = useMapCamera({ mapReady, region, rotateTilt: settings.rotateTilt });
-	const { cameraRef, flyToView, fitTo, compassPosition } = camera;
+	const camera = useMapCamera({ mapReady, region, rotateTilt: settings.rotateTilt, launchView: savedCamera });
+	const { cameraRef, trackView, flyToView, fitTo, compassPosition } = camera;
 
 	const repeaters = useMemo(() => byType[2] ?? [], [byType]);
 	const byKey = useMemo(() => new Map(nodes.map(node => [node.public_key, node])), [nodes]);
@@ -161,8 +161,9 @@ export const MapScreen = () => {
 	const picking = tool?.id === 'offlineArea';
 	const onRegionDidChange = useCallback(event => {
 		handleRegionDidChange(event);
+		trackView(event);
 		if (picking) setViewVersion(version => version + 1);
-	}, [handleRegionDidChange, picking]);
+	}, [handleRegionDidChange, trackView, picking]);
 	const pickOfflineArea = useCallback(() => openTool('offlineArea'), [openTool]);
 	const openOfflineSheet = useCallback(() => openSheet('offline'), [openSheet]);
 	const openKeysSheet = useCallback(() => openSheet('keys'), [openSheet]);

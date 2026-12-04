@@ -109,5 +109,11 @@ export const resolveBasemap = ({ catalog, selected, failures = {} }) => {
 	return { wanted, active, usingFallback: active !== wanted, followsDefault };
 };
 
-// Records a failure once; the same object comes back when the map is already known to have failed, which tells the caller there is nothing new to react to.
+// A failure belongs to the address that failed: under the same name the other region or another key asks for something else, which deserves its own try.
+// log: { [url]: { status } }. Returns what resolveBasemap takes: { [mapName]: { status } } for the maps of this catalog that failed.
+export const failuresByName = (catalog, log) => Object.fromEntries(catalog.basemaps
+	.filter(basemap => Object.hasOwn(log, basemap.url))
+	.map(basemap => [basemap.name, log[basemap.url]]));
+
+// Records a failure once (under a map name or an address); the same object comes back when the map is already known to have failed, which tells the caller there is nothing new to react to.
 export const withBasemapFailure = (failures, name, status) => Object.hasOwn(failures, name) ? failures : { ...failures, [name]: { status } };

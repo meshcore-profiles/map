@@ -8,6 +8,8 @@ export const SITES = {
 		defaultRegion: 'pl',
 		defaultRadio: 'EU/UK (Narrow)',
 		defaultView: { lat: 52.1537, lon: 19.3250, zoom: 7 },
+		// [west, south, east, north] of the area the region covers; the global one has none.
+		bounds: [14.07, 49.0, 24.15, 54.9],
 		mapLanguage: 'pl',
 		maptilerHybridMapId: '01a2184a-c31a-711b-822f-03cdb53ef889',
 		addNodeUrl: 'https://docs.meshcorepolska.org/faq#512-jak-dodac-wezel-do-mapy-meshcore',
@@ -36,6 +38,18 @@ export const SITES = {
 
 // Leaflet counts zoom levels for 256 px tiles and MapLibre for 512 px ones, so the same view is one level lower there.
 export const toMaplibreView = ({ lat, lon, zoom }) => ({ center: [lon, lat], zoom: zoom - 1 });
+
+// How far out of the region's default view still counts as looking at it (a narrow screen shows the whole country at a lower zoom).
+const REGION_ZOOM_SLACK = 1.5;
+
+// Whether a MapLibre view (center: [lon, lat]) already looks at the region, so there is no reason to move the map there.
+export const isViewInRegion = ({ bounds, defaultView }, { center: [lon, lat], zoom }) => {
+	if (!bounds) return true;
+
+	const [west, south, east, north] = bounds;
+
+	return lon >= west && lon <= east && lat >= south && lat <= north && zoom >= toMaplibreView(defaultView).zoom - REGION_ZOOM_SLACK;
+};
 
 // Map scope for a device locale tag ("pl-PL", "en_PL", "pl"): Poland for the PL region (or a bare Polish language), the worldwide map otherwise.
 // Like the two sites, which each default to one scope; here the device region picks it.

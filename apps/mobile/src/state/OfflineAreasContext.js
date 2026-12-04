@@ -99,11 +99,11 @@ export const OfflineAreasProvider = ({ children }) => {
 				report(t('mobile:offlineAreas.tooLargeStopped'));
 				await finish();
 			} else {
-				setDownload(current => current && {
-					...current,
-					percent: status.percentage,
-					bytes: status.completedResourceSize,
-					stalled: current.stalled && status.completedResourceSize === current.bytes,
+				setDownload(current => {
+					// The same object when nothing moved, so a waiting download does not re-render its followers every second.
+					if (!current || (current.percent === status.percentage && current.bytes === status.completedResourceSize)) return current;
+
+					return { ...current, percent: status.percentage, bytes: status.completedResourceSize, stalled: current.stalled && status.completedResourceSize === current.bytes };
 				});
 			}
 		};
