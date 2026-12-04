@@ -13,7 +13,8 @@
     "plugins": [
       "@maplibre/maplibre-react-native",
       "./plugins/withDialogNavigationBar",
-      "./plugins/withWindowsCmake"
+      "./plugins/withWindowsCmake",
+      "./plugins/withBundleInputs"
     ],
     "ios": {
       "bundleIdentifier": "com.sefinek.meshcoremap"

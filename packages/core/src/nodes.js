@@ -13,60 +13,65 @@ const STALE_DAYS = 5;
 const OLD_DAYS = 10;
 const EXTINCT_DAYS = 20;
 
-// Shortened keys from the API (msgpack) -> full field names.
-const NODE_KEYS = {
-	pk: { key: 'public_key', convert: bytesToHex },
-	t: { key: 'type' },
-	n: { key: 'adv_name' },
-	la: { key: 'last_advert' },
-	id: { key: 'inserted_date' },
-	ud: { key: 'updated_date' },
-	p: { key: 'params' },
-	s: { key: 'source' },
-};
-
-const inflateNode = node => {
-	for (const key of Object.keys(node)) {
-		const spec = NODE_KEYS[key];
-		if (!spec) continue;
-
-		node[spec.key] = spec.convert ? spec.convert(node[key]) : node[key];
-		delete node[key];
-	}
-};
-
 export const createStatusThresholds = (now = Date.now()) => ({
 	stale: now - STALE_DAYS * MS_PER_DAY,
 	old: now - OLD_DAYS * MS_PER_DAY,
 	extinct: now - EXTINCT_DAYS * MS_PER_DAY,
 });
 
-// Status only applies to nodes from an automatic source (source starts with "u").
-const getNodeUpdateStatus = (node, thresholds) => {
-	if (node.source[0] !== 'u') return 'none';
+// The API sends the dates as MessagePack timestamps, which arrive as Date objects already.
+const toDate = value => value instanceof Date ? value : new Date(value);
 
-	const updated = new Date(node.updated_date).getTime();
+// Status only applies to nodes from an automatic source (source starts with "u").
+const getNodeUpdateStatus = (source, updated, thresholds) => {
+	if (source[0] !== 'u') return 'none';
+
 	if (updated < thresholds.extinct) return 'extinct';
 	if (updated < thresholds.old) return 'old';
 	if (updated < thresholds.stale) return 'stale';
 	return 'recent';
 };
 
-export const prepareNode = (node, thresholds) => {
-	inflateNode(node);
+// Tens of thousands of nodes share a few hundred radio settings, so equal ones are one object: { params, radio }.
+const shareRadio = (shared, params) => {
+	const key = `${params?.freq}|${params?.sf}|${params?.cr}|${params?.bw}`;
+	let entry = shared.get(key);
+	if (!entry) {
+		const radio = {};
+		for (const name of RADIO_FILTER_KEYS) radio[name] = radioValue(params, name);
+		shared.set(key, entry = { params, radio });
+	}
 
-	node.radio = {};
-	for (const key of RADIO_FILTER_KEYS) node.radio[key] = radioValue(node.params, key);
-
-	node.status = getNodeUpdateStatus(node, thresholds);
-	node.preset = node.params;
-	node.coords = `${Number(node.lat.toFixed(6))}, ${Number(node.lon.toFixed(6))}`;
-	node.lastAdvertDate = new Date(node.last_advert);
-	node.insertDate = new Date(node.inserted_date);
-	node.updatedDate = node.updated_date && new Date(node.updated_date);
-
-	return node;
+	return entry;
 };
+
+// The node of the app and the website from one of the API, which has shortened keys. It is a new object with every field in one place, which engines
+// handle far better than renaming the keys of the received one. shared: pass the same map for the nodes of one set.
+export const prepareNode = (raw, thresholds, shared = new Map()) => {
+	const { params, radio } = shareRadio(shared, raw.p);
+	const updatedDate = raw.ud && toDate(raw.ud);
+
+	return {
+		public_key: raw.pk && bytesToHex(raw.pk),
+		type: raw.t,
+		adv_name: raw.n,
+		last_advert: raw.la,
+		inserted_date: raw.id,
+		updated_date: raw.ud,
+		source: raw.s,
+		lat: raw.lat,
+		lon: raw.lon,
+		params,
+		preset: params,
+		radio,
+		status: getNodeUpdateStatus(raw.s, toDate(raw.ud).getTime(), thresholds),
+		insertDate: toDate(raw.id),
+		updatedDate,
+	};
+};
+
+// "52.229676, 21.012229". Built when shown, not kept on every node.
+export const formatCoords = node => `${Number(node.lat.toFixed(6))}, ${Number(node.lon.toFixed(6))}`;
 
 const createNodeIndex = () => ({
 	byType: {},
@@ -81,13 +86,15 @@ const indexNode = (index, node) => {
 export const prepareNodes = (rawNodes, now = Date.now()) => {
 	const thresholds = createStatusThresholds(now);
 	const index = createNodeIndex();
-
-	for (const node of rawNodes) {
-		prepareNode(node, thresholds);
+	const shared = new Map();
+	const nodes = rawNodes.map(raw => {
+		const node = prepareNode(raw, thresholds, shared);
 		indexNode(index, node);
-	}
 
-	return { nodes: rawNodes, ...index };
+		return node;
+	});
+
+	return { nodes, ...index };
 };
 
 const yieldToEventLoop = () => new Promise(resolve => setTimeout(resolve, 0));
@@ -97,18 +104,20 @@ const yieldToEventLoop = () => new Promise(resolve => setTimeout(resolve, 0));
 export const prepareNodesAsync = async (rawNodes, { now = Date.now(), chunkSize = 2000, yieldTurn = yieldToEventLoop, onNode, onProgress } = {}) => {
 	const thresholds = createStatusThresholds(now);
 	const index = createNodeIndex();
+	const shared = new Map();
+	const nodes = new Array(rawNodes.length);
 
 	for (let i = 0; i < rawNodes.length; i++) {
-		prepareNode(rawNodes[i], thresholds);
-		indexNode(index, rawNodes[i]);
-		onNode?.(rawNodes[i]);
+		const node = nodes[i] = prepareNode(rawNodes[i], thresholds, shared);
+		indexNode(index, node);
+		onNode?.(node);
 		if ((i + 1) % chunkSize === 0) {
 			onProgress?.(i + 1, rawNodes.length);
 			await yieldTurn();
 		}
 	}
 
-	return { nodes: rawNodes, ...index };
+	return { nodes, ...index };
 };
 
 // The item count of a MessagePack array and where its first item starts.
@@ -129,9 +138,10 @@ const CLOCK_STRIDE = 64;
 
 // Unpacks and prepares a node set (a MessagePack array without records) in one pass, node by node, handing the thread back after every sliceMs of work.
 // Unpacking it whole first would hold a UI thread for as long as that takes. unpackMultiple is msgpackr's; onNode and onProgress as in prepareNodesAsync.
-export const decodeNodesAsync = async (bytes, { unpackMultiple, now = Date.now(), sliceMs = 12, clock = Date.now, yieldTurn = yieldToEventLoop, onNode, onProgress }) => {
+export const decodeNodesAsync = async (bytes, { unpackMultiple, now = Date.now(), sliceMs = 24, clock = Date.now, yieldTurn = yieldToEventLoop, onNode, onProgress }) => {
 	const thresholds = createStatusThresholds(now);
 	const index = createNodeIndex();
+	const shared = new Map();
 	const header = readArrayHeader(bytes);
 	const { total } = header;
 	let { offset } = header;
@@ -142,8 +152,8 @@ export const decodeNodesAsync = async (bytes, { unpackMultiple, now = Date.now()
 
 		const started = clock();
 		let read = bytes.length - offset;
-		unpackMultiple(bytes.subarray(offset), (node, start, end) => {
-			prepareNode(node, thresholds);
+		unpackMultiple(bytes.subarray(offset), (raw, start, end) => {
+			const node = prepareNode(raw, thresholds, shared);
 			indexNode(index, node);
 			onNode?.(node);
 			nodes.push(node);

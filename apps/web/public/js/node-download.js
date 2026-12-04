@@ -99,7 +99,7 @@ export const initNodeDownload = ({ loading }) => {
 
 			loading.setStatus(t('map:ready'));
 
-			cache[region] = { nodes, byType: index.byType, radioOptions: index.radioOptions, dataUpdatedAt };
+			cache[region] = { nodes: index.nodes, byType: index.byType, radioOptions: index.radioOptions, dataUpdatedAt };
 			return cache[region];
 		} catch (err) {
 			if (err.name !== 'AbortError') {

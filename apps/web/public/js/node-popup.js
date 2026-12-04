@@ -1,5 +1,5 @@
 import * as ntools from './node-utils.js';
-import { CONTACT_ADDABLE_TYPES, NODE_TYPE_KEYS, formatTimeAgo } from '/core/nodes.js';
+import { CONTACT_ADDABLE_TYPES, NODE_TYPE_KEYS, formatCoords, formatTimeAgo } from '/core/nodes.js';
 import { buildContactUrl } from '/core/contact.js';
 import { formatRadioValue, RADIO_UNITS, radioValue } from '/core/radio-filter-utils.js';
 import { readStored } from './storage.js';
@@ -89,7 +89,7 @@ const columns = {
 
 const getRow = (node, key) => {
 	// The contact link is not part of the node data; its button fetches it by the public key.
-	const value = key === 'link' ? node.public_key : node[key];
+	const value = key === 'link' ? node.public_key : key === 'coords' ? formatCoords(node) : node[key];
 	if (!value && key !== 'preset' && key !== 'params') return [];
 
 	const { label, value: format } = columns[key];
@@ -108,7 +108,8 @@ const getNodeInfoText = node => {
 	if (node.status) lines.push(`- **${t('map:infoStatus')}:** ${statusDesc(node.status)}`);
 	lines.push(`- **${t('map:columns.insertedDate')}:** ${ntools.formatDateTime(node.insertDate)} (${discordTimestamp(node.insertDate)})`);
 	if (node.updatedDate) lines.push(`- **${t('map:columns.updatedDate')}:** ${ntools.formatDateTime(node.updatedDate)} (${discordTimestamp(node.updatedDate)})`);
-	lines.push(`- **${t('map:columns.coords')}:** \`${node.coords}\` ([${t('common:mapWord')}](https://google.com/maps/place/${node.coords.replace(' ', '')}))`);
+	const coords = formatCoords(node);
+	lines.push(`- **${t('map:columns.coords')}:** \`${coords}\` ([${t('common:mapWord')}](https://google.com/maps/place/${coords.replace(' ', '')}))`);
 
 	lines.push(`- **${t('map:columns.preset')}:** ${getPresetLabel(node.params)}`);
 	const radioKeys = getRadioParamKeys(node.params);

@@ -28,9 +28,10 @@ export const SettingsProvider = ({ children }) => {
 	}, [settings.haptics]);
 
 	const update = useCallback(patch => setSettings(current => ({ ...current, ...patch })), []);
-	const value = useMemo(() => ({ settings, ready, update }), [settings, ready, update]);
+	const value = useMemo(() => ({ settings, update }), [settings, update]);
 
-	return <SettingsContext.Provider value={value}>{children}</SettingsContext.Provider>;
+	// Nothing is drawn with the defaults in place of the saved settings (a flash of another region and its colors).
+	return <SettingsContext.Provider value={value}>{ready ? children : null}</SettingsContext.Provider>;
 };
 
 export const useSettings = () => useContext(SettingsContext);

@@ -22,6 +22,7 @@ import { OverlayLayer } from '../components/OverlayLayer';
 import { SettingsSheet } from '../components/SettingsSheet';
 import { StatsSheet } from '../components/StatsSheet';
 import { StatusBanner } from '../components/StatusBanner';
+import { SystemBarShade } from '../components/SystemBarShade';
 import { TopBar } from '../components/TopBar';
 import { DEFAULT_VIEW } from '../config';
 import { configureMapCache } from '../data/mapCache';
@@ -59,7 +60,7 @@ const styles = StyleSheet.create({
 const TOOLS = { measure: MeasureTool, route: RouteTool, terrain: TerrainTool, coverage: CoverageTool, offlineArea: OfflineAreaTool };
 
 export const MapScreen = () => {
-	const { settings, ready, update } = useSettings();
+	const { settings, update } = useSettings();
 	const { nodes, byType, radioOptions, filters, filtered, linkFilters, setLinkFilters, settled, refreshForLink } = useNodes();
 	const config = useAppConfig();
 	const { region } = settings;
@@ -68,7 +69,7 @@ export const MapScreen = () => {
 	const { styleEpoch, handleStyleLoaded } = useStyleEpoch(mapStyle);
 	const { savedCamera, handleRegionDidChange } = useSavedCamera();
 	// The map waits for the app config (it carries the basemap keys) and for a style that is known to load, so it never starts on an empty or the wrong one.
-	const mapReady = ready && savedCamera !== undefined && config !== null && mapStyle !== null;
+	const mapReady = savedCamera !== undefined && config !== null && mapStyle !== null;
 
 	const camera = useMapCamera({ mapReady, region, rotateTilt: settings.rotateTilt, launchView: savedCamera });
 	const { cameraRef, trackView, flyToView, fitTo, compassPosition } = camera;
@@ -124,8 +125,8 @@ export const MapScreen = () => {
 	}, []);
 
 	useEffect(() => {
-		if (ready && config) syncBugsnag(config.bugsnagApiKey, settings.errorReporting);
-	}, [ready, config, settings.errorReporting]);
+		if (config) syncBugsnag(config.bugsnagApiKey, settings.errorReporting);
+	}, [config, settings.errorReporting]);
 
 	const showRepeaters = useCallback(list => {
 		closeSheet();
@@ -201,6 +202,7 @@ export const MapScreen = () => {
 			<ClientGlyphRasterizer nodes={focused ?? filtered} />
 			<NodesNotice />
 			{mapReady && styleEpoch === 0 && <View pointerEvents="none" style={styles.curtain} />}
+			<SystemBarShade />
 			{mapReady && <MapAttribution html={attribution} logo={logo} />}
 
 			<TopBar nodes={filtered} filters={filters} onSelectNode={showNode} onOpenSheet={openSheet} />

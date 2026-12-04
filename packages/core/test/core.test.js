@@ -4,7 +4,7 @@ import { haversineDistance, destinationPoint, parseLatLng, formatDistance, curva
 import { escapeHtml, truncateKey, formatBytes, resolveNodeByQuery, getNameIconLabel, clientIconSvg, clientIconFontSize, CLIENT_ICON } from '../src/node-utils.js';
 import { radioValue, createRadioMatcher, updateRadioSelection } from '../src/radio-filter-utils.js';
 import { pack, unpack, unpackMultiple } from 'msgpackr';
-import { createDefaultFilters, collectFilteredNodes, parseDay, decodeNodesAsync, prepareNodes, prepareNodesAsync, searchNodes, timeAgoParts } from '../src/nodes.js';
+import { createDefaultFilters, collectFilteredNodes, formatCoords, parseDay, decodeNodesAsync, prepareNodes, prepareNodesAsync, searchNodes, timeAgoParts } from '../src/nodes.js';
 import { getColourForName } from '../src/node-utils.js';
 import { findPreset } from '../src/presets.js';
 import { createI18n } from '../src/i18n.js';
@@ -187,6 +187,17 @@ test('decodeNodesAsync: the same result as unpacking whole, in slices, and a cut
 	assert.deepEqual((await decodeNodesAsync(pack([]), options)).nodes, []);
 	await assert.rejects(decodeNodesAsync(bytes.subarray(0, bytes.length - 10), options));
 	await assert.rejects(decodeNodesAsync(Buffer.from('<html>'), options));
+});
+
+test('prepareNodes: equal radio settings are shared, the received nodes are left alone', () => {
+	const raw = () => ({ pk: new Uint8Array([1]), t: 1, n: 'A', la: new Date(0), id: new Date(0), ud: null, p: { freq: 869.618, sf: 8, cr: 5, bw: 62.5 }, s: 'm', lat: 52.12345678, lon: 21 });
+	const received = [raw(), raw()];
+	const { nodes: [first, second] } = prepareNodes(received, 0);
+
+	assert.equal(first.radio, second.radio);
+	assert.equal(first.params, second.params);
+	assert.deepEqual(received[0], raw());
+	assert.equal(formatCoords(first), '52.123457, 21');
 });
 
 test('prepareNodes: inflate, status, indeksy', () => {

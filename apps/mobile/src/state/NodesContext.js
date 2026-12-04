@@ -17,7 +17,7 @@ const createSync = () => createNodesSync({ readCached: readCachedRegion, downloa
 // The nodes on the map and their synchronization (packages/core/src/nodes-sync.js).
 // The data and the status live in separate contexts: the download progress ticks many times, and only its indicators have to follow it.
 export const NodesProvider = ({ children }) => {
-	const { settings, ready } = useSettings();
+	const { settings } = useSettings();
 	const { region } = settings;
 	const [sync] = useState(createSync);
 	const data = useSyncExternalStore(sync.subscribe, sync.getData);
@@ -28,13 +28,13 @@ export const NodesProvider = ({ children }) => {
 	useEffect(() => sync.stop, [sync]);
 
 	useEffect(() => {
-		if (ready) void sync.sync(region);
-	}, [sync, ready, region]);
+		void sync.sync(region);
+	}, [sync, region]);
 
 	// The age of the copy is looked at while the app is open and again on return, since it can stay in the background for days.
 	const check = useCallback(() => {
-		if (ready && AppState.currentState === 'active') void sync.sync(region, { auto: true });
-	}, [sync, ready, region]);
+		if (AppState.currentState === 'active') void sync.sync(region, { auto: true });
+	}, [sync, region]);
 
 	useEffect(() => {
 		const timer = setInterval(check, NODES_CHECK_INTERVAL_MS);
