@@ -165,9 +165,9 @@
 	},
 	"location": {
 		"gnss": {
-			"source": "Źródło",
-			"satellites": "GPS (satelity)",
-			"network": "Sieć Android",
+			"fixStatus": "Pozycja satelitarna",
+			"fixAvailable": "Ustalona",
+			"fixPending": "Oczekiwanie",
 			"count": "Satelity w użyciu",
 			"countValue": "{{used}} z {{visible}}",
 			"signal": "Średni sygnał",

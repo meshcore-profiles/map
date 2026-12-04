@@ -164,6 +164,16 @@
 		"cancelUpdate": "Cancel update"
 	},
 	"location": {
+		"gnss": {
+			"fixStatus": "Satellite fix",
+			"fixAvailable": "Acquired",
+			"fixPending": "Waiting",
+			"count": "Satellites in use",
+			"countValue": "{{used}} of {{visible}}",
+			"signal": "Average signal",
+			"systems": "Systems: {{systems}}",
+			"waiting": "Waiting for satellite receiver data..."
+		},
 		"title": "My location",
 		"useDevice": "Use device location",
 		"locating": "Finding your location...",
@@ -267,7 +277,7 @@
 		"offline": {
 			"title": "Offline map",
 			"text": "Download a map of your area for use in the field, outside cellular coverage, or during an internet outage.",
-			"radius": "Approx. {{radius}} km in each direction",
+			"radius": "{{radius}} km",
 			"note": "The frame shows the area to download from OpenFreeMap. Use Wi-Fi if you have a limited mobile data plan. You can download additional areas later under Offline maps.",
 			"download": "Download map (approx. {{size}} MB)",
 			"areaName": "My area",
@@ -296,9 +306,7 @@
 			"free": "Free storage",
 			"detail": "Level of detail",
 			"area": "Area dimensions",
-			"areaSize": "Approx. {{side}} × {{side}} km",
-			"tiles": "Estimated tile count",
-			"limit": "Size limit"
+			"areaSize": "Approx. {{side}} × {{side}} km"
 		},
 		"summary": {
 			"total": "Total nodes",
