@@ -165,16 +165,19 @@
 	},
 	"location": {
 		"gnss": {
-			"fixStatus": "Pozycja GNSS",
+			"fixStatus": "Pozycja",
 			"fixAvailable": "Ustalona",
 			"fixPending": "Ustalanie...",
 			"precisePermissionRequired": "Wymaga dokładnej lokalizacji",
-			"count": "Satelity w użyciu",
+			"count": "Satelity",
 			"countValue": "{{used}} z {{visible}}",
-			"signal": "Średnia siła sygnału",
-			"systems": "Systemy GNSS: {{systems}}",
+			"signal": "Sygnał",
 			"note": "Pozycję udostępnia system Android, który może korzystać również z danych sieciowych."
 		},
+		"fromDevice": "Z urządzenia",
+		"onMap": "Na mapie",
+		"searchingShort": "Szukanie...",
+		"about": "Prywatność i dokładność",
 		"title": "Moja lokalizacja",
 		"useDevice": "Użyj lokalizacji urządzenia",
 		"locating": "Ustalanie lokalizacji...",
@@ -315,5 +318,35 @@
 			"nearest": "Najbliższy repeater z listy",
 			"nearestDistance": "Odległość"
 		}
+	},
+	"legend": {
+		"types": "Typy węzłów",
+		"updates": "Ostatnia aktualizacja",
+		"updatesNote": "Kolor repeatera, room serwera i czujnika pokazuje, kiedy węzeł był ostatnio aktualizowany. Typ rozpoznasz po symbolu.",
+		"age": {
+			"none": "Bez automatycznych aktualizacji",
+			"recent": "Do {{to}} dni temu",
+			"stale": "Od {{from}} do {{to}} dni temu",
+			"old": "Od {{from}} do {{to}} dni temu",
+			"extinct": "Ponad {{from}} dni temu"
+		},
+		"clientColor": "Kolor i napis wynikają z nazwy, nie z daty aktualizacji.",
+		"onMap": "Na mapie",
+		"cluster": {
+			"title": "Grupa węzłów",
+			"info": "Liczba węzłów w pobliżu. Dotknij, aby przybliżyć."
+		},
+		"device": {
+			"title": "Twoja lokalizacja",
+			"info": "Odczytana z urządzenia."
+		},
+		"manual": {
+			"title": "Wybrany punkt",
+			"info": "Lokalizacja wskazana na mapie."
+		},
+		"about": "Informacje",
+		"dataUpdate": "Aktualizacja danych",
+		"appVersion": "Wersja aplikacji",
+		"back": "Wróć do legendy"
 	}
 }

@@ -9,14 +9,13 @@ export const CLUSTERING_ZOOM = { min: 10, max: 17, default: 11 };
 export const MS_PER_DAY = 86400000;
 
 const DATE_PATTERN = /^\d{4}-\d{2}-\d{2}$/;
-const STALE_DAYS = 5;
-const OLD_DAYS = 10;
-const EXTINCT_DAYS = 20;
+// The days without an update after which a node gets the next status.
+export const STATUS_AGE_DAYS = { stale: 5, old: 10, extinct: 20 };
 
 export const createStatusThresholds = (now = Date.now()) => ({
-	stale: now - STALE_DAYS * MS_PER_DAY,
-	old: now - OLD_DAYS * MS_PER_DAY,
-	extinct: now - EXTINCT_DAYS * MS_PER_DAY,
+	stale: now - STATUS_AGE_DAYS.stale * MS_PER_DAY,
+	old: now - STATUS_AGE_DAYS.old * MS_PER_DAY,
+	extinct: now - STATUS_AGE_DAYS.extinct * MS_PER_DAY,
 });
 
 // The API sends the dates as MessagePack timestamps, which arrive as Date objects already.

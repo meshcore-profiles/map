@@ -23,19 +23,20 @@ const styles = StyleSheet.create({
 	footer: { padding: spacing.lg, paddingTop: spacing.sm, borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: colors.border },
 });
 
-export const Sheet = ({ visible, title, onClose, children, footer }) => {
+// For a sheet with more than one view: onBack takes over the Android back button, and a new scrollKey starts the content from the top.
+export const Sheet = ({ visible, title, onClose, onBack, scrollKey, children, footer }) => {
 	const { t } = useI18n();
 	const insets = useSafeAreaInsets();
 	const { height } = useWindowDimensions();
 	const { translateY, backdropOpacity, panHandlers, close } = useSheetMotion({ visible, onClose });
 
 	return (
-		<OverlayModal visible={visible} onRequestClose={close}>
+		<OverlayModal visible={visible} onRequestClose={onBack ?? close}>
 			<KeyboardAvoidingView style={styles.root} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
 				<Backdrop opacity={backdropOpacity} onPress={close} label={t('close')} />
 				<Animated.View style={[styles.sheet, { maxHeight: height * 0.88, paddingBottom: insets.bottom + SHEET_BLEED, transform: [{ translateY }] }]}>
 					<SheetHeader title={title} onClose={close} panHandlers={panHandlers} />
-					<ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">{children}</ScrollView>
+					<ScrollView key={scrollKey} contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">{children}</ScrollView>
 					{footer && <View style={styles.footer}>{footer}</View>}
 				</Animated.View>
 			</KeyboardAvoidingView>

@@ -165,16 +165,19 @@
 	},
 	"location": {
 		"gnss": {
-			"fixStatus": "GNSS fix",
+			"fixStatus": "Fix",
 			"fixAvailable": "Acquired",
 			"fixPending": "Acquiring...",
 			"precisePermissionRequired": "Precise location required",
-			"count": "Satellites in use",
+			"count": "Satellites",
 			"countValue": "{{used}} of {{visible}}",
-			"signal": "Average signal strength",
-			"systems": "GNSS constellations: {{systems}}",
+			"signal": "Signal",
 			"note": "Location is provided by Android, which may also use network-based location data."
 		},
+		"fromDevice": "From device",
+		"onMap": "On the map",
+		"searchingShort": "Searching...",
+		"about": "Privacy and accuracy",
 		"title": "My location",
 		"useDevice": "Use device location",
 		"locating": "Finding your location...",
@@ -315,5 +318,35 @@
 			"nearest": "Nearest listed repeater",
 			"nearestDistance": "Distance"
 		}
+	},
+	"legend": {
+		"types": "Node types",
+		"updates": "Last update",
+		"updatesNote": "The color of a repeater, room server or sensor shows when the node was last updated. The symbol tells its type.",
+		"age": {
+			"none": "No automatic updates",
+			"recent": "Up to {{to}} days ago",
+			"stale": "{{from}} to {{to}} days ago",
+			"old": "{{from}} to {{to}} days ago",
+			"extinct": "More than {{from}} days ago"
+		},
+		"clientColor": "The color and label come from the name, not from the update date.",
+		"onMap": "On the map",
+		"cluster": {
+			"title": "Node cluster",
+			"info": "The number of nodes close together. Tap to zoom in."
+		},
+		"device": {
+			"title": "Your location",
+			"info": "Read from the device."
+		},
+		"manual": {
+			"title": "Chosen point",
+			"info": "A location picked on the map."
+		},
+		"about": "About",
+		"dataUpdate": "Data updated",
+		"appVersion": "App version",
+		"back": "Back to the legend"
 	}
 }

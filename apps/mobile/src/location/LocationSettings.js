@@ -1,17 +1,21 @@
-import { StyleSheet, View } from 'react-native';
+import { StyleSheet, Text, View } from 'react-native';
 import { useI18n } from '../i18n';
 import { useSettings } from '../state/SettingsContext';
-import { spacing } from '../theme';
+import { colors, MIN_TOUCH, spacing, typography } from '../theme';
+import { ActionRow } from '../ui/Layout';
 import { Button } from '../ui/Button';
 import { Hint } from '../ui/Field';
-import { formatPosition } from './formatPosition';
+import { Collapsible } from '../ui/Section';
+import { Touchable } from '../ui/Touchable';
 import { GnssDetails } from './GnssDetails';
-import { LocationBadge } from './LocationBadge';
+import { LocationSummary } from './LocationBadge';
 import { LocationFeedback } from './LocationFeedback';
 import { useLocationRequest } from './useLocationRequest';
 
 const styles = StyleSheet.create({
-	root: { gap: spacing.sm },
+	root: { gap: spacing.md },
+	remove: { minHeight: MIN_TOUCH, alignSelf: 'center', justifyContent: 'center', paddingHorizontal: spacing.lg },
+	removeText: { ...typography.action, color: colors.redBright },
 });
 
 // position: the place as it is followed right now, which may be ahead of the saved one.
@@ -40,14 +44,22 @@ export const LocationSettings = ({ position, onPickOnMap, onLocated }) => {
 
 	return (
 		<View style={styles.root}>
-			{shown && <LocationBadge position={shown} />}
-			<Hint>{shown ? formatPosition(shown) : t('mobile:location.state.none')}</Hint>
+			{shown ? <LocationSummary position={shown} /> : <Hint>{t('mobile:location.state.none')}</Hint>}
 			<LocationFeedback busy={busy} fix={fix} problem={problem} />
 			<GnssDetails active={busy || location?.source === 'gps'} />
-			<Button variant="secondary" icon="locate" label={t(busy ? 'mobile:location.locating' : 'mobile:location.useDevice')} disabled={busy} onPress={readDevice} />
-			<Button variant="secondary" icon="map-pin" label={t('mobile:location.pickOnMap')} onPress={pickOnMap} />
-			{location && <Button variant="ghost" label={t('mobile:location.remove')} onPress={remove} />}
-			<Hint>{t('mobile:location.privacy')}</Hint>
+			<ActionRow>
+				<Button grow variant="secondary" icon="locate" label={t(busy ? 'mobile:location.searchingShort' : 'mobile:location.fromDevice')} disabled={busy} onPress={readDevice} />
+				<Button grow variant="secondary" icon="map-pin" label={t('mobile:location.onMap')} onPress={pickOnMap} />
+			</ActionRow>
+			<Collapsible title={t('mobile:location.about')}>
+				<Hint>{t('mobile:location.privacy')}</Hint>
+				<Hint>{t('mobile:location.gnss.note')}</Hint>
+			</Collapsible>
+			{location && (
+				<Touchable style={styles.remove} onPress={remove}>
+					<Text style={styles.removeText}>{t('mobile:location.remove')}</Text>
+				</Touchable>
+			)}
 		</View>
 	);
 };

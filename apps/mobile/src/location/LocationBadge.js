@@ -5,6 +5,7 @@ import { useI18n } from '../i18n';
 import { colors, radius, spacing, surface, tint, typography } from '../theme';
 import { Icon } from '../ui/Icon';
 import { Touchable } from '../ui/Touchable';
+import { formatPosition } from './formatPosition';
 
 // The size of the quick chips under the search bar, which the badge on the map sits below.
 const styles = StyleSheet.create({
@@ -13,6 +14,11 @@ const styles = StyleSheet.create({
 	floating: { ...surface, alignSelf: 'flex-start', marginLeft: spacing.xs },
 	pressed: { opacity: 0.8 },
 	text: typography.action,
+	summary: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
+	summaryIcon: { width: 44, height: 44, borderRadius: radius.md, borderWidth: 1, alignItems: 'center', justifyContent: 'center' },
+	summaryText: { flex: 1, gap: 2 },
+	summaryTitle: typography.label,
+	coordinates: typography.mono,
 });
 
 const TONES = { good: colors.green, warn: colors.amber, neutral: colors.textMuted };
@@ -48,6 +54,21 @@ export const LocationBadge = ({ position }) => {
 	return (
 		<View style={[styles.pill, styles.inline, tint(badge.color)]}>
 			<Content {...badge} />
+		</View>
+	);
+};
+
+// At the head of the location panel: the same facts, with the coordinates, which can be selected and copied.
+export const LocationSummary = ({ position }) => {
+	const { label, color, icon } = useBadge(position);
+
+	return (
+		<View style={styles.summary}>
+			<View style={[styles.summaryIcon, tint(color)]}><Icon name={icon} size={22} color={color} /></View>
+			<View style={styles.summaryText}>
+				<Text style={styles.summaryTitle}>{label}</Text>
+				<Text style={styles.coordinates} selectable>{formatPosition(position)}</Text>
+			</View>
 		</View>
 	);
 };
