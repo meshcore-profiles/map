@@ -5,26 +5,31 @@ import { Hint } from '../ui/Field';
 import { ValueRow } from '../ui/Layout';
 import { gnssAvailable, useGnssStatus } from './useGnssStatus';
 
+const UNKNOWN = '-';
+
 const styles = StyleSheet.create({
 	root: { gap: spacing.xs },
 });
 
-// Show the satellite receiver's status independently of the app's location estimate.
+// What the satellite receiver sees. The position itself comes from Android, which may also use network data, so this does not tell its source.
+// Every row stays while there is nothing to report: a panel changing its height with each reading would be hard to use.
 export const GnssDetails = ({ active }) => {
 	const { formatNumber, t } = useI18n();
 	const status = useGnssStatus(active);
 
 	if (!active || !gnssAvailable) return null;
-	if (!status) return <Hint>{t('mobile:location.gnss.waiting')}</Hint>;
 
-	const systems = Object.entries(status.systems).map(([name, count]) => `${name} ${count}`).join(', ');
+	const count = status ? t('mobile:location.gnss.countValue', { used: status.used, visible: status.visible }) : UNKNOWN;
+	const signal = status?.signal != null ? `${formatNumber(Math.round(status.signal))} dB-Hz` : UNKNOWN;
+	const systems = Object.entries(status?.systems ?? {}).map(([name, total]) => `${name} ${total}`).join(', ');
 
 	return (
 		<View style={styles.root}>
-			<ValueRow label={t('mobile:location.gnss.fixStatus')} value={t(status.gpsFix ? 'mobile:location.gnss.fixAvailable' : 'mobile:location.gnss.fixPending')} />
-			<ValueRow label={t('mobile:location.gnss.count')} value={t('mobile:location.gnss.countValue', { used: status.used, visible: status.visible })} />
-			{status.signal != null && <ValueRow label={t('mobile:location.gnss.signal')} value={`${formatNumber(Math.round(status.signal))} dB-Hz`} />}
-			{systems !== '' && <Hint>{t('mobile:location.gnss.systems', { systems })}</Hint>}
+			<ValueRow label={t('mobile:location.gnss.fixStatus')} value={t(status?.gpsFix ? 'mobile:location.gnss.fixAvailable' : 'mobile:location.gnss.fixPending')} />
+			<ValueRow label={t('mobile:location.gnss.count')} value={count} />
+			<ValueRow label={t('mobile:location.gnss.signal')} value={signal} />
+			<Hint>{t('mobile:location.gnss.systems', { systems: systems || UNKNOWN })}</Hint>
+			<Hint>{t('mobile:location.gnss.note')}</Hint>
 		</View>
 	);
 };

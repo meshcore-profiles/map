@@ -44,23 +44,34 @@ class GnssStatusModule : Module() {
 
 		override fun onProviderEnabled(provider: String) = Unit
 
+		// The satellites may stop being reported without a word, so what was last seen is withdrawn here.
 		override fun onProviderDisabled(provider: String) {
 			lastFixAt = null
+			report(emptyList(), null, emptyMap())
 		}
 
 		@Deprecated("Called below Android 11")
 		override fun onStatusChanged(provider: String?, status: Int, extras: Bundle?) = Unit
 	}
 
+	// Android lists every signal on its own, so a satellite heard on two frequencies comes twice.
 	private val satellites = object : GnssStatus.Callback() {
 		override fun onSatelliteStatusChanged(status: GnssStatus) {
-			val used = (0 until status.satelliteCount).filter { status.usedInFix(it) }
-			val systems = used.groupingBy { SYSTEMS[status.getConstellationType(it)] ?: "?" }.eachCount()
-			val signal = if (used.isEmpty()) null else used.map { status.getCn0DbHz(it).toDouble() }.average()
-			val fix = lastFixAt?.let { SystemClock.elapsedRealtime() - it < FIX_MAX_AGE_MS } ?: false
+			val seen = (0 until status.satelliteCount).groupBy { status.getConstellationType(it) to status.getSvid(it) }
+			val used = seen.mapValues { (_, signals) -> signals.filter { status.usedInFix(it) } }.filterValues { it.isNotEmpty() }
+			val systems = used.keys.groupingBy { (constellation, _) -> SYSTEMS[constellation] ?: "?" }.eachCount()
+			// The strongest signal in use stands for its satellite.
+			val strongest = used.values.map { signals -> signals.maxOf { status.getCn0DbHz(it).toDouble() } }
+			val signal = if (strongest.isEmpty()) null else strongest.average()
 
-			sendEvent(EVENT, mapOf("visible" to status.satelliteCount, "used" to used.size, "systems" to systems, "signal" to signal, "gpsFix" to fix))
+			report(seen.keys, signal, systems)
 		}
+	}
+
+	private fun report(visible: Collection<Any>, signal: Double?, systems: Map<String, Int>) {
+		val fix = lastFixAt?.let { SystemClock.elapsedRealtime() - it < FIX_MAX_AGE_MS } ?: false
+
+		sendEvent(EVENT, mapOf("visible" to visible.size, "used" to systems.values.sum(), "systems" to systems, "signal" to signal, "gpsFix" to fix))
 	}
 
 	private fun start() {

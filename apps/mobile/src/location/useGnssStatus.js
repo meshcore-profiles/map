@@ -23,17 +23,19 @@ export const useGnssStatus = active => {
 		if (!active || !foreground || !gnssAvailable) return undefined;
 
 		let subscription = null;
+		let timer = null;
 		let canceled = false;
 		const listen = async () => {
 			const permission = await Location.getForegroundPermissionsAsync();
 			if (canceled || subscription || !permission.granted || permission.android?.accuracy === 'coarse') return;
 
 			subscription = GnssStatus.addListener('onChange', setStatus);
+			clearInterval(timer);
 		};
 		const attempt = () => {
 			if (!subscription) listen().catch(err => console.warn('Satellites not read:', err.message));
 		};
-		const timer = setInterval(attempt, RETRY_MS);
+		timer = setInterval(attempt, RETRY_MS);
 		attempt();
 
 		return () => {

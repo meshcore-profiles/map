@@ -60,7 +60,6 @@ export const LocationStep = ({ progress, position, nextLabel, onPickOnMap, onNex
 				<InfoCard>
 					<InfoRow icon={rough ? 'warning' : 'check'} title={t(`mobile:onboarding.location.set.${rough ? 'rough' : shown.source}`)} info={formatPosition(shown)} />
 					<LocationBadge position={shown} />
-					<GnssDetails active={location.source === 'gps'} />
 				</InfoCard>
 			)}
 			{!location && (
@@ -70,7 +69,7 @@ export const LocationStep = ({ progress, position, nextLabel, onPickOnMap, onNex
 			)}
 			{rough && !busy && !problem && <Hint>{t('mobile:onboarding.location.roughHint')}</Hint>}
 			<LocationFeedback busy={busy} fix={fix} problem={problem} />
-			{busy && !location && <GnssDetails active />}
+			<GnssDetails active={busy || location?.source === 'gps'} />
 			<Hint>{t('mobile:location.privacy')}</Hint>
 		</StepLayout>
 	);

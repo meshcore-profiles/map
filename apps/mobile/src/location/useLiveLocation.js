@@ -1,6 +1,6 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useEffectEvent, useMemo, useState } from 'react';
 import { AppState } from 'react-native';
-import { isWorthSaving } from '@meshcore-map/core/home-location';
+import { followedLocation, isWorthSaving } from '@meshcore-map/core/home-location';
 import { useSettings } from '../state/SettingsContext';
 import { watchDevice } from './device';
 
@@ -14,8 +14,13 @@ export const useLiveLocation = () => {
 	const [live, setLive] = useState(null);
 	const [unavailable, setUnavailable] = useState(false);
 	const active = appState !== 'background';
-	// If following failed, retry after the user saves a new location.
-	const retryOn = unavailable ? saved : null;
+	// The place the user last set; the saves made while following do not replace it. A new one outdates the last fix and starts following again.
+	const [chosen, setChosen] = useState(saved);
+
+	if (saved !== chosen && !saved?.followed) {
+		setChosen(saved);
+		setLive(null);
+	}
 
 	useEffect(() => {
 		const subscription = AppState.addEventListener('change', setAppState);
@@ -23,12 +28,20 @@ export const useLiveLocation = () => {
 		return () => subscription.remove();
 	}, []);
 
+	// The last fix stays through a stay in the background, so the marker does not jump back to the saved position.
+	const follow = useEffectEvent(fix => {
+		if (saved?.source !== 'gps') return;
+
+		setLive(fix);
+		if (isWorthSaving(saved, fix)) update({ location: followedLocation(fix) });
+	});
+
 	useEffect(() => {
 		if (!following || !active) return undefined;
 
 		let canceled = false;
 		let subscription = null;
-		watchDevice(position => !canceled && setLive(position))
+		watchDevice(fix => !canceled && follow(fix))
 			.then(result => {
 				if (canceled) {
 					result?.remove();
@@ -47,14 +60,7 @@ export const useLiveLocation = () => {
 			canceled = true;
 			subscription?.remove();
 		};
-	}, [following, active, retryOn]);
-
-	// The last fix stays through a stay in the background, so the marker does not jump back to the saved position; it goes when following ends.
-	useEffect(() => () => setLive(null), [following]);
-
-	useEffect(() => {
-		if (following && live && isWorthSaving(saved, live)) update({ location: { ...live, source: 'gps' } });
-	}, [following, live, saved, update]);
+	}, [following, active, chosen]);
 
 	// Keep the position object stable so unrelated renders do not rebuild the marker layer.
 	const position = useMemo(() => following && live ? { ...live, source: 'gps', live: true } : saved, [following, live, saved]);

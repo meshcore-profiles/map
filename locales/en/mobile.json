@@ -3,7 +3,7 @@
 		"noResults": "No results"
 	},
 	"loading": {
-		"reading": "Loading nodes...",
+		"reading": "Loading node list...",
 		"downloading": "Downloading node data... {{percent}}%",
 		"failed": "Could not download node data. Check your internet connection.",
 		"retry": "Try again",
@@ -18,10 +18,10 @@
 		"filtersApplied": "Filters from the shared link are temporarily active."
 	},
 	"offline": {
-		"usingCache": "Could not refresh node data. Showing the last saved data."
+		"usingCache": "Could not refresh node data. Showing the most recently saved data."
 	},
 	"deletion": {
-		"yes": "Yes, I am"
+		"yes": "Yes, I confirm"
 	},
 	"errorConsent": {
 		"title": "Error reporting",
@@ -50,7 +50,7 @@
 		"keyPlaceholder": "Leave blank to use the built-in key",
 		"showAddButtonDesc": "Show a button in the corner of the map with instructions for adding a node.",
 		"closeFiltersDesc": "Close the filters panel after applying filters.",
-		"coverageStyleDesc": "Darker tiles indicate a higher likelihood of signal reception. Lines show line-of-sight and Fresnel zone boundaries.",
+		"coverageStyleDesc": "Darker tiles indicate a higher likelihood of signal reception. Lines show line-of-sight (LOS) and Fresnel zone boundaries.",
 		"filtersTools": "Filters and tools",
 		"locationBadge": "Location accuracy",
 		"locationBadgeDesc": "Show the source and accuracy of your location below the search bar."
@@ -88,7 +88,7 @@
 		"whyOfflineTitle": "Why don't all maps work offline?",
 		"whyOffline": [
 			"OpenFreeMap is the only map that supports area downloads for offline use. Each map provider sets its own rules for storing map data.",
-			"Some maps can display previously saved tiles offline. CARTO and Esri maps require an internet connection."
+			"Some maps can show previously saved tiles offline. CARTO and Esri maps require an internet connection."
 		]
 	},
 	"offlineAreas": {
@@ -97,16 +97,16 @@
 		"browsed": "Automatically saved tiles",
 		"browsedOf": "{{size}} of {{limit}} MB",
 		"areasStorage": "Downloaded areas",
-		"autoHint": "Map tiles are saved automatically as you browse, where permitted by the map provider. When the storage limit is reached, the least recently used tiles are removed. Downloaded areas remain on your device until you delete them.",
+		"autoHint": "Map tiles are saved automatically as you browse, where permitted by the map provider. When the storage limit is reached, the least recently used tiles are removed. Downloaded areas stay on your device until you delete them.",
 		"newArea": "Download a new area",
 		"empty": "No areas downloaded yet.",
 		"pickTitle": "New offline area",
-		"pickHint": "Pan and zoom the map until the desired area fits inside the frame.",
+		"pickHint": "Pan and zoom the map until the area you want fits inside the frame.",
 		"measuring": "Estimating download size...",
 		"estimate": "Approx. {{size}} of {{limit}} MB",
 		"detail": {
-			"full": "High detail",
-			"roads": "Road network",
+			"full": "Detailed map",
+			"roads": "Road map",
 			"overview": "Overview"
 		},
 		"name": "Area name (optional)",
@@ -114,7 +114,7 @@
 		"download": "Download area",
 		"busy": "Finish or pause the current download before starting another.",
 		"keepOpen": "The download pauses when you leave the app and resumes automatically when you return.",
-		"tooLarge": "The selected area is too large. Zoom in.",
+		"tooLarge": "The area is too large. Zoom in.",
 		"unsupported": "Offline area downloads are unavailable in this version of the app.",
 		"preparing": "Preparing download...",
 		"notice": "Downloading \"{{name}}\": {{percent}}%",
@@ -131,17 +131,17 @@
 		"delete": "Delete",
 		"deleteTitle": "Delete downloaded area?",
 		"deleteMessage": "This will remove \"{{name}}\" from your device.",
-		"dataDate": "Your downloaded areas use map data from {{date}}. To update the map data, delete all downloaded areas and download them again while connected to the internet.",
+		"dataDate": "Your downloaded areas use map data from {{date}}. To refresh the data, delete all downloaded areas and download them again while online.",
 		"done": "Area downloaded and available offline in OpenFreeMap.",
 		"failed": "Could not download the area. Check your internet connection and try again.",
 		"pauseFailed": "Could not pause the download.",
 		"tooLargeStopped": "The download was paused because the size limit was exceeded. Delete this area and select a smaller one.",
-		"deleteFailed": "Could not delete the downloaded area.",
+		"deleteFailed": "Could not delete the area.",
 		"sizeLabel": "Size",
 		"detailLabel": "Level of detail",
 		"zoomForDetail": "Zoom in to download more detailed map data.",
 		"mapNote": "Offline area downloads are available only in OpenFreeMap.",
-		"mapNoteReturns": "OpenFreeMap is displayed while you select an area. The app will switch back to {{map}} when you close this view.",
+		"mapNoteReturns": "The app shows OpenFreeMap while you select an area. It will switch back to {{map}} when you close this view.",
 		"mapLoading": "Loading OpenFreeMap...",
 		"mapFailed": "Could not load OpenFreeMap. Check your internet connection.",
 		"retry": "Try again",
@@ -157,22 +157,22 @@
 		"downloaded": "Downloaded: {{time}}",
 		"today": "Today, {{time}}",
 		"missing": "Not downloaded",
-		"missingAll": "Not downloaded · Approx. 6 MB",
+		"missingAll": "Not downloaded · approx. 6 MB",
 		"refresh": "Refresh now",
-		"auto": "The downloaded node list is available offline. It refreshes automatically every {{minutes}} min while the app is open and connected to the internet.",
+		"auto": "The downloaded node list is available offline. It refreshes automatically every {{minutes}} min while the app is open and online.",
 		"cancel": "Cancel download",
 		"cancelUpdate": "Cancel update"
 	},
 	"location": {
 		"gnss": {
-			"fixStatus": "Satellite fix",
+			"fixStatus": "GNSS fix",
 			"fixAvailable": "Acquired",
-			"fixPending": "Waiting",
+			"fixPending": "Acquiring...",
 			"count": "Satellites in use",
 			"countValue": "{{used}} of {{visible}}",
-			"signal": "Average signal",
-			"systems": "Systems: {{systems}}",
-			"waiting": "Waiting for satellite receiver data..."
+			"signal": "Average signal strength",
+			"systems": "GNSS constellations: {{systems}}",
+			"note": "Location is provided by Android, which may also use network-based location data."
 		},
 		"title": "My location",
 		"useDevice": "Use device location",
@@ -191,8 +191,8 @@
 			"denied": "Location access has not been granted. Allow access or select your location on the map.",
 			"blocked": "Allow location access in the app settings or select your location on the map.",
 			"servicesOff": "Turn on location services and try again, or select your location on the map.",
-			"unavailable": "Could not determine your location. Try again near a window or outdoors, or select your location on the map.",
-			"approximateOnly": "The app only has access to your approximate location. Enable precise location in the app settings to improve accuracy."
+			"unavailable": "Could not determine your location. Try again outdoors or select your location on the map.",
+			"approximateOnly": "The app only has access to your approximate location. Enable precise location in the app settings."
 		},
 		"searching": "Finding your location. This usually takes less time outdoors.",
 		"refining": "Estimated accuracy: ±{{accuracy}}. Waiting for a more accurate reading.",
@@ -201,7 +201,7 @@
 			"precise": "Accuracy ±{{accuracy}}",
 			"rough": "Approximate ±{{accuracy}}",
 			"live": "Device location",
-			"saved": "Last known location",
+			"saved": "Last known",
 			"savedAccuracy": "Last known ±{{accuracy}}"
 		}
 	},
@@ -212,7 +212,7 @@
 		"step": "Step {{step}} of {{count}}",
 		"welcome": {
 			"title": "Welcome to MeshCore Map",
-			"text": "Set up the app and choose what data to download for offline use.",
+			"text": "Set up the app and choose what to download for offline use.",
 			"start": "Get started",
 			"nodes": {
 				"title": "MeshCore network nodes",
@@ -229,7 +229,7 @@
 		},
 		"location": {
 			"title": "Your location",
-			"text": "Set your location to see your position on the map and find nearby repeaters. You can also do this later.",
+			"text": "Set your location to see your position on the map and find nearby repeaters. You can do this later.",
 			"allow": "Use device location",
 			"retry": "Try again",
 			"set": {
@@ -237,15 +237,15 @@
 				"manual": "Location set manually",
 				"rough": "Approximate location"
 			},
-			"roughHint": "Your location will update when your device provides a more accurate reading.",
+			"roughHint": "The app will update your position if your device provides a more accurate reading.",
 			"uses": {
 				"map": {
-					"title": "Your location on the map",
-					"info": "When you use device location, your position updates automatically while the app is open."
+					"title": "Your position on the map",
+					"info": "When you use device location, your position updates while the app is open."
 				},
 				"offline": {
 					"title": "Offline map of your area",
-					"info": "Download a map of your surroundings for offline use."
+					"info": "Download a map of your area to use without an internet connection."
 				},
 				"nodes": {
 					"title": "Nearby repeaters",
@@ -254,31 +254,31 @@
 			}
 		},
 		"region": {
-			"text": "Choose a region to download MeshCore node data for.",
+			"text": "Choose a region for downloading MeshCore node data.",
 			"pl": {
 				"title": "Poland only",
-				"info": "Download less data for potentially smoother performance on older devices."
+				"info": "Download less data. The map may run more smoothly on older devices."
 			},
 			"all": {
 				"title": "Worldwide",
-				"info": "Download the full list of MeshCore nodes available on the public map."
+				"info": "All MeshCore nodes shown on the public map."
 			},
 			"note": "If you're near the Polish border, choose Worldwide to include nodes in neighboring countries. You can change the region later under Nodes in settings.",
 			"sizes": "Download: {{transfer}} · On device: {{stored}}"
 		},
 		"nodes": {
 			"title": "Node list",
-			"text": "The downloaded node list is available offline and refreshes automatically while the app is open and connected to the internet.",
+			"text": "The downloaded node list is available offline. It refreshes automatically while the app is open and online.",
 			"download": "Download node list",
 			"later": "Continue without downloading",
-			"laterHint": "The app will try downloading the node list again after setup. You can also download it manually under Nodes in settings.",
+			"laterHint": "The app will try downloading the list again after setup. You can also start the download under Nodes in settings.",
 			"source": "Node data comes from the public map at map.meshcore.io and includes only nodes that their owners have chosen to share publicly. Additional repeaters may be operating in your area."
 		},
 		"offline": {
 			"title": "Offline map",
 			"text": "Download a map of your area for use in the field, outside cellular coverage, or during an internet outage.",
 			"radius": "{{radius}} km",
-			"note": "The frame shows the area to download from OpenFreeMap. Use Wi-Fi if you have a limited mobile data plan. You can download additional areas later under Offline maps.",
+			"note": "The frame shows the area to download from OpenFreeMap. Use Wi-Fi if you have a limited mobile data plan. You can download more areas later under Offline maps.",
 			"download": "Download map (approx. {{size}} MB)",
 			"areaName": "My area",
 			"saved": "Area downloaded",
@@ -287,7 +287,7 @@
 		},
 		"consent": {
 			"text": "Allow the app to send anonymous crash reports via Bugsnag? These reports help us identify and fix bugs.",
-			"note": "Crash reports are sent only with your permission. You can change your choice at any time in settings.",
+			"note": "The app sends crash reports only with your permission. You can change your choice in settings.",
 			"sent": {
 				"title": "Included in reports",
 				"info": "Error details, app and operating system versions, and the device manufacturer and model."
@@ -299,11 +299,11 @@
 		},
 		"open": "Open map",
 		"facts": {
-			"transfer": "Download size",
-			"stored": "Size on device",
+			"transfer": "To download",
+			"stored": "On device",
 			"refresh": "Automatic refresh",
 			"refreshEvery": "every {{minutes}} min",
-			"free": "Free storage",
+			"free": "Free space",
 			"detail": "Level of detail",
 			"area": "Area dimensions",
 			"areaSize": "Approx. {{side}} × {{side}} km"

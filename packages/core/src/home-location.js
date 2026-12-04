@@ -22,8 +22,17 @@ export const sanitizeLocation = saved => {
 	return location;
 };
 
-export const isWorthSaving = (saved, fix) => haversineDistance({ lat: saved.lat, lng: saved.lon }, { lat: fix.lat, lng: fix.lon }) >= SAVE_DISTANCE_M
-	|| (fix.accuracy ?? Infinity) < (saved.accuracy ?? Infinity) / 2;
+// A move within the uncertainty of a rough fix is no sign that the device has moved at all.
+export const isWorthSaving = (saved, fix) => {
+	if ((fix.accuracy ?? Infinity) < (saved.accuracy ?? Infinity) / 2) return true;
+
+	const moved = haversineDistance({ lat: saved.lat, lng: saved.lon }, { lat: fix.lat, lng: fix.lon });
+
+	return moved >= SAVE_DISTANCE_M && moved > (fix.accuracy ?? 0);
+};
+
+// The location saved while following the device. followed tells it from one the user has just set; it is not kept between launches.
+export const followedLocation = fix => ({ ...fix, source: 'gps', followed: true });
 
 // Offer the Polish node set based on the device region or the selected location.
 // The bounding box also includes parts of neighboring countries.

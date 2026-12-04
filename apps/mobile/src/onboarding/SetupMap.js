@@ -47,10 +47,20 @@ export const SetupMap = ({ basemap: { mapStyle, attribution, logo, handleStyleFa
 	const view = useMemo(() => location ? toMaplibreView({ ...location, zoom: PLACE_ZOOM }) : DEFAULT_VIEW[region], [location, region]);
 	const overlay = useMemo(() => area && areaFeatures(area, accentBright), [area, accentBright]);
 
+	// What the camera was last moved to, and whether the user has moved the map away since.
+	const framed = useRef(null);
+	const movedByUser = useRef(false);
+
 	// MapLibre ignores camera moves until the style has loaded.
+	// A panel changing its height fits the same target again, unless the user has moved the map: that choice stays until there is a new target.
 	useEffect(() => {
 		if (!loaded || picking) return;
 
+		const target = area ?? view;
+		if (framed.current === target && movedByUser.current) return;
+
+		framed.current = target;
+		movedByUser.current = false;
 		const padding = { top: insets.top + spacing.xl, bottom: covered + CREDITS_HEIGHT + spacing.xl, left: spacing.xl, right: spacing.xl };
 		if (area) cameraRef.current?.fitBounds(area, { padding, duration: MOVE_MS });
 		else cameraRef.current?.flyTo({ center: view.center, zoom: view.zoom, padding, duration: MOVE_MS });
@@ -59,17 +69,25 @@ export const SetupMap = ({ basemap: { mapStyle, attribution, logo, handleStyleFa
 	// Clear the camera padding once when entering pick mode so the pin aligns with the map center.
 	const centerForPicking = useEffectEvent(() => cameraRef.current?.easeTo({ center: view.center, zoom: view.zoom, padding: NO_PADDING, duration: 300 }));
 	useEffect(() => {
-		if (loaded && picking) centerForPicking();
+		if (!loaded || !picking) return;
+
+		// Leaving the picking fits the target again.
+		framed.current = null;
+		centerForPicking();
 	}, [loaded, picking]);
 
 	const press = event => {
 		if (picking) cameraRef.current?.easeTo({ center: event.nativeEvent.lngLat, padding: NO_PADDING, duration: 300 });
 	};
 
+	const noteUserMove = event => {
+		if (event.nativeEvent.userInteraction) movedByUser.current = true;
+	};
+
 	return (
 		<>
 			{ready && (
-				<MapView ref={mapRef} style={styles.map} mapStyle={mapStyle} logo={false} attribution={false} compass={false} touchRotate={false} touchPitch={false} onWillStartLoadingMap={disableMapPrefetch} onDidFinishLoadingStyle={handleStyleLoaded} onDidFailLoadingMap={handleStyleFailed} onPress={press}>
+				<MapView ref={mapRef} style={styles.map} mapStyle={mapStyle} logo={false} attribution={false} compass={false} touchRotate={false} touchPitch={false} onWillStartLoadingMap={disableMapPrefetch} onDidFinishLoadingStyle={handleStyleLoaded} onDidFailLoadingMap={handleStyleFailed} onPress={press} onRegionDidChange={noteUserMove}>
 					<Camera ref={cameraRef} initialViewState={{ center: view.center, zoom: view.zoom }} />
 					{loaded && overlay && !picking && <OverlayLayer key={`overlay-${styleEpoch}`} scope={`setup-${styleEpoch}`} features={overlay} />}
 					{loaded && position && !picking && <LocationMarker key={`location-${styleEpoch}`} scope={`setup-${styleEpoch}`} position={position} />}

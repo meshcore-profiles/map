@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { AREA_RADII_KM, isWorthSaving, mayBeFromPoland, planAreasAround, sanitizeLocation } from '../src/home-location.js';
+import { AREA_RADII_KM, followedLocation, isWorthSaving, mayBeFromPoland, planAreasAround, sanitizeLocation } from '../src/home-location.js';
 import { OFFLINE_DOWNLOAD } from '../src/offline-areas.js';
 
 const WARSAW = { lat: 52.23, lon: 21.01 };
@@ -41,4 +41,18 @@ test('every suggested area contains the location and fits the download limits', 
 			assert.ok(tiles <= OFFLINE_DOWNLOAD.maxTiles && bytes <= OFFLINE_DOWNLOAD.maxBytes);
 		}
 	}
+});
+
+test('a move within the uncertainty of a rough fix is not saved', () => {
+	const saved = { ...WARSAW, accuracy: 10 };
+
+	assert.equal(isWorthSaving(saved, { lat: 52.24, lon: 21.01, accuracy: 2000 }), false);
+	assert.equal(isWorthSaving(saved, { lat: 52.3, lon: 21.01, accuracy: 2000 }), true);
+});
+
+test('the mark of a followed location is not restored', () => {
+	const followed = followedLocation({ lat: 52.23, lon: 21.01, accuracy: 10 });
+
+	assert.equal(followed.followed, true);
+	assert.deepEqual(sanitizeLocation(followed), { lat: 52.23, lon: 21.01, source: 'gps', accuracy: 10 });
 });

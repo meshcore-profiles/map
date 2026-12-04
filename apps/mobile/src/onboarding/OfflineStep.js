@@ -21,6 +21,8 @@ export const OfflineStep = ({ progress, nextLabel, onNext, onPreviewArea }) => {
 	const { settings } = useSettings();
 	const { areas, start, resume, remove } = useOfflineAreas();
 	const download = useOfflineDownload();
+	// Reading it is a native call, so it is repeated only when the saved areas change.
+	const [free, setFree] = useState(freeSpace);
 	const plans = useMemo(() => planAreasAround(settings.location), [settings.location]);
 	const [radius, setRadius] = useState(() => plans[0]?.radiusKm);
 	const plan = plans.find(item => item.radiusKm === radius) ?? plans[0];
@@ -29,6 +31,8 @@ export const OfflineStep = ({ progress, nextLabel, onNext, onPreviewArea }) => {
 	const overLimit = unfinished !== null && unfinished.bytes > OFFLINE_DOWNLOAD.maxBytes;
 	// An area being downloaded or already on the phone keeps its own frame, whatever the plan says by now.
 	const framed = (download ?? saved ?? unfinished ?? plan)?.bounds ?? null;
+
+	useEffect(() => setFree(freeSpace()), [areas]);
 
 	useEffect(() => {
 		onPreviewArea(framed);
@@ -109,7 +113,7 @@ export const OfflineStep = ({ progress, nextLabel, onNext, onPreviewArea }) => {
 						<Facts rows={[
 							[t('mobile:onboarding.facts.detail'), t(`mobile:offlineAreas.detail.${detailLevel(plan.maxZoom)}`)],
 							[t('mobile:onboarding.facts.area'), t('mobile:onboarding.facts.areaSize', { side: plan.radiusKm * 2 })],
-							[t('mobile:onboarding.facts.free'), freeSpace()],
+							[t('mobile:onboarding.facts.free'), free],
 						]} />
 					</>
 				)}
