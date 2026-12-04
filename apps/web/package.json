@@ -4,7 +4,8 @@
   "type": "module",
   "main": "index.js",
   "scripts": {
-    "start": "node ."
+    "start": "node .",
+    "test": "node --test test/"
   },
   "dependencies": {
     "@sefinek/email-validator": "^3.0.0",

@@ -24,6 +24,7 @@
 	},
 	"settings": {
 		"mapLanguageAuto": "Domyślny dla regionu",
+		"dataDesc": "Węzły są zapisane na urządzeniu. Aplikacja pobiera je ponownie, gdy kopia ma więcej niż {{pl}} godz. (Polska) lub {{all}} godz. (cały świat).",
 		"mapLanguageDesc": "Wybierz język nazw miejsc na mapach wektorowych OpenFreeMap i MapTiler. Domyślnie w widoku Polski zobaczysz polskie nazwy, a w widoku globalnym nazwy lokalne.",
 		"languageAuto": "Automatyczny",
 		"haptics": "Wibracje",

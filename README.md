@@ -52,16 +52,17 @@ npm start
 The map will be available by default at `http://127.0.0.1:8080`.
 
 ## API
-The backend exposes node data in MessagePack format at:
+Both node endpoints answer in MessagePack, compressed with Brotli or gzip when the client accepts it. `X-Data-Length` holds the decoded size, and `ETag` allows revalidation.
+
+- `GET /api/v2/nodes` - the set used by the website and the app, without the contact links.
+- `GET /api/v1/nodes` - the whole set, with the contact links.
+- `GET /api/v1/node-link/:publicKey` - the contact link of one node.
+- `GET /api/v1/health` - for uptime monitors: `503` once the node data stops being refreshed.
+
+By default, the node endpoints return only the nodes located in Poland. The `region=all` parameter fetches all available nodes:
 
 ```text
-GET /api/v1/nodes
-```
-
-By default, only nodes located in Poland are returned. The `region=all` parameter fetches all available nodes:
-
-```text
-GET /api/v1/nodes?region=all
+GET /api/v2/nodes?region=all
 ```
 
 ## Credits

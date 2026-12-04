@@ -31,7 +31,7 @@
     "mobile:ios": "npm run ios -w apps/mobile",
     "pull": "git pull origin main && git submodule update --init",
     "start": "npm start -w apps/web",
-    "test": "npm test -w packages/core",
+    "test": "npm test --workspaces --if-present",
     "update": "npm run pull && npm ci --omit=dev -w apps/web -w packages/core && pm2 restart mcmap"
   },
   "overrides": {

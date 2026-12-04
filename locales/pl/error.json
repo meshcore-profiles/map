@@ -2,6 +2,8 @@
 	"nodesNotAvailable": "Dane węzłów nie są jeszcze dostępne. Spróbuj ponownie.",
 	"radioPresetsNotAvailable": "Presety radiowe nie są jeszcze dostępne. Spróbuj ponownie.",
 	"internalServerError": "Wystąpił wewnętrzny błąd serwera. Spróbuj ponownie.",
+	"badRequest": "Nieprawidłowe żądanie.",
+	"notFound": "Nie znaleziono.",
 	"backToMap": "Wróć do mapy",
 	"http": {
 		"400": {

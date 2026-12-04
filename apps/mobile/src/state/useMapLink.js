@@ -25,10 +25,12 @@ const toView = ({ lat, lon, zoom }) => toMaplibreView({ lat, lon, zoom: zoom ?? 
 
 // Follows a map link in steps: first its filters (they may switch the region), then whatever needs the nodes, which may still be downloading.
 // ready: the map can move. settled: the nodes of the current region are as complete as they get for now.
-// actions: applyFilters(filters) (may be async), showNode(node), showNodes(nodes), openTool(id, initial), moveTo({ center, zoom }), reportMissingNode().
+// actions: applyFilters(filters) (may be async), showNode(node), showNodes(nodes), openTool(id, initial), moveTo({ center, zoom }), reportMissingNode(),
+// refreshNodes() (downloads newer nodes if there can be any; returns whether it started).
 export const useMapLink = ({ ready, settled, byKey, actions }) => {
 	const [link, setLink] = useState(null);
 	const filtersTaken = useRef(null);
+	const refreshedFor = useRef(null);
 	const actionsRef = useRef(actions);
 	actionsRef.current = actions;
 	useIncomingLink(setLink);
@@ -52,14 +54,22 @@ export const useMapLink = ({ ready, settled, byKey, actions }) => {
 		const tool = TOOLS.find(id => link[id]);
 		const loaded = settled && byKey.size > 0;
 
+		// The saved copy of the nodes may be older than the link, so a missing node is first looked for in a newer one, once per link.
+		const lookInNewerNodes = () => {
+			if (refreshedFor.current === link || !run.refreshNodes()) return false;
+
+			refreshedFor.current = link;
+			return true;
+		};
+
 		if (node) {
 			const found = byKey.get(node);
 			if (found) run.showNode(found);
-			else if (loaded) run.reportMissingNode();
-			else return;
+			else if (!loaded || lookInNewerNodes()) return;
+			else run.reportMissingNode();
 		} else if (preview) {
 			const found = preview.keys.map(key => byKey.get(key)).filter(Boolean);
-			if (!loaded && found.length < preview.keys.length) return;
+			if (found.length < preview.keys.length && (!loaded || lookInNewerNodes())) return;
 
 			if (found.length) run.showNodes(found);
 			else run.reportMissingNode();

@@ -1,8 +1,6 @@
 /* global L */
-import { unpack } from '../vendor/msgpackr/msgpackr.js';
-import { renderSVG as renderQrSvg } from '../vendor/uqr/uqr.mjs';
 import * as ntools from './node-utils.js';
-import { collectFilteredNodes as collectFilteredNodesCore, countByType, prepareNodesAsync, searchNodes } from '/core/nodes.js';
+import { CLUSTERING_ZOOM, collectFilteredNodes as collectFilteredNodesCore, countByType, createDefaultFilters } from '/core/nodes.js';
 import { parseCoverage, parseMeasure, parsePreviewNodes, parseTerrain } from '/core/links.js';
 import { readStored, readStoredJson, writeStored } from './storage.js';
 import { t, tRaw, plural } from './i18n.js';
@@ -15,7 +13,6 @@ import { initSettingsTabs } from './settings-tabs.js';
 import { initMapLanguageSetting, readFlag, readSavedView, saveView, writeFlag } from './preferences.js';
 import { initNodeDeletionDialog } from './node-deletion.js';
 import { initRadioFilters } from './radio-filters.js';
-import { NODE_TYPE_ICON_NAMES } from '/core/colors.js';
 import { loadRadioFilters } from '/core/radio-filter-utils.js';
 import { buildFilterParams, parseSharedFilters } from '/core/filter-share.js';
 import { normalizeElevationSource } from '/core/elevation-providers.js';
@@ -28,34 +25,18 @@ import { initMeasureTool } from './measure.js';
 import { initRouteTool } from './route.js';
 import { initTerrainTool } from './terrain.js';
 import { initCoverageTool } from './coverage.js';
-import { getNodePopupHTML, getShareUrl, timeAgo } from './node-popup.js';
-import { hydrateOwnerCard, loadOwner, peekOwner } from './owner-card.js';
+import { getShareUrl, timeAgo } from './node-popup.js';
 import { getPresets } from './radio-presets.js';
 import { copyText, escapeHtml } from './pathtools.js';
 import { initBasemapManager } from './basemap-manager.js';
 import { showToast, updateToast, showActionToast, dismissToast } from './toast.js';
-import { COPY_FEEDBACK_MS } from '/core/toast.js';
-
-const apiUrl = region => `/api/v1/nodes?region=${region}`;
-
-const svgIconCache = new Map();
-const getSvgIcon = (text, color) => {
-	const cacheKey = text + '|' + color;
-	let icon = svgIconCache.get(cacheKey);
-	if (icon) return icon;
-
-	icon = L.divIcon({
-		html: ntools.clientIconSvg(text, color),
-		className: 'svg-node-icon',
-		iconSize: [32, 32],
-		iconAnchor: [17, 17],
-		popupAnchor: [0, -16],
-	});
-	svgIconCache.set(cacheKey, icon);
-	return icon;
-};
-
-
+import { apiUrl, initNodeDownload } from './node-download.js';
+import { createNodeLayer } from './node-layer.js';
+import { initNodeView } from './node-view.js';
+import { initNodeActions } from './node-actions.js';
+import { initSearch } from './search.js';
+import { initLanguageMenu } from './language-menu.js';
+import { positionDropdown } from './dropdown-position.js';
 
 const urlParams = Object.fromEntries(new URLSearchParams(location.search));
 let initialView = window.MAP_CONFIG.defaultView;
@@ -67,7 +48,7 @@ if (Number(urlParams.lat) && Number(urlParams.lon) && Number(urlParams.zoom)) {
 	initialView = readSavedView() ?? initialView;
 }
 
-const map = window.leafletMap = L.map('map', {
+const map = L.map('map', {
 	minZoom: 2,
 	maxZoom: 20,
 	zoomSnap: 0.25,
@@ -82,117 +63,10 @@ map.attributionControl.setPrefix(false);
 map.attributionControl.setPosition('bottomleft');
 L.DomEvent.disableScrollPropagation(map.attributionControl.getContainer());
 
-// Popups live outside the map pane (which is its own stacking context) so they can sit above the fixed stats bar; the pane mirrors the map pane's offset
-const popupPane = map.createPane('nodePopupPane', map.getContainer());
-popupPane.style.zIndex = 1001;
-const syncPopupPane = () => L.DomUtil.setPosition(popupPane, L.DomUtil.getPosition(map.getPane('mapPane')));
-map.on('move viewreset zoom', syncPopupPane);
-map.on('zoomanim', () => popupPane.classList.add('leaflet-zoom-anim'));
-map.on('zoomend', () => popupPane.classList.remove('leaflet-zoom-anim'));
-
-const renderQrCode = qrEl => {
-	if (!qrEl) return;
-
-	try {
-		qrEl.innerHTML = renderQrSvg(qrEl.dataset.qrValue, { ecc: 'M', border: 1, pixelSize: 1, blackColor: '#000', whiteColor: '#fff' });
-	} catch (err) {
-		console.error('Failed to generate QR code:', err);
-	}
-};
-
-const statsBar = document.getElementById('stats-bar');
-const POPUP_VIEW_PADDING = 10;
-const POPUP_MARKER_CLEARANCE = 40;
-let centerNextPopup = false;
-
-// Leaflet's autoPan runs once on open and ignores the fixed stats bar, so the popup is panned into view manually after layout
-const panPopupIntoView = (popup, center = false) => {
-	const el = popup.getElement();
-	if (!el?.isConnected) return;
-
-	const rect = el.getBoundingClientRect();
-	const mapRect = map.getContainer().getBoundingClientRect();
-	const minTop = statsBar.getBoundingClientRect().bottom + POPUP_VIEW_PADDING;
-	const maxBottom = mapRect.bottom - POPUP_VIEW_PADDING;
-	const maxRight = mapRect.right - POPUP_VIEW_PADDING;
-	const minLeft = mapRect.left + POPUP_VIEW_PADDING;
-
-	let dx = 0;
-	let dy = 0;
-	if (rect.right > maxRight) dx = rect.right - maxRight;
-	if (rect.left - dx < minLeft) dx = rect.left - minLeft;
-	if (center) {
-		const free = maxBottom - minTop;
-		const span = rect.height + POPUP_MARKER_CLEARANCE;
-		dy = rect.top - (minTop + Math.max(0, free - span) / 2);
-	} else {
-		if (rect.bottom > maxBottom) dy = rect.bottom - maxBottom;
-		if (rect.top - dy < minTop) dy = rect.top - minTop;
-	}
-
-	if (dx || dy) map.panBy([dx, dy], { animate: !center });
-};
-
-const POPUP_WIDTH = 430;
-const POPUP_WIDTH_WITH_OWNER = 880;
-const POPUP_VIEWPORT_GUTTER = 32;
-
-document.documentElement.style.setProperty('--node-main-width', `${POPUP_WIDTH}px`);
-
-const setPopupWidth = (popup, width) => {
-	popup.options.minWidth = width;
-	popup.options.maxWidth = width;
-};
-
-const resizePopup = (popup, width) => {
-	setPopupWidth(popup, width);
-	popup._updateLayout();
-	popup._updatePosition();
-};
-
-const ownerPopupWidth = () => Math.min(POPUP_WIDTH_WITH_OWNER, window.innerWidth - POPUP_VIEWPORT_GUTTER);
-
-const widenPopup = popup => resizePopup(popup, ownerPopupWidth());
-
-map.on('popupclose', e => setPopupWidth(e.popup, POPUP_WIDTH));
-
-map.on('popupopen', e => {
-	const center = centerNextPopup;
-	centerNextPopup = false;
-	requestAnimationFrame(() => {
-		const qrEl = e.popup.getElement()?.querySelector('.node-qr');
-		if (qrEl?.isConnected) renderQrCode(qrEl);
-		panPopupIntoView(e.popup, center);
-		hydrateOwnerCard(e.popup.getElement(), visible => {
-			if (visible) {
-				widenPopup(e.popup);
-			} else {
-				resizePopup(e.popup, POPUP_WIDTH);
-			}
-			panPopupIntoView(e.popup, center);
-		});
-	});
-});
-
-
-const icons = Object.fromEntries(['none', 'recent', 'stale', 'old', 'extinct'].map(color => [color,
-	Object.fromEntries([2, 3, 4].map(id => [id, L.divIcon({
-		html: `<svg width="32" height="32"><use href="/icons/node-types.svg#${NODE_TYPE_ICON_NAMES[id]}"></use></svg>`,
-		className: `svg-node-icon update-${color}`,
-		iconSize: [32, 32],
-		iconAnchor: [17, 17],
-		popupAnchor: [0, -16],
-	})])),
-]));
-
-const langToggle = document.getElementById('lang-toggle');
-const langMenu = document.getElementById('lang-menu');
-
 const loading = initLoadingOverlay();
 const regionWarning = initRegionWarning({ apiUrl });
-const contactErrorTextEl = document.getElementById('contact-error-text');
-const contactErrorModal = initModal(null, 'contact-error-overlay', { closeOnOutsideClick: true });
 initNodeDeletionDialog();
+initNodeActions();
 const statsCounts = document.getElementById('stats-counts');
 const regionToggle = document.getElementById('region-toggle');
 const regionToggleLabel = document.getElementById('region-toggle-label');
@@ -218,9 +92,6 @@ initBasemapManager({
 });
 initApiKeySettings({ container: document.getElementById('setting-api-keys'), saveButton: document.getElementById('setting-api-keys-save') });
 const legendPanelUi = initLegendPanel();
-const searchInline = document.getElementById('search-form');
-const searchInput = document.getElementById('search-input');
-const searchResultsEl = document.getElementById('search-results');
 const filterToggle = document.getElementById('filter-toggle');
 const filterActiveDot = document.getElementById('filter-active-dot');
 const filterMenu = document.getElementById('node-filter');
@@ -235,8 +106,6 @@ const restoreFiltersBtn = document.getElementById('restore-filters-btn');
 const applyFiltersBtn = document.getElementById('apply-filters-btn');
 const nodeTypeCheckboxes = [...document.querySelectorAll('.node-type-checkbox')];
 const legendUpdatedAtEl = document.getElementById('legend-updated-at');
-const nodePanelContent = document.getElementById('node-panel-content');
-const nodeModalCloseBtn = document.getElementById('node-modal-close');
 
 let hapticsEnabled = readFlag('haptics', true);
 const vibrate = (duration = 10) => {
@@ -259,13 +128,12 @@ const initialFilters = sharedFilters ?? loadSavedFilters();
 const initialRegion = sharedFilters?.region ?? storedRegion;
 
 const state = {
-	search: '',
 	region: regionToggle && (initialRegion === 'all' || initialRegion === 'pl') ? initialRegion : window.MAP_CONFIG.defaultRegion,
-	nodeFilter: initialFilters.nodeFilter ?? ['1', '2', '3', '4'],
+	nodeFilter: initialFilters.nodeFilter ?? createDefaultFilters().nodeFilter,
 	radioFilters: loadRadioFilters(initialFilters),
 	fromDate: initialFilters.fromDate ?? '',
 	fromInsertDate: initialFilters.fromInsertDate ?? '',
-	clusteringZoom: initialFilters.clusteringZoom ?? 11,
+	clusteringZoom: initialFilters.clusteringZoom ?? CLUSTERING_ZOOM.default,
 	nodes: [],
 	nodesByType: {},
 	filteredNodes: [],
@@ -299,18 +167,7 @@ fromInsertDateInput.value = state.fromInsertDate;
 clusteringZoomInput.value = state.clusteringZoom;
 updateClusteringSlider();
 
-const clusterLabel = cluster => {
-	const count = cluster.getChildCount();
-	return `${count} ${plural(count, tRaw('map:nodeUnit'))}`;
-};
-
-const createClusterGroup = () => L.markerClusterGroup({
-	disableClusteringAtZoom: state.clusteringZoom,
-	chunkedLoading: true,
-	clusterLabel,
-});
-
-let markerClusterGroup = createClusterGroup();
+const clusterLabel = count => `${count} ${plural(count, tRaw('map:nodeUnit'))}`;
 
 // A shown set of nodes replaces the whole map (the rest is hidden); clearing it brings the filtered nodes back.
 let focusedNodes = null;
@@ -334,7 +191,7 @@ const showNodesHighlight = (nodes, message, onClose = clearHighlight) => {
 
 	focusedNodes = nodes;
 	refreshMap();
-	map.fitBounds(L.latLngBounds(nodes.map(node => node.marker.getLatLng())), { padding: [60, 60], maxZoom: 15 });
+	map.fitBounds(L.latLngBounds(nodes.map(node => [node.lat, node.lon])), { padding: [60, 60], maxZoom: 15 });
 
 	message ??= t('map:highlightedNodes', { count: nodes.length, unit: plural(nodes.length, tRaw('map:newNodeUnit')) });
 	highlightToast = showActionToast(message, { status: 'info', onClose });
@@ -390,12 +247,6 @@ document.getElementById('settings-close-btn').addEventListener('click', () => se
 document.getElementById('legend-close-btn').addEventListener('click', () => legendPanelUi.close());
 document.getElementById('stats-close-btn').addEventListener('click', () => statsModal.close());
 document.getElementById('changelog-close-btn').addEventListener('click', () => changelogModal.dismiss());
-document.getElementById('contact-error-close-btn').addEventListener('click', () => contactErrorModal.close());
-
-const markerToNode = new WeakMap();
-
-const MOBILE_NODE_VIEW_BREAKPOINT = 700;
-const isMobileNodeView = () => window.innerWidth <= MOBILE_NODE_VIEW_BREAKPOINT;
 
 const buildViewQuery = ({ withFilters }) => {
 	const center = map.getCenter();
@@ -419,131 +270,32 @@ const syncUrlParams = () => {
 	history.replaceState({}, '', `${location.pathname}?${buildViewQuery({ withFilters: filtersFromLink })}`);
 };
 
-const closeNodeUrl = () => {
-	openedNode = null;
-	syncUrlParams();
-};
+const nodeLayer = createNodeLayer({ map, clusterLabel });
 
-const ensurePopup = marker => {
-	if (marker._popupBound) return;
-
-	const node = markerToNode.get(marker);
-	if (node) {
-		marker.bindPopup(L.popup({ minWidth: POPUP_WIDTH, maxWidth: POPUP_WIDTH, autoPan: false, pane: 'nodePopupPane', content: () => getNodePopupHTML(node) }));
-		marker.off('click', marker._openPopup, marker);
-		marker._popupBound = true;
-	}
-};
-
-const nodeModal = initModal(null, 'node-overlay', { onDismiss: closeNodeUrl });
-nodeModalCloseBtn.addEventListener('click', () => {
-	nodeModal.close();
-	closeNodeUrl();
+const nodeView = initNodeView({
+	map,
+	getMarker: node => nodeLayer.reveal(node),
+	onChange: node => {
+		openedNode = node;
+		syncUrlParams();
+	},
 });
 
-const showNodeModal = node => {
-	nodePanelContent.innerHTML = getNodePopupHTML(node);
-	nodeModal.open();
-	renderQrCode(nodePanelContent.querySelector('.node-qr'));
-	hydrateOwnerCard(nodePanelContent);
-};
-
-const OWNER_PRELOAD_MS = 600;
-let nodeOpenToken = 0;
-
-const waitForOwner = node => {
-	if (peekOwner(node.public_key) !== undefined) return null;
-	return Promise.race([loadOwner(node.public_key), new Promise(resolve => setTimeout(resolve, OWNER_PRELOAD_MS))]);
-};
-
-const showNodeDetail = async (node, { center = false } = {}) => {
-	const token = ++nodeOpenToken;
-	openedNode = node;
-	syncUrlParams();
-
-	await waitForOwner(node);
-	if (token !== nodeOpenToken || openedNode !== node) return;
-
-	if (isMobileNodeView()) {
-		showNodeModal(node);
-		return;
-	}
-
-	ensurePopup(node.marker);
-	const withOwner = Boolean(peekOwner(node.public_key));
-	setPopupWidth(node.marker.getPopup(), withOwner ? ownerPopupWidth() : POPUP_WIDTH);
-	centerNextPopup = center;
-	node.marker.openPopup();
-	centerNextPopup = false;
-};
-
-const attachClusterClickHandler = group => {
-	group.on('click', e => {
-		const node = markerToNode.get(e.layer);
-		if (!node) return;
-
-		vibrate();
-		if (activePicker?.onNode) activePicker.onNode(node);
-		else showNodeDetail(node);
-	});
-};
-
-attachClusterClickHandler(markerClusterGroup);
-map.on('popupclose', closeNodeUrl);
+nodeLayer.onNodeClick(node => {
+	vibrate();
+	if (activePicker?.onNode) activePicker.onNode(node);
+	else nodeView.show(node);
+});
 
 map.on('click', e => {
 	if (activePicker?.onMap) activePicker.onMap(e.latlng);
 });
 
-const positionDropdown = (el, anchor = searchInline, { fullWidthOnMobile = true } = {}) => {
-	const rect = anchor.getBoundingClientRect();
-	el.style.top = `${rect.bottom + 10}px`;
-
-	if (el === filterMenu) {
-		const availableHeight = window.innerHeight - rect.bottom - 24;
-		el.style.maxHeight = `${Math.max(0, Math.min(780, availableHeight))}px`;
-	}
-
-	if (el === searchResultsEl) {
-		el.style.left = `${rect.left}px`;
-		el.style.right = 'auto';
-		el.style.width = `${rect.width}px`;
-		el.style.maxWidth = 'none';
-	}
-	else if (fullWidthOnMobile && el !== filterMenu && window.innerWidth <= 800) {
-		el.style.left = '14px';
-		el.style.right = '14px';
-		el.style.width = 'auto';
-	}
-	else {
-		el.style.left = 'auto';
-		el.style.width = '';
-
-		const idealRight = window.innerWidth - rect.right;
-		const maxRight = window.innerWidth - el.offsetWidth - 14;
-		el.style.right = `${Math.min(idealRight, maxRight)}px`;
-	}
-};
-
 function refreshMap() {
-	markerClusterGroup.clearLayers();
-	const nodes = focusedNodes ?? state.filteredNodes;
-
-	map.removeLayer(markerClusterGroup);
-
-	if (markerClusterGroup.options.disableClusteringAtZoom !== state.clusteringZoom) {
-		markerClusterGroup = createClusterGroup();
-		attachClusterClickHandler(markerClusterGroup);
-	}
-
-	const markers = new Array(nodes.length);
-	for (let i = 0; i < nodes.length; i++) {
-		markers[i] = nodes[i].marker;
-	}
-	markerClusterGroup.addLayers(markers);
-
-	map.addLayer(markerClusterGroup);
+	nodeLayer.setNodes(focusedNodes ?? state.filteredNodes, state.clusteringZoom);
 }
+
+const search = initSearch({ getNodes: () => state.filteredNodes, onSelect: node => showNode(node) });
 
 function showNode(node) {
 	if (focusedNodes) {
@@ -551,22 +303,11 @@ function showNode(node) {
 		if (highlightToast) dismissToast(highlightToast);
 	}
 
-	map.setView(node.marker.getLatLng(), 19, { animate: false });
+	map.setView([node.lat, node.lon], 19, { animate: false });
 
-	showNodeDetail(node, { center: true });
-	state.search = '';
-	searchInput.value = '';
-	renderSearchResults();
+	nodeView.show(node, { center: true });
+	search.clear();
 }
-
-// The match is cut out before escaping, so it can never land inside an HTML entity.
-const highlightString = (source, toHighlight) => {
-	const start = source.toLowerCase().indexOf(toHighlight.toLowerCase());
-	if (start < 0) return escapeHtml(source);
-
-	const end = start + toHighlight.length;
-	return `${escapeHtml(source.slice(0, start))}<b>${escapeHtml(source.slice(start, end))}</b>${escapeHtml(source.slice(end))}`;
-};
 
 const updateRegionToggleUI = () => {
 	if (!regionToggle) return;
@@ -602,56 +343,6 @@ const renderStats = () => {
 
 	statsModal.render();
 };
-
-let searchResults = [];
-let searchActiveIndex = 0;
-
-const setSearchActiveIndex = index => {
-	if (!searchResults.length) return;
-	searchActiveIndex = Math.max(0, Math.min(index, searchResults.length - 1));
-	[...searchResultsEl.children].forEach((li, i) => li.classList.toggle('active', i === searchActiveIndex));
-	searchResultsEl.children[searchActiveIndex]?.scrollIntoView({ block: 'nearest' });
-};
-
-function renderSearchResults() {
-	if (!state.search) {
-		searchResultsEl.hidden = true;
-		searchResultsEl.innerHTML = '';
-		searchResults = [];
-		return;
-	}
-
-	searchResults = searchNodes(state.filteredNodes, state.search);
-
-	searchResultsEl.hidden = searchResults.length === 0;
-	if (!searchResultsEl.hidden) positionDropdown(searchResultsEl);
-	searchResultsEl.innerHTML = searchResults.map((node, index) => `
-		<li data-index="${index}">
-			<svg width="22" height="22"><use href="/icons/node-types.svg#${NODE_TYPE_ICON_NAMES[node.type]}-plain"></use></svg>
-			<div class="search-text">
-				<h6>${highlightString(node.adv_name, state.search)}</h6>
-				<div class="search-pkey">${highlightString(ntools.truncateKey(node.public_key), state.search)}</div>
-			</div>
-		</li>
-	`).join('');
-
-	setSearchActiveIndex(0);
-}
-
-const getSearchResultIndex = e => {
-	const index = e.target.closest('li[data-index]')?.dataset.index;
-	return index === undefined ? -1 : Number(index);
-};
-
-searchResultsEl.addEventListener('click', e => {
-	const node = searchResults[getSearchResultIndex(e)];
-	if (node) showNode(node);
-});
-
-searchResultsEl.addEventListener('mouseover', e => {
-	const index = getSearchResultIndex(e);
-	if (index !== -1) setSearchActiveIndex(index);
-});
 
 let previewKeys = null;
 
@@ -689,7 +380,7 @@ const runFilterPass = () => {
 	refreshMap();
 	syncUrlParams();
 	updateFiltersActiveUI();
-	renderSearchResults();
+	search.render();
 	renderStats();
 	saveFiltersToStorage();
 };
@@ -720,11 +411,11 @@ const applyFilters = ({ silent = false } = {}) => {
 const radioFilters = initRadioFilters(state, { onChange: scheduleFilterSummary });
 
 const applyFilterSettings = settings => {
-	state.nodeFilter = settings.nodeFilter ?? ['1', '2', '3', '4'];
+	state.nodeFilter = settings.nodeFilter ?? createDefaultFilters().nodeFilter;
 	state.radioFilters = loadRadioFilters(settings);
 	state.fromDate = settings.fromDate ?? '';
 	state.fromInsertDate = settings.fromInsertDate ?? '';
-	state.clusteringZoom = settings.clusteringZoom ?? 11;
+	state.clusteringZoom = settings.clusteringZoom ?? CLUSTERING_ZOOM.default;
 
 	nodeTypeCheckboxes.forEach(cb => { cb.checked = state.nodeFilter.includes(cb.value); });
 	fromDateInput.value = state.fromDate;
@@ -740,189 +431,34 @@ const clearFilters = () => {
 	applyFilters();
 };
 
-const nodesCache = {};
-let currentDownloadAbort = null;
+const nodeDownload = initNodeDownload({ loading });
 
 const renderLegendUpdatedAt = dataUpdatedAt => {
 	legendUpdatedAtEl.textContent = dataUpdatedAt ? ntools.formatTime(new Date(dataUpdatedAt)) : '-';
 };
 
-const applyDownloadedNodes = cached => {
-	state.nodesByType = cached.byType;
-	state.nodes = cached.nodes;
-	radioFilters.render(cached.radioOptions);
-	renderLegendUpdatedAt(cached.dataUpdatedAt);
-};
+const loadRegion = async region => {
+	const data = await nodeDownload.download(region);
+	if (!data) return false;
 
-const downloadNodes = async region => {
-	currentDownloadAbort?.abort();
-
-	if (nodesCache[region]) {
-		applyDownloadedNodes(nodesCache[region]);
-		return true;
-	}
-
-	const abortController = new AbortController();
-	currentDownloadAbort = abortController;
-
-	try {
-		loading.setLoading(true);
-
-		loading.setStatus(t('map:connecting'));
-		const nodesReq = await fetch(apiUrl(region), { signal: abortController.signal });
-
-		if (!nodesReq.ok) {
-			let message = t('map:serverError', { status: nodesReq.status });
-			try {
-				const body = await nodesReq.json();
-				if (body?.message) message = body.message;
-			} catch { /* response body wasn't JSON, keep the generic message */ }
-
-			const apiErr = new Error(message);
-			apiErr.isApiError = true;
-			throw apiErr;
-		}
-
-		const dataUpdatedAt = nodesReq.headers.get('X-Data-Updated');
-		const totalBytes = Number(nodesReq.headers.get('Content-Length')) || 0;
-		loading.setProgress('connect');
-
-		loading.setStatus(t('map:downloading'));
-		const reader = nodesReq.body.getReader();
-		const chunks = [];
-		let receivedBytes = 0;
-		const startTime = performance.now();
-
-		for (;;) {
-			const { done, value } = await reader.read();
-			if (done) break;
-
-			chunks.push(value);
-			receivedBytes += value.length;
-			loading.setProgress('download', totalBytes ? receivedBytes / totalBytes : 0);
-			loading.showDownload(receivedBytes, totalBytes, (performance.now() - startTime) / 1000);
-		}
-
-		loading.setProgress('download');
-		loading.showDownloadDone(receivedBytes, totalBytes, t('map:downloadComplete'));
-
-		const nodesBuffer = new Uint8Array(receivedBytes);
-		let writeOffset = 0;
-		for (const chunk of chunks) {
-			nodesBuffer.set(chunk, writeOffset);
-			writeOffset += chunk.length;
-		}
-
-		loading.setStatus(t('map:unpacking'));
-		const nodes = unpack(nodesBuffer);
-		loading.setProgress('unpack');
-
-		const presetsPromise = getPresets(abortController.signal);
-
-		const throwIfCanceled = () => {
-			if (abortController.signal.aborted) throw new DOMException('Canceled by user', 'AbortError');
-		};
-		const showProcessed = (end, total) => {
-			throwIfCanceled();
-			loading.setStatus(t('map:processingNodes', { end, total }));
-			loading.setProgress('process', end / total);
-		};
-
-		const index = await prepareNodesAsync(nodes, {
-			onProgress: showProcessed,
-			onNode: node => {
-				const icon = node.type === 1 ? getSvgIcon(ntools.getNameIconLabel(node.adv_name), ntools.getColourForName(node.adv_name)) : icons[node.status][node.type];
-				node.marker = L.marker([node.lat, node.lon], { icon, title: node.adv_name });
-				markerToNode.set(node.marker, node);
-			},
-		});
-		showProcessed(nodes.length, nodes.length);
-
-		loading.setStatus(t('map:fetchingPresets'));
-		loading.setProgress('presets', 0);
-		try {
-			await presetsPromise;
-		} catch (err) {
-			if (err.name === 'AbortError') throw err;
-			console.error('Failed to fetch radio presets:', err);
-		}
-		loading.setProgress('presets');
-
-		loading.setStatus(t('map:ready'));
-
-		nodesCache[region] = { nodes, byType: index.byType, radioOptions: index.radioOptions, dataUpdatedAt };
-		applyDownloadedNodes(nodesCache[region]);
-		return true;
-	} catch (err) {
-		if (err.name !== 'AbortError') {
-			const message = err.isApiError ? err.message : t('map:unexpectedLoadError');
-			showToast(message, { status: 'error' });
-			console.error(err);
-		}
-		return false;
-	} finally {
-		if (currentDownloadAbort === abortController) {
-			currentDownloadAbort = null;
-			loading.setLoading(false);
-		}
-	}
+	state.nodesByType = data.byType;
+	state.nodes = data.nodes;
+	radioFilters.render(data.radioOptions);
+	renderLegendUpdatedAt(data.dataUpdatedAt);
+	return true;
 };
 
 const setRegion = async region => {
 	if (region === state.region) return;
 
-	const cached = Boolean(nodesCache[region]);
-	if (!await downloadNodes(region)) return;
+	const cached = nodeDownload.has(region);
+	if (!await loadRegion(region)) return;
 
 	state.region = region;
 	writeStored('regionSelected', region);
 	updateRegionToggleUI();
 	applyFilters({ silent: !cached });
 };
-
-searchInline.addEventListener('submit', e => e.preventDefault());
-
-searchInput.addEventListener('focus', () => {
-	if (readStored('shiftSearchHintShown')) return;
-	writeStored('shiftSearchHintShown', '1');
-	showToast(t('map:shiftSearchHint'), { status: 'info' });
-}, { once: true });
-
-searchInput.addEventListener('input', () => {
-	state.search = searchInput.value;
-	renderSearchResults();
-});
-
-searchInput.addEventListener('keydown', e => {
-	if (e.key === 'Escape') {
-		searchResultsEl.hidden = true;
-		searchInput.blur();
-		return;
-	}
-
-	if (searchResultsEl.hidden || !searchResults.length) return;
-
-	if (e.key === 'ArrowDown') {
-		e.preventDefault();
-		setSearchActiveIndex(searchActiveIndex + 1);
-	} else if (e.key === 'ArrowUp') {
-		e.preventDefault();
-		setSearchActiveIndex(searchActiveIndex - 1);
-	} else if (e.key === 'Enter') {
-		e.preventDefault();
-		showNode(searchResults[searchActiveIndex]);
-	}
-});
-
-document.addEventListener('keydown', e => {
-	if (e.key !== 'Shift') return;
-
-	const active = document.activeElement;
-	const isTyping = active && (['INPUT', 'TEXTAREA', 'SELECT'].includes(active.tagName) || active.isContentEditable);
-	if (isTyping) return;
-
-	searchInput.focus();
-});
 
 const closeFilters = () => {
 	filterMenu.hidden = true;
@@ -1073,12 +609,10 @@ restoreFiltersBtn.addEventListener('click', async () => {
 	else await setRegion(region);
 });
 
-loading.onCancel(() => currentDownloadAbort?.abort());
-
 regionToggle?.addEventListener('click', async () => {
 	const targetRegion = state.region === 'all' ? 'pl' : 'all';
 
-	if (targetRegion === 'all' && !nodesCache.all && !readStored('regionWarningAcknowledged')) {
+	if (targetRegion === 'all' && !nodeDownload.has('all') && !readStored('regionWarningAcknowledged')) {
 		if (!await regionWarning.confirm('all')) return;
 
 		writeStored('regionWarningAcknowledged', '1');
@@ -1093,132 +627,16 @@ basemapToggle.addEventListener('click', () => {
 	if (willShow) positionDropdown(basemapMenu, basemapToggle, { fullWidthOnMobile: false });
 });
 
-const closeLanguageMenu = () => {
-	if (!langMenu) return;
-	langMenu.hidden = true;
-	langToggle.setAttribute('aria-expanded', 'false');
-};
-
-langToggle?.addEventListener('click', () => {
-	langMenu.hidden = !langMenu.hidden;
-	langToggle.setAttribute('aria-expanded', String(!langMenu.hidden));
-	if (!langMenu.hidden) positionDropdown(langMenu, langToggle, { fullWidthOnMobile: false });
-});
-
-// The links are plain paths for crawlers; a normal click goes through ?setlang= so the choice is stored in the cookie.
-langMenu?.addEventListener('click', e => {
-	const link = e.target.closest('a[data-setlang]');
-	if (!link || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-	e.preventDefault();
-	const url = new URL(link.href);
-	url.search = location.search;
-	url.searchParams.set('setlang', link.dataset.setlang);
-	location.assign(url);
-});
-
-langMenu?.addEventListener('keydown', e => {
-	if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
-		e.preventDefault();
-		const links = [...langMenu.querySelectorAll('a')];
-		const index = links.indexOf(document.activeElement);
-		links[(index + (e.key === 'ArrowDown' ? 1 : -1) + links.length) % links.length].focus();
-	}
-	if (e.key !== 'Escape') return;
-	closeLanguageMenu();
-	langToggle.focus();
-});
-
-langToggle?.addEventListener('keydown', e => {
-	if (e.key === 'Escape') closeLanguageMenu();
-	if (e.key !== 'ArrowDown') return;
-	e.preventDefault();
-	if (langMenu.hidden) langToggle.click();
-	langMenu.querySelector('a').focus();
-});
-
-// An icon button shows a check mark for a moment after copying, then goes back to the copy icon.
-const markCopied = button => {
-	const use = button.querySelector('use');
-	if (!use) return;
-
-	clearTimeout(button.copiedTimer);
-	use.setAttribute('href', '/icons/icons.svg#check');
-	button.classList.add('copied');
-	button.copiedTimer = setTimeout(() => {
-		use.setAttribute('href', '/icons/icons.svg#copy');
-		button.classList.remove('copied');
-	}, COPY_FEEDBACK_MS);
-};
-
-document.addEventListener('click', e => {
-	const copyBtn = e.target.closest('.copy-link-btn, .copy-icon-btn');
-	if (copyBtn) {
-		void navigator.clipboard.writeText(copyBtn.dataset.copyValue).then(() => {
-			showToast(t('common:copiedToClipboard'));
-			markCopied(copyBtn);
-		});
-	}
-});
-
-const showContactError = detail => {
-	contactErrorTextEl.textContent = detail ? `${t('map:addContactErrorText')} (${detail})` : t('map:addContactErrorText');
-	contactErrorModal.open();
-};
-
-document.addEventListener('click', e => {
-	const link = e.target.closest('a[data-meshcore-link]');
-	if (!link) return;
-
-	e.preventDefault();
-
-	try {
-		window.location.href = link.href;
-	} catch (err) {
-		showContactError(err.message);
-		return;
-	}
-
-	const launchingToast = showToast(t('map:addContactLaunching'), { duration: 0, status: 'loading' });
-
-	let left = false;
-	const timer = setTimeout(() => {
-		cleanup();
-		dismissToast(launchingToast);
-		if (!left) showContactError();
-	}, 1000);
-
-	function cleanup() {
-		clearTimeout(timer);
-		window.removeEventListener('blur', onLeave);
-		document.removeEventListener('visibilitychange', onLeave);
-	}
-
-	function onLeave() {
-		left = true;
-		cleanup();
-		dismissToast(launchingToast);
-	}
-
-	window.addEventListener('blur', onLeave);
-	document.addEventListener('visibilitychange', onLeave);
-});
+initLanguageMenu();
 
 document.addEventListener('click', e => {
 	if (!filterMenu.hidden && !filterMenu.contains(e.target) && !filterToggle.contains(e.target)) closeFilters();
-	if (!searchResultsEl.hidden && !searchResultsEl.contains(e.target) && !searchInline.contains(e.target)) searchResultsEl.hidden = true;
 	if (!basemapMenu.hidden && !basemapMenu.contains(e.target) && !basemapToggle.contains(e.target)) basemapMenu.hidden = true;
-	if (langMenu && !langMenu.hidden && !langMenu.contains(e.target) && !langToggle.contains(e.target)) closeLanguageMenu();
-});
-
-document.addEventListener('focusin', e => {
-	if (langMenu && !langMenu.hidden && !langMenu.contains(e.target) && !langToggle.contains(e.target)) closeLanguageMenu();
 });
 
 window.addEventListener('resize', () => {
 	if (!filterMenu.hidden) positionDropdown(filterMenu);
-	if (!searchResultsEl.hidden) positionDropdown(searchResultsEl);
 	if (!basemapMenu.hidden) positionDropdown(basemapMenu, basemapToggle, { fullWidthOnMobile: false });
-	if (langMenu && !langMenu.hidden) positionDropdown(langMenu, langToggle, { fullWidthOnMobile: false });
 });
 
 map.on('moveend', syncUrlParams);
@@ -1228,7 +646,7 @@ map.on('moveend', () => {
 
 updateRegionToggleUI();
 
-downloadNodes(state.region).then(loaded => {
+loadRegion(state.region).then(loaded => {
 	applyFilters({ silent: true });
 
 	if (sharedFilters) showToast(t('filters:sharedApplied'), { status: 'info' });
@@ -1244,7 +662,7 @@ downloadNodes(state.region).then(loaded => {
 		previewKeys = new Set(preview.keys);
 		runFilterPass();
 
-		const nodes = state.filteredNodes.filter(n => n.marker);
+		const nodes = state.filteredNodes;
 		if (nodes.length) {
 			const message = preview.owner
 				? t('map:previewProfileNodes', { owner: escapeHtml(preview.owner), count: nodes.length })
@@ -1269,5 +687,3 @@ downloadNodes(state.region).then(loaded => {
 	const coverage = parseCoverage(urlParams.coverage);
 	if (coverage) coverageTool.loadFromUrlState(coverage);
 });
-
-window.refreshMap = refreshMap;

@@ -10,7 +10,7 @@ export const initRegionWarning = ({ apiUrl }) => {
 	const fetchSize = async region => {
 		try {
 			const res = await fetch(apiUrl(region), { method: 'HEAD' });
-			return Number(res.headers.get('Content-Length')) || 0;
+			return Number(res.headers.get('Content-Length') || res.headers.get('X-Data-Length')) || 0;
 		} catch {
 			return 0;
 		}

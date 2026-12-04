@@ -1,6 +1,7 @@
 import { StyleSheet, Text } from 'react-native';
 import { ELEVATION_SOURCES } from '@meshcore-map/core/elevation-providers';
 import { MAP_LANGUAGES } from '@meshcore-map/core/map-language';
+import { NODES_MAX_AGE_MS } from '@meshcore-map/core/nodes-refresh';
 import { GITHUB_URL } from '@meshcore-map/core/sites';
 import Constants from 'expo-constants';
 import { BUILD } from '../config';
@@ -21,6 +22,8 @@ import { typography } from '../theme';
 
 // Languages are listed under their own names.
 const LANGUAGE_NAMES = { pl: 'Polski', en: 'English' };
+
+const HOUR_MS = 60 * 60 * 1000;
 
 const pad = value => String(value).padStart(2, '0');
 const formatBuildTime = date => `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())} ${pad(date.getHours())}:${pad(date.getMinutes())}`;
@@ -106,6 +109,7 @@ export const SettingsSheet = ({ visible, onClose }) => {
 			<Section title={t('mobile:settings.data')}>
 				<Text style={styles.value}>{fetchedAt ? t('mobile:settings.updated', { time: new Date(fetchedAt).toLocaleString() }) : t('mobile:settings.neverUpdated')}</Text>
 				{nodes.length > 0 && <Hint>{t('mobile:settings.nodesCount', { count: nodes.length.toLocaleString() })}</Hint>}
+				<Hint>{t('mobile:settings.dataDesc', { pl: NODES_MAX_AGE_MS.pl / HOUR_MS, all: NODES_MAX_AGE_MS.all / HOUR_MS })}</Hint>
 				<Button variant="secondary" label={t('mobile:settings.refresh')} disabled={phase === 'downloading' || phase === 'loading'} onPress={() => refresh({ force: true })} />
 			</Section>
 

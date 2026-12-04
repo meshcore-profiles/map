@@ -83,13 +83,20 @@ const columns = {
 	},
 	link: {
 		label: t('map:columns.link'),
-		value: uint8arr => `<button type="button" class="copy-link-btn" data-copy-value="meshcore://${ntools.bytesToHex(uint8arr)}">${t('map:copyLinkButton')}</button>`,
+		value: publicKey => `<button type="button" class="copy-link-btn" data-copy-node-link="${escapeHtml(publicKey)}">${t('map:copyLinkButton')}</button>`,
 	},
 };
 
-const getTable = node => '<table class="node-info"><tbody>' +
-	'<tr>' + columnOrder.flatMap(key => node[key] || key === 'preset' || key === 'params' ? [`<td><b>${columns[key].label}</b></td><td>${columns[key].value ? columns[key].value(node[key]) : node[key]}</td>`] : []).join('</tr><tr>') + '</tr>' +
-'</tbody></table>';
+const getRow = (node, key) => {
+	// The contact link is not part of the node data; its button fetches it by the public key.
+	const value = key === 'link' ? node.public_key : node[key];
+	if (!value && key !== 'preset' && key !== 'params') return [];
+
+	const { label, value: format } = columns[key];
+	return [`<td><b>${label}</b></td><td>${format ? format(value) : value}</td>`];
+};
+
+const getTable = node => `<table class="node-info"><tbody><tr>${columnOrder.flatMap(key => getRow(node, key)).join('</tr><tr>')}</tr></tbody></table>`;
 
 const discordTimestamp = date => `<t:${Math.floor(date.getTime() / 1000)}:R>`;
 export const getShareUrl = node => `${location.origin}${location.pathname}?node=${node.public_key}`;

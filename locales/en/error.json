@@ -2,6 +2,8 @@
 	"nodesNotAvailable": "Node data is not available yet. Please try again.",
 	"radioPresetsNotAvailable": "Radio presets are not available yet. Please try again.",
 	"internalServerError": "An internal server error occurred. Please try again.",
+	"badRequest": "Invalid request.",
+	"notFound": "Not found.",
 	"backToMap": "Back to the map",
 	"http": {
 		"400": {

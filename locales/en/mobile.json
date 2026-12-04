@@ -24,6 +24,7 @@
 	},
 	"settings": {
 		"mapLanguageAuto": "Region default",
+		"dataDesc": "Nodes are saved on the device. The app downloads them again once the copy is older than {{pl}} hours (Poland) or {{all}} hours (worldwide).",
 		"mapLanguageDesc": "Choose the language of place names on OpenFreeMap and MapTiler vector maps. By default, the Poland view uses Polish names and the global view uses local names.",
 		"languageAuto": "Automatic",
 		"haptics": "Haptic feedback",

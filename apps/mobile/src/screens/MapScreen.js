@@ -59,7 +59,7 @@ const TOOLS = { measure: MeasureTool, route: RouteTool, terrain: TerrainTool, co
 
 export const MapScreen = () => {
 	const { settings, ready, update } = useSettings();
-	const { nodes, byType, radioOptions, filters, filtered, linkFilters, setLinkFilters, settled } = useNodes();
+	const { nodes, byType, radioOptions, filters, filtered, linkFilters, setLinkFilters, settled, refreshForLink } = useNodes();
 	const config = useAppConfig();
 	const { region } = settings;
 
@@ -113,6 +113,7 @@ export const MapScreen = () => {
 			},
 			openTool,
 			moveTo: flyToView,
+			refreshNodes: refreshForLink,
 			reportMissingNode: () => showToast(t(region === 'all' ? 'map:linkedNodeRemoved' : 'map:linkedNodeNotInPoland'), { status: 'warning' }),
 		},
 	});

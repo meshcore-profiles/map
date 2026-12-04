@@ -22,7 +22,6 @@ const NODE_KEYS = {
 	id: { key: 'inserted_date' },
 	ud: { key: 'updated_date' },
 	p: { key: 'params' },
-	l: { key: 'link' },
 	s: { key: 'source' },
 };
 

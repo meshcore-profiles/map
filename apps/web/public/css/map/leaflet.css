@@ -96,6 +96,37 @@
 	overflow-wrap: anywhere;
 }
 
+.leaflet-marker-icon.node-moving {
+	transition: transform 0.25s ease-out, opacity 0.25s ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.leaflet-marker-icon.node-moving {
+		transition: none;
+	}
+}
+
+.marker-cluster {
+	border-radius: 20px;
+	background-clip: padding-box;
+}
+
+.marker-cluster div {
+	width: 30px;
+	height: 30px;
+	margin: 5px 0 0 5px;
+	border-radius: 15px;
+	text-align: center;
+}
+
+.marker-cluster span {
+	color: #fff;
+	font-family: var(--font-mono);
+	font-size: 12px;
+	font-weight: 800;
+	line-height: 30px;
+}
+
 .marker-cluster-small {
 	background-color: color-mix(in srgb, var(--red) 25%, transparent);
 }
@@ -118,12 +149,6 @@
 
 .marker-cluster-large div {
 	background-color: color-mix(in srgb, var(--red-dark) 90%, transparent);
-}
-
-.marker-cluster span {
-	color: #fff;
-	font-family: var(--font-mono);
-	font-weight: 800;
 }
 
 .leaflet-popup {
