@@ -253,7 +253,7 @@
 				},
 				"nodes": {
 					"title": "Nearby repeaters",
-					"info": "Check the distance to the nearest repeater in the downloaded node list."
+					"info": "Check the distance to the nearest repeater on the map."
 				}
 			}
 		},
@@ -315,7 +315,7 @@
 		"summary": {
 			"total": "Total nodes",
 			"nearby": "Repeaters within {{radius}} km",
-			"nearest": "Nearest listed repeater",
+			"nearest": "Nearest repeater on the map",
 			"nearestDistance": "Distance"
 		}
 	},

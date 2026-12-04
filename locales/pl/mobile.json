@@ -253,7 +253,7 @@
 				},
 				"nodes": {
 					"title": "Repeatery w pobliżu",
-					"info": "Sprawdź odległość do najbliższego repeatera z pobranej listy węzłów."
+					"info": "Sprawdź odległość do najbliższego repeatera na mapie."
 				}
 			}
 		},
@@ -315,7 +315,7 @@
 		"summary": {
 			"total": "Łączna liczba węzłów",
 			"nearby": "Repeatery w promieniu {{radius}} km",
-			"nearest": "Najbliższy repeater z listy",
+			"nearest": "Najbliższy repeater na mapie",
 			"nearestDistance": "Odległość"
 		}
 	},
