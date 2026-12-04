@@ -25,7 +25,6 @@ export const LocationStep = ({ progress, position, nextLabel, onPickOnMap, onNex
 	const { location } = settings;
 	const shown = location && (position ?? location);
 	const rough = shown?.source === 'gps' && !isPrecise(shown);
-	// Choosing a point on the map or skipping cancels the device location search.
 	const pickOnMap = () => {
 		cancel();
 		onPickOnMap();

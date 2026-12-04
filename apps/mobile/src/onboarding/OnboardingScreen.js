@@ -70,7 +70,6 @@ export const OnboardingScreen = () => {
 			return;
 		}
 
-		// Reset the region if a new location makes the Poland-only option unavailable.
 		if (step === 'location' && !offerRegion) update({ region: 'all' });
 		setStep(steps[index + 1]);
 	};

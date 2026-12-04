@@ -47,7 +47,6 @@ export const SetupMap = ({ basemap: { mapStyle, attribution, logo, handleStyleFa
 	const view = useMemo(() => location ? toMaplibreView({ ...location, zoom: PLACE_ZOOM }) : DEFAULT_VIEW[region], [location, region]);
 	const overlay = useMemo(() => area && areaFeatures(area, accentBright), [area, accentBright]);
 
-	// What the camera was last moved to, and whether the user has moved the map away since.
 	const framed = useRef(null);
 	const movedByUser = useRef(false);
 

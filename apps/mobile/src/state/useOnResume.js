@@ -1,7 +1,6 @@
 import { useEffect, useEffectEvent } from 'react';
 import { AppState } from 'react-native';
 
-// Calls onResume whenever the app returns to the foreground.
 export const useOnResume = onResume => {
 	const resume = useEffectEvent(onResume);
 

@@ -9,16 +9,18 @@ import { BackdropContext } from './SetupBackground';
 
 const ICON_BOX = 40;
 const BLUR_INTENSITY = 40;
+// Android divides the intensity by this to get the blur radius (4 by default); the darkness of the tint stays.
+const BLUR_REDUCTION = 6;
 
 const styles = StyleSheet.create({
 	surface: { borderRadius: card.borderRadius, overflow: 'hidden' },
 	solid: { backgroundColor: colors.bg },
 	content: { padding: card.padding, gap: spacing.md },
-	row: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
+	row: { flexDirection: 'row', alignItems: 'flex-start', gap: spacing.sm },
 	icon: { width: ICON_BOX, height: ICON_BOX, borderRadius: radius.md, borderWidth: 1, alignItems: 'center', justifyContent: 'center' },
-	text: { flex: 1, gap: 2 },
-	title: typography.label,
-	info: typography.secondary,
+	text: { flex: 1 },
+	title: { ...typography.label, lineHeight: 20 },
+	info: { ...typography.secondary, lineHeight: 18 },
 });
 
 // Let the surface show through a control's background and border.
@@ -30,7 +32,7 @@ export const Surface = ({ children }) => {
 
 	if (!backdrop) return <View style={[styles.surface, styles.solid]}>{children}</View>;
 
-	return <BlurView style={styles.surface} tint="systemChromeMaterialDark" intensity={BLUR_INTENSITY} blurMethod="dimezisBlurViewSdk31Plus" blurTarget={backdrop}>{children}</BlurView>;
+	return <BlurView style={styles.surface} tint="systemChromeMaterialDark" intensity={BLUR_INTENSITY} blurReductionFactor={BLUR_REDUCTION} blurMethod="dimezisBlurViewSdk31Plus" blurTarget={backdrop}>{children}</BlurView>;
 };
 
 export const InfoCard = ({ children }) => <Surface><View style={styles.content}>{children}</View></Surface>;

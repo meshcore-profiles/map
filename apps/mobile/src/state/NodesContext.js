@@ -45,7 +45,6 @@ export const NodesProvider = ({ children }) => {
 
 	useOnResume(check);
 
-	// A refresh the user asked for.
 	const refresh = useCallback(() => sync.sync(region, { force: true, manual: true }), [sync, region]);
 
 	// For a link to a node the saved copy lacks: downloads a newer one if there can be one. Returns whether a download started.
