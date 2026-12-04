@@ -20,7 +20,7 @@
 	"tabTools": "Narzędzia",
 	"tabMaps": "Mapy",
 	"generalDesc": "Działanie mapy i jej paneli.",
-	"toolsDesc": "Źródła danych i wygląd narzędzi analizy terenu i zasięgu.",
+	"toolsDesc": "Wygląd narzędzi analizy terenu i zasięgu.",
 	"mapsDesc": "Mapy bazowe i klucze API, z których korzystają.",
 	"tabData": "Dane",
 	"dataDesc": "Dane mapy zapisane w przeglądarce oraz opcje ich usuwania.",

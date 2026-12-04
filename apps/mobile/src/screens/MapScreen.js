@@ -15,8 +15,9 @@ import { useClientGlyphs } from '../components/clientGlyphs';
 import { MarkerImages } from '../components/MarkerImages';
 import { NodeLayer } from '../components/NodeLayer';
 import { NodeSheet } from '../components/NodeSheet';
+import { NodesNotice } from '../components/NodesNotice';
+import { OfflineAreaHint } from '../components/OfflineAreaHint';
 import { OfflineDownloadNotice } from '../components/OfflineDownloadNotice';
-import { OfflineNotice } from '../components/OfflineNotice';
 import { OfflineSheet } from '../components/OfflineSheet';
 import { OverlayLayer } from '../components/OverlayLayer';
 import { SettingsSheet } from '../components/SettingsSheet';
@@ -64,7 +65,7 @@ export const MapScreen = () => {
 	const config = useAppConfig();
 	const { region } = settings;
 
-	const { basemaps, mapStyle, attribution, logo, handleStyleFailed, selectBasemap: chooseBasemap, basemapView } = useBasemap({ config, settings, update });
+	const { basemaps, mapStyle, attribution, logo, handleStyleFailed, selectBasemap: chooseBasemap, previewBasemap, basemapView } = useBasemap({ config, settings, update });
 	const { styleEpoch, handleStyleLoaded } = useStyleEpoch(mapStyle);
 	const { savedCamera, handleRegionDidChange } = useSavedCamera();
 	// The map waits for the app config (it carries the basemap keys) and for a style that is known to load, so it never starts on an empty or the wrong one.
@@ -169,13 +170,20 @@ export const MapScreen = () => {
 	const pickOfflineArea = useCallback(() => openTool('offlineArea'), [openTool]);
 	const openOfflineSheet = useCallback(() => openSheet('offline'), [openSheet]);
 	const openKeysSheet = useCallback(() => openSheet('keys'), [openSheet]);
-	const showArea = useCallback(bounds => {
+	// Saved areas are drawn on OpenFreeMap only, so showing them replaces the user's map, which is said out loud.
+	const switchToOfflineMap = useCallback(() => {
+		if (basemapView.own === OPENFREEMAP_NAME) return;
+
 		chooseBasemap(OPENFREEMAP_NAME);
+		showToast(t('mobile:offlineAreas.switched'), { status: 'info', group: 'basemap' });
+	}, [basemapView.own, chooseBasemap, showToast, t]);
+	const showArea = useCallback(bounds => {
+		switchToOfflineMap();
 		closeSheet();
 		fitTo(bounds);
-	}, [chooseBasemap, closeSheet, fitTo]);
+	}, [switchToOfflineMap, closeSheet, fitTo]);
 
-	const toolContext = useMemo(() => ({ initial: tool?.initial ?? null, nodes, config, coverageStyle: settings.coverageStyle, defaultRadio: SITES[region].defaultRadio, setOverlay, setPicker, fitTo, getBoundsWithin, viewVersion, activeBasemap: basemapView.active, onClose: closeTool }), [tool, nodes, config, settings.coverageStyle, region, setOverlay, setPicker, fitTo, getBoundsWithin, viewVersion, basemapView.active, closeTool]);
+	const toolContext = useMemo(() => ({ initial: tool?.initial ?? null, nodes, config, coverageStyle: settings.coverageStyle, defaultRadio: SITES[region].defaultRadio, setOverlay, setPicker, fitTo, getBoundsWithin, viewVersion, basemap: basemapView, previewBasemap, onClose: closeTool }), [tool, nodes, config, settings.coverageStyle, region, setOverlay, setPicker, fitTo, getBoundsWithin, viewVersion, basemapView, previewBasemap, closeTool]);
 	const ActiveTool = tool ? TOOLS[tool.id] : null;
 	const view = DEFAULT_VIEW[region];
 	// Cluster options are fixed when the native source is created, so a new clustering zoom needs a new source, just like a new style does.
@@ -192,7 +200,7 @@ export const MapScreen = () => {
 				</MapView>
 			)}
 			{glyphs.rasterizer}
-			<OfflineNotice />
+			<NodesNotice />
 			{mapReady && styleEpoch === 0 && <View pointerEvents="none" style={styles.curtain} />}
 			{mapReady && <MapAttribution html={attribution} logo={logo} />}
 
@@ -209,6 +217,7 @@ export const MapScreen = () => {
 			<ToastViewport top={insets.top + TOP_BAR_HEIGHT}>
 				<StatusBanner />
 				<OfflineDownloadNotice onOpen={openOfflineSheet} />
+				{mapReady && !tool && <OfflineAreaHint onDownload={pickOfflineArea} />}
 				{focused && <FocusBanner count={focused.length} onClose={clearFocus} />}
 				{linkFilters && <Notice message={t('mobile:link.filtersApplied')} action={{ label: t('filters:restore'), onPress: () => setLinkFilters(null) }} />}
 			</ToastViewport>
@@ -218,7 +227,7 @@ export const MapScreen = () => {
 			)}
 			<StatsSheet visible={sheet === 'stats'} onClose={closeSheet} nodes={nodes} repeaters={repeaters} onSelectNode={selectNodeFromStats} onShowOnMap={showRepeaters} />
 			<BasemapSheet visible={sheet === 'basemap'} onClose={closeSheet} basemaps={basemaps} view={basemapView} onSelect={selectBasemap} onOpenOffline={openOfflineSheet} onOpenKeys={openKeysSheet} />
-			<OfflineSheet visible={sheet === 'offline'} onClose={closeSheet} onPickArea={pickOfflineArea} onShowArea={showArea} />
+			<OfflineSheet visible={sheet === 'offline'} onClose={closeSheet} activeBasemap={basemapView.own} onPickArea={pickOfflineArea} onShowArea={showArea} onSwitchMap={switchToOfflineMap} />
 			{sheet === 'keys' && <ApiKeysSheet visible onClose={openBasemapSheet} />}
 			<LegendSheet visible={sheet === 'legend'} onClose={closeSheet} />
 			<SettingsSheet visible={sheet === 'settings'} onClose={closeSheet} />

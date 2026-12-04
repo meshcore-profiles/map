@@ -7,7 +7,7 @@ export const ApiKeysSheet = ({ visible, onClose }) => {
 	const { t } = useI18n();
 
 	return (
-		<Sheet visible={visible} title={t('map:changeMapLabel')} onClose={onClose}>
+		<Sheet visible={visible} title={t('settings:apiKeysLabel')} onClose={onClose}>
 			<ApiKeysSection />
 		</Sheet>
 	);

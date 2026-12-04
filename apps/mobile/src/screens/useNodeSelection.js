@@ -1,4 +1,4 @@
-import { useCallback, useRef, useState } from 'react';
+import { useCallback, useMemo, useRef, useState } from 'react';
 import { boundsOf } from '../tools/pathFeatures';
 import { haptics } from '../ui/haptics';
 import { NO_PADDING } from './useMapCamera';
@@ -9,8 +9,10 @@ export const useNodeSelection = ({ cameraRef, byKey, camera }) => {
 	const { flyToNode, easeToNode, fitTo } = camera;
 	const sourceRef = useRef(null);
 	const pickerRef = useRef(null);
-	const [selected, setSelected] = useState(null);
+	const [picked, setSelected] = useState(null);
 	const [focused, setFocused] = useState(null);
+	// The open node as the latest download has it; a node that is gone from it stays as it was.
+	const selected = useMemo(() => picked && (byKey.get(picked.public_key) ?? picked), [picked, byKey]);
 
 	const clearSelection = useCallback(() => setSelected(null), []);
 	const clearFocus = useCallback(() => setFocused(null), []);

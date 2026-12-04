@@ -13,7 +13,7 @@ export const MAP_PROVIDERS = {
 	// https://docs.maptiler.com/guides/map-design/attribution/add-attribution/
 	// Section 5.7: a temporary cache on the end user's device is allowed, with no stated time limit; bulk downloading is not (6.3). Offline use is not mentioned.
 	// The free plan is for non-commercial use only (1.2).
-	maptiler: { permanentCache: true, offline: false, hosts: ['maptiler.com'], terms: 'https://www.maptiler.com/terms/cloud/', apiKey: { id: 'maptilerApiKey', name: 'MapTiler', url: 'https://cloud.maptiler.com/account/keys' }, logo: { src: 'https://api.maptiler.com/resources/logo.svg', url: 'https://www.maptiler.com', alt: 'MapTiler logo', width: 67, height: 20 } },
+	maptiler: { permanentCache: true, offline: false, hosts: ['maptiler.com'], terms: 'https://www.maptiler.com/terms/cloud/', apiKey: { id: 'maptilerApiKey', name: 'MapTiler', url: 'https://cloud.maptiler.com/account/keys' }, logo: { id: 'maptiler', src: 'https://api.maptiler.com/resources/logo.svg', url: 'https://www.maptiler.com', alt: 'MapTiler logo', width: 67, height: 20 } },
 	// Section 9.c: map content may stay on a device for 30 days at most, so the app does not store it at all.
 	carto: { permanentCache: false, offline: false, hosts: ['cartocdn.com'], terms: 'https://carto.com/legal/basemap-terms/', apiKey: { id: 'cartoApiKey', name: 'CARTO', url: 'https://carto.com/basemaps/apikey' } },
 	// Viewed tiles must be cached as their headers say, but "offline use is not permitted".
@@ -61,7 +61,10 @@ export const BASEMAP_DEFINITIONS = [
 	{ name: OPENFREEMAP_NAME, provider: 'openFreeMap', category: 'maps', group: 'vector', maxZoom: 20, url: () => OPENFREEMAP_STYLE_URL },
 ];
 
-// The order of preference: the first available map is the default, and a map that fails is replaced by the next one. The keyed maps come first and
-// the keyless ones last (OpenStreetMap: allowed for interactive viewing with an identifying User-Agent; OpenFreeMap: free, no key, apps allowed),
-// so a rejected key or an exhausted quota never leaves the map empty.
-export const BASEMAP_PRIORITY = [ESRI_HYBRID_NAME, MAPTILER_HYBRID_NAME, CARTO_DARK_NAME, OPENSTREETMAP_NAME, OPENFREEMAP_NAME];
+// The orders of preference: the first available map is the default, and a map that fails is replaced by the next one. Each list contains maps
+// that need no key, so a rejected key or an exhausted quota never leaves the map empty.
+// The website: the keyed maps first (OpenStreetMap: allowed for interactive viewing with an identifying User-Agent; OpenFreeMap: free, no key).
+export const WEB_BASEMAP_PRIORITY = [ESRI_HYBRID_NAME, MAPTILER_HYBRID_NAME, CARTO_DARK_NAME, OPENSTREETMAP_NAME, OPENFREEMAP_NAME];
+// The app has to work without a connection: OpenFreeMap first, the only map whose terms allow saving areas on the device (and it needs no key), then the
+// maps whose viewed tiles may stay there, and last those shown online only. Esri is not offered in the app at all.
+export const APP_BASEMAP_PRIORITY = [OPENFREEMAP_NAME, MAPTILER_HYBRID_NAME, OPENSTREETMAP_NAME, CARTO_DARK_NAME];

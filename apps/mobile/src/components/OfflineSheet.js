@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
+import { OPENFREEMAP_NAME } from '@meshcore-map/core/basemaps';
 import { toMegabytes } from '@meshcore-map/core/map-cache';
 import { detailLevel, OFFLINE_DOWNLOAD } from '@meshcore-map/core/offline-areas';
 import { AMBIENT_CACHE_BYTES } from '../data/mapCache';
@@ -22,7 +23,7 @@ const styles = StyleSheet.create({
 	warning: { color: colors.amber },
 });
 
-export const OfflineSheet = ({ visible, onClose, onPickArea, onShowArea }) => {
+export const OfflineSheet = ({ visible, activeBasemap, onClose, onPickArea, onShowArea, onSwitchMap }) => {
 	const { language, t } = useI18n();
 	const dialog = useDialog();
 	const { areas, savedAt, resume, pause, remove, reload } = useOfflineAreas();
@@ -77,6 +78,12 @@ export const OfflineSheet = ({ visible, onClose, onPickArea, onShowArea }) => {
 
 	return (
 		<Sheet visible={visible} title={t('mobile:offlineAreas.title')} onClose={onClose} footer={footer}>
+			{areas.length > 0 && activeBasemap !== OPENFREEMAP_NAME && (
+				<View style={styles.card}>
+					<Hint style={styles.warning}>{t('mobile:offlineAreas.otherMap', { map: activeBasemap })}</Hint>
+					<Button variant="secondary" label={t('mobile:offlineAreas.switchMap')} onPress={onSwitchMap} />
+				</View>
+			)}
 			<Section title={t('mobile:offlineAreas.storage')}>
 				<View style={styles.card}>
 					{usage && (

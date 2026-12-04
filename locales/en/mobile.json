@@ -2,16 +2,14 @@
 	"search": {
 		"noResults": "No results"
 	},
-	"region": {
-		"title": "Map scope",
-		"desc": "The global map shows nodes worldwide, while the Poland-only map shows just those in Poland."
-	},
 	"loading": {
 		"reading": "Loading nodes...",
 		"downloading": "Downloading node data... {{percent}}%",
 		"failed": "Could not download the data. Check your internet connection.",
 		"retry": "Retry",
-		"canceled": "Download canceled."
+		"canceled": "Download canceled.",
+		"updated": "Node data updated. Nodes: {{count}}",
+		"switchFailed": "Could not download the data for the new map scope. The scope has not changed."
 	},
 	"link": {
 		"filtersApplied": "Filters from the link are temporarily active."
@@ -24,22 +22,27 @@
 	},
 	"settings": {
 		"mapLanguageAuto": "Region default",
-		"dataDesc": "Nodes are saved on the device. The app downloads them again once the copy is older than {{pl}} hours (Poland) or {{all}} hours (worldwide).",
-		"mapLanguageDesc": "Choose the language of place names on OpenFreeMap and MapTiler vector maps. By default, the Poland view uses Polish names and the global view uses local names.",
+		"mapLanguageDesc": "Applies to OpenFreeMap and MapTiler maps.",
 		"languageAuto": "Automatic",
 		"haptics": "Haptic feedback",
-		"hapticsDesc": "Short vibrations when you tap buttons, select options or place points.",
+		"hapticsDesc": "When you tap buttons and place points.",
 		"rotateTilt": "Map rotation and tilt",
-		"rotateTiltDesc": "Enables two-finger gestures to rotate and tilt the map.",
+		"rotateTiltDesc": "With two-finger gestures.",
 		"errorReporting": "Error reporting",
 		"errorReportingDesc": "Sends anonymous crash reports (Bugsnag), which help fix them. The change applies immediately.",
-		"data": "Node data",
-		"updated": "Downloaded: {{time}}",
-		"neverUpdated": "No data downloaded yet",
-		"nodesCount": "Saved nodes: {{count}}",
-		"refresh": "Refresh data",
+		"data": "Nodes",
 		"version": "Version {{version}}",
-		"build": "Build {{time}} ({{commit}})"
+		"build": "Build {{time}} ({{commit}})",
+		"map": "Map",
+		"app": "App",
+		"advanced": "Advanced",
+		"ownKeys": "Own: {{count}}",
+		"builtInKeys": "Built-in",
+		"keyPlaceholder": "Empty = built-in key",
+		"showAddButtonDesc": "A plus in the corner of the map that explains how to add a node.",
+		"closeFiltersDesc": "After you tap “Apply filters”.",
+		"coverageStyleDesc": "Tiles: the darker, the better the chance of reception. Lines: line of sight and Fresnel zone limits.",
+		"filtersTools": "Filters and tools"
 	},
 	"filters": {
 		"anyTime": "Any time",
@@ -54,12 +57,30 @@
 		"noCache": "This map is unavailable in the app because the provider does not allow its data to be stored permanently.",
 		"needsKey": "Select this map to add the required API key.",
 		"offline": "Works offline",
-		"cachedSize": "Saved on the phone: {{size}} MB",
+		"cachedSize": "Viewed tiles on this phone: {{size}} MB",
 		"onlineOnly": "Needs internet",
 		"cachedWithAreas": "Saved on the phone: {{size}} MB (downloaded areas included: {{areas}} MB)",
 		"nothingCached": "No saved map tiles",
 		"offlineSummary": "Space used: {{size}} MB, downloaded areas: {{count}}",
-		"offlineIntro": "Downloaded areas and stored map tiles"
+		"offlineIntro": "Downloaded areas and stored map tiles",
+		"info": {
+			"OpenFreeMap": "Street map. You can download areas and use them without the internet.",
+			"MapTiler Hybrid": "Satellite imagery with place names. Needs an API key; the free plan is non-commercial only.",
+			"OpenStreetMap": "Standard street map from a public server, with no availability guarantee.",
+			"CartoDB Dark": "Dark street map. Needs an API key.",
+			"CartoDB Positron": "Light, minimal street map. Needs an API key.",
+			"OpenTopoMap": "Topographic map from a community server.",
+			"MapTiler Outdoor": "Terrain map with trails. Needs an API key; the free plan is non-commercial only.",
+			"CyclOSM": "Cycling map from a community server.",
+			"Humanitarian OSM": "Map for humanitarian work from a community server."
+		},
+		"whyOfflineTitle": "Why doesn't every map work offline?",
+		"whyOffline": [
+			"The maps come from different providers, and each of them sets its own rules on what may be saved on your phone. Their servers cost money, so many do not allow downloading whole areas ahead of time, or give no clear permission to.",
+			"OpenFreeMap allows it. That is why on this map you can download an area of your choice and use it without the internet.",
+			"On some of the other maps the parts you have viewed stay on the phone, but they may be incomplete, so do not rely on them. CARTO maps are not saved at all.",
+			"The internet can fail right when you need it most. Download your surroundings ahead of time."
+		]
 	},
 	"offlineAreas": {
 		"title": "Offline maps",
@@ -72,15 +93,14 @@
 		"empty": "You have no downloaded areas yet. Download your surroundings to have them at hand without a connection.",
 		"pickTitle": "New offline area",
 		"pickHint": "Move and zoom the map until the area fits in the frame.",
-		"pickOtherBasemap": "You can view the downloaded area on OpenFreeMap.",
 		"measuring": "Calculating the size...",
-		"estimate": "About {{size}} MB",
+		"estimate": "about {{size}} of {{limit}} MB",
 		"detail": {
 			"full": "with street detail",
 			"roads": "roads without street detail",
 			"overview": "general outline only"
 		},
-		"name": "Area name",
+		"name": "Name (optional)",
 		"defaultName": "Area {{number}}",
 		"download": "Download area",
 		"busy": "Wait for the current download to finish, or pause it.",
@@ -103,10 +123,35 @@
 		"deleteTitle": "Delete the area?",
 		"deleteMessage": "The app will remove the downloaded copy of \"{{name}}\".",
 		"dataDate": "The maps in downloaded areas date from {{date}}. To refresh them, delete all areas and download them again while online.",
-		"done": "Area saved. You can now view it offline.",
+		"done": "Area saved. You can view it offline on OpenFreeMap.",
 		"failed": "Could not download the area. Check your internet connection and try again.",
 		"pauseFailed": "An error occurred while pausing the download.",
 		"tooLargeStopped": "The download paused after exceeding the size limit. Delete this area and choose a smaller one.",
-		"deleteFailed": "Could not delete the area."
+		"deleteFailed": "Could not delete the area.",
+		"hint": "Download your area so the map works without the internet.",
+		"hintAction": "Download",
+		"sizeLabel": "Size",
+		"detailLabel": "Detail",
+		"zoomForDetail": "Zoom in to save more detail.",
+		"mapNote": "Only the OpenFreeMap map can be saved.",
+		"mapNoteReturns": "Only OpenFreeMap can be saved, so it is shown now. {{map}} comes back when you close this panel.",
+		"mapLoading": "Loading OpenFreeMap...",
+		"mapFailed": "Could not load OpenFreeMap. Check your internet connection.",
+		"retry": "Try again",
+		"savedFrames": "The rectangles on the map are areas already downloaded.",
+		"otherMap": "The selected map is {{map}}. Downloaded areas show on OpenFreeMap only.",
+		"switchMap": "Switch to OpenFreeMap",
+		"switched": "Switched to OpenFreeMap, which shows the downloaded areas."
+	},
+	"nodeData": {
+		"pl": "Poland",
+		"all": "Worldwide",
+		"count": "Nodes: {{count}}",
+		"downloaded": "downloaded {{time}}",
+		"today": "today, {{time}}",
+		"missing": "Not downloaded",
+		"missingAll": "Not downloaded · about 6 MB",
+		"refresh": "Refresh now",
+		"auto": "Works offline. Refreshes every {{minutes}} min while the app is open."
 	}
 }

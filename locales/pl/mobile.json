@@ -2,16 +2,14 @@
 	"search": {
 		"noResults": "Brak wyników"
 	},
-	"region": {
-		"title": "Zakres mapy",
-		"desc": "Mapa globalna pokazuje węzły z całego świata, a polska tylko te z Polski."
-	},
 	"loading": {
 		"reading": "Wczytywanie węzłów...",
 		"downloading": "Pobieranie danych węzłów... {{percent}}%",
 		"failed": "Nie udało się pobrać danych. Sprawdź połączenie z internetem.",
 		"retry": "Ponów",
-		"canceled": "Anulowano pobieranie."
+		"canceled": "Anulowano pobieranie.",
+		"updated": "Zaktualizowano dane węzłów. Liczba węzłów: {{count}}",
+		"switchFailed": "Nie udało się pobrać danych dla nowego zakresu mapy. Zakres pozostał bez zmian."
 	},
 	"link": {
 		"filtersApplied": "Tymczasowo zastosowano filtry z linku."
@@ -24,22 +22,27 @@
 	},
 	"settings": {
 		"mapLanguageAuto": "Domyślny dla regionu",
-		"dataDesc": "Węzły są zapisane na urządzeniu. Aplikacja pobiera je ponownie, gdy kopia ma więcej niż {{pl}} godz. (Polska) lub {{all}} godz. (cały świat).",
-		"mapLanguageDesc": "Wybierz język nazw miejsc na mapach wektorowych OpenFreeMap i MapTiler. Domyślnie w widoku Polski zobaczysz polskie nazwy, a w widoku globalnym nazwy lokalne.",
+		"mapLanguageDesc": "Dotyczy map OpenFreeMap i MapTiler.",
 		"languageAuto": "Automatyczny",
 		"haptics": "Wibracje",
-		"hapticsDesc": "Krótkie wibracje przy dotykaniu przycisków, wybieraniu opcji i wskazywaniu punktów.",
+		"hapticsDesc": "Przy dotykaniu przycisków i wskazywaniu punktów.",
 		"rotateTilt": "Obracanie i pochylanie mapy",
-		"rotateTiltDesc": "Umożliwia obracanie i pochylanie mapy dwoma palcami.",
+		"rotateTiltDesc": "Gestami dwóch palców.",
 		"errorReporting": "Raportowanie błędów",
 		"errorReportingDesc": "Wysyła anonimowe raporty o awariach aplikacji (Bugsnag), co pomaga je naprawiać. Zmiana działa od razu.",
-		"data": "Dane węzłów",
-		"updated": "Pobrano: {{time}}",
-		"neverUpdated": "Dane nie zostały jeszcze pobrane",
-		"nodesCount": "Liczba zapisanych węzłów: {{count}}",
-		"refresh": "Odśwież dane",
+		"data": "Węzły",
 		"version": "Wersja {{version}}",
-		"build": "Kompilacja {{time}} ({{commit}})"
+		"build": "Kompilacja {{time}} ({{commit}})",
+		"map": "Mapa",
+		"app": "Aplikacja",
+		"advanced": "Zaawansowane",
+		"ownKeys": "Własne: {{count}}",
+		"builtInKeys": "Wbudowane",
+		"keyPlaceholder": "Puste = klucz wbudowany",
+		"showAddButtonDesc": "Plus w rogu mapy z instrukcją dodania węzła.",
+		"closeFiltersDesc": "Po dotknięciu „Zastosuj filtry”.",
+		"coverageStyleDesc": "Kafelki: im ciemniejszy, tym większa szansa odbioru. Linie: granice zasięgu optycznego i strefy Fresnela.",
+		"filtersTools": "Filtry i narzędzia"
 	},
 	"filters": {
 		"anyTime": "Bez ograniczeń",
@@ -54,12 +57,30 @@
 		"noCache": "Ta mapa jest niedostępna w aplikacji, ponieważ dostawca nie zezwala na zapisywanie jej danych na stałe.",
 		"needsKey": "Wybierz tę mapę, aby dodać wymagany klucz API.",
 		"offline": "Działa offline",
-		"cachedSize": "Zapisano na telefonie: {{size}} MB",
+		"cachedSize": "Obejrzane fragmenty na telefonie: {{size}} MB",
 		"onlineOnly": "Wymaga internetu",
 		"cachedWithAreas": "Zapisano na telefonie: {{size}} MB (w tym pobrane obszary: {{areas}} MB)",
 		"nothingCached": "Brak zapisanych fragmentów",
 		"offlineSummary": "Zajęte miejsce: {{size}} MB, pobrane obszary: {{count}}",
-		"offlineIntro": "Pobrane obszary i zapisane fragmenty map"
+		"offlineIntro": "Pobrane obszary i zapisane fragmenty map",
+		"info": {
+			"OpenFreeMap": "Mapa uliczna. Możesz pobrać obszary i używać ich bez internetu.",
+			"MapTiler Hybrid": "Zdjęcia satelitarne z nazwami miejsc. Wymaga klucza API, darmowy plan tylko niekomercyjnie.",
+			"OpenStreetMap": "Standardowa mapa uliczna z publicznego serwera, bez gwarancji dostępności.",
+			"CartoDB Dark": "Ciemna mapa uliczna. Wymaga klucza API.",
+			"CartoDB Positron": "Jasna, oszczędna mapa uliczna. Wymaga klucza API.",
+			"OpenTopoMap": "Mapa topograficzna z serwera społecznościowego.",
+			"MapTiler Outdoor": "Mapa terenowa ze szlakami. Wymaga klucza API, darmowy plan tylko niekomercyjnie.",
+			"CyclOSM": "Mapa rowerowa z serwera społecznościowego.",
+			"Humanitarian OSM": "Mapa na potrzeby działań humanitarnych z serwera społecznościowego."
+		},
+		"whyOfflineTitle": "Dlaczego nie każda mapa działa offline?",
+		"whyOffline": [
+			"Mapy pochodzą od różnych dostawców i każdy z nich sam ustala, co wolno zapisać na telefonie. Ich serwery kosztują, więc wielu nie pozwala pobierać całych obszarów na zapas albo nie daje na to wyraźnej zgody.",
+			"OpenFreeMap na to pozwala. Dlatego właśnie na tej mapie możesz pobrać wybraną okolicę i korzystać z niej bez internetu.",
+			"Na części pozostałych map obejrzane wcześniej fragmenty zostają w telefonie, ale mogą być niepełne, więc nie warto na nich polegać. Map CARTO aplikacja nie zapisuje wcale.",
+			"Internet potrafi zawieść akurat wtedy, gdy jest najbardziej potrzebny. Pobierz swoją okolicę zawczasu."
+		]
 	},
 	"offlineAreas": {
 		"title": "Mapy offline",
@@ -72,15 +93,14 @@
 		"empty": "Nie masz jeszcze pobranych obszarów. Pobierz swoją okolicę, aby mieć ją pod ręką bez internetu.",
 		"pickTitle": "Nowy obszar offline",
 		"pickHint": "Przesuń i przybliż mapę tak, aby obszar znalazł się w ramce.",
-		"pickOtherBasemap": "Pobrany obszar wyświetlisz na mapie OpenFreeMap.",
 		"measuring": "Obliczanie rozmiaru...",
-		"estimate": "Około {{size}} MB",
+		"estimate": "ok. {{size}} z {{limit}} MB",
 		"detail": {
 			"full": "ze szczegółami ulic",
 			"roads": "drogi bez szczegółów ulic",
 			"overview": "tylko ogólny zarys"
 		},
-		"name": "Nazwa obszaru",
+		"name": "Nazwa (opcjonalnie)",
 		"defaultName": "Obszar {{number}}",
 		"download": "Pobierz obszar",
 		"busy": "Poczekaj na zakończenie bieżącego pobierania albo je wstrzymaj.",
@@ -103,10 +123,35 @@
 		"deleteTitle": "Usunąć obszar?",
 		"deleteMessage": "Aplikacja usunie pobraną kopię obszaru „{{name}}”.",
 		"dataDate": "Mapy w pobranych obszarach są z {{date}}. Aby je odświeżyć, usuń wszystkie obszary i pobierz je ponownie, gdy masz internet.",
-		"done": "Zapisano obszar. Możesz go teraz wyświetlić bez internetu.",
+		"done": "Zapisano obszar. Bez internetu wyświetlisz go na mapie OpenFreeMap.",
 		"failed": "Nie udało się pobrać obszaru. Sprawdź połączenie z internetem i spróbuj ponownie.",
 		"pauseFailed": "Wystąpił błąd podczas wstrzymywania pobierania.",
 		"tooLargeStopped": "Pobieranie wstrzymano po przekroczeniu limitu rozmiaru. Usuń ten obszar i wybierz mniejszy.",
-		"deleteFailed": "Nie udało się usunąć obszaru."
+		"deleteFailed": "Nie udało się usunąć obszaru.",
+		"hint": "Pobierz swoją okolicę, aby mapa działała bez internetu.",
+		"hintAction": "Pobierz",
+		"sizeLabel": "Rozmiar",
+		"detailLabel": "Dokładność",
+		"zoomForDetail": "Przybliż mapę, aby zapisać więcej szczegółów.",
+		"mapNote": "Zapisać można tylko mapę OpenFreeMap.",
+		"mapNoteReturns": "Zapisać można tylko mapę OpenFreeMap, dlatego jest teraz pokazana. Po zamknięciu wróci {{map}}.",
+		"mapLoading": "Wczytywanie mapy OpenFreeMap...",
+		"mapFailed": "Nie udało się wczytać mapy OpenFreeMap. Sprawdź połączenie z internetem.",
+		"retry": "Spróbuj ponownie",
+		"savedFrames": "Prostokąty na mapie to obszary już pobrane.",
+		"otherMap": "Wybrana mapa to {{map}}. Pobrane obszary widać tylko na mapie OpenFreeMap.",
+		"switchMap": "Przełącz na OpenFreeMap",
+		"switched": "Przełączono na OpenFreeMap, na której widać pobrane obszary."
+	},
+	"nodeData": {
+		"pl": "Polska",
+		"all": "Cały świat",
+		"count": "Węzły: {{count}}",
+		"downloaded": "pobrano {{time}}",
+		"today": "dziś, {{time}}",
+		"missing": "Niepobrana",
+		"missingAll": "Niepobrana · ok. 6 MB",
+		"refresh": "Odśwież teraz",
+		"auto": "Działa bez internetu. Przy otwartej aplikacji odświeża się co {{minutes}} min."
 	}
 }

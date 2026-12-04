@@ -27,7 +27,7 @@ const styles = StyleSheet.create({
 	bulk: { flexDirection: 'row', gap: spacing.lg },
 	bulkText: { ...typography.action, paddingVertical: spacing.xs },
 	zoomRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
-	zoomLabel: { ...typography.label, fontWeight: '400' },
+	zoomLabel: typography.label,
 });
 
 const RADIO_LABEL_KEYS = { freq: 'frequency', sf: 'sf', cr: 'cr', bw: 'bw' };

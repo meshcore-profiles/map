@@ -1,10 +1,11 @@
 import { memo, useMemo } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { SvgUri } from 'react-native-svg';
+import { SvgXml } from 'react-native-svg';
 import { useTheme } from '../state/ThemeContext';
 import { colors, radius, spacing } from '../theme';
 import { openLink } from '../ui/openLink';
+import { MAP_LOGOS } from './mapLogos';
 
 const styles = StyleSheet.create({
 	root: { position: 'absolute', left: spacing.sm, right: 72, alignItems: 'flex-start' },
@@ -30,9 +31,6 @@ const parse = html => {
 	return parts.map(part => ({ ...part, text: part.text.replaceAll('&copy;', '©') }));
 };
 
-// The logo is a remote file, so without a connection only the text credits remain.
-const reportLogoError = error => console.warn('Cannot load the map logo:', error.message);
-
 // Always visible credits of the active basemap, as the website shows them (the licenses of the tile providers require them); the links open the providers' terms.
 export const MapAttribution = memo(({ html, logo }) => {
 	const { accentBright } = useTheme();
@@ -45,7 +43,7 @@ export const MapAttribution = memo(({ html, logo }) => {
 		<View style={[styles.root, { bottom: insets.bottom + spacing.sm }]} pointerEvents="box-none">
 			{logo && (
 				<Pressable style={styles.logo} onPress={() => openLink(logo.url)} accessibilityRole="link" accessibilityLabel={logo.alt}>
-					<SvgUri uri={logo.src} width={logo.width} height={logo.height} onError={reportLogoError} />
+					<SvgXml xml={MAP_LOGOS[logo.id]} width={logo.width} height={logo.height} />
 				</Pressable>
 			)}
 			<View style={styles.box} pointerEvents="box-none">

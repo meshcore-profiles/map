@@ -57,8 +57,13 @@ export const useBasemap = ({ config, settings, update }) => {
 
 	// A map just chosen is saved only once it can be shown, as on the website; until then the choice lives here. undefined: nothing waits.
 	const [choice, setChoice] = useState(undefined);
-	const selected = choice === undefined ? settings.basemap : choice;
+	const chosen = choice === undefined ? settings.basemap : choice;
+	// A map a tool needs while it is open. It is shown instead of the user's own and never saved.
+	const [preview, setPreview] = useState(null);
+	const selected = preview ?? chosen;
 	const { wanted, active, usingFallback, followsDefault } = useMemo(() => resolveBasemap({ catalog: basemaps, selected, failures }), [basemaps, selected, failures]);
+	// The user's own map, which a preview does not change.
+	const own = useMemo(() => resolveBasemap({ catalog: basemaps, selected: chosen, failures }).active, [basemaps, chosen, failures]);
 	// What the default comes to right now, after the fallbacks.
 	const defaultResolved = useMemo(() => resolveBasemap({ catalog: basemaps, selected: null, failures }).active, [basemaps, failures]);
 	const activeBasemap = basemaps.byName(active);
@@ -86,16 +91,25 @@ export const useBasemap = ({ config, settings, update }) => {
 		showToast(message, { status: 'error', group: 'basemap' });
 	}, [basemaps, selected, saveFailureLog, failureText, showToast, t]);
 
+	const retry = useCallback(name => {
+		const retried = basemaps.byName(name)?.url;
+		announced.current.delete(name);
+		saveFailureLog(Object.fromEntries(Object.entries(failureLogRef.current).filter(([failed]) => failed !== retried)));
+	}, [basemaps, saveFailureLog]);
+
+	// null ends the preview. Asking for a map again retries it.
+	const previewBasemap = useCallback(name => {
+		if (name) retry(name);
+		setPreview(name);
+	}, [retry]);
+
 	// Choosing a map also retries it if it failed earlier. null follows the default, so the user gets a new default if it ever changes.
 	const selectBasemap = useCallback(name => {
-		const target = name ?? basemaps.defaultName;
-		const retried = basemaps.byName(target)?.url;
-		announced.current.delete(target);
-		saveFailureLog(Object.fromEntries(Object.entries(failureLogRef.current).filter(([failed]) => failed !== retried)));
+		retry(name ?? basemaps.defaultName);
 		// Following the default pins nothing, so it is saved at once.
 		setChoice(name ?? undefined);
 		if (name === null) update({ basemap: null });
-	}, [basemaps, saveFailureLog, update]);
+	}, [basemaps, retry, update]);
 
 	useEffect(() => {
 		if (!offlineAreas.loaded || !url || fetched[url]) return undefined;
@@ -149,5 +163,8 @@ export const useBasemap = ({ config, settings, update }) => {
 	// A tile or glyph request failing later reaches us from the native map, without a status.
 	const handleStyleFailed = useCallback(() => fail(active), [fail, active]);
 
-	return { basemaps, mapStyle, attribution: attributions[active], logo: basemaps.byName(active)?.logo, handleStyleFailed, selectBasemap, basemapView: { wanted, active, usingFallback, followsDefault, defaultResolved, failures, describeFailure } };
+	const loading = !readyStyle;
+	const basemapView = useMemo(() => ({ wanted, active, own, loading, usingFallback, followsDefault, defaultResolved, failures, describeFailure }), [wanted, active, own, loading, usingFallback, followsDefault, defaultResolved, failures, describeFailure]);
+
+	return { basemaps, mapStyle, attribution: attributions[active], logo: basemaps.byName(active)?.logo, handleStyleFailed, selectBasemap, previewBasemap, basemapView };
 };

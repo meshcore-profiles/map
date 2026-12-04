@@ -1,6 +1,6 @@
 import { StyleSheet, Text } from 'react-native';
 import { useTheme } from '../state/ThemeContext';
-import { colors, control, spacing, typography } from '../theme';
+import { colors, control, CONTROL_HEIGHT, MIN_TOUCH, spacing, typography } from '../theme';
 import { Icon } from './Icon';
 import { Touchable } from './Touchable';
 
@@ -12,7 +12,7 @@ const styles = StyleSheet.create({
 	grow: { flex: 1, paddingHorizontal: spacing.sm },
 	pressed: { opacity: 0.8 },
 	disabled: { opacity: 0.45 },
-	text: { ...typography.label, color: '#fff', fontWeight: '700', textAlign: 'center', flexShrink: 1 },
+	text: { ...typography.body, color: '#fff', fontWeight: '700', textAlign: 'center', flexShrink: 1 },
 	ghostText: { color: colors.text },
 });
 
@@ -24,6 +24,7 @@ export const Button = ({ label, onPress, variant = 'primary', disabled, grow, ic
 	return (
 		<Touchable
 			onPress={onPress}
+			hitSlop={(MIN_TOUCH - CONTROL_HEIGHT) / 2}
 			disabled={disabled}
 			accessibilityState={{ disabled }}
 			style={({ pressed }) => [styles.button, styles[variant], variant === 'primary' && { backgroundColor: accent }, pressed && styles.pressed, disabled && styles.disabled, grow && styles.grow]}

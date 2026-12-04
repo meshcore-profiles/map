@@ -1,6 +1,5 @@
 import { runWithTimeout } from './abort.js';
 
-const DEFAULT_CHUNK_SIZE = 100;
 // Per request; a whole coverage batch fits well within it.
 const REQUEST_TIMEOUT_MS = 60000;
 
@@ -35,13 +34,12 @@ export const createElevationProvider = ({ getSefinekApi, pack, unpack, fetchImpl
 export const fetchElevations = (provider, points, signal) => runWithTimeout(requestSignal => provider.fetch(points, requestSignal), { timeoutMs: REQUEST_TIMEOUT_MS, signal });
 
 export const fetchElevationsChunked = async (provider, points, onProgress, signal) => {
-	const chunkSize = provider.maxBatchSize || DEFAULT_CHUNK_SIZE;
-	const chunkCount = Math.ceil(points.length / chunkSize);
+	const chunkCount = Math.ceil(points.length / provider.maxBatchSize);
 	const elevations = new Array(points.length);
 
 	for (let c = 0; c < chunkCount; c++) {
-		const start = c * chunkSize;
-		const end = Math.min(start + chunkSize, points.length);
+		const start = c * provider.maxBatchSize;
+		const end = Math.min(start + provider.maxBatchSize, points.length);
 		if (signal?.aborted) throw new Error('Elevation request canceled.');
 
 		onProgress?.(c + 1, chunkCount);

@@ -4,12 +4,12 @@ import { toMegabytes } from '@meshcore-map/core/map-cache';
 import { useI18n } from '../i18n';
 import { useOfflineAreas } from '../state/OfflineAreasContext';
 import { useCacheUsage } from '../state/useCacheUsage';
-import { colors, control, spacing, typography } from '../theme';
+import { card, colors, control, spacing, typography } from '../theme';
 import { Badge } from '../ui/Badge';
 import { Option } from '../ui/Choice';
 import { Hint } from '../ui/Field';
 import { Icon } from '../ui/Icon';
-import { Heading } from '../ui/Section';
+import { Collapsible, Heading } from '../ui/Section';
 import { Sheet } from '../ui/Sheet';
 import { Touchable } from '../ui/Touchable';
 
@@ -18,11 +18,13 @@ const styles = StyleSheet.create({
 	offline: { ...control, flexDirection: 'row', alignItems: 'center', gap: spacing.md, padding: spacing.md, backgroundColor: colors.bg },
 	offlineText: { flex: 1, gap: 2 },
 	offlineTitle: typography.label,
+	why: { ...card, gap: spacing.sm },
 });
 
 export const BasemapSheet = ({ visible, onClose, basemaps, view, onSelect, onOpenOffline, onOpenKeys }) => {
 	const { t, tRaw } = useI18n();
-	const info = tRaw('map:baseMapInfo');
+	const info = tRaw('mobile:basemap.info');
+	const whyOffline = tRaw('mobile:basemap.whyOffline') ?? [];
 	const { areas } = useOfflineAreas();
 	const usage = useCacheUsage(visible, areas);
 	const storedBytes = usage ? usage.browsed + areas.reduce((sum, area) => sum + area.bytes, 0) : 0;
@@ -40,12 +42,12 @@ export const BasemapSheet = ({ visible, onClose, basemaps, view, onSelect, onOpe
 		return info?.[item.name] ?? '';
 	};
 
-	// What to expect without a connection; no mark where nothing can be promised either way.
+	// What to expect without a connection. Only a map whose terms allow offline use is promised to work; viewed tiles of others may stay, but that is no promise.
 	const connectionBadge = item => {
 		if (item.reason === 'caching') return <Badge tone="warn" label={t('map:basemapUnavailable')} />;
 		if (item.offline) return <Badge label={t('mobile:basemap.offline')} />;
 
-		return item.onlineOnly ? <Badge tone="warn" label={t('mobile:basemap.onlineOnly')} /> : null;
+		return <Badge tone="neutral" label={t('mobile:basemap.onlineOnly')} />;
 	};
 
 	// How much of the map is on the device; nothing to say about a map that cannot be used or is never stored.
@@ -95,6 +97,11 @@ export const BasemapSheet = ({ visible, onClose, basemaps, view, onSelect, onOpe
 					</View>
 				);
 			})}
+			<Collapsible title={t('mobile:basemap.whyOfflineTitle')}>
+				<View style={styles.why}>
+					{whyOffline.map(paragraph => <Hint key={paragraph}>{paragraph}</Hint>)}
+				</View>
+			</Collapsible>
 		</Sheet>
 	);
 };

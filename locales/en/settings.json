@@ -20,7 +20,7 @@
 	"tabTools": "Tools",
 	"tabMaps": "Maps",
 	"generalDesc": "How the map and its panels behave.",
-	"toolsDesc": "Data sources and appearance of the terrain and coverage tools.",
+	"toolsDesc": "Appearance of the terrain and coverage tools.",
 	"mapsDesc": "Base maps and the API keys they use.",
 	"tabData": "Data",
 	"dataDesc": "What this browser stores for the map and how to reset it.",

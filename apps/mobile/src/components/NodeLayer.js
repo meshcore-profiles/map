@@ -1,30 +1,35 @@
 import { memo, useMemo } from 'react';
 import { GeoJSONSource, Layer } from '@maplibre/maplibre-react-native';
-import { getColourForName } from '@meshcore-map/core/node-utils';
+import { discColor, discHue, discImageName } from '@meshcore-map/core/client-discs';
 import { useTheme } from '../state/ThemeContext';
 import { NODE_TYPE_ICON_NAMES } from '@meshcore-map/core/colors';
-import { CLIENT_CIRCLE_DP, CLIENT_LABEL_DP, GLYPH_ICON_SIZE, glyphImageName, splitClientLabel } from './clientGlyphs';
+import { CLIENT_CIRCLE_DP, CLIENT_ICON_SIZE, CLIENT_LABEL_DP, glyphImageName, splitClientLabel } from './clientGlyphs';
 
 const featureCache = new WeakMap();
 
-const CLIENT_GLYPH = 'client-glyph';
+// Where markers may lie on top of each other (nothing clusters them any more) they are drawn one after another, which costs a draw call or two each,
+// so never further out than this.
+const MIN_SORTED_ZOOM = 11;
+
+const clientMarker = node => {
+	const { text, glyph } = splitClientLabel(node);
+	const hue = discHue(node.adv_name);
+	// color: of the disc under a rasterized marker, which shows until its image is ready.
+	if (glyph) return { icon: glyphImageName(glyph, hue), label: '', color: discColor(hue) };
+
+	return { icon: text ? discImageName(hue) : 'client-glyph', label: text, color: '' };
+};
 
 // GeoJSON feature built once per node, so changing filters does not recompute labels, colors and coordinates.
 const toFeature = node => {
 	let feature = featureCache.get(node);
 	if (!feature) {
-		const isClient = node.type === 1;
-		const { text, glyph } = isClient ? splitClientLabel(node) : { text: '', glyph: '' };
+		const marker = node.type === 1 ? clientMarker(node) : { icon: `${NODE_TYPE_ICON_NAMES[node.type]}-${node.status}`, label: '', color: '' };
 		feature = {
 			type: 'Feature',
 			geometry: { type: 'Point', coordinates: [node.lon, node.lat] },
-			properties: {
-				key: node.public_key,
-				type: node.type,
-				icon: isClient ? (text ? '' : (glyph ? glyphImageName(glyph) : CLIENT_GLYPH)) : `${NODE_TYPE_ICON_NAMES[node.type]}-${node.status}`,
-				color: isClient ? getColourForName(node.adv_name) : '',
-				label: text,
-			},
+			// order: a marker further south lies on top, as on the website.
+			properties: { key: node.public_key, type: node.type, order: -node.lat, ...marker },
 		};
 		featureCache.set(node, feature);
 	}
@@ -53,8 +58,8 @@ const createThemedPaints = ({ accent, accentBright }) => ({
 
 const CLUSTERS = ['has', 'point_count'];
 const IS_CLIENT = ['==', ['get', 'type'], 1];
-const CLIENTS = ['all', ['!', CLUSTERS], IS_CLIENT];
-const ICONS = ['all', ['!', CLUSTERS], ['!=', ['get', 'icon'], '']];
+const MARKERS = ['!', CLUSTERS];
+const PENDING_DISCS = ['all', MARKERS, ['!=', ['get', 'color'], '']];
 
 // MapLibre Native's own point_count_abbreviated prints fractions such as "40.877000k", so the abbreviation is built here: 999, 1.2K, 41K, 1.5M.
 const COUNT = ['get', 'point_count'];
@@ -73,12 +78,17 @@ const CLUSTER_LABEL_LAYOUT = {
 	'text-allow-overlap': true,
 };
 
-const CLIENT_PAINT = {
+const PENDING_DISC_PAINT = {
 	'circle-color': ['get', 'color'],
 	'circle-radius': CLIENT_CIRCLE_DP / 2,
 };
 
-const CLIENT_LABEL_LAYOUT = {
+// A marker is one symbol (its image and, for a client with letters, the text on it).
+const MARKER_LAYOUT = {
+	'icon-image': ['get', 'icon'],
+	'icon-size': ['case', IS_CLIENT, CLIENT_ICON_SIZE, 0.34],
+	'icon-allow-overlap': true,
+	'icon-ignore-placement': true,
 	'text-field': ['get', 'label'],
 	'text-font': ['Noto Sans Bold'],
 	'text-size': CLIENT_LABEL_DP,
@@ -86,18 +96,15 @@ const CLIENT_LABEL_LAYOUT = {
 	'text-ignore-placement': true,
 };
 
-const BADGE_LAYOUT = {
-	'icon-image': ['get', 'icon'],
-	'icon-size': ['case', ['==', ['get', 'icon'], CLIENT_GLYPH], 0.2, IS_CLIENT, GLYPH_ICON_SIZE, 0.34],
-	'icon-allow-overlap': true,
-	'icon-ignore-placement': true,
-};
+// With a sort key each marker is drawn whole before the next one; without it all images come first and all texts after them.
+const SORTED_MARKER_LAYOUT = { ...MARKER_LAYOUT, 'symbol-sort-key': ['get', 'order'] };
 
 const WHITE = { 'text-color': '#fff' };
 
 // scope: unique per loaded style and clustering zoom, so a freshly mounted copy never shares source or layer ids with the previous one (the native side would drop them together).
 export const NodeLayer = memo(({ scope, nodes, selected, clusteringZoom, sourceRef, onPress }) => {
 	const theme = useTheme();
+	const sortedZoom = Math.max(clusteringZoom, MIN_SORTED_ZOOM);
 	const data = useMemo(() => ({ type: 'FeatureCollection', features: nodes.map(toFeature) }), [nodes]);
 	const paints = useMemo(() => createThemedPaints(theme), [theme]);
 	const highlight = useMemo(() => ({ type: 'FeatureCollection', features: selected ? [toFeature(selected)] : [] }), [selected]);
@@ -108,9 +115,9 @@ export const NodeLayer = memo(({ scope, nodes, selected, clusteringZoom, sourceR
 				<Layer id={`node-clusters-halo-${scope}`} type="circle" filter={CLUSTERS} paint={paints.clusterHalo} />
 				<Layer id={`node-clusters-${scope}`} type="circle" filter={CLUSTERS} paint={paints.cluster} />
 				<Layer id={`node-cluster-count-${scope}`} type="symbol" filter={CLUSTERS} layout={CLUSTER_LABEL_LAYOUT} paint={WHITE} />
-				<Layer id={`node-clients-${scope}`} type="circle" filter={CLIENTS} paint={CLIENT_PAINT} />
-				<Layer id={`node-clients-label-${scope}`} type="symbol" filter={CLIENTS} layout={CLIENT_LABEL_LAYOUT} paint={WHITE} />
-				<Layer id={`node-badges-${scope}`} type="symbol" filter={ICONS} layout={BADGE_LAYOUT} />
+				<Layer id={`node-pending-discs-${scope}`} type="circle" filter={PENDING_DISCS} paint={PENDING_DISC_PAINT} />
+				<Layer id={`node-markers-${scope}`} type="symbol" filter={MARKERS} maxzoom={sortedZoom} layout={MARKER_LAYOUT} paint={WHITE} />
+				<Layer id={`node-markers-sorted-${scope}`} type="symbol" filter={MARKERS} minzoom={sortedZoom} layout={SORTED_MARKER_LAYOUT} paint={WHITE} />
 			</GeoJSONSource>
 			<GeoJSONSource id={`node-selected-${scope}`} data={highlight}>
 				<Layer id={`node-selected-ring-${scope}`} type="circle" paint={paints.highlight} />

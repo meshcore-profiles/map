@@ -21,6 +21,8 @@ export const spacing = { xs: 4, sm: 8, md: 12, lg: 16, xl: 24 };
 // sm: badges and tooltips, md: controls, cards and notices, lg: dialogs and sheets, full: chips and round buttons.
 export const radius = { sm: 6, md: 10, lg: 16, full: 999 };
 export const MIN_TOUCH = 44;
+// Buttons, inputs, dropdowns and segmented controls; a little under MIN_TOUCH, which buttons make up with a hit slop.
+export const CONTROL_HEIGHT = 40;
 // Height of the search bar and the quick chips; floating notices sit below it.
 export const TOP_BAR_HEIGHT = 124;
 
@@ -40,7 +42,7 @@ export const typography = {
 };
 
 // A tappable field: buttons, inputs, dropdowns, options.
-export const control = { minHeight: MIN_TOUCH, borderRadius: radius.md, borderWidth: 1, borderColor: colors.border };
+export const control = { minHeight: CONTROL_HEIGHT, borderRadius: radius.md, borderWidth: 1, borderColor: colors.border };
 // A block of related information inside a sheet or a dialog.
 export const card = { backgroundColor: colors.bg, borderRadius: radius.md, padding: spacing.md };
 // Whatever floats over the map or the screen: bars, menus, dialogs, notices.

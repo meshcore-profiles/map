@@ -1,17 +1,20 @@
 import { StyleSheet, Switch, Text, View } from 'react-native';
 import { useTheme } from '../state/ThemeContext';
-import { colors, control, MIN_TOUCH, radius, spacing, tint, typography } from '../theme';
+import { colors, control, CONTROL_HEIGHT, MIN_TOUCH, radius, spacing, tint, typography } from '../theme';
 import { Hint } from './Field';
 import { haptics } from './haptics';
 import { Icon } from './Icon';
 import { Touchable } from './Touchable';
 
+// The gap between a segmented control and its segments.
+const SEGMENT_INSET = 3;
+
 const styles = StyleSheet.create({
 	switchRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.md, minHeight: MIN_TOUCH },
 	switchText: { flex: 1, gap: 4 },
 	switchLabel: typography.label,
-	segmented: { flexDirection: 'row', borderRadius: radius.md, backgroundColor: colors.bg, padding: 3 },
-	segment: { flex: 1, minHeight: 40, alignItems: 'center', justifyContent: 'center', borderRadius: radius.md - 3, borderWidth: 1, borderColor: 'transparent' },
+	segmented: { flexDirection: 'row', borderRadius: radius.md, borderWidth: 1, borderColor: colors.border, backgroundColor: colors.bg, padding: SEGMENT_INSET },
+	segment: { flex: 1, minHeight: CONTROL_HEIGHT - 2 * (SEGMENT_INSET + 1), alignItems: 'center', justifyContent: 'center', borderRadius: radius.md - SEGMENT_INSET, borderWidth: 1, borderColor: 'transparent' },
 	segmentText: { ...typography.body, color: colors.textMuted, fontWeight: '600' },
 	segmentTextSelected: { color: colors.text },
 	stepper: { flexDirection: 'row', alignItems: 'center', alignSelf: 'flex-start', gap: spacing.sm },

@@ -1,6 +1,5 @@
 import { pack, unpack } from '../vendor/msgpackr/msgpackr.js';
 import { t } from './i18n.js';
-
 import * as elevation from '/core/elevation-providers.js';
 
 export { haversineDistance, interpolate, curvatureDrop, destinationPoint, parseLatLng } from '/core/geo.js';

@@ -1,19 +1,20 @@
 import { useEffect, useState } from 'react';
-import { StyleSheet, Text } from 'react-native';
+import { StyleSheet, Text, View } from 'react-native';
 import { API_KEY_PROVIDERS, sanitizeApiKey } from '@meshcore-map/core/basemaps';
 import { useI18n } from '../i18n';
 import { useSettings } from '../state/SettingsContext';
 import { Button } from '../ui/Button';
-import { ErrorText, Field, Hint, Label } from '../ui/Field';
-import { Section } from '../ui/Section';
+import { ErrorText, Field, Hint } from '../ui/Field';
+import { Setting } from '../ui/Section';
 import { haptics } from '../ui/haptics';
 import { useToast } from '../ui/Toast';
 import { openLink } from '../ui/openLink';
-import { useTheme } from '../state/ThemeContext';
-import { typography } from '../theme';
+import { colors, spacing, typography } from '../theme';
 
 const styles = StyleSheet.create({
-	getKey: { ...typography.secondary, fontWeight: '400' },
+	root: { gap: spacing.md },
+	// Not the accent color: the red one of the Polish theme would read as an error.
+	getKey: { ...typography.secondary, color: colors.blue, textDecorationLine: 'underline' },
 });
 
 // Only for the providers whose maps the app offers.
@@ -24,7 +25,6 @@ const fromSettings = apiKeys => Object.fromEntries(PROVIDERS.map(({ id }) => [id
 // Own keys for the maps that need one. They replace the keys the server hands out (a shared key can run out of its quota) and stay on the device.
 export const ApiKeysSection = () => {
 	const { t } = useI18n();
-	const { accentBright } = useTheme();
 	const showToast = useToast();
 	const { settings, update } = useSettings();
 	const [drafts, setDrafts] = useState(() => fromSettings(settings.apiKeys));
@@ -34,6 +34,8 @@ export const ApiKeysSection = () => {
 	useEffect(() => {
 		setDrafts(fromSettings(settings.apiKeys));
 	}, [settings.apiKeys]);
+
+	const changed = PROVIDERS.some(({ id }) => drafts[id].trim() !== (settings.apiKeys[id] ?? ''));
 
 	const save = () => {
 		const next = {};
@@ -57,17 +59,15 @@ export const ApiKeysSection = () => {
 	};
 
 	return (
-		<Section title={t('settings:apiKeysLabel')}>
+		<View style={styles.root}>
 			<Hint>{t('settings:apiKeysDesc')}</Hint>
 			{PROVIDERS.map(({ id, name, url }) => (
-				<Section key={id}>
-					<Label>
-						{name} <Text style={[styles.getKey, { color: accentBright }]} onPress={() => openLink(url)} accessibilityRole="link">({t('settings:apiKeysGet')})</Text>
-					</Label>
+				<Setting key={id} label={name}>
 					<Field
 						value={drafts[id]}
 						onChangeText={value => setDrafts(current => ({ ...current, [id]: value }))}
-						placeholder={t('settings:apiKeysPlaceholder')}
+						placeholder={t('mobile:settings.keyPlaceholder')}
+						accessibilityLabel={name}
 						maxLength={512}
 						spellCheck={false}
 						autoComplete="off"
@@ -76,9 +76,10 @@ export const ApiKeysSection = () => {
 					{invalid[id]
 						? <ErrorText>{t('settings:apiKeysInvalid')}</ErrorText>
 						: settings.apiKeys[id] && drafts[id].trim() === settings.apiKeys[id] ? <Hint>{t('settings:apiKeysActive')}</Hint> : null}
-				</Section>
+					<Text style={styles.getKey} onPress={() => openLink(url)} accessibilityRole="link">{t('settings:apiKeysGet')}</Text>
+				</Setting>
 			))}
-			<Button variant="secondary" label={t('settings:apiKeysSave')} onPress={save} />
-		</Section>
+			<Button variant="secondary" label={t('settings:apiKeysSave')} disabled={!changed} onPress={save} />
+		</View>
 	);
 };

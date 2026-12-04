@@ -68,12 +68,12 @@ export const prepareNode = (node, thresholds) => {
 	return node;
 };
 
-export const createNodeIndex = () => ({
+const createNodeIndex = () => ({
 	byType: {},
 	radioOptions: Object.fromEntries(RADIO_FILTER_KEYS.map(key => [key, new Set()])),
 });
 
-export const indexNode = (index, node) => {
+const indexNode = (index, node) => {
 	(index.byType[node.type] ??= []).push(node);
 	for (const key of RADIO_FILTER_KEYS) index.radioOptions[key].add(node.radio[key]);
 };

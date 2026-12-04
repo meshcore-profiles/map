@@ -4,15 +4,16 @@
 			"version": "0.15.3",
 			"date": "2026-12-04",
 			"changes": [
-				"Node clustering on the map is faster and uses less memory (Supercluster 9.1.0 replaces Leaflet.markercluster).",
-				"Nodes with identical coordinates spread out on a click.",
-				"Screen readers announce the number of nodes in a cluster, and Escape collapses an expanded one.",
+				"Node clustering on the map is now faster and uses less memory (Supercluster 9.1.0 replaces Leaflet.markercluster).",
+				"Nodes with identical coordinates spread out when you click their cluster. Press Escape to collapse it.",
+				"The default and fallback maps appear first in each category.",
+				"Screen readers announce how many nodes are in a cluster.",
 				"Reduced the download size of the node list.",
-				"Made fixes to search, terrain analysis and the coverage layer.",
-				"Removed the choice of the elevation data source; the tools use the Sefinek API.",
-				"Added the MapTiler logo and information about the elevation data source (GEDTM30).",
-				"Contact QR codes now stay sharp when enlarged (uqr replaces the qrcode library).",
-				"Updated MapLibre GL JS to 6.20.0, along with other dependencies."
+				"Fixed issues with search, terrain analysis and the coverage layer.",
+				"Elevation data comes exclusively from the Sefinek API. The option to choose a source was removed.",
+				"The map shows the MapTiler logo, and the terrain and coverage tools credit the elevation data source (GEDTM30).",
+				"Contact QR codes stay sharp when enlarged (uqr replaces qrcode).",
+				"Updated dependencies, including MapLibre GL JS to 6.20.0."
 			]
 		},
 		{
