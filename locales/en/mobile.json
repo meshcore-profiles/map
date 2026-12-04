@@ -261,12 +261,13 @@
 			"text": "Once downloaded, the node list is available offline. The app refreshes it while open and online.",
 			"download": "Download node list",
 			"later": "Continue without nodes",
-			"laterHint": "The app will try downloading the list again after setup. You can also start the download under Nodes in settings."
+			"laterHint": "The app will try downloading the list again after setup. You can also start the download under Nodes in settings.",
+			"source": "The data comes from the online map at map.meshcore.io. It only shows nodes that their owners chose to make public. There may be more repeaters nearby than the map shows."
 		},
 		"offline": {
 			"title": "Offline map",
 			"text": "A downloaded map of your area is useful in the field, outside network coverage, or during an outage.",
-			"radius": "About {{radius}} km in every direction",
+			"radius": "{{radius}} km",
 			"note": "The outline shows the area to download from OpenFreeMap. Use Wi-Fi if you have a mobile data limit. You can download more areas later under Offline maps.",
 			"download": "Download map (about {{size}} MB)",
 			"areaName": "My area",
@@ -293,15 +294,14 @@
 			"refresh": "Refresh interval",
 			"refreshEvery": "every {{minutes}} min",
 			"free": "Free space",
+			"detail": "Map",
 			"area": "Area dimensions",
-			"areaSize": "about {{side}} × {{side}} km",
-			"tiles": "Estimated tile count",
-			"limit": "Size limit"
+			"areaSize": "about {{side}} × {{side}} km"
 		},
 		"summary": {
 			"total": "Total nodes",
 			"nearby": "Repeaters within {{radius}} km",
-			"nearest": "Closest repeater",
+			"nearest": "Closest repeater on the map",
 			"nearestDistance": "Distance"
 		}
 	}

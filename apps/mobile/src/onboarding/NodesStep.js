@@ -10,7 +10,7 @@ import { ErrorText, Hint } from '../ui/Field';
 import { ProgressBar } from '../ui/ProgressBar';
 import { freeSpace } from './freeSpace';
 import { NodeSummary } from './NodeSummary';
-import { Backing, Facts, InfoCard } from './parts';
+import { clear, Facts, InfoCard, Surface } from './parts';
 import { StepLayout } from './StepLayout';
 import { REGIONS, useRegionSizes } from './useRegionSizes';
 
@@ -29,7 +29,8 @@ export const NodesStep = ({ progress, offerRegion, nextLabel, onNext }) => {
 
 	const busy = isSyncing(status) && status.region === region;
 	const ready = shown === region && !busy;
-	const failed = status.phase === 'failed' && status.region === region;
+	// With a copy already on the phone a failed refresh takes nothing away, so the step goes on as ready.
+	const failed = !ready && status.phase === 'failed' && status.region === region;
 	const download = () => void sync.sync(region).then(() => setFree(freeSpace()));
 
 	const renderFooter = () => {
@@ -61,8 +62,9 @@ export const NodesStep = ({ progress, offerRegion, nextLabel, onNext }) => {
 	return (
 		<StepLayout progress={progress} icon="repeater-plain" title={t('mobile:onboarding.nodes.title')} text={t(offerRegion ? 'mobile:onboarding.region.text' : 'mobile:onboarding.nodes.text')} footer={renderFooter()}>
 			{offerRegion && REGIONS.map(scope => (
-				<Backing key={scope}>
+				<Surface key={scope}>
 					<Option
+						style={clear}
 						label={t(`mobile:onboarding.region.${scope}.title`)}
 						info={t(`mobile:onboarding.region.${scope}.info`)}
 						detail={t('mobile:onboarding.region.sizes', sizes[scope])}
@@ -70,7 +72,7 @@ export const NodesStep = ({ progress, offerRegion, nextLabel, onNext }) => {
 						disabled={busy}
 						onPress={() => update({ region: scope })}
 					/>
-				</Backing>
+				</Surface>
 			))}
 			{busy && (
 				<InfoCard>
@@ -78,17 +80,18 @@ export const NodesStep = ({ progress, offerRegion, nextLabel, onNext }) => {
 					<Hint>{stage()}</Hint>
 				</InfoCard>
 			)}
-			{ready && <NodeSummary byType={byType} location={settings.location} />}
-			<Facts rows={[
-				[t('mobile:onboarding.facts.transfer'), offerRegion ? null : sizes[region].transfer],
-				[t('mobile:onboarding.facts.stored'), offerRegion ? null : sizes[region].stored],
-				[t('mobile:onboarding.facts.refresh'), t('mobile:onboarding.facts.refreshEvery', { minutes: NODES_MAX_AGE_MS[region] / MINUTE_MS })],
-				[t('mobile:onboarding.facts.free'), free],
-			]} />
 			{failed && <ErrorText>{t(status.canceled ? 'mobile:loading.canceled' : 'mobile:loading.failed')}</ErrorText>}
 			{failed && <Hint>{t('mobile:onboarding.nodes.laterHint')}</Hint>}
+			{ready ? <NodeSummary byType={byType} location={settings.location} /> : (
+				<Facts rows={[
+					[t('mobile:onboarding.facts.transfer'), offerRegion ? null : sizes[region].transfer],
+					[t('mobile:onboarding.facts.stored'), offerRegion ? null : sizes[region].stored],
+					[t('mobile:onboarding.facts.refresh'), t('mobile:onboarding.facts.refreshEvery', { minutes: NODES_MAX_AGE_MS[region] / MINUTE_MS })],
+					[t('mobile:onboarding.facts.free'), free],
+				]} />
+			)}
 			{offerRegion && <Hint>{t('mobile:onboarding.region.note')}</Hint>}
-			{offerRegion && <Hint>{t('mobile:onboarding.nodes.text')}</Hint>}
+			<Hint>{t('mobile:onboarding.nodes.source')}</Hint>
 		</StepLayout>
 	);
 };

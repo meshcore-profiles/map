@@ -12,7 +12,7 @@ import { InfoCard, InfoRow } from './parts';
 import { StepLayout } from './StepLayout';
 
 const USES = [
-	{ id: 'map', icon: 'locate' },
+	{ id: 'map', icon: 'map-pin' },
 	{ id: 'offline', icon: 'layers' },
 	{ id: 'nodes', icon: 'repeater-plain' },
 ].filter(({ id }) => id !== 'offline' || canDownloadAreas);

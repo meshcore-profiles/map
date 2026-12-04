@@ -7,11 +7,14 @@ import { colors, radius, spacing } from '../theme';
 import { openLink } from '../ui/openLink';
 import { MAP_LOGOS } from './mapLogos';
 
+// Room left for the buttons in the bottom right corner of the map screen.
+const CONTROLS_WIDTH = 72;
+
 const styles = StyleSheet.create({
-	root: { position: 'absolute', left: spacing.sm, right: 72, alignItems: 'flex-start' },
+	root: { position: 'absolute', left: spacing.sm, alignItems: 'flex-start' },
 	box: { backgroundColor: colors.attributionBg, borderRadius: radius.sm, paddingHorizontal: 6, paddingVertical: 3 },
 	logo: { marginBottom: spacing.xs },
-	text: { color: colors.textMuted, fontSize: 10.5, lineHeight: 14 },
+	text: { color: colors.text, fontSize: 9.5, lineHeight: 13 },
 });
 
 // The credits are the website's own strings (locale "map:tilesAttribution"): plain text with <a href> links and the &copy; entity.
@@ -32,8 +35,8 @@ const parse = html => {
 };
 
 // Always visible credits of the active basemap, as the website shows them (the licenses of the tile providers require them); the links open the providers' terms.
-// Pass the height of a bottom panel as offset to keep the credits visible above it.
-export const MapAttribution = memo(({ html, logo, offset = 0 }) => {
+// Pass the bottom panel height as offset and reserve space for map controls with right.
+export const MapAttribution = memo(({ html, logo, offset = 0, right = CONTROLS_WIDTH }) => {
 	const { accentBright } = useTheme();
 	const insets = useSafeAreaInsets();
 	const parts = useMemo(() => (html ? parse(html) : []), [html]);
@@ -41,7 +44,7 @@ export const MapAttribution = memo(({ html, logo, offset = 0 }) => {
 	if (!parts.length) return null;
 
 	return (
-		<View style={[styles.root, { bottom: (offset || insets.bottom) + spacing.sm }]} pointerEvents="box-none">
+		<View style={[styles.root, { right, bottom: (offset || insets.bottom) + spacing.sm }]} pointerEvents="box-none">
 			{logo && (
 				<Pressable style={styles.logo} onPress={() => openLink(logo.url)} accessibilityRole="link" accessibilityLabel={logo.alt}>
 					<SvgXml xml={MAP_LOGOS[logo.id]} width={logo.width} height={logo.height} />

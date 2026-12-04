@@ -63,7 +63,7 @@ const styles = StyleSheet.create({
 });
 
 const HOME_ZOOM = 12;
-const MY_LOCATION_ZOOM = 13;
+const MY_LOCATION_ZOOM = 15;
 
 const TOOLS = { measure: MeasureTool, route: RouteTool, terrain: TerrainTool, coverage: CoverageTool, offlineArea: OfflineAreaTool };
 

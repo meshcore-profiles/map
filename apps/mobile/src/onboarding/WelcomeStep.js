@@ -5,7 +5,7 @@ import { useSettings } from '../state/SettingsContext';
 import { radius } from '../theme';
 import { Button } from '../ui/Button';
 import { SegmentedControl } from '../ui/Choice';
-import { InfoCard, InfoRow } from './parts';
+import { clear, InfoCard, InfoRow, Surface } from './parts';
 import { StepLayout } from './StepLayout';
 
 const APP_ICON = require('../../assets/icon.png');
@@ -34,11 +34,14 @@ export const WelcomeStep = ({ progress, onNext }) => {
 			<InfoCard>
 				{FEATURES.map(({ id, icon }) => <InfoRow key={id} icon={icon} title={t(`mobile:onboarding.welcome.${id}.title`)} info={t(`mobile:onboarding.welcome.${id}.info`)} />)}
 			</InfoCard>
-			<SegmentedControl
-				value={settings.language}
-				onChange={language => update({ language })}
-				options={languageOptions(t('mobile:settings.languageAuto'))}
-			/>
+			<Surface>
+				<SegmentedControl
+					style={clear}
+					value={settings.language}
+					onChange={language => update({ language })}
+					options={languageOptions(t('mobile:settings.languageAuto'))}
+				/>
+			</Surface>
 		</StepLayout>
 	);
 };

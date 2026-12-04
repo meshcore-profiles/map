@@ -49,11 +49,11 @@ export const SwitchRow = ({ label, value, onValueChange, description }) => {
 	);
 };
 
-export const SegmentedControl = ({ options, value, onChange }) => {
+export const SegmentedControl = ({ options, value, onChange, style }) => {
 	const { accent } = useTheme();
 
 	return (
-		<View style={styles.segmented} accessibilityRole="radiogroup">
+		<View style={[styles.segmented, style]} accessibilityRole="radiogroup">
 			{options.map(option => {
 				const selected = option.value === value;
 
@@ -92,13 +92,13 @@ export const Stepper = ({ value, min, max, onChange, label }) => {
 };
 
 // detail: a fact about the option, set apart from its description; detailTone 'good' marks a positive one. marked: shown in place of the selected option. dimmed: looks unavailable, but may still react to a tap.
-export const Option = ({ label, badge, info, detail, detailTone, selected, marked, dimmed, disabled, onPress }) => {
+export const Option = ({ label, badge, info, detail, detailTone, selected, marked, dimmed, disabled, onPress, style }) => {
 	const { accentBright } = useTheme();
 
 	return (
 		<Touchable
 			haptic="select"
-			style={[styles.option, selected && tint(accentBright), marked && styles.optionMarked, (disabled || dimmed) && styles.optionDisabled]}
+			style={[styles.option, style, selected && tint(accentBright), marked && styles.optionMarked, (disabled || dimmed) && styles.optionDisabled]}
 			disabled={disabled}
 			onPress={onPress}
 			accessibilityRole="radio"

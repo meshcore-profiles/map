@@ -5,6 +5,7 @@ import { Camera, Map as MapView } from '@maplibre/maplibre-react-native';
 import { toMaplibreView } from '@meshcore-map/core/sites';
 import { MapAttribution } from '../components/MapAttribution';
 import { OverlayLayer } from '../components/OverlayLayer';
+import { SystemBarShade } from '../components/SystemBarShade';
 import { DEFAULT_VIEW } from '../config';
 import { disableMapPrefetch } from '../data/mapPrefetch';
 import { LocationMarker } from '../location/LocationMarker';
@@ -73,7 +74,8 @@ export const SetupMap = ({ basemap: { mapStyle, attribution, logo, handleStyleFa
 				</MapView>
 			)}
 			{!loaded && <View pointerEvents="none" style={styles.curtain} />}
-			{ready && <MapAttribution html={attribution} logo={logo} offset={picking ? 0 : covered} />}
+			<SystemBarShade />
+			{ready && <MapAttribution html={attribution} logo={logo} offset={picking ? 0 : covered} right={spacing.sm} />}
 			{picking && <LocationPickOverlay mapRef={mapRef} ready={loaded} onConfirm={onPick} onCancel={onCancelPick} />}
 		</>
 	);

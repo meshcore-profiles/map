@@ -8,7 +8,7 @@ import { useOfflineAreas, useOfflineDownload } from '../state/OfflineAreasContex
 import { useSettings } from '../state/SettingsContext';
 import { colors } from '../theme';
 import { Button } from '../ui/Button';
-import { Option } from '../ui/Choice';
+import { SegmentedControl } from '../ui/Choice';
 import { ErrorText, Hint } from '../ui/Field';
 import { ProgressBar } from '../ui/ProgressBar';
 import { freeSpace } from './freeSpace';
@@ -17,7 +17,7 @@ import { StepLayout } from './StepLayout';
 
 // OpenFreeMap requires the user to start the download. Canceling removes the incomplete area.
 export const OfflineStep = ({ progress, nextLabel, onNext, onPreviewArea }) => {
-	const { formatNumber, t } = useI18n();
+	const { t } = useI18n();
 	const { settings } = useSettings();
 	const { areas, start, resume, remove } = useOfflineAreas();
 	const download = useOfflineDownload();
@@ -72,7 +72,7 @@ export const OfflineStep = ({ progress, nextLabel, onNext, onPreviewArea }) => {
 		if (download) {
 			return (
 				<InfoCard>
-					<InfoRow icon="layers" title={download.id ? t('mobile:offlineAreas.notice', { name: download.name, percent: Math.floor(download.percent) }) : t('mobile:offlineAreas.preparing')} />
+					<InfoRow icon="map-pin" title={download.id ? t('mobile:offlineAreas.notice', { name: download.name, percent: Math.floor(download.percent) }) : t('mobile:offlineAreas.preparing')} />
 					<ProgressBar percent={download.percent} />
 					<Hint>{t('mobile:onboarding.offline.received', { size: formatBytes(download.bytes) })}</Hint>
 					{download.stalled && <Hint style={{ color: colors.amber }}>{t('mobile:offlineAreas.waiting')}</Hint>}
@@ -100,23 +100,19 @@ export const OfflineStep = ({ progress, nextLabel, onNext, onPreviewArea }) => {
 
 		return (
 			<>
-				{plans.map(item => (
-					<Option
-						key={item.radiusKm}
-						label={t('mobile:onboarding.offline.radius', { radius: item.radiusKm })}
-						info={t(`mobile:offlineAreas.detail.${detailLevel(item.maxZoom)}`)}
-						detail={t('mobile:offlineAreas.size', { size: `~${toMegabytes(item.bytes)}` })}
-						selected={item === plan}
-						onPress={() => setRadius(item.radiusKm)}
-					/>
-				))}
 				{plan && (
-					<Facts rows={[
-						[t('mobile:onboarding.facts.area'), t('mobile:onboarding.facts.areaSize', { side: plan.radiusKm * 2 })],
-						[t('mobile:onboarding.facts.tiles'), formatNumber(plan.tiles)],
-						[t('mobile:onboarding.facts.limit'), t('mobile:offlineAreas.size', { size: toMegabytes(OFFLINE_DOWNLOAD.maxBytes) })],
-						[t('mobile:onboarding.facts.free'), freeSpace()],
-					]} />
+					<>
+						<SegmentedControl
+							value={plan.radiusKm}
+							onChange={setRadius}
+							options={plans.map(item => ({ value: item.radiusKm, label: t('mobile:onboarding.offline.radius', { radius: item.radiusKm }) }))}
+						/>
+						<Facts rows={[
+							[t('mobile:onboarding.facts.detail'), t(`mobile:offlineAreas.detail.${detailLevel(plan.maxZoom)}`)],
+							[t('mobile:onboarding.facts.area'), t('mobile:onboarding.facts.areaSize', { side: plan.radiusKm * 2 })],
+							[t('mobile:onboarding.facts.free'), freeSpace()],
+						]} />
+					</>
 				)}
 				<Hint>{t('mobile:onboarding.offline.note')}</Hint>
 			</>
@@ -124,7 +120,7 @@ export const OfflineStep = ({ progress, nextLabel, onNext, onPreviewArea }) => {
 	};
 
 	return (
-		<StepLayout progress={progress} icon="layers" title={t('mobile:onboarding.offline.title')} text={t('mobile:onboarding.offline.text')} footer={renderFooter()}>
+		<StepLayout progress={progress} title={t('mobile:onboarding.offline.title')} text={t('mobile:onboarding.offline.text')} footer={renderFooter()}>
 			{renderContent()}
 		</StepLayout>
 	);

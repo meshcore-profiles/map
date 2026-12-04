@@ -34,6 +34,8 @@ export const SetupBackground = memo(({ targetRef }) => {
 						<Stop offset="0.6" stopColor={colors.bg} stopOpacity="1" />
 					</LinearGradient>
 				</Defs>
+				{/* Draw the background inside the blur target so the cards pick up its color. */}
+				<Rect x="0" y="0" width="100" height="200" fill={colors.bg} />
 				<Rect x="0" y="0" width="100" height="200" fill="url(#setup-glow)" />
 				{LINKS.map(([from, to]) => <Line key={`${from}-${to}`} x1={NODES[from][0]} y1={NODES[from][1]} x2={NODES[to][0]} y2={NODES[to][1]} stroke={accentBright} strokeOpacity={0.18} strokeWidth={0.5} />)}
 				{NODES.map(([x, y]) => <Circle key={`${x}-${y}`} cx={x} cy={y} r={2} fill={accentBright} fillOpacity={0.35} />)}

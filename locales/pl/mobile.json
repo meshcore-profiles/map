@@ -261,12 +261,13 @@
 			"text": "Pobrana lista węzłów jest dostępna offline. Aplikacja odświeża ją, gdy jest otwarta i ma dostęp do internetu.",
 			"download": "Pobierz listę węzłów",
 			"later": "Kontynuuj bez węzłów",
-			"laterHint": "Po zakończeniu konfiguracji aplikacja ponowi próbę pobrania listy. Możesz też pobrać ją ręcznie w ustawieniach, w sekcji „Węzły”."
+			"laterHint": "Po zakończeniu konfiguracji aplikacja ponowi próbę pobrania listy. Możesz też pobrać ją ręcznie w ustawieniach, w sekcji „Węzły”.",
+			"source": "Dane pochodzą z internetowej mapy map.meshcore.io. Są na niej tylko węzły, które właściciele zdecydowali się udostępnić publicznie. W pobliżu może więc działać więcej repeaterów, niż widać na mapie."
 		},
 		"offline": {
 			"title": "Mapa offline",
 			"text": "Pobrana mapa okolicy przyda się w terenie, poza zasięgiem lub podczas awarii sieci.",
-			"radius": "Ok. {{radius}} km w każdą stronę",
+			"radius": "{{radius}} km",
 			"note": "Ramka pokazuje obszar do pobrania z OpenFreeMap. Jeśli masz limit danych komórkowych, użyj Wi-Fi. Kolejne obszary możesz pobrać później w sekcji „Mapy offline”.",
 			"download": "Pobierz mapę (ok. {{size}} MB)",
 			"areaName": "Moja okolica",
@@ -293,15 +294,14 @@
 			"refresh": "Odświeżanie",
 			"refreshEvery": "co {{minutes}} min",
 			"free": "Wolne miejsce",
+			"detail": "Mapa",
 			"area": "Wymiary obszaru",
-			"areaSize": "ok. {{side}} × {{side}} km",
-			"tiles": "Szacowana liczba kafelków",
-			"limit": "Limit rozmiaru"
+			"areaSize": "ok. {{side}} × {{side}} km"
 		},
 		"summary": {
 			"total": "Węzły łącznie",
 			"nearby": "Repeatery w promieniu {{radius}} km",
-			"nearest": "Najbliższy repeater",
+			"nearest": "Najbliższy repeater na mapie",
 			"nearestDistance": "Odległość"
 		}
 	}

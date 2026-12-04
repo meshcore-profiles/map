@@ -11,10 +11,9 @@ const ICON_BOX = 40;
 const BLUR_INTENSITY = 40;
 
 const styles = StyleSheet.create({
-	card: { ...card, backgroundColor: colors.panelSolid, borderWidth: 1, borderColor: colors.border, gap: spacing.md },
-	blurred: { borderRadius: card.borderRadius, overflow: 'hidden' },
-	veil: { padding: card.padding, gap: spacing.md, backgroundColor: `${colors.panelSolid}80` },
-	backing: { backgroundColor: colors.panelSolid, borderRadius: radius.md },
+	surface: { borderRadius: card.borderRadius, overflow: 'hidden' },
+	solid: { backgroundColor: colors.bg },
+	content: { padding: card.padding, gap: spacing.md },
 	row: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
 	icon: { width: ICON_BOX, height: ICON_BOX, borderRadius: radius.md, borderWidth: 1, alignItems: 'center', justifyContent: 'center' },
 	text: { flex: 1, gap: 2 },
@@ -22,21 +21,19 @@ const styles = StyleSheet.create({
 	info: typography.secondary,
 });
 
-// See-through with the backdrop blurred behind it. Over the map, which cannot be sampled, the card is solid. Android below 12 skips the slow blur.
-export const InfoCard = ({ children }) => {
+// Let the surface show through a control's background and border.
+export const clear = { backgroundColor: 'transparent', borderColor: 'transparent' };
+
+// Cards over the map use an opaque background. Other cards use a black tint and blur the backdrop on supported devices.
+export const Surface = ({ children }) => {
 	const backdrop = useContext(BackdropContext);
 
-	if (!backdrop) return <View style={styles.card}>{children}</View>;
+	if (!backdrop) return <View style={[styles.surface, styles.solid]}>{children}</View>;
 
-	return (
-		<BlurView style={styles.blurred} tint="dark" intensity={BLUR_INTENSITY} blurMethod="dimezisBlurViewSdk31Plus" blurTarget={backdrop}>
-			<View style={styles.veil}>{children}</View>
-		</BlurView>
-	);
+	return <BlurView style={styles.surface} tint="systemChromeMaterialDark" intensity={BLUR_INTENSITY} blurMethod="dimezisBlurViewSdk31Plus" blurTarget={backdrop}>{children}</BlurView>;
 };
 
-// Keeps the setup backdrop from showing through translucent controls.
-export const Backing = ({ children }) => <View style={styles.backing}>{children}</View>;
+export const InfoCard = ({ children }) => <Surface><View style={styles.content}>{children}</View></Surface>;
 
 export const InfoRow = ({ icon, title, info }) => {
 	const { accent, accentBright } = useTheme();
