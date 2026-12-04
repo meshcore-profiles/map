@@ -133,7 +133,7 @@
 		},
 		"units": {
 			"repeater": ["repeater", "repeatery", "repeaterów"],
-			"roomServer": ["room server", "room servery", "room serverów"],
+			"roomServer": ["room serwer", "room serwery", "room serwerów"],
 			"companion": ["companion", "companiony", "companionów"]
 		}
 	},

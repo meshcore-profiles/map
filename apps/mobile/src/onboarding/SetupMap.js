@@ -21,6 +21,8 @@ import { areaFeatures } from '../tools/pathFeatures';
 // Leave room to see the surrounding area when centering on the user's location.
 const PLACE_ZOOM = 12;
 const MOVE_MS = 900;
+// The map credits sit right above the panel; the fitted area has to end above them.
+const CREDITS_HEIGHT = spacing.xl;
 
 const styles = StyleSheet.create({
 	map: { ...StyleSheet.absoluteFill, backgroundColor: colors.bg },
@@ -49,7 +51,7 @@ export const SetupMap = ({ basemap: { mapStyle, attribution, logo, handleStyleFa
 	useEffect(() => {
 		if (!loaded || picking) return;
 
-		const padding = { top: insets.top + spacing.xl, bottom: covered + spacing.xl, left: spacing.xl, right: spacing.xl };
+		const padding = { top: insets.top + spacing.xl, bottom: covered + CREDITS_HEIGHT + spacing.xl, left: spacing.xl, right: spacing.xl };
 		if (area) cameraRef.current?.fitBounds(area, { padding, duration: MOVE_MS });
 		else cameraRef.current?.flyTo({ center: view.center, zoom: view.zoom, padding, duration: MOVE_MS });
 	}, [loaded, picking, area, view, covered, insets.top]);

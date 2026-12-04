@@ -14,7 +14,7 @@ const styles = StyleSheet.create({
 	surface: { borderRadius: card.borderRadius, overflow: 'hidden' },
 	solid: { backgroundColor: colors.bg },
 	content: { padding: card.padding, gap: spacing.md },
-	row: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
+	row: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
 	icon: { width: ICON_BOX, height: ICON_BOX, borderRadius: radius.md, borderWidth: 1, alignItems: 'center', justifyContent: 'center' },
 	text: { flex: 1, gap: 2 },
 	title: typography.label,

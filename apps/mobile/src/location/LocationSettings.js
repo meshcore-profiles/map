@@ -5,6 +5,7 @@ import { spacing } from '../theme';
 import { Button } from '../ui/Button';
 import { Hint } from '../ui/Field';
 import { formatPosition } from './formatPosition';
+import { GnssDetails } from './GnssDetails';
 import { LocationBadge } from './LocationBadge';
 import { LocationFeedback } from './LocationFeedback';
 import { useLocationRequest } from './useLocationRequest';
@@ -42,6 +43,7 @@ export const LocationSettings = ({ position, onPickOnMap, onLocated }) => {
 			{shown && <LocationBadge position={shown} />}
 			<Hint>{shown ? formatPosition(shown) : t('mobile:location.state.none')}</Hint>
 			<LocationFeedback busy={busy} fix={fix} problem={problem} />
+			<GnssDetails active={busy || location?.source === 'gps'} />
 			<Button variant="secondary" icon="locate" label={t(busy ? 'mobile:location.locating' : 'mobile:location.useDevice')} disabled={busy} onPress={readDevice} />
 			<Button variant="secondary" icon="map-pin" label={t('mobile:location.pickOnMap')} onPress={pickOnMap} />
 			{location && <Button variant="ghost" label={t('mobile:location.remove')} onPress={remove} />}

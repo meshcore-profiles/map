@@ -2,6 +2,7 @@ import { isPrecise } from '@meshcore-map/core/location-search';
 import { canDownloadAreas } from '../data/offlineAreas';
 import { useI18n } from '../i18n';
 import { formatPosition } from '../location/formatPosition';
+import { GnssDetails } from '../location/GnssDetails';
 import { LocationBadge } from '../location/LocationBadge';
 import { LocationFeedback } from '../location/LocationFeedback';
 import { useLocationRequest } from '../location/useLocationRequest';
@@ -59,6 +60,7 @@ export const LocationStep = ({ progress, position, nextLabel, onPickOnMap, onNex
 				<InfoCard>
 					<InfoRow icon={rough ? 'warning' : 'check'} title={t(`mobile:onboarding.location.set.${rough ? 'rough' : shown.source}`)} info={formatPosition(shown)} />
 					<LocationBadge position={shown} />
+					<GnssDetails active={location.source === 'gps'} />
 				</InfoCard>
 			)}
 			{!location && (
@@ -68,6 +70,7 @@ export const LocationStep = ({ progress, position, nextLabel, onPickOnMap, onNex
 			)}
 			{rough && !busy && !problem && <Hint>{t('mobile:onboarding.location.roughHint')}</Hint>}
 			<LocationFeedback busy={busy} fix={fix} problem={problem} />
+			{busy && !location && <GnssDetails active />}
 			<Hint>{t('mobile:location.privacy')}</Hint>
 		</StepLayout>
 	);

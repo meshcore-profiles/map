@@ -72,9 +72,8 @@ export const OfflineStep = ({ progress, nextLabel, onNext, onPreviewArea }) => {
 		if (download) {
 			return (
 				<InfoCard>
-					<InfoRow icon="map-pin" title={download.id ? t('mobile:offlineAreas.notice', { name: download.name, percent: Math.floor(download.percent) }) : t('mobile:offlineAreas.preparing')} />
+					<InfoRow icon="map-pin" title={download.id ? download.name : t('mobile:offlineAreas.preparing')} info={`${Math.floor(download.percent)}% · ${t('mobile:onboarding.offline.received', { size: formatBytes(download.bytes) })}`} />
 					<ProgressBar percent={download.percent} />
-					<Hint>{t('mobile:onboarding.offline.received', { size: formatBytes(download.bytes) })}</Hint>
 					{download.stalled && <Hint style={{ color: colors.amber }}>{t('mobile:offlineAreas.waiting')}</Hint>}
 					<Hint>{t('mobile:offlineAreas.keepOpen')}</Hint>
 				</InfoCard>
