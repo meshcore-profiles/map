@@ -3,19 +3,15 @@ import { useNodes, useNodesStatus } from '../state/NodesContext';
 import { useRegionSwitch } from '../state/useRegionSwitch';
 import { Notice } from '../ui/Notice';
 import { SwipeUpDismiss } from '../ui/SwipeUpDismiss';
-import { SyncProgress } from './SyncProgress';
 
-// What the node synchronization has to say for as long as it lasts. A refresh the app started by itself runs silently behind the shown nodes.
+// What the node synchronization has to say for as long as it lasts, apart from the progress of a download (NodesNotice).
 export const StatusBanner = () => {
 	const { t } = useI18n();
-	const { region, nodes, sync, refresh } = useNodes();
+	const { nodes, sync, refresh } = useNodes();
 	const status = useNodesStatus();
 	const switchRegion = useRegionSwitch();
-	const missing = region !== status.region;
 
-	if (status.phase === 'reading') return <SyncProgress />;
-
-	if (status.phase === 'downloading') return missing || status.manual ? <SyncProgress /> : null;
+	if (status.phase === 'reading') return <Notice loading message={t('mobile:loading.reading')} />;
 
 	if (status.phase !== 'failed') return null;
 

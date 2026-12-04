@@ -1,17 +1,16 @@
 import { File } from 'expo-file-system';
-import { unpack } from 'msgpackr';
+import { unpackMultiple } from 'msgpackr';
 import { runWithTimeout } from '@meshcore-map/core/abort';
-import { prepareNodesAsync } from '@meshcore-map/core/nodes';
-import { isSuspiciouslySmall } from '@meshcore-map/core/nodes-refresh';
+import { decodeNodesAsync } from '@meshcore-map/core/nodes';
+import { createNodesStore } from '@meshcore-map/core/nodes-store';
 import { fileOf, readJson, writeJson } from '../storage/files';
 import { apiFetch, apiHeaders, withTimeout } from './http';
+import { toFeature } from './nodeFeatures';
 
 // A download is given up when nothing arrives for this long.
 const STALL_TIMEOUT_MS = 30000;
 
 const nodesUrl = (apiBase, region) => `${apiBase}/api/v2/nodes?region=${region}`;
-const dataName = region => `nodes-${region}.bin`;
-const metaName = region => `nodes-${region}.json`;
 
 export const fetchRegionInfo = (apiBase, region) => withTimeout(async signal => {
 	const res = await apiFetch(nodesUrl(apiBase, region), { method: 'HEAD', signal });
@@ -23,44 +22,13 @@ export const fetchRegionInfo = (apiBase, region) => withTimeout(async signal => 
 	return { bytes: Number(res.headers.get('Content-Length')) || dataBytes, dataBytes };
 });
 
-export const hasCachedRegion = region => fileOf(dataName(region)).exists;
-
-const cachedRegionSize = region => hasCachedRegion(region) ? fileOf(dataName(region)).size : 0;
-
-// About the saved copy of a region without decoding it: { fetchedAt, count }, null without one. count is null for a copy saved without it.
-export const readCachedInfo = async region => {
-	const meta = hasCachedRegion(region) ? await readJson(metaName(region)) : null;
-
-	return meta && { fetchedAt: meta.fetchedAt, count: meta.count ?? null };
-};
-
-const decode = async file => prepareNodesAsync(unpack(await file.bytes()));
-
-export const readCachedRegion = async region => {
-	const meta = await readJson(metaName(region));
-	const file = fileOf(dataName(region));
-	if (!meta || !file.exists) return null;
-
-	try {
-		return { ...await decode(file), ...meta };
-	} catch (err) {
-		console.error('Cached nodes are unreadable:', err);
-		return null;
-	}
-};
-
-// Each download gets its own temp file, so a canceled one that is still winding down never touches the file of its successor.
-let downloads = 0;
-
-// The native download counts decompressed bytes, but knows no total for a compressed response. The saved copy is a good enough measure of the next one;
-// only a first download asks the server for the size.
-const trackProgress = (apiBase, region, onProgress) => {
-	let dataBytes = cachedRegionSize(region);
-	if (!dataBytes) {
-		fetchRegionInfo(apiBase, region)
-			.then(info => { dataBytes = info.dataBytes; })
-			.catch(err => console.warn('Size of the node set unknown:', err.message));
-	}
+// The native download counts decompressed bytes, but knows no total for a compressed response, so the server is asked for the size. Until it answers,
+// the saved copy is the measure.
+const trackProgress = (apiBase, region, savedBytes, onProgress) => {
+	let dataBytes = savedBytes;
+	fetchRegionInfo(apiBase, region)
+		.then(info => { dataBytes = info.dataBytes || dataBytes; })
+		.catch(err => console.warn('Size of the node set unknown:', err.message));
 
 	return ({ bytesWritten, totalBytes }) => {
 		const total = dataBytes || totalBytes;
@@ -68,37 +36,29 @@ const trackProgress = (apiBase, region, onProgress) => {
 	};
 };
 
-// The cache is replaced only by a file that downloaded completely and decodes, so neither an interrupted download nor a broken response costs the offline copy.
-// keptCount(): the node count of the copy a much smaller set must not replace, asked once the set is here; 0 accepts any.
-export const downloadRegion = async (apiBase, region, { onProgress, signal, keptCount = () => 0 } = {}) => {
-	const tmp = fileOf(`${dataName(region)}.${++downloads}.tmp`);
-	let moved = false;
-	let index;
-	const report = onProgress && trackProgress(apiBase, region, onProgress);
-	try {
-		await runWithTimeout((downloadSignal, keepAlive) => File.downloadFileAsync(nodesUrl(apiBase, region), tmp, {
-			idempotent: true,
-			headers: apiHeaders(),
-			signal: downloadSignal,
-			onProgress: progress => {
-				keepAlive();
-				report?.(progress);
-			},
-		}), { timeoutMs: STALL_TIMEOUT_MS, signal });
-		index = await decode(tmp);
-		if (signal?.aborted) throw new Error('Download canceled.');
-		const kept = keptCount();
-		if (isSuspiciouslySmall(index.nodes.length, kept)) throw new Error(`Only ${index.nodes.length} nodes instead of ${kept}, keeping the saved copy.`);
+const fetchFile = (region, file, { apiBase, savedBytes, onProgress, signal }) => {
+	const report = onProgress && trackProgress(apiBase, region, savedBytes, onProgress);
 
-		// move() re-points the File instance at the destination, so the temp file must not be cleaned up after a successful move.
-		await tmp.move(fileOf(dataName(region)), { overwrite: true });
-		moved = true;
-	} finally {
-		if (!moved && tmp.exists) tmp.delete();
-	}
-
-	const meta = { fetchedAt: Date.now(), count: index.nodes.length };
-	await writeJson(metaName(region), meta);
-
-	return { ...index, ...meta };
+	return runWithTimeout((downloadSignal, keepAlive) => File.downloadFileAsync(nodesUrl(apiBase, region), file, {
+		idempotent: true,
+		headers: apiHeaders(),
+		signal: downloadSignal,
+		onProgress: progress => {
+			keepAlive();
+			report?.(progress);
+		},
+	}), { timeoutMs: STALL_TIMEOUT_MS, signal });
 };
+
+const decode = async (file, onProgress) => decodeNodesAsync(await file.bytes(), {
+	unpackMultiple,
+	onNode: toFeature,
+	onProgress: onProgress && ((done, total) => onProgress(done / total)),
+});
+
+// What is saved, and what may replace it: packages/core/src/nodes-store.js.
+const store = createNodesStore({ fileOf, readJson, writeJson, fetchFile, decode });
+
+export const { has: hasCachedRegion, readInfo: readCachedInfo, read: readCachedRegion } = store;
+
+export const downloadRegion = (apiBase, region, options) => store.download(region, { ...options, apiBase });

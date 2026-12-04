@@ -94,7 +94,7 @@ const RadioGroup = ({ title, values, shown, selection, search, hint, onToggle, o
 
 // Filters are edited on a draft copy; the match count updates live and settings change only on "Apply".
 export const FiltersSheet = ({ visible, filters, byType, radioOptions, total, onApply, onClose }) => {
-	const { t } = useI18n();
+	const { formatNumber, t } = useI18n();
 	const share = useShareLink();
 	const { accentBright } = useTheme();
 	const { settings } = useSettings();
@@ -137,7 +137,7 @@ export const FiltersSheet = ({ visible, filters, byType, radioOptions, total, on
 			)}
 		>
 			<View style={styles.top}>
-				<Text style={styles.summary}>{t('filters:summary', { matching: matching.toLocaleString(), total: total.toLocaleString() })}</Text>
+				<Text style={styles.summary}>{t('filters:summary', { matching: formatNumber(matching), total: formatNumber(total) })}</Text>
 				<Pressable style={styles.link} onPress={copyLink} hitSlop={8} accessibilityRole="button" accessibilityLabel={t('filters:shareTitle')}>
 					<Icon name="link" size={16} color={accentBright} />
 					<Text style={[styles.linkText, { color: accentBright }]}>{t('common:share')}</Text>

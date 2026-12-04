@@ -20,7 +20,6 @@ export const createDefaultSettings = () => ({
 	showAddButton: true,
 	closeFiltersOnApply: true,
 	errorReporting: true,
-	offlineHintDismissed: false,
 	coverageStyle: 'tiles',
 	filters: createDefaultFilters(),
 });
@@ -41,7 +40,6 @@ const sanitize = saved => {
 		showAddButton: saved?.showAddButton !== false,
 		closeFiltersOnApply: saved?.closeFiltersOnApply !== false,
 		errorReporting: saved?.errorReporting !== false,
-		offlineHintDismissed: saved?.offlineHintDismissed === true,
 		coverageStyle: saved?.coverageStyle === 'lines' ? 'lines' : 'tiles',
 		filters: {
 			...filters,

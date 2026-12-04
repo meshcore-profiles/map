@@ -1,13 +1,13 @@
-import { useEffect, useMemo, useReducer, useRef } from 'react';
+import { memo, useEffect, useMemo, useReducer, useRef, useState, useSyncExternalStore } from 'react';
 import { StyleSheet, View } from 'react-native';
 import Svg, { Circle, Text as SvgText } from 'react-native-svg';
 import { discColor, discHue } from '@meshcore-map/core/client-discs';
-import { CLIENT_ICON, clientIconFontSize, getNameIconLabel } from '@meshcore-map/core/node-utils';
+import { CLIENT_ICON, clientIconFontSize } from '@meshcore-map/core/node-utils';
+import { readGlyphBatches, writeGlyphBatch } from '../data/glyphCache';
+import { glyphImageName, splitClientLabel } from '../data/nodeFeatures';
 
-// Letters the map's glyph font covers, drawn by the map itself on a disc image. Anything else (emoji, symbols, other scripts) is rasterized below together
-// with its disc, once per label and disc color: a marker has to be one image or one symbol, or its label shows through a marker lying on top of it.
-const TEXT_LABEL = /^[\p{Script=Latin}\p{Script=Cyrillic}\p{Script=Greek}\p{N}]+$/u;
-
+// Client labels the map font cannot draw (data/nodeFeatures.js) are rasterized here together with their disc, once per label and disc color: a marker
+// has to be one image or one symbol, or its label shows through a marker lying on top of it.
 const VIEW_SIZE = 96;
 // The size of the disc images (scripts/generate-badges.mjs) too.
 const IMAGE_SIZE = 96;
@@ -25,22 +25,29 @@ const attempted = new Set();
 // The rasterized images, one immutable object per batch. The map gets each batch once, instead of every image again whenever a few new ones are ready.
 let batches = [];
 let batchCount = 0;
+const listeners = new Set();
 
-const labelCache = new WeakMap();
-
-// Computed once per node: the label regexes would otherwise run for every node on each filter change.
-export const splitClientLabel = node => {
-	let split = labelCache.get(node);
-	if (!split) {
-		const label = getNameIconLabel(node.adv_name);
-		split = !label ? { text: '', glyph: '' } : TEXT_LABEL.test(label) ? { text: label, glyph: '' } : { text: '', glyph: label };
-		labelCache.set(node, split);
-	}
-
-	return split;
+const addBatches = added => {
+	batches = [...batches, ...added.map(images => ({ id: ++batchCount, images }))];
+	listeners.forEach(listener => listener());
 };
 
-export const glyphImageName = (glyph, hue) => `glyph-${hue}-${Array.from(glyph, char => char.codePointAt(0).toString(16)).join('-')}`;
+const subscribe = listener => {
+	listeners.add(listener);
+
+	return () => listeners.delete(listener);
+};
+
+export const useGlyphBatches = () => useSyncExternalStore(subscribe, () => batches);
+
+// The markers drawn in earlier launches, read once.
+let restoring = null;
+const restore = () => restoring ??= readGlyphBatches()
+	.then(saved => {
+		for (const images of saved) Object.keys(images).forEach(name => attempted.add(name));
+		if (saved.length) addBatches(saved);
+	})
+	.catch(err => console.warn('Saved markers unknown:', err.message));
 
 const styles = StyleSheet.create({
 	offscreen: { position: 'absolute', left: -VIEW_SIZE * 2, top: 0, width: VIEW_SIZE, opacity: 0 },
@@ -67,7 +74,10 @@ const Rasterizer = ({ markers, onDone }) => {
 			const images = Object.fromEntries(rendered.filter(([, uri]) => uri));
 
 			for (const { name } of markers) attempted.add(name);
-			if (Object.keys(images).length) batches = [...batches, { id: ++batchCount, images }];
+			if (Object.keys(images).length) {
+				addBatches([images]);
+				writeGlyphBatch(images).catch(err => console.warn('Markers not saved:', err.message));
+			}
 			onDone();
 		}, SETTLE_MS);
 
@@ -89,8 +99,19 @@ const Rasterizer = ({ markers, onDone }) => {
 };
 
 // Rasterizes the client markers whose labels the map font cannot draw (emoji and the like) as SVG (like the site's client markers), a few at a time.
-export const useClientGlyphs = nodes => {
+// A component of its own: every batch renders it again, and nothing else but the map images (useGlyphBatches).
+export const ClientGlyphRasterizer = memo(({ nodes }) => {
 	const [version, bump] = useReducer(count => count + 1, 0);
+	const [restored, setRestored] = useState(false);
+
+	useEffect(() => {
+		let canceled = false;
+		void restore().then(() => !canceled && setRestored(true));
+
+		return () => {
+			canceled = true;
+		};
+	}, []);
 
 	const wanted = useMemo(() => {
 		const markers = new Map();
@@ -108,7 +129,7 @@ export const useClientGlyphs = nodes => {
 		return [...markers.values()];
 	}, [nodes]);
 
-	const pending = useMemo(() => wanted.filter(({ name }) => !attempted.has(name)).slice(0, BATCH_SIZE), [wanted, version]);
+	const pending = useMemo(() => restored ? wanted.filter(({ name }) => !attempted.has(name)).slice(0, BATCH_SIZE) : [], [wanted, restored, version]);
 
-	return { batches, rasterizer: pending.length > 0 ? <Rasterizer key={pending[0].name} markers={pending} onDone={bump} /> : null };
-};
+	return pending.length > 0 ? <Rasterizer key={pending[0].name} markers={pending} onDone={bump} /> : null;
+});

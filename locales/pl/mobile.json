@@ -4,12 +4,15 @@
 	},
 	"loading": {
 		"reading": "Wczytywanie węzłów...",
-		"downloading": "Pobieranie węzłów",
+		"downloading": "Pobieranie danych węzłów... {{percent}}%",
 		"failed": "Nie udało się pobrać danych. Sprawdź połączenie z internetem.",
 		"retry": "Ponów",
 		"canceled": "Anulowano pobieranie.",
-		"updated": "Zaktualizowano dane węzłów. Liczba węzłów: {{count}}",
-		"switchFailed": "Nie udało się pobrać danych dla nowego zakresu mapy. Zakres pozostał bez zmian."
+		"updated": "Baza węzłów została pomyślnie zaktualizowana.",
+		"switchFailed": "Nie udało się pobrać danych dla nowego zakresu mapy. Zakres pozostał bez zmian.",
+		"updating": "Aktualizowanie danych węzłów... {{percent}}%",
+		"downloaded": "Baza węzłów została pomyślnie pobrana.",
+		"processing": "Przetwarzanie danych węzłów... {{percent}}%"
 	},
 	"link": {
 		"filtersApplied": "Tymczasowo zastosowano filtry z linku."
@@ -128,8 +131,6 @@
 		"pauseFailed": "Wystąpił błąd podczas wstrzymywania pobierania.",
 		"tooLargeStopped": "Pobieranie wstrzymano po przekroczeniu limitu rozmiaru. Usuń ten obszar i wybierz mniejszy.",
 		"deleteFailed": "Nie udało się usunąć obszaru.",
-		"hint": "Pobierz swoją okolicę, aby mapa działała bez internetu.",
-		"hintAction": "Pobierz",
 		"sizeLabel": "Rozmiar",
 		"detailLabel": "Dokładność",
 		"zoomForDetail": "Przybliż mapę, aby zapisać więcej szczegółów.",
@@ -149,9 +150,11 @@
 		"count": "Węzły: {{count}}",
 		"downloaded": "pobrano {{time}}",
 		"today": "dziś, {{time}}",
-		"missing": "Niepobrana",
-		"missingAll": "Niepobrana · ok. 6 MB",
+		"missing": "Niepobrane",
+		"missingAll": "Niepobrane · ok. 6 MB",
 		"refresh": "Odśwież teraz",
-		"auto": "Działa bez internetu. Przy otwartej aplikacji odświeża się co {{minutes}} min."
+		"auto": "Działa bez internetu. Przy otwartej aplikacji odświeża się co {{minutes}} min.",
+		"cancel": "Anuluj pobieranie",
+		"cancelUpdate": "Anuluj aktualizację"
 	}
 }

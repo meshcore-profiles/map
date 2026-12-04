@@ -40,7 +40,7 @@
 		"ownerQuestion": "Czy jesteś właścicielem tego węzła?",
 		"yes": "Tak, jestem właścicielem",
 		"no": "Nie",
-		"ownerOnly": "Tylko właściciel może zarządzać tym węzłem i zgłaszać jego usunięcie z mapy.",
+		"ownerOnly": "Wniosek o usunięcie węzła z mapy może złożyć tylko jego właściciel.",
 		"captchaPrompt": "Szybka weryfikacja, aby potwierdzić, że nie jesteś botem.",
 		"ready": "Otwórz przygotowaną wiadomość e-mail, sprawdź poprawność jej treści, a następnie ją wyślij. Każdy wniosek jest rozpatrywany indywidualnie. Warto również podać powód usunięcia.",
 		"openEmail": "Otwórz wiadomość e-mail",

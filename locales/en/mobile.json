@@ -4,12 +4,15 @@
 	},
 	"loading": {
 		"reading": "Loading nodes...",
-		"downloading": "Downloading nodes",
+		"downloading": "Downloading node data... {{percent}}%",
 		"failed": "Could not download the data. Check your internet connection.",
 		"retry": "Retry",
 		"canceled": "Download canceled.",
-		"updated": "Node data updated. Nodes: {{count}}",
-		"switchFailed": "Could not download the data for the new map scope. The scope has not changed."
+		"updated": "Node data updated.",
+		"switchFailed": "Could not download the data for the new map scope. The scope has not changed.",
+		"updating": "Updating node data... {{percent}}%",
+		"downloaded": "Node data downloaded.",
+		"processing": "Processing node data... {{percent}}%"
 	},
 	"link": {
 		"filtersApplied": "Filters from the link are temporarily active."
@@ -128,8 +131,6 @@
 		"pauseFailed": "An error occurred while pausing the download.",
 		"tooLargeStopped": "The download paused after exceeding the size limit. Delete this area and choose a smaller one.",
 		"deleteFailed": "Could not delete the area.",
-		"hint": "Download your area so the map works without the internet.",
-		"hintAction": "Download",
 		"sizeLabel": "Size",
 		"detailLabel": "Detail",
 		"zoomForDetail": "Zoom in to save more detail.",
@@ -152,6 +153,8 @@
 		"missing": "Not downloaded",
 		"missingAll": "Not downloaded · about 6 MB",
 		"refresh": "Refresh now",
-		"auto": "Works offline. Refreshes every {{minutes}} min while the app is open."
+		"auto": "Works offline. Refreshes every {{minutes}} min while the app is open.",
+		"cancel": "Cancel download",
+		"cancelUpdate": "Cancel update"
 	}
 }

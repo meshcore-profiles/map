@@ -1,4 +1,4 @@
-import { createContext, useCallback, useContext, useEffect, useRef, useState } from 'react';
+import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import { LayoutAnimation, StyleSheet, View } from 'react-native';
 import { toastDuration } from '@meshcore-map/core/toast';
 import { spacing } from '../theme';
@@ -13,14 +13,14 @@ const styles = StyleSheet.create({
 	viewport: { position: 'absolute', left: spacing.md, right: spacing.md, alignItems: 'center', gap: spacing.sm },
 });
 
-// The expiry is a point in time, so a toast shown again in another viewport (an overlay opening) does not start over.
+// The expiry is a point in time, so a toast shown again in another viewport (an overlay opening) does not start over. A lasting one has none (Infinity).
 const ToastItem = ({ toast, onDone }) => {
 	const [expired, setExpired] = useState(false);
 	const timer = useRef(null);
 
 	const expireIn = useCallback(ms => {
 		clearTimeout(timer.current);
-		timer.current = setTimeout(() => setExpired(true), Math.max(0, ms));
+		if (ms !== Infinity) timer.current = setTimeout(() => setExpired(true), Math.max(0, ms));
 	}, []);
 
 	useEffect(() => {
@@ -35,12 +35,12 @@ const ToastItem = ({ toast, onDone }) => {
 			onHold={() => clearTimeout(timer.current)}
 			onRelease={() => expireIn(Math.max(toast.expiresAt - Date.now(), AFTER_HOLD_MS))}
 		>
-			<Notice message={toast.message} status={toast.status} />
+			<Notice message={toast.message} status={toast.status} loading={toast.loading} progress={toast.progress} action={toast.action} />
 		</SwipeUpDismiss>
 	);
 };
 
-const ShowContext = createContext(() => null);
+const ApiContext = createContext({ show: () => null, update: () => null, dismiss: () => null });
 const ListContext = createContext({ toasts: [], remove: () => null });
 
 // Module-level, so an id is never reused even if the provider is remounted (a reused id means two children with the same key).
@@ -50,10 +50,18 @@ export const ToastProvider = ({ children }) => {
 	const [toasts, setToasts] = useState([]);
 
 	// A toast with the same `group` replaces the previous one, so a chain of related events (basemaps failing one after another) shows a single message.
-	// Without "duration" the time follows the length of the message.
-	const show = useCallback((message, { status = 'success', duration = toastDuration(message), group = null } = {}) => {
-		const toast = { id: ++lastId, message, status, group, expiresAt: Date.now() + duration };
+	// Without "duration" the time follows the length of the message; Infinity keeps it until it is dismissed. loading, progress and action are those of Notice.
+	// Returns the id for `update` and `dismiss`.
+	const show = useCallback((message, { status = 'success', duration = toastDuration(message), group = null, ...content } = {}) => {
+		const toast = { ...content, id: ++lastId, message, status, group, expiresAt: Date.now() + duration };
 		setToasts(current => [...current.filter(item => !group || item.group !== group), toast].slice(-MAX_VISIBLE));
+
+		return toast.id;
+	}, []);
+
+	// Changes a toast in place. One already gone (swiped away, replaced) stays gone.
+	const update = useCallback((id, patch) => {
+		setToasts(current => current.map(toast => toast.id === id ? { ...toast, ...patch } : toast));
 	}, []);
 
 	const remove = useCallback(id => {
@@ -62,10 +70,12 @@ export const ToastProvider = ({ children }) => {
 		setToasts(current => current.filter(toast => toast.id !== id));
 	}, []);
 
+	const api = useMemo(() => ({ show, update, dismiss: remove }), [show, update, remove]);
+
 	return (
-		<ShowContext.Provider value={show}>
+		<ApiContext.Provider value={api}>
 			<ListContext.Provider value={{ toasts, remove }}>{children}</ListContext.Provider>
-		</ShowContext.Provider>
+		</ApiContext.Provider>
 	);
 };
 
@@ -82,4 +92,7 @@ export const ToastViewport = ({ top, children }) => {
 	);
 };
 
-export const useToast = () => useContext(ShowContext);
+export const useToast = () => useContext(ApiContext).show;
+
+// { show, update, dismiss }, for a toast that follows something running.
+export const useToastControls = () => useContext(ApiContext);

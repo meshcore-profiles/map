@@ -15,7 +15,7 @@ ${t('map:deletion.mail.ownershipConfirmation')}
 *** ${t('map:deletion.mail.instructionsTitle')} ***
 ${t('map:deletion.mail.instructions')}
 
-// This request was prepared via https://${domain}.`;
+// This request was prepared via https://${domain}`;
 
 	return `mailto:${DELETION_EMAIL}?subject=${encodeURIComponent(SUBJECT)}&body=${encodeURIComponent(body)}`;
 };

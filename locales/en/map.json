@@ -40,7 +40,7 @@
 		"ownerQuestion": "Are you the owner of this node?",
 		"yes": "Yes, I am the owner",
 		"no": "No",
-		"ownerOnly": "Only the owner can manage this node and request its removal from the map.",
+		"ownerOnly": "Only the node's owner can request its removal from the map.",
 		"captchaPrompt": "A quick check to confirm you're not a bot.",
 		"ready": "Open the prepared email, check that its contents are correct, then send it. Each request is reviewed individually. It is also helpful to include the reason for removal.",
 		"openEmail": "Open email message",

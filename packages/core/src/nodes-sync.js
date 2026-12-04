@@ -7,12 +7,13 @@ const IDLE = { phase: 'idle' };
 
 export const isSyncing = status => status.phase === 'reading' || status.phase === 'downloading';
 
-// readCached(region) resolves to the saved copy or null. download(region, { signal, onProgress, keptCount }) saves and resolves to a new copy;
+// readCached(region) resolves to the saved copy or null. download(region, { signal, onProgress, onProcessing, keptCount }) saves and resolves to a new copy;
 // keptCount() is the node count of the copy a much smaller set must not replace (0: any set is accepted). A copy is { nodes, byType, radioOptions, fetchedAt }.
 //
-// status: { phase: 'idle' | 'reading' | 'downloading' | 'failed', region, progress (0-100), manual, switching, canceled, repeated, updated }.
+// status: { phase: 'idle' | 'reading' | 'downloading' | 'failed', region, progress (0-100), processing, update, manual, switching, canceled, repeated, loaded }.
+// processing: the set is downloaded and is being prepared; progress then counts that. update: the download renews a saved copy, as opposed to fetching a region for the first time; it stays on the status such a download ends with.
 // manual: the user asked for it. switching: it fetches a region the user wants to change to, while another stays on screen.
-// repeated: the download before this failed one failed too. updated: the node count a download asked for by the user ended with.
+// repeated: the download before this failed one failed too. loaded: the node count a download asked for by the user ended with.
 export const createNodesSync = ({ readCached, download, now = Date.now }) => {
 	let data = NO_NODES;
 	let status = IDLE;
@@ -64,26 +65,32 @@ export const createNodesSync = ({ readCached, download, now = Date.now }) => {
 				return true;
 			}
 
+			const update = Boolean(copy);
 			let progress = 0;
-			setStatus(describe(current, 'downloading', { progress }));
+			let processing = false;
+			const downloading = () => setStatus(describe(current, 'downloading', { progress, processing, update }));
+			// Whole percents only, so a large set does not update the screen once per chunk.
+			const advance = (fraction, prepared) => {
+				const next = Math.round(fraction * 100);
+				if (signal.aborted || (next === progress && prepared === processing) || (processing && !prepared)) return;
+
+				progress = next;
+				processing = prepared;
+				downloading();
+			};
+			downloading();
 			const downloaded = await download(region, {
 				signal,
 				keptCount: () => current.manual ? 0 : copy?.nodes.length ?? 0,
-				// Whole percents only, so a large download does not update the screen once per chunk.
-				onProgress: fraction => {
-					const next = Math.round(fraction * 100);
-					if (signal.aborted || next === progress) return;
-
-					progress = next;
-					setStatus(describe(current, 'downloading', { progress }));
-				},
+				onProgress: fraction => advance(fraction, false),
+				onProcessing: share => advance(share, true),
 			});
 			if (signal.aborted) return false;
 
 			delete failedAt[region];
 			delete heldUntil[region];
 			show(region, downloaded);
-			finish(current.manual ? { ...IDLE, updated: data.nodes.length } : IDLE);
+			finish(current.manual ? { ...IDLE, update, loaded: data.nodes.length } : IDLE);
 			return true;
 		} catch (error) {
 			if (signal.aborted) return false;

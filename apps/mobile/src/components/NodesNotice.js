@@ -2,30 +2,49 @@ import { useEffect, useRef } from 'react';
 import { useI18n } from '../i18n';
 import { useNodes, useNodesStatus } from '../state/NodesContext';
 import { haptics } from '../ui/haptics';
-import { useToast } from '../ui/Toast';
+import { useToastControls } from '../ui/Toast';
 
-// Tells how a synchronization of the nodes ended. It stays mounted for the whole screen, unlike the status banner, which comes and goes with the map buttons.
+// The toasts of a node synchronization: the progress of a download, followed in place, and how it ended. A refresh the app started by itself runs
+// silently behind the shown nodes. It stays mounted for the whole screen.
 export const NodesNotice = () => {
 	const { t } = useI18n();
-	const { nodes } = useNodes();
+	const { region, nodes } = useNodes();
 	const status = useNodesStatus();
-	const showToast = useToast();
+	const { show, update, dismiss } = useToastControls();
 	const reported = useRef(null);
+	const progressToast = useRef(null);
 	const hasNodes = nodes.length > 0;
 
 	useEffect(() => {
 		if (reported.current === status) return;
 
 		reported.current = status;
-		if (status.updated !== undefined) {
+		if (status.phase === 'downloading' && (status.manual || region !== status.region)) {
+			const stage = status.processing ? 'processing' : status.update ? 'updating' : 'downloading';
+			const message = t(`mobile:loading.${stage}`, { percent: status.progress });
+			if (progressToast.current === null) {
+				progressToast.current = show(message, { status: 'info', group: 'nodes', duration: Infinity, loading: true, progress: status.progress });
+			} else {
+				update(progressToast.current, { message, progress: status.progress });
+			}
+
+			return;
+		}
+
+		if (progressToast.current !== null) {
+			dismiss(progressToast.current);
+			progressToast.current = null;
+		}
+
+		if (status.loaded !== undefined) {
 			haptics.success();
-			showToast(t('mobile:loading.updated', { count: status.updated.toLocaleString() }), { group: 'nodes' });
+			show(t(status.update ? 'mobile:loading.updated' : 'mobile:loading.downloaded'), { group: 'nodes' });
 		} else if (status.phase === 'failed' && !status.canceled) {
 			if (status.manual) haptics.error();
 			// Said once per streak of failures. A refresh the user asked for and a change of region have their own messages.
-			if (hasNodes && !status.switching && !status.manual && !status.repeated) showToast(t('mobile:offline.usingCache'), { status: 'error', group: 'nodes' });
+			if (hasNodes && !status.switching && !status.manual && !status.repeated) show(t('mobile:offline.usingCache'), { status: 'error', group: 'nodes' });
 		}
-	}, [status, hasNodes, showToast, t]);
+	}, [status, region, hasNodes, show, update, dismiss, t]);
 
 	return null;
 };

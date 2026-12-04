@@ -3,7 +3,8 @@ import assert from 'node:assert/strict';
 import { haversineDistance, destinationPoint, parseLatLng, formatDistance, curvatureDrop } from '../src/geo.js';
 import { escapeHtml, truncateKey, formatBytes, resolveNodeByQuery, getNameIconLabel, clientIconSvg, clientIconFontSize, CLIENT_ICON } from '../src/node-utils.js';
 import { radioValue, createRadioMatcher, updateRadioSelection } from '../src/radio-filter-utils.js';
-import { createDefaultFilters, collectFilteredNodes, parseDay, prepareNodes, prepareNodesAsync, searchNodes, timeAgoParts } from '../src/nodes.js';
+import { pack, unpack, unpackMultiple } from 'msgpackr';
+import { createDefaultFilters, collectFilteredNodes, parseDay, decodeNodesAsync, prepareNodes, prepareNodesAsync, searchNodes, timeAgoParts } from '../src/nodes.js';
 import { getColourForName } from '../src/node-utils.js';
 import { findPreset } from '../src/presets.js';
 import { createI18n } from '../src/i18n.js';
@@ -170,6 +171,22 @@ test('prepareNodesAsync: ten sam wynik co prepareNodes i oddaje watek co chunk',
 	assert.equal(turns, 2);
 	assert.deepEqual(asyncResult.nodes.map(n => n.public_key), syncResult.nodes.map(n => n.public_key));
 	assert.deepEqual(Object.keys(asyncResult.byType), Object.keys(syncResult.byType));
+});
+
+test('decodeNodesAsync: the same result as unpacking whole, in slices, and a cut off set is refused', async () => {
+	const now = Date.parse('2026-11-15T12:00:00Z');
+	const iso = new Date(now).toISOString();
+	const raw = Array.from({ length: 200 }, (_, i) => ({ pk: new Uint8Array([i, 1]), t: 1 + (i % 2), n: `N${i}`, la: iso, id: iso, ud: iso, p: {}, s: 'u-auto', lat: 50, lon: 19 }));
+	const bytes = pack(raw);
+	let turns = 0;
+	const options = { unpackMultiple, now, sliceMs: 0, yieldTurn: async () => { turns++; } };
+
+	const result = await decodeNodesAsync(bytes, options);
+	assert.deepEqual(result.nodes, prepareNodes(unpack(bytes), now).nodes);
+	assert.equal(turns, 3);
+	assert.deepEqual((await decodeNodesAsync(pack([]), options)).nodes, []);
+	await assert.rejects(decodeNodesAsync(bytes.subarray(0, bytes.length - 10), options));
+	await assert.rejects(decodeNodesAsync(Buffer.from('<html>'), options));
 });
 
 test('prepareNodes: inflate, status, indeksy', () => {

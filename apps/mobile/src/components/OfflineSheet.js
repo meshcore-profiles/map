@@ -24,7 +24,7 @@ const styles = StyleSheet.create({
 });
 
 export const OfflineSheet = ({ visible, activeBasemap, onClose, onPickArea, onShowArea, onSwitchMap }) => {
-	const { language, t } = useI18n();
+	const { formatDate, t } = useI18n();
 	const dialog = useDialog();
 	const { areas, savedAt, resume, pause, remove, reload } = useOfflineAreas();
 	const download = useOfflineDownload();
@@ -35,7 +35,7 @@ export const OfflineSheet = ({ visible, activeBasemap, onClose, onPickArea, onSh
 	}, [visible, reload]);
 
 	const sizeOf = bytes => t('mobile:offlineAreas.size', { size: toMegabytes(bytes) });
-	const dateOf = time => new Date(time).toLocaleDateString(language);
+	const dateOf = time => formatDate(new Date(time));
 	const bytesOf = area => download?.id === area.id ? download.bytes : area.bytes;
 	const areaBytes = areas.reduce((sum, area) => sum + bytesOf(area), 0);
 

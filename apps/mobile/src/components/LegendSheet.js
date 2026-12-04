@@ -24,7 +24,7 @@ const styles = StyleSheet.create({
 });
 
 export const LegendSheet = ({ visible, onClose }) => {
-	const { t, tRaw } = useI18n();
+	const { formatDateTime, t, tRaw } = useI18n();
 	const { fetchedAt } = useNodes();
 	const [changelog, setChangelog] = useState(false);
 
@@ -71,7 +71,7 @@ export const LegendSheet = ({ visible, onClose }) => {
 					</View>
 					<Divider />
 					<Text style={styles.meta}>{t('mobile:settings.version', { version: Constants.expoConfig?.version ?? '' })}</Text>
-					<Text style={styles.meta}>{`${t('legend:dataUpdate')}${fetchedAt ? new Date(fetchedAt).toLocaleString() : '-'}`}</Text>
+					<Text style={styles.meta}>{`${t('legend:dataUpdate')}${fetchedAt ? formatDateTime(new Date(fetchedAt)) : '-'}`}</Text>
 					<Button variant="secondary" label={t('legend:changelogButton')} onPress={() => setChangelog(true)} />
 				</>
 			)}

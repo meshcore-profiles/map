@@ -27,7 +27,7 @@ const styles = StyleSheet.create({
 });
 
 export const StatsSheet = ({ visible, onClose, nodes, repeaters, onSelectNode, onShowOnMap }) => {
-	const { t, tRaw, plural } = useI18n();
+	const { formatNumber, t, tRaw, plural } = useI18n();
 	const { accentBright } = useTheme();
 	const [period, setPeriod] = useState('24h');
 	const [range, setRange] = useState({ from: '', to: '' });
@@ -57,7 +57,7 @@ export const StatsSheet = ({ visible, onClose, nodes, repeaters, onSelectNode, o
 						accessibilityState={{ selected: period === key }}
 					>
 						<Text style={styles.chipLabel}>{key}</Text>
-						<Text style={[styles.chipValue, { color: accentBright }]}>{(counts[key] ?? 0).toLocaleString()}</Text>
+						<Text style={[styles.chipValue, { color: accentBright }]}>{formatNumber(counts[key] ?? 0)}</Text>
 					</Pressable>
 				))}
 			</View>

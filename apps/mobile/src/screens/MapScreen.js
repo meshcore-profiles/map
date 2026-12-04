@@ -11,12 +11,11 @@ import { FocusBanner } from '../components/FocusBanner';
 import { LegendSheet } from '../components/LegendSheet';
 import { MapAttribution } from '../components/MapAttribution';
 import { MapControls } from '../components/MapControls';
-import { useClientGlyphs } from '../components/clientGlyphs';
+import { ClientGlyphRasterizer } from '../components/clientGlyphs';
 import { MarkerImages } from '../components/MarkerImages';
 import { NodeLayer } from '../components/NodeLayer';
 import { NodeSheet } from '../components/NodeSheet';
 import { NodesNotice } from '../components/NodesNotice';
-import { OfflineAreaHint } from '../components/OfflineAreaHint';
 import { OfflineDownloadNotice } from '../components/OfflineDownloadNotice';
 import { OfflineSheet } from '../components/OfflineSheet';
 import { OverlayLayer } from '../components/OverlayLayer';
@@ -80,7 +79,6 @@ export const MapScreen = () => {
 	const { sourceRef, selected, focused, clearSelection, clearFocus, setPicker, showNode, focusNodes, handleNodePress, handleMapPress } = useNodeSelection({ cameraRef, byKey, camera });
 	const { sheet, openSheet, closeSheet, openBasemapSheet, openLegendSheet, tool, openTool, closeTool, toolsOpen, toggleTools } = usePanels({ onToolOpen: clearSelection });
 	const [overlay, setOverlay] = useState(null);
-	const glyphs = useClientGlyphs(focused ?? filtered);
 
 	const { t } = useI18n();
 	const showToast = useToast();
@@ -94,7 +92,8 @@ export const MapScreen = () => {
 	}, [region, clearSelection, clearFocus]);
 
 	useMapLink({
-		ready: mapReady,
+		// The native map drops camera moves asked for before its style has loaded, so a link the app was launched with waits for it.
+		ready: styleEpoch > 0,
 		settled,
 		byKey,
 		actions: {
@@ -194,12 +193,12 @@ export const MapScreen = () => {
 			{mapReady && (
 				<MapView ref={mapRef} style={styles.map} mapStyle={mapStyle} logo={false} attribution={false} compass={settings.rotateTilt} compassPosition={compassPosition} onWillStartLoadingMap={disableMapPrefetch} onDidFinishLoadingStyle={handleStyleLoaded} touchRotate={settings.rotateTilt} touchPitch={settings.rotateTilt} onPress={handleMapPress} onRegionDidChange={onRegionDidChange} onDidFailLoadingMap={handleStyleFailed}>
 					<Camera ref={cameraRef} initialViewState={savedCamera ?? { center: view.center, zoom: view.zoom }} />
-					{styleEpoch > 0 && <MarkerImages key={`images-${styleEpoch}`} glyphBatches={glyphs.batches} />}
+					{styleEpoch > 0 && <MarkerImages key={`images-${styleEpoch}`} />}
 					{styleEpoch > 0 && <NodeLayer key={`nodes-${nodeScope}`} scope={nodeScope} nodes={focused ?? filtered} selected={selected} clusteringZoom={filters.clusteringZoom} sourceRef={sourceRef} onPress={handleNodePress} />}
 					{styleEpoch > 0 && overlay && <OverlayLayer key={`overlay-${styleEpoch}`} scope={styleEpoch} features={overlay} />}
 				</MapView>
 			)}
-			{glyphs.rasterizer}
+			<ClientGlyphRasterizer nodes={focused ?? filtered} />
 			<NodesNotice />
 			{mapReady && styleEpoch === 0 && <View pointerEvents="none" style={styles.curtain} />}
 			{mapReady && <MapAttribution html={attribution} logo={logo} />}
@@ -217,7 +216,6 @@ export const MapScreen = () => {
 			<ToastViewport top={insets.top + TOP_BAR_HEIGHT}>
 				<StatusBanner />
 				<OfflineDownloadNotice onOpen={openOfflineSheet} />
-				{mapReady && !tool && <OfflineAreaHint onDownload={pickOfflineArea} />}
 				{focused && <FocusBanner count={focused.length} onClose={clearFocus} />}
 				{linkFilters && <Notice message={t('mobile:link.filtersApplied')} action={{ label: t('filters:restore'), onPress: () => setLinkFilters(null) }} />}
 			</ToastViewport>

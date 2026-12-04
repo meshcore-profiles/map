@@ -78,13 +78,13 @@ const InfoRow = ({ label, value, sub }) => (
 const getPresetLabel = (node, presets, t) => presets ? radioPresetName(presets, node.params, t) : null;
 
 const Info = ({ node }) => {
-	const { t, tRaw, plural } = useI18n();
+	const { formatDateTime, t, tRaw, plural } = useI18n();
 	const timeAgo = date => formatTimeAgo(date.getTime(), { t, tRaw, plural });
 
 	return (
 		<View style={styles.info}>
-			<InfoRow label={t('map:columns.insertedDate')} value={timeAgo(node.insertDate)} sub={node.insertDate.toLocaleString()} />
-			{node.updatedDate && <InfoRow label={t('map:columns.updatedDate')} value={timeAgo(node.updatedDate)} sub={node.updatedDate.toLocaleString()} />}
+			<InfoRow label={t('map:columns.insertedDate')} value={timeAgo(node.insertDate)} sub={formatDateTime(node.insertDate)} />
+			{node.updatedDate && <InfoRow label={t('map:columns.updatedDate')} value={timeAgo(node.updatedDate)} sub={formatDateTime(node.updatedDate)} />}
 		</View>
 	);
 };

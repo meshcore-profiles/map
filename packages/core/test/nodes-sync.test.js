@@ -58,7 +58,8 @@ test('a second request joins the running download, and one from the user makes i
 
 	downloads[0].resolve(3);
 	assert.deepEqual(await Promise.all([first, second]), [true, true]);
-	assert.equal(sync.getStatus().updated, 3);
+	assert.equal(sync.getStatus().loaded, 3);
+	assert.equal(sync.getStatus().update, true);
 });
 
 test('a failed or canceled change of region leaves the shown one', async () => {
@@ -135,4 +136,38 @@ test('a canceled first download leaves a message and waits for the user', async 
 	void sync.sync('pl', { force: true, manual: true });
 	await tick();
 	assert.equal(downloads.length, 2);
+});
+
+test('preparing a downloaded set is told apart from downloading it', async () => {
+	const { sync, downloads } = setup();
+
+	const done = sync.sync('pl');
+	await tick();
+	const { onProgress, onProcessing } = downloads[0];
+	onProgress(1);
+	assert.deepEqual([sync.getStatus().processing, sync.getStatus().progress], [false, 100]);
+
+	onProcessing(0);
+	assert.deepEqual([sync.getStatus().processing, sync.getStatus().progress], [true, 0]);
+
+	// A late report of the download changes nothing.
+	onProgress(0.5);
+	onProcessing(0.4);
+	assert.deepEqual([sync.getStatus().processing, sync.getStatus().progress], [true, 40]);
+
+	downloads[0].resolve(5);
+	await done;
+});
+
+test('a first download and an update of a saved copy are told apart', async () => {
+	const { sync, downloads } = setup({ pl: copyOf(10, NOW - NODES_MAX_AGE_MS.pl) });
+
+	for (const [region, update] of [['pl', true], ['all', false]]) {
+		const done = sync.sync(region, { manual: true });
+		await tick();
+		assert.equal(sync.getStatus().update, update);
+		downloads.at(-1).resolve(5);
+		await done;
+		assert.equal(sync.getStatus().update, update);
+	}
 });

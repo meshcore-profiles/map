@@ -1,12 +1,14 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { StyleSheet, Text, useWindowDimensions, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import Svg, { Path } from 'react-native-svg';
 import { colors, radius, spacing, surface, typography } from '../theme';
-import { Arrow, ARROW_HEIGHT, ARROW_WIDTH } from './Arrow';
 import { haptics } from './haptics';
 import { Backdrop, OverlayModal } from './Overlay';
 import { Touchable } from './Touchable';
 
+const ARROW_WIDTH = 14;
+const ARROW_HEIGHT = 7;
 // Between the element and the bubble: the arrow and a little air before its tip.
 const GAP = ARROW_HEIGHT + 2;
 const MIN_ROOM_ABOVE = 56;
@@ -15,7 +17,21 @@ const HIDE_AFTER_MS = 3000;
 const styles = StyleSheet.create({
 	bubble: { ...surface, position: 'absolute', maxWidth: 260, borderRadius: radius.sm, paddingHorizontal: spacing.md, paddingVertical: spacing.sm },
 	text: { ...typography.caption, color: colors.text },
+	arrow: { position: 'absolute' },
 });
+
+// The tip of the bubble, put inside it: above its top edge (up) or under the bottom one. The slopes alone are stroked: the open side covers the border
+// of the bubble, so both read as one shape.
+const Arrow = ({ up, left }) => (
+	<Svg width={ARROW_WIDTH} height={ARROW_HEIGHT} style={[styles.arrow, { left }, up ? { top: -ARROW_HEIGHT } : { bottom: -ARROW_HEIGHT }]}>
+		<Path
+			d={up ? `M0 ${ARROW_HEIGHT}L${ARROW_WIDTH / 2} 0L${ARROW_WIDTH} ${ARROW_HEIGHT}` : `M0 0L${ARROW_WIDTH / 2} ${ARROW_HEIGHT}L${ARROW_WIDTH} 0`}
+			fill={surface.backgroundColor}
+			stroke={surface.borderColor}
+			strokeWidth={surface.borderWidth}
+		/>
+	</Svg>
+);
 
 // Above the element, below it when there is no room, with the arrow at its middle even when the screen edge pushes the bubble aside.
 // Mounted only while shown; it stays invisible until its width is measured.

@@ -111,6 +111,58 @@ export const prepareNodesAsync = async (rawNodes, { now = Date.now(), chunkSize 
 	return { nodes: rawNodes, ...index };
 };
 
+// The item count of a MessagePack array and where its first item starts.
+const readArrayHeader = bytes => {
+	const type = bytes[0];
+	if (type >= 0x90 && type <= 0x9f) return { total: type - 0x90, offset: 1 };
+	if (type !== 0xdc && type !== 0xdd) throw new Error('Not a node set.');
+
+	const offset = type === 0xdc ? 3 : 5;
+	let total = 0;
+	for (let i = 1; i < offset; i++) total = total * 256 + bytes[i];
+
+	return { total, offset };
+};
+
+// How often the clock is looked at while a slice runs.
+const CLOCK_STRIDE = 64;
+
+// Unpacks and prepares a node set (a MessagePack array without records) in one pass, node by node, handing the thread back after every sliceMs of work.
+// Unpacking it whole first would hold a UI thread for as long as that takes. unpackMultiple is msgpackr's; onNode and onProgress as in prepareNodesAsync.
+export const decodeNodesAsync = async (bytes, { unpackMultiple, now = Date.now(), sliceMs = 12, clock = Date.now, yieldTurn = yieldToEventLoop, onNode, onProgress }) => {
+	const thresholds = createStatusThresholds(now);
+	const index = createNodeIndex();
+	const header = readArrayHeader(bytes);
+	const { total } = header;
+	let { offset } = header;
+	const nodes = [];
+
+	while (nodes.length < total) {
+		if (offset >= bytes.length) throw new Error(`The node set ends after ${nodes.length} of ${total} nodes.`);
+
+		const started = clock();
+		let read = bytes.length - offset;
+		unpackMultiple(bytes.subarray(offset), (node, start, end) => {
+			prepareNode(node, thresholds);
+			indexNode(index, node);
+			onNode?.(node);
+			nodes.push(node);
+			if (nodes.length < total && (nodes.length % CLOCK_STRIDE !== 0 || clock() - started < sliceMs)) return true;
+
+			read = end;
+			return false;
+		});
+		offset += read;
+
+		if (nodes.length < total) {
+			onProgress?.(nodes.length, total);
+			await yieldTurn();
+		}
+	}
+
+	return { nodes, ...index };
+};
+
 // A day written as YYYY-MM-DD in milliseconds, or NaN while the text is not a date.
 export const parseDay = text => DATE_PATTERN.test(text) ? Date.parse(text) : NaN;
 
@@ -146,13 +198,23 @@ export const collectFilteredNodes = (filters, byType) => {
 const nameCollator = new Intl.Collator();
 
 // The first `limit` matches in name order. Keeps a small sorted window instead of sorting every match (a one-letter query hits most of the map).
+// Lowercased once per node: a search runs over every node on each keystroke.
+const lowerNames = new WeakMap();
+
+const lowerName = node => {
+	let name = lowerNames.get(node);
+	if (name === undefined) lowerNames.set(node, name = node.adv_name.toLowerCase());
+
+	return name;
+};
+
 export const searchNodes = (nodes, query, limit = 20) => {
 	const lower = query.toLowerCase();
 	if (!lower || limit < 1) return [];
 
 	const top = [];
 	for (const node of nodes) {
-		if (!node.adv_name.toLowerCase().includes(lower) && !node.public_key.startsWith(lower)) continue;
+		if (!lowerName(node).includes(lower) && !node.public_key.startsWith(lower)) continue;
 		if (top.length === limit && nameCollator.compare(node.adv_name, top[limit - 1].adv_name) >= 0) continue;
 
 		let index = top.length;

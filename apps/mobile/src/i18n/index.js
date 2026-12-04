@@ -46,7 +46,15 @@ export const I18nProvider = ({ children }) => {
 	const { settings } = useSettings();
 	const language = resolveLanguage(settings.language);
 
-	const value = useMemo(() => ({ language, ...createI18n({ getBundle: () => BUNDLES[language], getLanguage: () => language }) }), [language]);
+	const value = useMemo(() => ({
+		language,
+		// Numbers and dates are written the way of the app's language, which may differ from the phone's.
+		formatNumber: number => number.toLocaleString(language),
+		formatDate: date => date.toLocaleDateString(language),
+		formatTime: date => date.toLocaleTimeString(language, { hour: '2-digit', minute: '2-digit' }),
+		formatDateTime: date => date.toLocaleString(language),
+		...createI18n({ getBundle: () => BUNDLES[language], getLanguage: () => language }),
+	}), [language]);
 
 	return <I18nContext.Provider value={value}>{children}</I18nContext.Provider>;
 };
