@@ -1,26 +1,17 @@
 import { BASEMAP_CATEGORIES, basemapFailureKey, basemapItemState, normalizeBasemapSelection, resolveBasemap, withBasemapFailure } from '/core/basemaps.js';
 import { baseMapAttributions, baseMapInfo, catalog, getMaplibreBaseMapLayer, maplibreBaseMapOptions, maplibreBaseMaps, tileBaseMaps } from './basemaps.js';
 import { t } from './i18n.js';
+import { readStored, removeStored, writeStored } from './storage.js';
 import { escapeHtml } from './pathtools.js';
 import { showToast, updateToast } from './toast.js';
 
 const STORAGE_KEY = 'baseMapSelected';
 const LOAD_TIMEOUT_MS = 20000;
 
-const readStored = () => {
-	try {
-		return normalizeBasemapSelection(localStorage.getItem(STORAGE_KEY));
-	} catch {
-		return null;
-	}
-};
-
 // null stands for "follow the default", which is stored as no value, so the visitor gets a new default if it ever changes.
-const writeStored = name => {
-	try {
-		if (name === null) localStorage.removeItem(STORAGE_KEY);
-		else localStorage.setItem(STORAGE_KEY, name);
-	} catch { /* storage unavailable */ }
+const saveSelection = name => {
+	if (name === null) removeStored(STORAGE_KEY);
+	else writeStored(STORAGE_KEY, name);
 };
 
 // Without a status from the layer, a lost connection is told apart from a rejected key by the browser's own state.
@@ -77,7 +68,7 @@ const waitForLoad = (layer, name) => new Promise((resolve, reject) => {
 
 // Owns the base map: which one is wanted (the visitor's choice, else the default), which one is shown, what failed and how the list explains it.
 export const initBasemapManager = ({ map, toggle, menu, onOpenKeys }) => {
-	let selected = readStored();
+	let selected = normalizeBasemapSelection(readStored(STORAGE_KEY));
 	let failures = {};
 	let requestId = 0;
 	let attribution = null;
@@ -182,11 +173,11 @@ export const initBasemapManager = ({ map, toggle, menu, onOpenKeys }) => {
 		selected = name;
 		setAnnounced(target, false);
 		failures = Object.fromEntries(Object.entries(failures).filter(([failed]) => failed !== target));
-		if (name === null) writeStored(null);
+		if (name === null) saveSelection(null);
 
 		const toast = maplibreBaseMapOptions[target] && !maplibreBaseMaps[target] ? showToast(t('map:loadingBasemap'), { duration: 0, status: 'loading' }) : null;
 		const shown = await apply({ toast });
-		if (name !== null && shown === name) writeStored(name);
+		if (name !== null && shown === name) saveSelection(name);
 	};
 
 	// Raster tiles are ready-made images, a vector map is drawn by the device: the difference shows in sharpness, weight and WebGL support.
@@ -245,9 +236,7 @@ export const initBasemapManager = ({ map, toggle, menu, onOpenKeys }) => {
 	// A saved map whose key is gone is dropped (with a note), instead of failing on every visit.
 	if (selected && catalog.isMissingKey(selected)) {
 		showToast(t('map:basemapMissingApiKey', { name: selected }), { status: 'info' });
-		try {
-			localStorage.removeItem(STORAGE_KEY);
-		} catch { /* storage unavailable */ }
+		saveSelection(null);
 		selected = null;
 	}
 

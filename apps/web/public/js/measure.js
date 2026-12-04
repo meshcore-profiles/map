@@ -1,5 +1,7 @@
 import { t } from './i18n.js';
-import { createPathLayer, findNodeNearLatLng, formatDistance, loadJson } from './pathtools.js';
+import { copyText, createPathLayer, findNodeNearLatLng, formatDistance } from './pathtools.js';
+import { readStored, readStoredJson, removeStored, writeStored } from './storage.js';
+import { buildMeasureQuery } from '/core/links.js';
 import { PALETTE } from '/core/colors.js';
 import { MEASURE_LABEL_MODES, measureLabelModeKey, measurePointLabel } from '/core/measure.js';
 
@@ -8,7 +10,7 @@ const LABEL_MODE_STORAGE_KEY = 'measureLabelMode';
 const POINT_HIT_RADIUS_PX = 14;
 
 const loadSavedPoints = () => {
-	const raw = loadJson(STORAGE_KEY);
+	const raw = readStoredJson(STORAGE_KEY);
 	return Array.isArray(raw) ? raw : [];
 };
 
@@ -26,7 +28,7 @@ export const initMeasureTool = ({ map, setPicker, escapeHtml, getNodes, showToas
 	const path = createPathLayer({ map, color: PALETTE.blue });
 	let active = false;
 	let clearPicker = null;
-	const savedLabelMode = localStorage.getItem(LABEL_MODE_STORAGE_KEY);
+	const savedLabelMode = readStored(LABEL_MODE_STORAGE_KEY);
 	let labelMode = savedLabelMode === 'bytes' ? '2' : MEASURE_LABEL_MODES.includes(savedLabelMode) ? savedLabelMode : 'name';
 	let shareUrl = '';
 
@@ -53,16 +55,13 @@ export const initMeasureTool = ({ map, setPicker, escapeHtml, getNodes, showToas
 		undoBtn.hidden = points.length === 0;
 		shareBtn.hidden = points.length === 0;
 
-		if (points.length) {
-			const coords = points.map(p => `${p.lat.toFixed(5)},${p.lng.toFixed(5)}`).join(';');
-			shareUrl = `${location.origin}${location.pathname}?measure=${coords}`;
-		}
+		shareUrl = points.length ? `${location.origin}${location.pathname}?${buildMeasureQuery(points)}` : '';
 	};
 
 	const savePoints = () => {
 		const points = path.getPoints();
-		if (points.length) localStorage.setItem(STORAGE_KEY, JSON.stringify(points));
-		else localStorage.removeItem(STORAGE_KEY);
+		if (points.length) writeStored(STORAGE_KEY, JSON.stringify(points));
+		else removeStored(STORAGE_KEY);
 	};
 
 	const addPoint = (lat, lng, label, nodeKey = null) => {
@@ -122,12 +121,12 @@ export const initMeasureTool = ({ map, setPicker, escapeHtml, getNodes, showToas
 	labelModeBtn.addEventListener('click', () => {
 		labelMode = MEASURE_LABEL_MODES[(MEASURE_LABEL_MODES.indexOf(labelMode) + 1) % MEASURE_LABEL_MODES.length];
 		labelModeBtn.textContent = t(measureLabelModeKey(labelMode));
-		localStorage.setItem(LABEL_MODE_STORAGE_KEY, labelMode);
+		writeStored(LABEL_MODE_STORAGE_KEY, labelMode);
 		renderList();
 	});
 
 	shareBtn.addEventListener('click', () => {
-		if (shareUrl) void navigator.clipboard.writeText(shareUrl).then(() => showToast(t('common:copiedToClipboard')));
+		if (shareUrl) void copyText(shareUrl, showToast);
 	});
 
 	labelModeBtn.textContent = t(measureLabelModeKey(labelMode));

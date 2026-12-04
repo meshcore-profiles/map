@@ -3,7 +3,7 @@
 	"closeAria": "Zamknij analizę terenu",
 	"title": "Analiza terenu i zasięgu",
 	"titleWithSource": "Analiza terenu i zasięgu (źródło: {{source}})",
-	"desc": "Wskaż dwa punkty na mapie lub wpisz nazwy węzłów, aby zobaczyć profil terenu i sprawdzić szacowaną widoczność optyczną między nimi. Źródło danych wysokościowych możesz zmienić w ustawieniach.",
+	"desc": "Wskaż punkty A i B na mapie albo podaj ich współrzędne lub nazwy węzłów. Zobaczysz profil terenu i ocenę widoczności optycznej między tymi punktami. Źródło danych wysokościowych możesz zmienić w ustawieniach.",
 	"antennaHeightA": "Wysokość anteny A (m)",
 	"antennaHeightB": "Wysokość anteny B (m)",
 	"analyze": "Analizuj",

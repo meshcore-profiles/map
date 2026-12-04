@@ -2,7 +2,9 @@
 import { unpack } from '../vendor/msgpackr/msgpackr.js';
 import { renderSVG as renderQrSvg } from '../vendor/uqr/uqr.mjs';
 import * as ntools from './node-utils.js';
-import { collectFilteredNodes as collectFilteredNodesCore, createNodeIndex, countByType, createStatusThresholds, indexNode, prepareNode, searchNodes } from '/core/nodes.js';
+import { collectFilteredNodes as collectFilteredNodesCore, countByType, prepareNodesAsync, searchNodes } from '/core/nodes.js';
+import { parseCoverage, parseMeasure, parsePreviewNodes, parseTerrain } from '/core/links.js';
+import { readStored, readStoredJson, writeStored } from './storage.js';
 import { t, tRaw, plural } from './i18n.js';
 import { initApiKeySettings } from './api-keys.js';
 import { initModal } from './modal.js';
@@ -16,7 +18,6 @@ import { initRadioFilters } from './radio-filters.js';
 import { NODE_TYPE_ICON_NAMES } from '/core/colors.js';
 import { loadRadioFilters } from '/core/radio-filter-utils.js';
 import { buildFilterParams, parseSharedFilters } from '/core/filter-share.js';
-import { MAX_EMBED_NODES } from '/core/embed.js';
 import { normalizeElevationSource } from '/core/elevation-providers.js';
 import { initLegendPanel } from './legend.js';
 import { initLoadingOverlay } from './loading.js';
@@ -30,7 +31,7 @@ import { initCoverageTool } from './coverage.js';
 import { getNodePopupHTML, getShareUrl, timeAgo } from './node-popup.js';
 import { hydrateOwnerCard, loadOwner, peekOwner } from './owner-card.js';
 import { getPresets } from './radio-presets.js';
-import { escapeHtml } from './pathtools.js';
+import { copyText, escapeHtml } from './pathtools.js';
 import { initBasemapManager } from './basemap-manager.js';
 import { showToast, updateToast, showActionToast, dismissToast } from './toast.js';
 import { COPY_FEEDBACK_MS } from '/core/toast.js';
@@ -246,17 +247,11 @@ document.addEventListener('click', e => {
 	if (e.target.closest('button, a, input[type="checkbox"], input[type="radio"], input[type="range"], input[type="date"], #search-results li, #basemap-menu li, #stats-repeater-list li, .modal-overlay')) vibrate();
 }, { passive: true });
 
-const storedRegion = localStorage.getItem('regionSelected');
+const storedRegion = readStored('regionSelected');
 
 const FILTERS_STORAGE_KEY = 'savedFilters';
 
-const loadSavedFilters = () => {
-	try {
-		return JSON.parse(localStorage.getItem(FILTERS_STORAGE_KEY)) ?? {};
-	} catch {
-		return {};
-	}
-};
+const loadSavedFilters = () => readStoredJson(FILTERS_STORAGE_KEY) ?? {};
 
 const sharedFilters = parseSharedFilters(urlParams);
 let filtersFromLink = sharedFilters !== null;
@@ -279,7 +274,7 @@ const state = {
 const saveFiltersToStorage = () => {
 	if (filtersFromLink) return;
 
-	localStorage.setItem(FILTERS_STORAGE_KEY, JSON.stringify({
+	writeStored(FILTERS_STORAGE_KEY, JSON.stringify({
 		nodeFilter: state.nodeFilter,
 		radioFilters: state.radioFilters,
 		fromDate: state.fromDate,
@@ -377,10 +372,10 @@ document.getElementById('settings-version').addEventListener('click', () => {
 });
 const measureTool = initMeasureTool({ map, setPicker, escapeHtml, getNodes: () => state.nodes, showToast });
 const routeTool = initRouteTool({ map, getNodes: () => state.nodes, escapeHtml });
-let elevationSource = normalizeElevationSource(localStorage.getItem('elevationSource'));
+let elevationSource = normalizeElevationSource(readStored('elevationSource'));
 const terrainTool = initTerrainTool({ map, setPicker, getNodes: () => state.nodes, showToast, getElevationSource: () => elevationSource });
 const COVERAGE_STYLES = ['tiles', 'lines'];
-const savedCoverageStyle = localStorage.getItem('coverageStyle');
+const savedCoverageStyle = readStored('coverageStyle');
 let coverageStyle = COVERAGE_STYLES.includes(savedCoverageStyle) ? savedCoverageStyle : 'tiles';
 const coverageTool = initCoverageTool({ map, setPicker, getNodes: () => state.nodes, showToast, getElevationSource: () => elevationSource, getLayerStyle: () => coverageStyle, getPresets });
 
@@ -564,11 +559,13 @@ function showNode(node) {
 	renderSearchResults();
 }
 
+// The match is cut out before escaping, so it can never land inside an HTML entity.
 const highlightString = (source, toHighlight) => {
-	const escapedSource = escapeHtml(source);
-	const matchIndex = source.toLowerCase().indexOf(toHighlight.toLowerCase());
-	const highlight = matchIndex >= 0 ? source.substring(matchIndex, matchIndex + toHighlight.length) : toHighlight;
-	return escapedSource.replace(escapeHtml(highlight), match => `<b>${match}</b>`);
+	const start = source.toLowerCase().indexOf(toHighlight.toLowerCase());
+	if (start < 0) return escapeHtml(source);
+
+	const end = start + toHighlight.length;
+	return `${escapeHtml(source.slice(0, start))}<b>${escapeHtml(source.slice(start, end))}</b>${escapeHtml(source.slice(end))}`;
 };
 
 const updateRegionToggleUI = () => {
@@ -765,8 +762,6 @@ const downloadNodes = async region => {
 		return true;
 	}
 
-	const thresholds = createStatusThresholds();
-
 	const abortController = new AbortController();
 	currentDownloadAbort = abortController;
 
@@ -824,38 +819,24 @@ const downloadNodes = async region => {
 
 		const presetsPromise = getPresets(abortController.signal);
 
-		const index = createNodeIndex();
-		const CHUNK_SIZE = 2000;
-
-		for (let offset = 0; offset < nodes.length; offset += CHUNK_SIZE) {
-			const end = Math.min(offset + CHUNK_SIZE, nodes.length);
-
+		const throwIfCanceled = () => {
 			if (abortController.signal.aborted) throw new DOMException('Canceled by user', 'AbortError');
+		};
+		const showProcessed = (end, total) => {
+			throwIfCanceled();
+			loading.setStatus(t('map:processingNodes', { end, total }));
+			loading.setProgress('process', end / total);
+		};
 
-			loading.setStatus(t('map:processingNodes', { end, total: nodes.length }));
-			loading.setProgress('process', end / nodes.length);
-			if (offset > 0) await new Promise(r => setTimeout(r, 0));
-
-			for (let i = offset; i < end; i++) {
-				const node = nodes[i];
-				prepareNode(node, thresholds);
-				indexNode(index, node);
-
-				let icon = icons[node.status][node.type.toString()];
-
-				if (node.type === 1) {
-					const label = ntools.getNameIconLabel(node.adv_name);
-					const color = ntools.getColourForName(node.adv_name);
-					icon = getSvgIcon(label, color);
-				}
-
-				const marker = node.marker = L.marker([node.lat, node.lon], { icon, title: node.adv_name });
-
-				markerToNode.set(marker, node);
-			}
-		}
-
-		if (abortController.signal.aborted) throw new DOMException('Canceled by user', 'AbortError');
+		const index = await prepareNodesAsync(nodes, {
+			onProgress: showProcessed,
+			onNode: node => {
+				const icon = node.type === 1 ? getSvgIcon(ntools.getNameIconLabel(node.adv_name), ntools.getColourForName(node.adv_name)) : icons[node.status][node.type];
+				node.marker = L.marker([node.lat, node.lon], { icon, title: node.adv_name });
+				markerToNode.set(node.marker, node);
+			},
+		});
+		showProcessed(nodes.length, nodes.length);
 
 		loading.setStatus(t('map:fetchingPresets'));
 		loading.setProgress('presets', 0);
@@ -894,7 +875,7 @@ const setRegion = async region => {
 	if (!await downloadNodes(region)) return;
 
 	state.region = region;
-	localStorage.setItem('regionSelected', region);
+	writeStored('regionSelected', region);
 	updateRegionToggleUI();
 	applyFilters({ silent: !cached });
 };
@@ -902,8 +883,8 @@ const setRegion = async region => {
 searchInline.addEventListener('submit', e => e.preventDefault());
 
 searchInput.addEventListener('focus', () => {
-	if (localStorage.getItem('shiftSearchHintShown')) return;
-	localStorage.setItem('shiftSearchHintShown', '1');
+	if (readStored('shiftSearchHintShown')) return;
+	writeStored('shiftSearchHintShown', '1');
 	showToast(t('map:shiftSearchHint'), { status: 'info' });
 }, { once: true });
 
@@ -989,10 +970,7 @@ fromInsertDateInput.addEventListener('change', () => {
 });
 
 filtersShareBtn.addEventListener('click', () => {
-	navigator.clipboard.writeText(`${location.origin}${location.pathname}?${buildViewQuery({ withFilters: true })}`).then(
-		() => showToast(t('filters:linkCopied')),
-		() => showToast(t('filters:linkCopyFailed'), { status: 'error' })
-	);
+	void copyText(`${location.origin}${location.pathname}?${buildViewQuery({ withFilters: true })}`, showToast, t('filters:linkCopied'));
 });
 
 clusteringZoomInput.addEventListener('input', () => {
@@ -1007,10 +985,10 @@ clusteringZoomInput.addEventListener('change', () => {
 	saveFiltersToStorage();
 });
 
-closeFiltersOnApplyCheckbox.checked = localStorage.getItem('closeFiltersOnApply') !== '0';
+closeFiltersOnApplyCheckbox.checked = readFlag('closeFiltersOnApply', true);
 
 closeFiltersOnApplyCheckbox.addEventListener('change', () => {
-	localStorage.setItem('closeFiltersOnApply', closeFiltersOnApplyCheckbox.checked ? '1' : '0');
+	writeFlag('closeFiltersOnApply', closeFiltersOnApplyCheckbox.checked);
 });
 
 const ELEVATION_SOURCE_DESC_KEYS = {
@@ -1029,7 +1007,7 @@ updateElevationSourceDesc();
 
 elevationSourceSelect.addEventListener('change', () => {
 	elevationSource = elevationSourceSelect.value;
-	localStorage.setItem('elevationSource', elevationSource);
+	writeStored('elevationSource', elevationSource);
 	updateElevationSourceDesc();
 });
 
@@ -1070,7 +1048,7 @@ initDataSettings({
 coverageStyleSelect.value = coverageStyle;
 coverageStyleSelect.addEventListener('change', () => {
 	coverageStyle = coverageStyleSelect.value;
-	localStorage.setItem('coverageStyle', coverageStyle);
+	writeStored('coverageStyle', coverageStyle);
 	coverageTool.refreshLayer();
 });
 
@@ -1088,7 +1066,7 @@ restoreFiltersBtn.addEventListener('click', async () => {
 	restoreFiltersBtn.hidden = true;
 	applyFilterSettings(loadSavedFilters());
 
-	const savedRegion = localStorage.getItem('regionSelected');
+	const savedRegion = readStored('regionSelected');
 	const region = regionToggle && (savedRegion === 'all' || savedRegion === 'pl') ? savedRegion : window.MAP_CONFIG.defaultRegion;
 
 	if (region === state.region) applyFilters();
@@ -1100,10 +1078,10 @@ loading.onCancel(() => currentDownloadAbort?.abort());
 regionToggle?.addEventListener('click', async () => {
 	const targetRegion = state.region === 'all' ? 'pl' : 'all';
 
-	if (targetRegion === 'all' && !nodesCache.all && !localStorage.getItem('regionWarningAcknowledged')) {
+	if (targetRegion === 'all' && !nodesCache.all && !readStored('regionWarningAcknowledged')) {
 		if (!await regionWarning.confirm('all')) return;
 
-		localStorage.setItem('regionWarningAcknowledged', '1');
+		writeStored('regionWarningAcknowledged', '1');
 	}
 
 	void setRegion(targetRegion);
@@ -1261,15 +1239,15 @@ downloadNodes(state.region).then(loaded => {
 		else if (loaded) showToast(t(state.region === 'all' ? 'map:linkedNodeRemoved' : 'map:linkedNodeNotInPoland'), { status: 'warning' });
 	}
 
-	if (urlParams.nodes) {
-		previewKeys = new Set(urlParams.nodes.split(',').slice(0, MAX_EMBED_NODES));
+	const preview = parsePreviewNodes(urlParams.nodes, urlParams.profile);
+	if (preview) {
+		previewKeys = new Set(preview.keys);
 		runFilterPass();
 
 		const nodes = state.filteredNodes.filter(n => n.marker);
 		if (nodes.length) {
-			const owner = (urlParams.profile || '').trim().slice(0, 64);
-			const message = owner
-				? t('map:previewProfileNodes', { owner: escapeHtml(owner), count: nodes.length })
+			const message = preview.owner
+				? t('map:previewProfileNodes', { owner: escapeHtml(preview.owner), count: nodes.length })
 				: t('map:previewNodes', { count: nodes.length });
 			showNodesHighlight(nodes, message, () => {
 				previewKeys = null;
@@ -1282,37 +1260,14 @@ downloadNodes(state.region).then(loaded => {
 		}
 	}
 
-	if (urlParams.measure) {
-		const coordPairs = urlParams.measure.split(';').map(pair => {
-			const [lat, lng] = pair.split(',').map(Number);
-			return { lat, lng };
-		}).filter(p => Number.isFinite(p.lat) && Number.isFinite(p.lng));
+	const measure = parseMeasure(urlParams.measure);
+	if (measure.length) measureTool.loadFromUrlPoints(measure);
 
-		if (coordPairs.length) measureTool.loadFromUrlPoints(coordPairs);
-	}
+	const terrain = parseTerrain(urlParams.terrain);
+	if (terrain) terrainTool.loadFromUrlState(terrain);
 
-	if (urlParams.terrain) {
-		const [rawA, rawB] = urlParams.terrain.split(';');
-		const [latA, lngA, heightA] = (rawA || '').split(',').map(Number);
-		const [latB, lngB, heightB] = (rawB || '').split(',').map(Number);
-
-		if (Number.isFinite(latA) && Number.isFinite(lngA) && Number.isFinite(latB) && Number.isFinite(lngB)) {
-			terrainTool.loadFromUrlState({ lat: latA, lng: lngA }, { lat: latB, lng: lngB }, heightA, heightB);
-		}
-	}
-
-	if (urlParams.coverage) {
-		const parts = urlParams.coverage.split(',');
-		const [lat, lng, txHeight, rxHeight, freq, resolution, terrainMargin, erp, sf, bw] = parts;
-		const parsedLat = Number(lat), parsedLng = Number(lng);
-
-		if (Number.isFinite(parsedLat) && Number.isFinite(parsedLng)) {
-			coverageTool.loadFromUrlState(
-				parsedLat, parsedLng, Number(txHeight), Number(rxHeight), Number(freq),
-				resolution, Number(terrainMargin), Number(erp), Number(sf), Number(bw)
-			);
-		}
-	}
+	const coverage = parseCoverage(urlParams.coverage);
+	if (coverage) coverageTool.loadFromUrlState(coverage);
 });
 
 window.refreshMap = refreshMap;

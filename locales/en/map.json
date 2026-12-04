@@ -28,7 +28,6 @@
 		"link": "MeshCore link"
 	},
 	"customPreset": "Custom",
-	"allPresetsOption": "All presets",
 	"copyCoords": "Copy coordinates",
 	"copyPublicKey": "Copy public key",
 	"copyLinkButton": "Copy to clipboard",

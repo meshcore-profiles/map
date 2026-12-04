@@ -1,13 +1,13 @@
 import { StyleSheet, Text, TextInput, View } from 'react-native';
-import { colors, MIN_TOUCH, radius, spacing } from '../theme';
+import { colors, control, spacing, typography } from '../theme';
 
 const styles = StyleSheet.create({
-	label: { color: colors.text, fontSize: 16, fontWeight: '600' },
-	hint: { color: colors.textMuted, fontSize: 14, lineHeight: 20 },
+	label: typography.label,
+	hint: typography.secondary,
 	field: { gap: spacing.xs },
-	fieldLabel: { color: colors.textMuted, fontSize: 14 },
-	error: { color: colors.redBright, fontSize: 14, lineHeight: 20 },
-	input: { minHeight: MIN_TOUCH, borderRadius: radius.sm, borderWidth: 1, borderColor: colors.border, color: colors.text, paddingHorizontal: spacing.md, backgroundColor: colors.bg },
+	fieldLabel: typography.secondary,
+	error: { ...typography.secondary, color: colors.redBright },
+	input: { ...control, color: colors.text, fontSize: typography.body.fontSize, paddingHorizontal: spacing.md, backgroundColor: colors.bg },
 });
 
 export const Label = ({ children }) => <Text style={styles.label}>{children}</Text>;

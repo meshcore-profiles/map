@@ -1,9 +1,9 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
-import { formatTimeAgo, MS_PER_DAY, nodesInsertedSince, parseDay, STATS_PERIOD_DAYS } from '@meshcore-map/core/nodes';
+import { formatTimeAgo, localDayRange, MS_PER_DAY, nodesInsertedBetween, nodesInsertedSince, STATS_PERIOD_DAYS } from '@meshcore-map/core/nodes';
 import { useI18n } from '../i18n';
 import { useTheme } from '../state/ThemeContext';
-import { colors, MIN_TOUCH, radius, spacing } from '../theme';
+import { colors, control, MIN_TOUCH, spacing, tint, typography } from '../theme';
 import { Button } from '../ui/Button';
 import { Chip, ChipRow } from '../ui/Chip';
 import { Field } from '../ui/Field';
@@ -14,16 +14,16 @@ const LIST_CHUNK = 30;
 
 const styles = StyleSheet.create({
 	chips: { flexDirection: 'row', gap: spacing.sm },
-	chip: { flex: 1, alignItems: 'center', gap: 2, paddingVertical: spacing.sm, borderRadius: radius.md, borderWidth: 1, borderColor: colors.border, backgroundColor: colors.chip },
-	chipLabel: { color: colors.textMuted, fontFamily: 'monospace', fontSize: 14 },
-	chipValue: { fontSize: 20, fontWeight: '700' },
+	chip: { ...control, flex: 1, alignItems: 'center', gap: 2, paddingVertical: spacing.sm, backgroundColor: colors.chip },
+	chipLabel: typography.mono,
+	chipValue: typography.display,
 	row: { minHeight: MIN_TOUCH, flexDirection: 'row', alignItems: 'center', gap: spacing.md, paddingVertical: spacing.xs },
 	rowText: { flex: 1 },
-	name: { color: colors.text, fontSize: 15 },
-	ago: { color: colors.textMuted, fontSize: 13 },
+	name: typography.body,
+	ago: typography.caption,
 	range: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
 	rangeField: { flex: 1 },
-	empty: { color: colors.textMuted, paddingVertical: spacing.md },
+	empty: { ...typography.secondary, paddingVertical: spacing.md },
 });
 
 export const StatsSheet = ({ visible, onClose, nodes, repeaters, onSelectNode, onShowOnMap }) => {
@@ -37,14 +37,7 @@ export const StatsSheet = ({ visible, onClose, nodes, repeaters, onSelectNode, o
 	const recent = useMemo(() => {
 		if (!visible) return [];
 
-		if (period !== 'custom') return nodesInsertedSince(repeaters, STATS_PERIOD_DAYS[period]).sort((a, b) => b.insertDate - a.insertDate);
-
-		const from = parseDay(range.from);
-		const to = parseDay(range.to);
-		// The end day counts as a whole day; an unset bound leaves that side open.
-		return repeaters
-			.filter(node => (Number.isNaN(from) || node.insertDate.getTime() >= from) && (Number.isNaN(to) || node.insertDate.getTime() < to + MS_PER_DAY))
-			.sort((a, b) => b.insertDate - a.insertDate);
+		return nodesInsertedBetween(repeaters, period === 'custom' ? localDayRange(range.from, range.to) : { from: Date.now() - STATS_PERIOD_DAYS[period] * MS_PER_DAY });
 	}, [visible, repeaters, period, range]);
 
 	// A new period or range starts the list from the top again.
@@ -58,7 +51,7 @@ export const StatsSheet = ({ visible, onClose, nodes, repeaters, onSelectNode, o
 				{Object.keys(STATS_PERIOD_DAYS).map(key => (
 					<Pressable
 						key={key}
-						style={[styles.chip, period === key && { borderColor: accentBright, backgroundColor: `${accentBright}22` }]}
+						style={[styles.chip, period === key && tint(accentBright)]}
 						onPress={() => setPeriod(key)}
 						accessibilityRole="button"
 						accessibilityState={{ selected: period === key }}

@@ -9,6 +9,19 @@ export const radioValue = (params, key) => {
 	return String(key === 'freq' ? Math.floor(value) : value);
 };
 
+export const RADIO_UNITS = { freq: ' MHz', bw: ' kHz', sf: '', cr: '' };
+
+// A known value of a radio parameter as it is shown: "869 MHz", "62.5 kHz", "SF8", "CR5".
+export const formatRadioValue = (key, value) => key === 'sf' || key === 'cr' ? `${key.toUpperCase()}${value}` : `${value}${RADIO_UNITS[key]}`;
+
+// Numeric order, "unknown" last.
+export const compareRadioValues = (a, b) => {
+	if (a === UNKNOWN) return 1;
+	if (b === UNKNOWN) return -1;
+
+	return Number(a) - Number(b);
+};
+
 export const loadRadioFilters = saved => Object.fromEntries(RADIO_FILTER_KEYS.map(key => {
 	const selection = saved.radioFilters?.[key];
 

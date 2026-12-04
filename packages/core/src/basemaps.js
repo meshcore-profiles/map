@@ -75,7 +75,7 @@ export const createBasemapCatalog = (options = {}) => {
 	const defaultName = fallbackChain[0];
 
 	// Every known map, the unavailable ones included, so a UI can list them as disabled instead of hiding them, grouped by category.
-	// reason: 'key' (no API key) or 'caching' (left out by the client). offline: places already seen work without a connection; onlineOnly: nothing of the map is stored.
+	// reason: 'key' (no API key) or 'caching' (left out by the client). offline: the app advertises offline use; onlineOnly: the app does not cache the map.
 	const listed = BASEMAP_DEFINITIONS.map(definition => ({
 		name: definition.name,
 		group: definition.group,

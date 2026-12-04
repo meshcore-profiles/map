@@ -6,20 +6,20 @@ import { truncateKey } from '@meshcore-map/core/node-utils';
 import { useI18n } from '../i18n';
 import { haptics } from '../ui/haptics';
 import { Icon } from '../ui/Icon';
-import { colors, MIN_TOUCH, NODE_TYPE_ICONS, radius, shadow, spacing } from '../theme';
+import { colors, MIN_TOUCH, NODE_TYPE_ICONS, radius, spacing, surface, typography } from '../theme';
 
 const styles = StyleSheet.create({
 	root: { flex: 1 },
-	bar: { minHeight: MIN_TOUCH + 8, flexDirection: 'row', alignItems: 'center', backgroundColor: colors.panel, borderWidth: 1, borderColor: colors.border, borderRadius: radius.md, paddingLeft: spacing.xs, paddingRight: spacing.xs, ...shadow },
-	input: { flex: 1, minHeight: MIN_TOUCH, color: colors.text, fontSize: 15, paddingHorizontal: spacing.sm },
+	bar: { ...surface, minHeight: MIN_TOUCH + 8, flexDirection: 'row', alignItems: 'center', borderRadius: radius.md, paddingHorizontal: spacing.xs },
+	input: { flex: 1, minHeight: MIN_TOUCH, color: colors.text, fontSize: typography.body.fontSize, paddingHorizontal: spacing.sm },
 	clear: { padding: spacing.xs },
 	actions: { flexDirection: 'row', alignItems: 'center' },
-	results: { marginTop: spacing.xs, maxHeight: 280, backgroundColor: colors.panelSolid, borderWidth: 1, borderColor: colors.border, borderRadius: radius.md, padding: spacing.xs, ...shadow },
+	results: { ...surface, marginTop: spacing.xs, maxHeight: 280, borderRadius: radius.md, padding: spacing.xs },
 	item: { minHeight: MIN_TOUCH, flexDirection: 'row', alignItems: 'center', gap: spacing.md, paddingHorizontal: spacing.md, paddingVertical: spacing.sm, borderRadius: radius.sm },
 	itemText: { flex: 1 },
-	name: { color: colors.text, fontSize: 15 },
-	key: { color: colors.textMuted, fontSize: 12, fontFamily: 'monospace' },
-	empty: { color: colors.textMuted, padding: spacing.lg },
+	name: typography.body,
+	key: typography.mono,
+	empty: { ...typography.secondary, padding: spacing.lg },
 });
 
 export const SearchBar = ({ nodes, onSelect, leading, children }) => {

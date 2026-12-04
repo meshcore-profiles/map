@@ -13,10 +13,5 @@ export const getPresets = async signal => {
 
 	presets = normalizeRadioPresets((await res.json()).data);
 
-	presets.unshift({
-		name: t('map:allPresetsOption'),
-		params: {},
-	});
-
 	return presets;
 };

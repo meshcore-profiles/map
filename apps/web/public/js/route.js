@@ -3,6 +3,7 @@ import { initModal } from './modal.js';
 import { splitRouteTokens } from '/core/route.js';
 import { PALETTE } from '/core/colors.js';
 import { createPathLayer, formatDistance, resolveNodeByQuery } from './pathtools.js';
+import { readStored, removeStored, writeStored } from './storage.js';
 
 const STORAGE_KEY = 'routeToolInput';
 
@@ -56,18 +57,18 @@ export const initRouteTool = ({ map, getNodes, escapeHtml }) => {
 		inputEl.value = '';
 		path.clear();
 		renderResults([]);
-		localStorage.removeItem(STORAGE_KEY);
+		removeStored(STORAGE_KEY);
 	});
 
 	const closeAndSave = () => {
-		if (inputEl.value.trim()) localStorage.setItem(STORAGE_KEY, inputEl.value);
-		else localStorage.removeItem(STORAGE_KEY);
+		if (inputEl.value.trim()) writeStored(STORAGE_KEY, inputEl.value);
+		else removeStored(STORAGE_KEY);
 		modal.close();
 	};
 
 	closeBtn.addEventListener('click', closeAndSave);
 
-	const savedInput = localStorage.getItem(STORAGE_KEY);
+	const savedInput = readStored(STORAGE_KEY);
 	if (savedInput) {
 		inputEl.value = savedInput;
 		drawRoute();

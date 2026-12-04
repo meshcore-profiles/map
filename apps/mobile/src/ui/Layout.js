@@ -1,11 +1,11 @@
 import { StyleSheet, Text, View } from 'react-native';
-import { colors, spacing } from '../theme';
+import { colors, spacing, typography } from '../theme';
 
 const styles = StyleSheet.create({
 	actions: { flexDirection: 'row', gap: spacing.sm },
 	row: { flexDirection: 'row', justifyContent: 'space-between', gap: spacing.md },
-	label: { color: colors.text, flexShrink: 1 },
-	value: { color: colors.textMuted },
+	label: { ...typography.body, flexShrink: 1 },
+	value: { ...typography.body, color: colors.textMuted },
 	error: { color: colors.redBright },
 });
 

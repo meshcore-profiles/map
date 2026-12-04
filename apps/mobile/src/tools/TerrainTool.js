@@ -1,7 +1,9 @@
 import { useEffect, useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import Svg, { Circle, Line, Polygon } from 'react-native-svg';
+import { DEFAULT_ELEVATION_SOURCE } from '@meshcore-map/core/elevation-providers';
 import { formatDistance, haversineDistance } from '@meshcore-map/core/geo';
+import { buildTerrainQuery } from '@meshcore-map/core/links';
 import { analyzeLineOfSight, clearanceAt, DEFAULT_ANTENNA_HEIGHTS, LOS_MIN_DISTANCE_M, LOS_SAMPLE_COUNT, sampleLine } from '@meshcore-map/core/los';
 import { getElevations } from '../data/appConfig';
 import { useI18n } from '../i18n';
@@ -11,9 +13,10 @@ import { ErrorText, Field, Hint } from '../ui/Field';
 import { ActionRow } from '../ui/Layout';
 import { Stat } from '../ui/Section';
 import { ToolPanel } from '../ui/ToolPanel';
-import { colors, radius, spacing } from '../theme';
+import { card, colors, spacing, typography } from '../theme';
 import { boundsOf, buildPathFeatures } from './pathFeatures';
 import { PointField } from './PointField';
+import { pointFromLink } from './points';
 import { useMapPicker } from './useMapPicker';
 import { useOverlayCleanup } from './useOverlayCleanup';
 import { usePointInput } from './usePointInput';
@@ -28,9 +31,9 @@ const styles = StyleSheet.create({
 	heights: { flexDirection: 'row', gap: spacing.sm },
 	heightField: { flex: 1 },
 	stats: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm },
-	chart: { backgroundColor: colors.bg, borderRadius: radius.sm, overflow: 'hidden' },
+	chart: { ...card, padding: 0, overflow: 'hidden' },
 	legend: { flexDirection: 'row', justifyContent: 'space-between' },
-	legendText: { color: colors.textMuted, fontWeight: '700' },
+	legendText: { ...typography.secondary, fontWeight: '700' },
 });
 
 const ElevationProfile = ({ result }) => {
@@ -63,8 +66,9 @@ const ElevationProfile = ({ result }) => {
 
 export const TerrainTool = ({ ctx }) => {
 	const { t } = useI18n();
-	const { nodes, config, elevationSource, setOverlay, setPicker, fitTo, onClose } = ctx;
-	const [heights, setHeights] = useState({ a: String(DEFAULT_ANTENNA_HEIGHTS.a), b: String(DEFAULT_ANTENNA_HEIGHTS.b) });
+	const { initial, nodes, config, elevationSource, setOverlay, setPicker, fitTo, onClose } = ctx;
+	const [heights, setHeights] = useState(() => ({ a: String(initial?.heightA ?? DEFAULT_ANTENNA_HEIGHTS.a), b: String(initial?.heightB ?? DEFAULT_ANTENNA_HEIGHTS.b) }));
+	const [linked] = useState(() => initial && { a: pointFromLink(initial.a, nodes), b: pointFromLink(initial.b, nodes) });
 	const [picking, setPicking] = useState(null);
 	const [result, setResult] = useState(null);
 	const task = useTask();
@@ -75,7 +79,7 @@ export const TerrainTool = ({ ctx }) => {
 		task.cancel();
 		setResult(null);
 	};
-	const points = { a: usePointInput(nodes, discardResult), b: usePointInput(nodes, discardResult) };
+	const points = { a: usePointInput(nodes, discardResult, linked?.a), b: usePointInput(nodes, discardResult, linked?.b) };
 	const { point: a } = points.a;
 	const { point: b } = points.b;
 
@@ -85,6 +89,10 @@ export const TerrainTool = ({ ctx }) => {
 	});
 
 	useOverlayCleanup(setOverlay);
+
+	useEffect(() => {
+		if (linked) fitTo(boundsOf([linked.a, linked.b]));
+	}, []);
 
 	useEffect(() => {
 		const list = [a && { ...a, label: 'A' }, b && { ...b, label: 'B' }].filter(Boolean);
@@ -109,7 +117,7 @@ export const TerrainTool = ({ ctx }) => {
 
 		return task.run(async signal => {
 			const samplePoints = sampleLine(from, to, LOS_SAMPLE_COUNT);
-			const elevations = await getElevations(config.sefinekApi, samplePoints, { source: elevationSource, signal });
+			const elevations = await getElevations(config.sefinekApi, samplePoints, { signal });
 
 			setResult({ ...analyzeLineOfSight({ pointA: from, samplePoints, elevations, heightA: Number(heights.a) || 0, heightB: Number(heights.b) || 0 }), elevations });
 			fitTo(boundsOf(resolved));
@@ -118,7 +126,7 @@ export const TerrainTool = ({ ctx }) => {
 
 	const sharePoints = () => {
 		const resolved = resolvePoints();
-		if (resolved) share(`terrain=${resolved.map((p, i) => `${p.lat.toFixed(5)},${p.lng.toFixed(5)},${i === 0 ? heights.a : heights.b}`).join(';')}`);
+		if (resolved) share(buildTerrainQuery(resolved, [heights.a, heights.b]));
 	};
 
 	const reset = () => {
@@ -148,10 +156,11 @@ export const TerrainTool = ({ ctx }) => {
 	);
 
 	const unavailable = !config?.features?.terrain || !config?.sefinekApi;
+	const blocked = unavailable ? 'common:toolUnavailable' : elevationSource !== DEFAULT_ELEVATION_SOURCE ? 'common:elevationSourceUnsupported' : null;
 
 	return (
 		<ToolPanel icon="terrain" title={t('terrain:title')} onClose={onClose}>
-			{unavailable ? <Hint>{t('common:toolUnavailable')}</Hint> : (
+			{blocked ? <Hint>{t(blocked)}</Hint> : (
 				<>
 					<Hint>{t('terrain:desc')}</Hint>
 					<Hint>{t('mobile:tools.needsConnection')}</Hint>

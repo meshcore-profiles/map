@@ -5,7 +5,7 @@ import { NODE_TYPE_COLORS, STATUS_COLORS } from '@meshcore-map/core/colors';
 import { NODE_STATUSES, NODE_TYPE_KEYS, NODE_TYPES } from '@meshcore-map/core/nodes';
 import { useI18n } from '../i18n';
 import { useNodes } from '../state/NodesContext';
-import { colors, NODE_TYPE_ICONS, spacing } from '../theme';
+import { colors, NODE_TYPE_ICONS, spacing, typography } from '../theme';
 import { Button } from '../ui/Button';
 import { Divider, Heading } from '../ui/Section';
 import { Icon } from '../ui/Icon';
@@ -15,12 +15,12 @@ const styles = StyleSheet.create({
 	group: { gap: spacing.sm },
 	row: { flexDirection: 'row', alignItems: 'center', gap: spacing.md, minHeight: 28 },
 	dot: { width: 14, height: 14, borderRadius: 7, marginHorizontal: 3 },
-	text: { color: colors.text, fontSize: 15, flex: 1 },
-	meta: { color: colors.textMuted, fontSize: 13 },
+	text: { ...typography.body, flex: 1 },
+	meta: typography.caption,
 	entry: { gap: spacing.xs },
 	entryTitle: { flexDirection: 'row', justifyContent: 'space-between' },
-	version: { color: colors.text, fontWeight: '700' },
-	change: { color: colors.text, fontSize: 14, lineHeight: 20 },
+	version: typography.action,
+	change: { ...typography.secondary, color: colors.text },
 });
 
 export const LegendSheet = ({ visible, onClose }) => {

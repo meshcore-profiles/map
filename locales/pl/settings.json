@@ -16,7 +16,7 @@
 	"coverageStyleDesc": "Kafelki: im ciemniejszy kafelek, tym większa szansa odbioru. Linie pokazują granice zasięgu optycznego i strefy Fresnela.",
 	"elevationOpenMeteoDesc": "Copernicus DEM GLO-90 (90 m). Szybkie i stabilne API, ale dane są mniej szczegółowe w terenie o zróżnicowanej rzeźbie.",
 	"apiKeysLabel": "Własne klucze API map",
-	"apiKeysDesc": "Opcjonalnie możesz podać własne klucze do map Esri, MapTiler i CARTO. Zastąpią one wbudowane klucze, których limity są wspólne dla wszystkich użytkowników. Klucze są zapisywane na tym urządzeniu i wysyłane tylko do dostawcy danej mapy. Korzystaj z nich zgodnie z regulaminem dostawcy.",
+	"apiKeysDesc": "Możesz podać własne klucze API do map wymienionych poniżej. Zastąpią wbudowane klucze, których limity są wspólne dla wszystkich użytkowników. Własne klucze są zapisywane na tym urządzeniu i wysyłane tylko do dostawcy danej mapy. Korzystaj z nich zgodnie z regulaminem dostawcy.",
 	"apiKeysPlaceholder": "Pozostaw puste, aby użyć wbudowanego klucza",
 	"apiKeysGet": "uzyskaj klucz",
 	"apiKeysActive": "Używany jest Twój własny klucz.",

@@ -1,7 +1,8 @@
 import * as ntools from './node-utils.js';
 import { CONTACT_ADDABLE_TYPES, NODE_TYPE_KEYS, formatTimeAgo } from '/core/nodes.js';
 import { buildContactUrl } from '/core/contact.js';
-import { radioValue } from '/core/radio-filter-utils.js';
+import { formatRadioValue, RADIO_UNITS, radioValue } from '/core/radio-filter-utils.js';
+import { readStored } from './storage.js';
 import { t, tRaw, plural } from './i18n.js';
 import { escapeHtml } from './pathtools.js';
 import { getPresetLabel } from './radio-presets.js';
@@ -12,12 +13,6 @@ import { ownerCardPlaceholder, spotlightPlaceholder } from './owner-card.js';
 const typeName = type => t(`map:nodeTypes.${NODE_TYPE_KEYS[type]}`);
 const statusDesc = status => t(`map:updateStatus.${status}`);
 
-const radioParamDesc = {
-	'bw': { unit: ' kHz', short: '' },
-	'freq': { unit: ' MHz', short: '' },
-	'sf': { unit: '', short: 'SF' },
-	'cr': { unit: '', short: 'CR' },
-};
 const radioParamLabel = key => t(`map:radioParams.${key}`);
 
 const statusBadgeClass = {
@@ -83,11 +78,7 @@ const columns = {
 		value: val => {
 			const keys = getRadioParamKeys(val);
 			if (!keys.length) return t('map:noRadioData');
-			return `<span class="param-chips">${keys.map(key => {
-				const paramKey = radioParamDesc[key];
-				const text = `${paramKey.short}${val[key]}${paramKey.unit}`;
-				return `<span class="param-chip" title="${radioParamLabel(key)}">${escapeHtml(text)}</span>`;
-			}).join('')}</span>`;
+			return `<span class="param-chips">${keys.map(key => `<span class="param-chip" title="${radioParamLabel(key)}">${escapeHtml(formatRadioValue(key, val[key]))}</span>`).join('')}</span>`;
 		},
 	},
 	link: {
@@ -116,10 +107,7 @@ const getNodeInfoText = node => {
 	const radioKeys = getRadioParamKeys(node.params);
 	if (radioKeys.length) {
 		lines.push(`- **${t('map:columns.params')}:**`);
-		for (const key of radioKeys) {
-			const paramKey = radioParamDesc[key];
-			lines.push(`  - ${radioParamLabel(key)}: ${node.params[key]}${paramKey.unit}`);
-		}
+		for (const key of radioKeys) lines.push(`  - ${radioParamLabel(key)}: ${node.params[key]}${RADIO_UNITS[key]}`);
 	} else {
 		lines.push(`- **${t('map:columns.params')}:** ${t('map:noRadioData')}`);
 	}
@@ -128,9 +116,9 @@ const getNodeInfoText = node => {
 };
 
 export const getNodePopupHTML = node => {
-	const userActionUrl = encodeURI(localStorage.getItem('userActionUrl') || '');
-	const userActionLabel = localStorage.getItem('userActionLabel') || '';
-	const userActionAnchor = userActionUrl ? `<a target="_blank" rel="noopener noreferrer" href="https://${userActionUrl}?nodes=${node.public_key}">${userActionLabel}</a>` : '';
+	const userActionUrl = encodeURI(readStored('userActionUrl') || '');
+	const userActionLabel = escapeHtml(readStored('userActionLabel') || '');
+	const userActionAnchor = userActionUrl ? `<a target="_blank" rel="noopener noreferrer" href="https://${escapeHtml(userActionUrl)}?nodes=${node.public_key}">${userActionLabel}</a>` : '';
 	const qrValue = buildContactUrl(node);
 	const statusClass = statusBadgeClass[node.status] || '';
 	const shareUrl = getShareUrl(node);

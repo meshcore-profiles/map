@@ -2,7 +2,7 @@ import { useRef, useState } from 'react';
 import { ScrollView, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTheme } from '../state/ThemeContext';
-import { colors, MIN_TOUCH, radius, shadow, spacing } from '../theme';
+import { colors, control, MIN_TOUCH, radius, spacing, surface, typography } from '../theme';
 import { Chevron } from './Chevron';
 import { Icon } from './Icon';
 import { Backdrop, OverlayModal } from './Overlay';
@@ -12,12 +12,12 @@ const MENU_MAX_HEIGHT = 280;
 const MENU_GAP = 4;
 
 const styles = StyleSheet.create({
-	head: { minHeight: MIN_TOUCH, flexDirection: 'row', alignItems: 'center', gap: spacing.sm, paddingHorizontal: spacing.md, borderRadius: radius.sm, borderWidth: 1, borderColor: colors.border, backgroundColor: colors.bg },
-	value: { flex: 1, color: colors.text, fontSize: 15 },
+	head: { ...control, flexDirection: 'row', alignItems: 'center', gap: spacing.sm, paddingHorizontal: spacing.md, backgroundColor: colors.bg },
+	value: { ...typography.body, flex: 1 },
 	placeholder: { color: colors.textMuted },
-	menu: { position: 'absolute', maxHeight: MENU_MAX_HEIGHT, borderRadius: radius.md, borderWidth: 1, borderColor: colors.borderStrong, backgroundColor: colors.panelSolid, overflow: 'hidden', ...shadow },
+	menu: { ...surface, position: 'absolute', maxHeight: MENU_MAX_HEIGHT, borderRadius: radius.md, overflow: 'hidden' },
 	item: { minHeight: MIN_TOUCH, flexDirection: 'row', alignItems: 'center', gap: spacing.md, paddingHorizontal: spacing.md },
-	itemText: { flex: 1, color: colors.text, fontSize: 15 },
+	itemText: { ...typography.body, flex: 1 },
 });
 
 // A menu that floats over the screen under the field (above it when there is no room below), like a browser's select; it does not push the content.

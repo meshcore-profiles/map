@@ -3,13 +3,15 @@ import { describePoint, pointFromText } from './points';
 
 const EMPTY = { point: null, text: '' };
 
+const toState = point => point ? { point, text: describePoint(point) } : EMPTY;
+
 // A point of a tool, picked on the map or typed as a node name, key or coordinates. onChange(point) runs whenever the point changes.
-export const usePointInput = (nodes, onChange) => {
-	const [state, setState] = useState(EMPTY);
+export const usePointInput = (nodes, onChange, initialPoint = null) => {
+	const [state, setState] = useState(() => toState(initialPoint));
 	const { point, text } = state;
 
 	const assign = next => {
-		setState({ point: next, text: describePoint(next) });
+		setState(toState(next));
 		onChange?.(next);
 	};
 

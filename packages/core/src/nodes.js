@@ -26,7 +26,7 @@ const NODE_KEYS = {
 	s: { key: 'source' },
 };
 
-export const inflateNode = node => {
+const inflateNode = node => {
 	for (const key of Object.keys(node)) {
 		const spec = NODE_KEYS[key];
 		if (!spec) continue;
@@ -43,7 +43,7 @@ export const createStatusThresholds = (now = Date.now()) => ({
 });
 
 // Status only applies to nodes from an automatic source (source starts with "u").
-export const getNodeUpdateStatus = (node, thresholds) => {
+const getNodeUpdateStatus = (node, thresholds) => {
 	if (node.source[0] !== 'u') return 'none';
 
 	const updated = new Date(node.updated_date).getTime();
@@ -94,14 +94,19 @@ export const prepareNodes = (rawNodes, now = Date.now()) => {
 const yieldToEventLoop = () => new Promise(resolve => setTimeout(resolve, 0));
 
 // Same result as prepareNodes, but hands the thread back every chunkSize nodes so a UI thread sharing it stays responsive.
-export const prepareNodesAsync = async (rawNodes, { now = Date.now(), chunkSize = 2000, yieldTurn = yieldToEventLoop } = {}) => {
+// onNode(node) runs for each prepared node, onProgress(done, total) before each hand-back; either may throw to stop the work.
+export const prepareNodesAsync = async (rawNodes, { now = Date.now(), chunkSize = 2000, yieldTurn = yieldToEventLoop, onNode, onProgress } = {}) => {
 	const thresholds = createStatusThresholds(now);
 	const index = createNodeIndex();
 
 	for (let i = 0; i < rawNodes.length; i++) {
 		prepareNode(rawNodes[i], thresholds);
 		indexNode(index, rawNodes[i]);
-		if ((i + 1) % chunkSize === 0) await yieldTurn();
+		onNode?.(rawNodes[i]);
+		if ((i + 1) % chunkSize === 0) {
+			onProgress?.(i + 1, rawNodes.length);
+			await yieldTurn();
+		}
 	}
 
 	return { nodes: rawNodes, ...index };
@@ -196,6 +201,22 @@ export const nodesInsertedSince = (nodes, days, now = Date.now()) => {
 	const threshold = now - days * MS_PER_DAY;
 	return nodes.filter(node => node.insertDate.getTime() > threshold);
 };
+
+// Midnight of a day written as YYYY-MM-DD on this device, or NaN while the text is not a date.
+const localDayStart = text => Number.isNaN(parseDay(text)) ? NaN : new Date(`${text}T00:00:00`).getTime();
+
+// The time span of two days as typed, both counted whole; an empty or unfinished date leaves that side open.
+export const localDayRange = (fromText, toText) => {
+	const from = localDayStart(fromText);
+	const to = localDayStart(toText);
+
+	return { from: Number.isNaN(from) ? -Infinity : from, to: Number.isNaN(to) ? Infinity : new Date(to).setHours(23, 59, 59, 999) };
+};
+
+// Nodes added to the map within { from, to } (milliseconds, inclusive), the newest first.
+export const nodesInsertedBetween = (nodes, { from = -Infinity, to = Infinity } = {}) => nodes
+	.filter(node => node.insertDate.getTime() >= from && node.insertDate.getTime() <= to)
+	.sort((a, b) => b.insertDate - a.insertDate);
 
 export const countByType = nodes => {
 	let clients = 0, repeaters = 0, roomServers = 0;

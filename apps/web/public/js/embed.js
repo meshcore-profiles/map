@@ -2,25 +2,19 @@
 import { t, tRaw, plural } from './i18n.js';
 import { escapeHtml } from './pathtools.js';
 import { PALETTE } from '/core/colors.js';
+import { haversineDistance } from '/core/geo.js';
 import { resolveBasemap, withBasemapFailure } from '/core/basemaps.js';
 import { catalog, getMaplibreBaseMapLayer, maplibreBaseMapOptions, tileBaseMaps, baseMapAttributions } from './basemaps.js';
 
 const TYPE_ICONS = { repeater: 'repeater', roomServer: 'room-server' };
 const LABELED_LIMIT = 8;
 const COVER_ZOOM = 11;
-const EARTH_RADIUS_KM = 6371.0088;
 const lang = window.MAP_CONFIG.languageCode;
 const cover = window.MAP_CONFIG.cover;
 
 const points = JSON.parse(document.getElementById('embed-points').textContent);
 
-const toRad = deg => deg * Math.PI / 180;
-const distanceKm = (a, b) => {
-	const dLat = toRad(b.a - a.a);
-	const dLon = toRad(b.o - a.o);
-	const h = Math.sin(dLat / 2) ** 2 + Math.cos(toRad(a.a)) * Math.cos(toRad(b.a)) * Math.sin(dLon / 2) ** 2;
-	return 2 * EARTH_RADIUS_KM * Math.asin(Math.sqrt(h));
-};
+const distanceKm = (a, b) => haversineDistance({ lat: a.a, lng: a.o }, { lat: b.a, lng: b.o }) / 1000;
 
 const decimal = new Intl.NumberFormat(lang, { maximumFractionDigits: 1 });
 const whole = new Intl.NumberFormat(lang, { maximumFractionDigits: 0 });

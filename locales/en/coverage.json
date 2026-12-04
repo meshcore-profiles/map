@@ -3,7 +3,7 @@
 	"closeAria": "Close coverage layer",
 	"title": "Coverage layer (beta)",
 	"titleWithSource": "Coverage layer (beta, source: {{source}})",
-	"desc": "Select a point on the map or enter a node name to calculate radio coverage in every direction based on the terrain and a simplified link budget (ERP, free-space path loss, receiver sensitivity). The model does not account for diffraction or signal attenuation caused by forests and buildings.",
+	"desc": "Select a point on the map, or enter a node name or coordinates. The tool estimates radio coverage in all directions based on the terrain and a simplified link budget (ERP, free-space path loss and receiver sensitivity). The model does not account for diffraction or signal attenuation caused by forests and buildings.",
 	"preset": "Radio settings preset",
 	"presetCustom": "Custom settings...",
 	"txHeight": "Transmitter antenna height (m)",

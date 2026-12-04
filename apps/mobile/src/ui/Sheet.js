@@ -4,7 +4,7 @@ import { Backdrop, OverlayModal } from './Overlay';
 import { SheetHeader } from './SheetHeader';
 import { useHardwareBack } from './useHardwareBack';
 import { useSheetMotion } from './useSheetMotion';
-import { colors, radius, shadow, spacing } from '../theme';
+import { colors, radius, spacing, surface } from '../theme';
 import { useI18n } from '../i18n';
 
 // Share of the window height the docked panel may take; the camera padding in MapScreen relies on it.
@@ -13,9 +13,9 @@ export const DOCKED_EXPANDED_MAX_HEIGHT = 0.88;
 
 const styles = StyleSheet.create({
 	root: { flex: 1, justifyContent: 'flex-end' },
-	sheet: { backgroundColor: colors.panelSolid, borderWidth: 1, borderBottomWidth: 0, borderColor: colors.border, borderTopLeftRadius: radius.lg, borderTopRightRadius: radius.lg },
+	sheet: { backgroundColor: colors.panelSolid, borderWidth: 1, borderBottomWidth: 0, borderColor: colors.borderStrong, borderTopLeftRadius: radius.lg, borderTopRightRadius: radius.lg },
 	docked: { position: 'absolute', left: 0, right: 0, bottom: 0 },
-	dockedSheet: shadow,
+	dockedSheet: surface,
 	content: { paddingHorizontal: spacing.lg, paddingTop: 0, paddingBottom: spacing.lg, gap: spacing.md },
 	footer: { padding: spacing.lg, paddingTop: spacing.sm, borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: colors.border },
 });

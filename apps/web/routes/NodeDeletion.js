@@ -2,6 +2,7 @@ import express from 'express';
 import * as limiter from '../middlewares/ratelimit.js';
 import verifyTurnstile from '../services/turnstile.js';
 import { buildDeletionMailUrl } from '@meshcore-map/core/deletion';
+import { SUPPORTED } from '../../../global/services/i18n.js';
 
 const router = express.Router();
 
@@ -24,7 +25,7 @@ router.post('/node-deletion', limiter.nodeDeletionAttempts, limiter.nodeDeletion
 		return res.status(400).json({ success: false, status: 400, message: req.t('map:deletion.errors.captcha') });
 	}
 
-	const t = key => req.t(key, { lng: ['pl', 'en'].includes(language) ? language : req.language });
+	const t = key => req.t(key, { lng: SUPPORTED.includes(language) ? language : req.language });
 	res.json({ success: true, status: 200, message: 'OK', data: { mailto: buildDeletionMailUrl(publicKey, t, req.site.domain) } });
 });
 

@@ -25,8 +25,8 @@ export default function App() {
 				<SettingsProvider>
 					<ThemeProvider>
 						<I18nProvider>
-							<DialogProvider>
-								<ToastProvider>
+							<ToastProvider>
+								<DialogProvider>
 									<AppConfigProvider>
 										<NodesProvider>
 											<OfflineAreasProvider>
@@ -35,8 +35,8 @@ export default function App() {
 											</OfflineAreasProvider>
 										</NodesProvider>
 									</AppConfigProvider>
-								</ToastProvider>
-							</DialogProvider>
+								</DialogProvider>
+							</ToastProvider>
 						</I18nProvider>
 					</ThemeProvider>
 				</SettingsProvider>

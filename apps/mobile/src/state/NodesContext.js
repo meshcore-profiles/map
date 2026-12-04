@@ -1,5 +1,6 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import { collectFilteredNodes } from '@meshcore-map/core/nodes';
+import { loadRadioFilters } from '@meshcore-map/core/radio-filter-utils';
 import { API_BASE, NODES_REFRESH_AFTER_MS } from '../config';
 import { downloadRegion, readCachedRegion } from '../data/nodesRepository';
 import { haptics } from '../ui/haptics';
@@ -20,6 +21,10 @@ export const NodesProvider = ({ children }) => {
 	const [phase, setPhase] = useState('idle');
 	const [progress, setProgress] = useState(0);
 	const [error, setError] = useState(null);
+	// The region whose load has finished (successfully or not), null while one runs.
+	const [settledRegion, setSettledRegion] = useState(null);
+	// Filters that came with a link: they apply until the user returns to or changes their own, and are never saved.
+	const [linkFilters, setLinkFilters] = useState(null);
 	// The running load, null when there is none.
 	const loadRef = useRef(null);
 	// Which region's copy is in `data`, and from when. A copy already in memory is not read and decoded again.
@@ -41,6 +46,7 @@ export const NodesProvider = ({ children }) => {
 		const copyInMemory = () => (shownRef.current?.region === region ? shownRef.current : null);
 
 		setError(null);
+		setSettledRegion(null);
 		try {
 			if (!copyInMemory()) {
 				setPhase('loading');
@@ -79,7 +85,10 @@ export const NodesProvider = ({ children }) => {
 				setPhase('error');
 			}
 		} finally {
-			if (loadRef.current === controller) loadRef.current = null;
+			if (loadRef.current === controller) {
+				loadRef.current = null;
+				setSettledRegion(region);
+			}
 		}
 	}, [region, show]);
 
@@ -89,7 +98,8 @@ export const NodesProvider = ({ children }) => {
 		setProgress(0);
 		setError(Object.assign(new Error('Download canceled'), { canceled: true }));
 		setPhase('error');
-	}, []);
+		setSettledRegion(region);
+	}, [region]);
 
 	useEffect(() => {
 		if (!ready) return undefined;
@@ -104,10 +114,12 @@ export const NodesProvider = ({ children }) => {
 	});
 
 	// The clustering zoom is left out on purpose: changing it must not rebuild the whole node list.
-	const { nodeFilter, radioFilters, fromDate, fromInsertDate } = settings.filters;
+	const filters = useMemo(() => linkFilters ? { ...linkFilters, radioFilters: loadRadioFilters(linkFilters) } : settings.filters, [linkFilters, settings.filters]);
+	const { nodeFilter, radioFilters, fromDate, fromInsertDate } = filters;
 	const filtered = useMemo(() => collectFilteredNodes({ nodeFilter, radioFilters, fromDate, fromInsertDate }, data.byType), [nodeFilter, radioFilters, fromDate, fromInsertDate, data.byType]);
 
-	const value = useMemo(() => ({ ...data, filtered, refresh, cancel }), [data, filtered, refresh, cancel]);
+	const settled = settledRegion === region;
+	const value = useMemo(() => ({ ...data, filters, filtered, linkFilters: linkFilters !== null, setLinkFilters, settled, refresh, cancel }), [data, filters, filtered, linkFilters, settled, refresh, cancel]);
 	const status = useMemo(() => ({ phase, progress, error }), [phase, progress, error]);
 
 	return (

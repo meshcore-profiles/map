@@ -7,7 +7,7 @@ export const DEFAULT_ANTENNA_HEIGHTS = { a: 7, b: 2 };
 
 export const sampleLine = (a, b, count) => Array.from({ length: count }, (_, i) => interpolate(a, b, i / (count - 1)));
 
-export const sightLineAt = (elevA, elevB, d, total) => elevA + (elevB - elevA) * (d / total);
+const sightLineAt = (elevA, elevB, d, total) => elevA + (elevB - elevA) * (d / total);
 
 // Positive value = line of sight clears the terrain (with Earth curvature correction).
 export const clearanceAt = ({ elevation, d, total, elevA, elevB }) => sightLineAt(elevA, elevB, d, total) - (elevation - curvatureDrop(d, total));

@@ -1,13 +1,13 @@
 import { Component } from 'react';
 import { ScrollView, StyleSheet, Text } from 'react-native';
 import { notifyError } from '../bugsnag';
-import { colors, spacing } from '../theme';
+import { colors, spacing, typography } from '../theme';
 
 const styles = StyleSheet.create({
 	root: { flexGrow: 1, justifyContent: 'center', gap: spacing.md, padding: spacing.xl, backgroundColor: colors.bg },
-	title: { color: colors.text, fontSize: 18, fontWeight: '700' },
-	message: { color: colors.redBright, fontSize: 14 },
-	stack: { color: colors.textMuted, fontSize: 11, fontFamily: 'monospace' },
+	title: typography.title,
+	message: { ...typography.secondary, color: colors.redBright },
+	stack: { ...typography.mono, fontSize: 11 },
 });
 
 export class ErrorBoundary extends Component {

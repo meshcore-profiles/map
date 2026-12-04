@@ -1,4 +1,4 @@
-import { formatDistance, haversineDistance } from '@meshcore-map/core/geo';
+import { formatDistance, pathSegments } from '@meshcore-map/core/geo';
 
 export const pointFeature = (p, color, label) => ({
 	type: 'Feature',
@@ -19,19 +19,20 @@ export const buildPathFeatures = (points, { color, labelFor, segmentLabels = tru
 	});
 
 	if (segmentLabels) {
-		for (let i = 1; i < points.length; i++) {
-			const a = points[i - 1];
-			const b = points[i];
+		for (const { from, to, distance } of pathSegments(points)) {
 			features.push({
 				type: 'Feature',
-				geometry: { type: 'Point', coordinates: [(a.lng + b.lng) / 2, (a.lat + b.lat) / 2] },
-				properties: { kind: LABEL_ONLY, color, label: formatDistance(haversineDistance(a, b)) },
+				geometry: { type: 'Point', coordinates: [(from.lng + to.lng) / 2, (from.lat + to.lat) / 2] },
+				properties: { kind: LABEL_ONLY, color, label: formatDistance(distance) },
 			});
 		}
 	}
 
 	return features;
 };
+
+// Half the side of the box around a single point (degrees), which has no extent of its own to fit the camera to.
+const POINT_MARGIN = 0.02;
 
 // [west, south, east, north]; a plain loop, because spreading thousands of points into Math.min/max overflows the call stack.
 export const boundsOf = points => {
@@ -42,6 +43,8 @@ export const boundsOf = points => {
 		if (lat < south) south = lat;
 		if (lat > north) north = lat;
 	}
+
+	if (west === east && south === north) return [west - POINT_MARGIN, south - POINT_MARGIN, east + POINT_MARGIN, north + POINT_MARGIN];
 
 	return [west, south, east, north];
 };

@@ -26,14 +26,26 @@ const handle = fn => async (req, res) => {
 };
 
 router.get('/nodes', handle(async (req, res) => {
-	const [nodes, lastRefreshedAt] = await Promise.all([getCachedNodes(getRegion(req)), getLastRefreshedAt()]);
-	if (!nodes) return res.status(503).json({ success: false, status: 503, message: req.t('error:nodesNotAvailable') });
+	const region = getRegion(req);
+	// Read before the data: the data is then at least as new as its tag.
+	const lastRefreshedAt = await getLastRefreshedAt();
+
+	// Kept by the browser, but asked about every time; an unchanged set is answered without being read.
+	res.set('Cache-Control', 'no-cache');
+	if (lastRefreshedAt) {
+		res.set('ETag', `"nodes-${region}-${lastRefreshedAt.getTime()}"`);
+		res.set('X-Data-Updated', lastRefreshedAt.toISOString());
+		if (req.fresh) return res.status(304).end();
+	}
+
+	const nodes = await getCachedNodes(region);
+	if (!nodes) {
+		res.removeHeader('ETag');
+		res.set('Cache-Control', 'no-store');
+		return res.status(503).json({ success: false, status: 503, message: req.t('error:nodesNotAvailable') });
+	}
 
 	res.set('Content-Type', 'application/octet-stream');
-	res.set('Cache-Control', 'no-store');
-
-	if (lastRefreshedAt) res.set('X-Data-Updated', lastRefreshedAt.toISOString());
-
 	res.send(nodes);
 }));
 

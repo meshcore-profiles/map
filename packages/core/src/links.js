@@ -1,4 +1,12 @@
+// The links to the map: what the website and the app put into a shared address, and how both read it back.
+import { MAX_EMBED_NODES } from './embed.js';
+import { parseSharedFilters } from './filter-share.js';
+
 const KEY_PATTERN = /^[0-9a-f]{64}$/i;
+const MAX_MEASURE_POINTS = 100;
+const MAX_OWNER_LENGTH = 64;
+// The order of the values after the position in ?coverage=.
+const COVERAGE_FIELDS = ['txHeight', 'rxHeight', 'freq', 'resolution', 'margin', 'erp', 'sf', 'bw'];
 
 const parseQuery = query => Object.fromEntries(query.split('&').filter(Boolean).map(pair => {
 	const [name, ...rest] = pair.split('=');
@@ -9,21 +17,94 @@ const parseQuery = query => Object.fromEntries(query.split('&').filter(Boolean).
 	}
 }));
 
-// What a link to the map asks for: ?node=<public key> (selects a node) or lat/lon/zoom (moves the view). The same parameters the website mirrors into its URL.
-// Returns { node } | { view: { lat, lon, zoom } } | null. Accepts https links and custom-scheme links alike.
+const toNumber = text => {
+	if (text === undefined || String(text).trim() === '') return null;
+
+	const value = Number(text);
+	return Number.isFinite(value) ? value : null;
+};
+
+const toPoint = (latText, lngText) => {
+	const lat = toNumber(latText);
+	const lng = toNumber(lngText);
+
+	return lat === null || lng === null || Math.abs(lat) > 90 || Math.abs(lng) > 180 ? null : { lat, lng };
+};
+
+const formatPoint = ({ lat, lng }) => `${lat.toFixed(5)},${lng.toFixed(5)}`;
+
+export const buildMeasureQuery = points => `measure=${points.map(formatPoint).join(';')}`;
+
+// "lat,lng;lat,lng": the readable points, possibly none.
+export const parseMeasure = value => String(value ?? '').split(';').map(pair => toPoint(...pair.split(','))).filter(Boolean).slice(0, MAX_MEASURE_POINTS);
+
+// heights: [a, b] as typed in the form.
+export const buildTerrainQuery = (points, heights) => `terrain=${points.map((point, i) => `${formatPoint(point)},${heights[i]}`).join(';')}`;
+
+// { a, b, heightA, heightB } (a missing height is null), or null without both points.
+export const parseTerrain = value => {
+	const [first, second] = String(value ?? '').split(';').map(part => part.split(','));
+	if (!second) return null;
+
+	const a = toPoint(first[0], first[1]);
+	const b = toPoint(second[0], second[1]);
+
+	return a && b ? { a, b, heightA: toNumber(first[2]), heightB: toNumber(second[2]) } : null;
+};
+
+// form: the values of the coverage form, as typed.
+export const buildCoverageQuery = (origin, form) => `coverage=${[formatPoint(origin), ...COVERAGE_FIELDS.map(field => form[field])].join(',')}`;
+
+// { origin, form }, where form holds only the fields the link gives a usable value for; null without a position.
+export const parseCoverage = value => {
+	const [lat, lng, ...values] = String(value ?? '').split(',');
+	const origin = toPoint(lat, lng);
+	if (!origin) return null;
+
+	const form = {};
+	COVERAGE_FIELDS.forEach((field, i) => {
+		const usable = field === 'resolution' ? (/^[a-z]+$/).test(values[i] ?? '') : toNumber(values[i]) !== null;
+		if (usable) form[field] = values[i];
+	});
+
+	return { origin, form };
+};
+
+// ?nodes=<key,key>&profile=<owner>: the nodes of one operator, as meshcoreprofiles.com links them.
+export const parsePreviewNodes = (nodes, profile) => {
+	const keys = String(nodes ?? '').split(',').map(key => key.trim().toLowerCase()).filter(key => KEY_PATTERN.test(key)).slice(0, MAX_EMBED_NODES);
+
+	return keys.length ? { keys, owner: String(profile ?? '').trim().slice(0, MAX_OWNER_LENGTH) } : null;
+};
+
+const parseView = ({ lat, lon, zoom }) => {
+	const point = toPoint(lat, lon);
+	if (!point) return null;
+
+	const level = toNumber(zoom);
+	return { lat: point.lat, lon: point.lng, zoom: level !== null && level >= 0 && level <= 22 ? level : null };
+};
+
+// What a link to the map asks for, from the same parameters the website mirrors into its URL: an object with any of
+// { node } or { view: { lat, lon, zoom } }, { filters } (see parseSharedFilters), { measure: points }, { terrain }, { coverage }, { preview: { keys, owner } }.
+// null when there is nothing of that. Accepts https links and custom-scheme links alike.
 export const parseMapLink = url => {
 	const query = String(url ?? '').split('#')[0].split('?')[1];
 	if (!query) return null;
 
 	const params = parseQuery(query);
-	if (KEY_PATTERN.test(params.node ?? '')) return { node: params.node.toLowerCase() };
+	const node = KEY_PATTERN.test(params.node ?? '') ? params.node.toLowerCase() : null;
+	const measure = parseMeasure(params.measure);
+	const found = {
+		node,
+		view: node ? null : parseView(params),
+		filters: parseSharedFilters(params),
+		measure: measure.length ? measure : null,
+		terrain: parseTerrain(params.terrain),
+		coverage: parseCoverage(params.coverage),
+		preview: parsePreviewNodes(params.nodes, params.profile),
+	};
+	const entries = Object.entries(found).filter(([, value]) => value);
 
-	const lat = Number(params.lat);
-	const lon = Number(params.lon);
-	if (params.lat && params.lon && Math.abs(lat) <= 90 && Math.abs(lon) <= 180) {
-		const zoom = Number(params.zoom);
-		return { view: { lat, lon, zoom: Number.isFinite(zoom) && zoom >= 0 && zoom <= 22 ? zoom : null } };
-	}
-
-	return null;
+	return entries.length ? Object.fromEntries(entries) : null;
 };

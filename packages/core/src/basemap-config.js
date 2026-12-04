@@ -3,8 +3,7 @@
 
 // "permanentCache": the map data a client has shown may stay on the device for good. A client that keeps tiles (the app) never deletes them, so without this
 //                   flag it either shows the map without storing anything (raster maps, online only) or leaves the map out (vector maps).
-// "offline": the app may present places already seen as available without a connection. Only providers whose terms allow it, or permit a device cache without
-//            ruling offline use out, get true; terms that forbid offline use or say nothing about stored data get false, even though viewed tiles are cached.
+// "offline": the app may advertise use without a connection when the provider's terms explicitly permit it.
 // "terms": where the flags come from, last checked in December 2026. Check there again before changing a flag.
 export const MAP_PROVIDERS = {
 	// The app has never stored Esri data, and its map here is a vector one, so the app does not offer it. The product terms (E300, November 2026) grant no
@@ -12,7 +11,7 @@ export const MAP_PROVIDERS = {
 	esri: { permanentCache: false, offline: false, hosts: ['arcgis.com'], terms: 'https://www.esri.com/legal/scope-of-use', apiKey: { id: 'esriApiKey', name: 'Esri', url: 'https://location.arcgis.com' } },
 	// Section 5.7: a temporary cache on the end user's device is allowed, with no stated time limit; bulk downloading is not (6.3). Offline use is not mentioned.
 	// The free plan is for non-commercial use only (1.2).
-	maptiler: { permanentCache: true, offline: true, hosts: ['maptiler.com'], terms: 'https://www.maptiler.com/terms/cloud/', apiKey: { id: 'maptilerApiKey', name: 'MapTiler', url: 'https://cloud.maptiler.com/account/keys' } },
+	maptiler: { permanentCache: true, offline: false, hosts: ['maptiler.com'], terms: 'https://www.maptiler.com/terms/cloud/', apiKey: { id: 'maptilerApiKey', name: 'MapTiler', url: 'https://cloud.maptiler.com/account/keys' } },
 	// Section 9.c: map content may stay on a device for 30 days at most, so the app does not store it at all.
 	carto: { permanentCache: false, offline: false, hosts: ['cartocdn.com'], terms: 'https://carto.com/legal/basemap-terms/', apiKey: { id: 'cartoApiKey', name: 'CARTO', url: 'https://carto.com/basemaps/apikey' } },
 	// Viewed tiles must be cached as their headers say, but "offline use is not permitted".

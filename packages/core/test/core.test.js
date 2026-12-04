@@ -141,7 +141,7 @@ test('fetchElevationsChunked przekazuje sygnal i konczy po anulowaniu', async ()
 	};
 
 	await assert.rejects(() => fetchElevationsChunked({ sefinek: { maxBatchSize: 1, fetch } }, [1, 2], 'sefinek', undefined, controller.signal), /canceled/);
-	assert.deepEqual(signals, [controller.signal]);
+	assert.deepEqual(signals.map(signal => signal.aborted), [true]);
 });
 
 test('getColourForName: kolor wynika z nazwy i nie zmienia sie miedzy wersjami', () => {

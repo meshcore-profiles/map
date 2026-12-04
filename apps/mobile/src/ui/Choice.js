@@ -1,6 +1,6 @@
 import { StyleSheet, Switch, Text, View } from 'react-native';
 import { useTheme } from '../state/ThemeContext';
-import { colors, MIN_TOUCH, radius, spacing } from '../theme';
+import { colors, control, MIN_TOUCH, radius, spacing, tint, typography } from '../theme';
 import { Hint } from './Field';
 import { haptics } from './haptics';
 import { Icon } from './Icon';
@@ -9,22 +9,24 @@ import { Touchable } from './Touchable';
 const styles = StyleSheet.create({
 	switchRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.md, minHeight: MIN_TOUCH },
 	switchText: { flex: 1, gap: 4 },
-	switchLabel: { color: colors.text, fontSize: 16, fontWeight: '600' },
+	switchLabel: typography.label,
 	segmented: { flexDirection: 'row', borderRadius: radius.md, backgroundColor: colors.bg, padding: 3 },
-	segment: { flex: 1, minHeight: 40, alignItems: 'center', justifyContent: 'center', borderRadius: radius.sm, borderWidth: 1, borderColor: 'transparent' },
-	segmentText: { color: colors.textMuted, fontWeight: '600', fontSize: 15 },
+	segment: { flex: 1, minHeight: 40, alignItems: 'center', justifyContent: 'center', borderRadius: radius.md - 3, borderWidth: 1, borderColor: 'transparent' },
+	segmentText: { ...typography.body, color: colors.textMuted, fontWeight: '600' },
 	segmentTextSelected: { color: colors.text },
 	stepper: { flexDirection: 'row', alignItems: 'center', alignSelf: 'flex-start', gap: spacing.sm },
-	stepButton: { width: MIN_TOUCH, height: MIN_TOUCH, borderRadius: radius.sm, backgroundColor: colors.chip, borderWidth: 1, borderColor: colors.border, alignItems: 'center', justifyContent: 'center' },
+	stepButton: { ...control, width: MIN_TOUCH, backgroundColor: colors.chip, alignItems: 'center', justifyContent: 'center' },
 	stepText: { color: colors.text, fontSize: 22 },
-	stepValue: { color: colors.text, fontSize: 18, fontWeight: '700', minWidth: 36, textAlign: 'center' },
-	option: { minHeight: MIN_TOUCH, flexDirection: 'row', alignItems: 'center', gap: spacing.md, paddingHorizontal: spacing.md, paddingVertical: spacing.sm, borderRadius: radius.sm, borderWidth: 1, borderColor: colors.border, backgroundColor: colors.chip },
+	stepValue: { ...typography.title, minWidth: 36, textAlign: 'center' },
+	option: { ...control, flexDirection: 'row', alignItems: 'center', gap: spacing.md, paddingHorizontal: spacing.md, paddingVertical: spacing.sm, backgroundColor: colors.chip },
 	optionMarked: { borderStyle: 'dashed', borderColor: colors.amber },
 	optionDisabled: { opacity: 0.5 },
 	optionText: { flex: 1, gap: 2 },
 	optionTitle: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: spacing.sm },
-	optionLabel: { color: colors.text, fontSize: 15 },
-	optionInfo: { color: colors.textMuted, fontSize: 13, lineHeight: 18 },
+	optionLabel: typography.body,
+	optionInfo: typography.caption,
+	optionDetail: { ...typography.caption, fontWeight: '600' },
+	optionDetailGood: { color: colors.green },
 });
 
 export const SwitchRow = ({ label, value, onValueChange, description }) => {
@@ -59,7 +61,7 @@ export const SegmentedControl = ({ options, value, onChange }) => {
 						onPress={() => onChange(option.value)}
 						accessibilityRole="radio"
 						accessibilityState={{ selected }}
-						style={[styles.segment, selected && { backgroundColor: `${accent}33`, borderColor: accent }]}
+						style={[styles.segment, selected && tint(accent)]}
 					>
 						<Text style={[styles.segmentText, selected && styles.segmentTextSelected]}>{option.label}</Text>
 					</Touchable>
@@ -86,14 +88,14 @@ export const Stepper = ({ value, min, max, onChange, label }) => {
 	);
 };
 
-// marked: shown in place of the selected option. dimmed: looks unavailable, but may still react to a tap.
-export const Option = ({ label, badge, info, selected, marked, dimmed, disabled, onPress }) => {
-	const { accent, accentBright } = useTheme();
+// detail: a fact about the option, set apart from its description; detailTone 'good' marks a positive one. marked: shown in place of the selected option. dimmed: looks unavailable, but may still react to a tap.
+export const Option = ({ label, badge, info, detail, detailTone, selected, marked, dimmed, disabled, onPress }) => {
+	const { accentBright } = useTheme();
 
 	return (
 		<Touchable
 			haptic="select"
-			style={[styles.option, selected && { borderColor: accentBright, backgroundColor: `${accent}33` }, marked && styles.optionMarked, (disabled || dimmed) && styles.optionDisabled]}
+			style={[styles.option, selected && tint(accentBright), marked && styles.optionMarked, (disabled || dimmed) && styles.optionDisabled]}
 			disabled={disabled}
 			onPress={onPress}
 			accessibilityRole="radio"
@@ -105,6 +107,7 @@ export const Option = ({ label, badge, info, selected, marked, dimmed, disabled,
 					{badge}
 				</View>
 				{info ? <Text style={styles.optionInfo}>{info}</Text> : null}
+				{detail ? <Text style={[styles.optionDetail, detailTone === 'good' && styles.optionDetailGood]}>{detail}</Text> : null}
 			</View>
 			{selected && <Icon name="check" size={20} color={accentBright} />}
 		</Touchable>

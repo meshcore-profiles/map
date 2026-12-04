@@ -1,21 +1,7 @@
 import { t } from './i18n.js';
-import { RADIO_FILTER_KEYS, isRadioValueSelected, updateRadioSelection } from '/core/radio-filter-utils.js';
+import { RADIO_FILTER_KEYS, compareRadioValues, formatRadioValue, isRadioValueSelected, updateRadioSelection } from '/core/radio-filter-utils.js';
 
-const valueLabel = (key, value) => {
-	if (value === 'unknown') return t('filters:unknownFreq');
-	if (key === 'freq') return `${value} MHz`;
-	if (key === 'bw') return `${value} kHz`;
-	if (key === 'sf') return `SF ${value}`;
-
-	return `CR ${value}`;
-};
-
-const compareValues = (a, b) => {
-	if (a === 'unknown') return 1;
-	if (b === 'unknown') return -1;
-
-	return Number(a) - Number(b);
-};
+const valueLabel = (key, value) => value === 'unknown' ? t('filters:unknownFreq') : formatRadioValue(key, value);
 
 const createChip = (key, value, checked) => {
 	const label = document.createElement('label');
@@ -110,7 +96,7 @@ export const initRadioFilters = (state, { onChange } = {}) => {
 
 		for (const group of groups) {
 			const selection = state.radioFilters[group.key];
-			const values = [...options[group.key]].sort(compareValues);
+			const values = [...options[group.key]].sort(compareRadioValues);
 
 			group.element.hidden = values.length === 0;
 			group.list.replaceChildren(...values.map(value => createChip(group.key, value, isRadioValueSelected(selection, value))));

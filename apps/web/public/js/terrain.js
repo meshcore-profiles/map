@@ -1,6 +1,8 @@
 import { t } from './i18n.js';
 import { initModal } from './modal.js';
-import { createPathLayer, findNodeNearLatLng, formatDistance, loadJson, resolveNodeByQuery } from './pathtools.js';
+import { copyText, createModalPicker, createPathLayer, findNodeNearLatLng, formatDistance, resolveNodeByQuery } from './pathtools.js';
+import { readStoredJson, removeStored, writeStored } from './storage.js';
+import { buildTerrainQuery } from '/core/links.js';
 import { PALETTE } from '/core/colors.js';
 import { analyzeLineOfSight, clearanceAt, LOS_MIN_DISTANCE_M, LOS_SAMPLE_COUNT, sampleLine } from '/core/los.js';
 import { ELEVATION_PROVIDERS, fetchElevations, haversineDistance, parseLatLng, requireFeature, requireSefinekElevationSource } from './elevation.js';
@@ -84,14 +86,13 @@ export const initTerrainTool = ({ map, setPicker, getNodes, showToast, getElevat
 	preview.hide();
 
 	const points = { a: null, b: null };
-	let clearPicker = null;
-	let pickingFor = null;
+	const picker = createModalPicker({ map, setPicker, modal });
 
 	const isAvailable = () => requireFeature('terrain', showToast) && requireSefinekElevationSource(getElevationSource, showToast);
 
 	new MutationObserver(() => {
 		if (modal.overlay.hidden) {
-			if (!pickingFor) preview.hide();
+			if (!picker.isActive()) preview.hide();
 		} else {
 			if (!isAvailable()) {
 				modal.close();
@@ -117,14 +118,6 @@ export const initTerrainTool = ({ map, setPicker, getNodes, showToast, getElevat
 		shareBtn.hidden = !points.a || !points.b;
 	};
 
-	const stopPicking = () => {
-		if (pickingFor) pickBtns[pickingFor].classList.remove('active');
-		pickingFor = null;
-		clearPicker?.();
-		clearPicker = null;
-		map.getContainer().classList.remove('pick-cursor');
-	};
-
 	const setPoint = (key, point) => {
 		points[key] = point;
 		inputs[key].value = point.label || `${point.lat.toFixed(5)}, ${point.lng.toFixed(5)}`;
@@ -132,34 +125,10 @@ export const initTerrainTool = ({ map, setPicker, getNodes, showToast, getElevat
 		updateShareButton();
 	};
 
-	const startPicking = key => {
-		if (pickingFor === key) {
-			stopPicking();
-			modal.open();
-			return;
-		}
-
-		stopPicking();
-		pickingFor = key;
-		pickBtns[key].classList.add('active');
-		map.getContainer().classList.add('pick-cursor');
-
-		modal.close();
-		modal.toggle.classList.add('active');
-
-		clearPicker = setPicker({
-			onMap: latlng => {
-				setPoint(key, { lat: latlng.lat, lng: latlng.lng, label: null });
-				stopPicking();
-				modal.open();
-			},
-			onNode: node => {
-				setPoint(key, { lat: node.lat, lng: node.lon, label: node.adv_name });
-				stopPicking();
-				modal.open();
-			},
-		});
-	};
+	const startPicking = key => picker.toggle(pickBtns[key], {
+		onMap: latlng => setPoint(key, { lat: latlng.lat, lng: latlng.lng, label: null }),
+		onNode: node => setPoint(key, { lat: node.lat, lng: node.lon, label: node.adv_name }),
+	});
 
 	pickBtnA.addEventListener('click', () => startPicking('a'));
 	pickBtnB.addEventListener('click', () => startPicking('b'));
@@ -182,22 +151,20 @@ export const initTerrainTool = ({ map, setPicker, getNodes, showToast, getElevat
 		}
 	};
 
-	inputA.addEventListener('input', () => syncFromInput('a'));
-	inputB.addEventListener('input', () => syncFromInput('b'));
-
-	inputA.addEventListener('change', () => {
-		if (points.a?.label) inputA.value = points.a.label;
-	});
-	inputB.addEventListener('change', () => {
-		if (points.b?.label) inputB.value = points.b.label;
-	});
+	// Resolved when the field is committed, not per keystroke: the first digits of a coordinate would match some node by its key.
+	for (const key of ['a', 'b']) {
+		inputs[key].addEventListener('change', () => {
+			syncFromInput(key);
+			if (points[key]?.label) inputs[key].value = points[key].label;
+		});
+	}
 
 	const saveHeights = () => {
-		localStorage.setItem(HEIGHTS_STORAGE_KEY, JSON.stringify({ heightA: heightAInput.value, heightB: heightBInput.value }));
+		writeStored(HEIGHTS_STORAGE_KEY, JSON.stringify({ heightA: heightAInput.value, heightB: heightBInput.value }));
 	};
 
 	const restoreHeights = () => {
-		const saved = loadJson(HEIGHTS_STORAGE_KEY);
+		const saved = readStoredJson(HEIGHTS_STORAGE_KEY);
 		if (!saved) return;
 
 		if (saved.heightA) heightAInput.value = saved.heightA;
@@ -209,7 +176,7 @@ export const initTerrainTool = ({ map, setPicker, getNodes, showToast, getElevat
 	restoreHeights();
 
 	const reset = () => {
-		stopPicking();
+		picker.stop();
 		points.a = null;
 		points.b = null;
 		inputA.value = '';
@@ -217,7 +184,7 @@ export const initTerrainTool = ({ map, setPicker, getNodes, showToast, getElevat
 		preview.clear();
 		resultEl.hidden = true;
 		resultEl.innerHTML = '';
-		localStorage.removeItem(STORAGE_KEY);
+		removeStored(STORAGE_KEY);
 		updateShareButton();
 	};
 
@@ -225,15 +192,15 @@ export const initTerrainTool = ({ map, setPicker, getNodes, showToast, getElevat
 
 	const saveState = () => {
 		if (!points.a && !points.b) {
-			localStorage.removeItem(STORAGE_KEY);
+			removeStored(STORAGE_KEY);
 			return;
 		}
 
-		localStorage.setItem(STORAGE_KEY, JSON.stringify({ a: points.a, b: points.b }));
+		writeStored(STORAGE_KEY, JSON.stringify({ a: points.a, b: points.b }));
 	};
 
 	const restoreState = () => {
-		const saved = loadJson(STORAGE_KEY);
+		const saved = readStoredJson(STORAGE_KEY);
 		if (!saved) return;
 
 		if (saved.a) setPoint('a', saved.a);
@@ -253,7 +220,9 @@ export const initTerrainTool = ({ map, setPicker, getNodes, showToast, getElevat
 
 		const heightA = Number(heightAInput.value) || 0;
 		const heightB = Number(heightBInput.value) || 0;
-		const total = haversineDistance(points.a, points.b);
+		// The points can change while the elevations load; the result belongs to what was asked for.
+		const { a, b } = points;
+		const total = haversineDistance(a, b);
 		if (total < LOS_MIN_DISTANCE_M) {
 			showToast(t('terrain:pointsTooClose'), { status: 'warning' });
 			return;
@@ -263,9 +232,14 @@ export const initTerrainTool = ({ map, setPicker, getNodes, showToast, getElevat
 		const loadingToast = showToast(t('common:fetchingElevation'), { duration: 0, status: 'loading' });
 
 		try {
-			const samplePoints = sampleLine(points.a, points.b, LOS_SAMPLE_COUNT);
+			const samplePoints = sampleLine(a, b, LOS_SAMPLE_COUNT);
 			const elevations = await fetchElevations(samplePoints, 'sefinek');
-			const { distances, elevA, elevB, obstructed, worstClearance } = analyzeLineOfSight({ pointA: points.a, samplePoints, elevations, heightA, heightB });
+			if (a !== points.a || b !== points.b) {
+				loadingToast.remove();
+				return;
+			}
+
+			const { distances, elevA, elevB, obstructed, worstClearance } = analyzeLineOfSight({ pointA: a, samplePoints, elevations, heightA, heightB });
 
 			const chartSvg = buildChartSvg({ samples: elevations, distances, total, elevA, elevB, obstructed });
 
@@ -299,7 +273,7 @@ export const initTerrainTool = ({ map, setPicker, getNodes, showToast, getElevat
 	});
 
 	const closeAndSave = () => {
-		stopPicking();
+		picker.stop();
 		saveState();
 		modal.close();
 	};
@@ -309,8 +283,7 @@ export const initTerrainTool = ({ map, setPicker, getNodes, showToast, getElevat
 	shareBtn.addEventListener('click', () => {
 		if (!points.a || !points.b) return;
 
-		const url = `${location.origin}${location.pathname}?terrain=${points.a.lat.toFixed(5)},${points.a.lng.toFixed(5)},${heightAInput.value};${points.b.lat.toFixed(5)},${points.b.lng.toFixed(5)},${heightBInput.value}`;
-		void navigator.clipboard.writeText(url).then(() => showToast(t('common:copiedToClipboard')));
+		void copyText(`${location.origin}${location.pathname}?${buildTerrainQuery([points.a, points.b], [heightAInput.value, heightBInput.value])}`, showToast);
 	});
 
 	const resolveUrlPoint = point => {
@@ -319,11 +292,11 @@ export const initTerrainTool = ({ map, setPicker, getNodes, showToast, getElevat
 		return match ? { lat: point.lat, lng: point.lng, label: match.adv_name } : { lat: point.lat, lng: point.lng, label: null };
 	};
 
-	const loadFromUrlState = (pointA, pointB, heightA, heightB) => {
+	const loadFromUrlState = ({ a: pointA, b: pointB, heightA, heightB }) => {
 		setPoint('a', resolveUrlPoint(pointA));
 		setPoint('b', resolveUrlPoint(pointB));
-		if (heightA) heightAInput.value = heightA;
-		if (heightB) heightBInput.value = heightB;
+		if (heightA !== null) heightAInput.value = heightA;
+		if (heightB !== null) heightBInput.value = heightB;
 		modal.open();
 		map.fitBounds([[pointA.lat, pointA.lng], [pointB.lat, pointB.lng]], { padding: [60, 60] });
 	};

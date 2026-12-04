@@ -3,13 +3,13 @@ import { SITES } from '@meshcore-map/core/sites';
 import { API_BASE } from '../config';
 import { apiHeaders } from '../data/http';
 import { useSettings } from '../state/SettingsContext';
-import { colors, MIN_TOUCH } from '../theme';
+import { colors, MIN_TOUCH, radius } from '../theme';
 
 const LOGO = 34;
 
 const styles = StyleSheet.create({
 	box: { width: MIN_TOUCH, height: MIN_TOUCH, alignItems: 'center', justifyContent: 'center' },
-	logo: { width: LOGO, height: LOGO, borderRadius: 8, backgroundColor: colors.bg },
+	logo: { width: LOGO, height: LOGO, borderRadius: radius.sm, backgroundColor: colors.bg },
 });
 
 export const BrandLogo = () => {

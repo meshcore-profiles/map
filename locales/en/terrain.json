@@ -3,7 +3,7 @@
 	"closeAria": "Close terrain analysis",
 	"title": "Terrain and range analysis",
 	"titleWithSource": "Terrain and range analysis (source: {{source}})",
-	"desc": "Select two points on the map or enter node names to see the terrain profile and check the estimated line of sight between them. You can change the elevation data source in Settings.",
+	"desc": "Select points A and B on the map, or enter node names or coordinates. The tool shows the terrain profile and estimates whether there is a clear line of sight between the points. You can change the elevation data source in Settings.",
 	"antennaHeightA": "Antenna A height (m)",
 	"antennaHeightB": "Antenna B height (m)",
 	"analyze": "Analyze",

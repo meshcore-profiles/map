@@ -1,7 +1,7 @@
 import { createContext, useCallback, useContext, useMemo, useRef, useState } from 'react';
 import { ScrollView, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
 import { useI18n } from '../i18n';
-import { colors, radius, shadow, spacing } from '../theme';
+import { radius, spacing, surface, typography } from '../theme';
 import { Button } from './Button';
 import { Backdrop, OverlayModal } from './Overlay';
 
@@ -9,13 +9,13 @@ const MAX_WIDTH = 420;
 const SIDE_BY_SIDE_MAX_LABEL = 16;
 
 const styles = StyleSheet.create({
-	root: { flex: 1, alignItems: 'center', justifyContent: 'center', padding: spacing.xl },
-	dialog: { width: '100%', maxWidth: MAX_WIDTH, backgroundColor: colors.panelSolid, borderWidth: 1, borderColor: colors.borderStrong, borderRadius: radius.lg, padding: spacing.lg, gap: spacing.md, ...shadow },
-	title: { color: colors.text, fontSize: 20, fontWeight: '700' },
+	root: { flex: 1, alignItems: 'center', justifyContent: 'center', padding: spacing.lg },
+	dialog: { ...surface, width: '100%', maxWidth: MAX_WIDTH, borderRadius: radius.lg, padding: spacing.lg, gap: spacing.sm },
+	title: typography.title,
 	body: { gap: spacing.md },
-	message: { color: colors.text, fontSize: 15, lineHeight: 22 },
-	row: { flexDirection: 'row', gap: spacing.sm },
-	column: { gap: spacing.sm },
+	message: typography.body,
+	row: { flexDirection: 'row', gap: spacing.sm, marginTop: spacing.sm },
+	column: { gap: spacing.sm, marginTop: spacing.sm },
 });
 
 // A centered dialog over a dimmed screen. actions: [{ label, onPress, variant }] in reading order, the last one is the main action;

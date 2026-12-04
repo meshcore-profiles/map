@@ -1,7 +1,7 @@
 const PLACEHOLDER = /\{\{(\w+)}}/g;
 
 // Plural form selection: Polish has three forms, every other language two.
-export const pluralForm = (language, count, forms) => {
+const pluralForm = (language, count, forms) => {
 	if (language === 'pl' && forms.length >= 3) {
 		if (count === 1) return forms[0];
 

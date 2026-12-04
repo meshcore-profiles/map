@@ -1,15 +1,10 @@
 import { API_KEY_PROVIDERS, sanitizeApiKey, sanitizeCustomApiKeys } from '/core/basemaps.js';
 import { t } from './i18n.js';
+import { readStoredJson, removeStored, writeStored } from './storage.js';
 
 const STORAGE_KEY = 'customApiKeys';
 
-export const loadCustomApiKeys = () => {
-	try {
-		return sanitizeCustomApiKeys(JSON.parse(localStorage.getItem(STORAGE_KEY)));
-	} catch {
-		return {};
-	}
-};
+export const loadCustomApiKeys = () => sanitizeCustomApiKeys(readStoredJson(STORAGE_KEY));
 
 // Own keys replace the server's. Maps build their URLs at startup, so the page reloads after a change.
 export const initApiKeySettings = ({ container, saveButton }) => {
@@ -64,8 +59,8 @@ export const initApiKeySettings = ({ container, saveButton }) => {
 		}
 		if (!valid) return;
 
-		if (Object.keys(next).length) localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
-		else localStorage.removeItem(STORAGE_KEY);
+		if (Object.keys(next).length) writeStored(STORAGE_KEY, JSON.stringify(next));
+		else removeStored(STORAGE_KEY);
 
 		if (JSON.stringify(next) !== JSON.stringify(saved)) location.reload();
 	});

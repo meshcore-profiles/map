@@ -13,6 +13,9 @@
 		"retry": "Retry",
 		"canceled": "Download canceled."
 	},
+	"link": {
+		"filtersApplied": "Filters from the link are temporarily active."
+	},
 	"offline": {
 		"usingCache": "Could not refresh the data. Showing data saved on your device."
 	},
@@ -21,7 +24,7 @@
 	},
 	"settings": {
 		"mapLanguageAuto": "Region default",
-		"mapLanguageDesc": "Language of place names on the vector maps (OpenFreeMap, MapTiler).",
+		"mapLanguageDesc": "Choose the language of place names on OpenFreeMap and MapTiler vector maps. By default, the Poland view uses Polish names and the global view uses local names.",
 		"languageAuto": "Automatic",
 		"haptics": "Haptic feedback",
 		"hapticsDesc": "Short vibrations when you tap buttons, select options or place points.",
@@ -44,48 +47,65 @@
 	},
 	"tools": {
 		"picking": "Tap the map...",
-		"needsConnection": "Needs an internet connection: elevation data is fetched from a server."
+		"needsConnection": "An internet connection is required to download elevation data."
 	},
 	"basemap": {
-		"noCache": "This map is unavailable in the app because its provider does not allow map data to be kept permanently.",
+		"noCache": "This map is unavailable in the app because the provider does not allow its data to be stored permanently.",
+		"needsKey": "Select this map to add the required API key.",
 		"offline": "Works offline",
-		"onlineOnly": "Online only",
-		"offlineHint": "Maps marked \"Works offline\" show the areas you have already viewed without an internet connection. When the map cache is full, the least recently used areas make room for new ones."
+		"cachedSize": "Saved on the phone: {{size}} MB",
+		"onlineOnly": "Needs internet",
+		"cachedWithAreas": "Saved on the phone: {{size}} MB (downloaded areas included: {{areas}} MB)",
+		"nothingCached": "No saved map tiles",
+		"offlineSummary": "Space used: {{size}} MB, downloaded areas: {{count}}",
+		"offlineIntro": "Downloaded areas and stored map tiles"
 	},
 	"offlineAreas": {
 		"title": "Offline maps",
-		"desc": "Downloaded areas of the OpenFreeMap map work without an internet connection. Save a larger region as several separate areas.",
-		"otherBasemap": "Saved areas are shown on the OpenFreeMap map.",
-		"useOpenFreeMap": "Switch to OpenFreeMap",
-		"visibleArea": "Visible area",
+		"storage": "Space used",
+		"browsed": "From viewed maps",
+		"browsedOf": "{{size}} of {{limit}} MB",
+		"areasStorage": "Downloaded areas",
+		"autoHint": "Parts of maps you view are saved automatically when the map provider allows it. Once the limit is full, the least recently used ones go. Downloaded areas stay until you delete them.",
+		"newArea": "Download a new area",
+		"empty": "You have no downloaded areas yet. Download your surroundings to have them at hand without a connection.",
+		"pickTitle": "New offline area",
+		"pickHint": "Move and zoom the map until the area fits in the frame.",
+		"pickOtherBasemap": "You can view the downloaded area on OpenFreeMap.",
+		"measuring": "Calculating the size...",
 		"estimate": "About {{size}} MB",
 		"detail": {
-			"full": "full detail",
+			"full": "with street detail",
 			"roads": "roads without street detail",
-			"overview": "overview only"
+			"overview": "general outline only"
 		},
 		"name": "Area name",
 		"defaultName": "Area {{number}}",
-		"download": "Download this area",
-		"keepOpen": "Keep the app open until the download finishes.",
+		"download": "Download area",
+		"busy": "Wait for the current download to finish, or pause it.",
+		"keepOpen": "The download pauses when you leave the app and continues when you come back.",
 		"tooLarge": "The area is too large. Zoom in.",
 		"unsupported": "Downloading areas is not available in this version of the app.",
 		"preparing": "Preparing the download...",
+		"notice": "Downloading \"{{name}}\": {{percent}}%",
+		"details": "Details",
 		"saved": "Saved areas",
 		"size": "{{size}} MB",
-		"downloading": "downloading {{percent}}%",
-		"incomplete": "incomplete ({{percent}}%)",
-		"waiting": "The map server is not answering. The download keeps retrying.",
+		"downloading": "downloading ({{percent}}%)",
+		"incomplete": "{{percent}}% downloaded",
+		"waiting": "The download ran into a problem. The app is retrying automatically.",
+		"overLimit": "Over the {{limit}} MB limit. Delete this area and choose a smaller one.",
 		"pause": "Pause",
 		"resume": "Resume",
-		"show": "Show",
+		"show": "Show on map",
 		"delete": "Delete",
 		"deleteTitle": "Delete the area?",
-		"deleteMessage": "The area \"{{name}}\" will no longer be available offline.",
-		"dataDate": "The map data of saved areas is from {{date}}. To update it, delete all areas while online and download them again.",
-		"done": "Area saved. It works without a connection.",
-		"failed": "Could not download the area. Check your internet connection.",
-		"tooLargeStopped": "Download stopped: the area exceeded the 50 MB limit. Delete it and pick a smaller one.",
+		"deleteMessage": "The app will remove the downloaded copy of \"{{name}}\".",
+		"dataDate": "The maps in downloaded areas date from {{date}}. To refresh them, delete all areas and download them again while online.",
+		"done": "Area saved. You can now view it offline.",
+		"failed": "Could not download the area. Check your internet connection and try again.",
+		"pauseFailed": "An error occurred while pausing the download.",
+		"tooLargeStopped": "The download paused after exceeding the size limit. Delete this area and choose a smaller one.",
 		"deleteFailed": "Could not delete the area."
 	}
 }

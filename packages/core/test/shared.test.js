@@ -19,8 +19,7 @@ test('basemap config: every map has a known provider, and only a cacheable one m
 test('the offline mark follows the provider terms and only applies to a client that keeps tiles', () => {
 	const keys = { maptilerApiKey: 'abcdefgh', cartoApiKey: 'abcdefgh' };
 	const offline = createBasemapCatalog({ ...keys, cachesTiles: true }).listed.filter(item => item.offline).map(item => item.name);
-	assert.deepEqual(offline.sort(), [MAPTILER_HYBRID_NAME, 'MapTiler Outdoor', OPENFREEMAP_NAME].sort());
-	assert.ok(!offline.includes(OPENSTREETMAP_NAME));
+	assert.deepEqual(offline, [OPENFREEMAP_NAME]);
 	assert.ok(createBasemapCatalog(keys).listed.every(item => !item.offline));
 });
 

@@ -1,31 +1,20 @@
 import { buildAndroidIntentUrl, isAndroid, isMapLink } from '/core/app-link.js';
 import { GITHUB_URL } from '/core/sites.js';
 import { t } from './i18n.js';
+import { readStored, writeStored } from './storage.js';
 
 const MCMAP_DISMISSED_KEY = 'appBannerDismissedAt';
 const MCMAP_DISMISS_FOR_MS = 14 * 24 * 60 * 60 * 1000;
 const TELEMAVIX_DISMISSED_KEY = 'telemavixBannerDismissedAt';
 
-const readDismissedAt = key => {
-	try {
-		return localStorage.getItem(key);
-	} catch {
-		return null;
-	}
-};
-
-const saveDismissedAt = key => {
-	try {
-		localStorage.setItem(key, String(Date.now()));
-	} catch { /* storage unavailable */ }
-};
+const saveDismissedAt = key => writeStored(key, String(Date.now()));
 
 // Offers to open a shared link (a node or a map view) in the app; Android only, and not inside an installed PWA.
 export const initMeshCoreMapBanner = () => {
 	const standalone = matchMedia('(display-mode: standalone)').matches;
 	if (!isAndroid(navigator.userAgent) || standalone || !isMapLink(location.search)) return;
 
-	const dismissedAt = readDismissedAt(MCMAP_DISMISSED_KEY);
+	const dismissedAt = readStored(MCMAP_DISMISSED_KEY);
 	if (dismissedAt !== null && Date.now() - Number(dismissedAt) < MCMAP_DISMISS_FOR_MS) return;
 
 	const banner = document.createElement('aside');
@@ -66,7 +55,7 @@ export const initMeshCoreMapBanner = () => {
 export const initTelemavixBanner = () => {
 	const banner = document.getElementById('telemavix-banner');
 	if (!banner || document.getElementById('app-banner')) return;
-	if (readDismissedAt(TELEMAVIX_DISMISSED_KEY) !== null) return;
+	if (readStored(TELEMAVIX_DISMISSED_KEY) !== null) return;
 
 	const dismiss = () => {
 		saveDismissedAt(TELEMAVIX_DISMISSED_KEY);

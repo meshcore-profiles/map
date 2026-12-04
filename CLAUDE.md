@@ -10,6 +10,8 @@ One codebase serves two sites, chosen by request host (`apps/web/config/sites.js
 
 - npm workspaces, Node.js 26+. Web paths below are relative to `apps/web`; `apps/`, `packages/`, `global/`, `locales/` and `tools/` are relative to the repo root.
 - `packages/core` is shared plain-ESM logic without DOM or Leaflet dependencies. The browser imports it as `/core/<file>.js`, Node.js and the app as `@meshcore-map/core/*`.
+- Shared map links (what the tools put into an address and how it is read back) live in `packages/core/src/links.js`; the website and the app both go through it.
+- Pages carry only the translations `apps/web/utils/clientBundle.js` picks; a new app-only locale file or a namespace needed by `/embed` goes there.
 - From the root: `npm test` (core tests), `npm run lint`, `npm run mobile:export` (verifies Android bundling).
 - The web release version (`x.y.z+YYYYMMDD`) lives in the root `package.json`, the app's in `apps/mobile/app.json`.
 - `.env` sits in the repo root and is documented in `.env.example`. Scripts reading environment variables import `loadEnv.js` first.
@@ -50,9 +52,10 @@ Shared verbatim by every MeshCore backend repo (`cronjobs`, `meshcoreprofiles.co
 ## Mobile app
 
 - Needs a dev build (Expo Go lacks MapLibre Native).
-- Offline areas are OpenFreeMap only (`packages/core/src/offline-areas.js`, limits of its terms in `basemap-config.js`). All saved areas share one pinned style and tile version (`src/data/offlineAreas.js`). The local Expo module `modules/map-offline` (Android only) puts them into the map database and caps parallel requests; it relies on internals of the MapLibre binding, so check it when upgrading that.
+- Offline areas are OpenFreeMap only (`packages/core/src/offline-areas.js`, limits of its terms in `basemap-config.js`). All saved areas share one pinned style and tile version (`src/data/offlineAreas.js`). The local Expo module `modules/map-offline` (Android only) puts them into the map database and caps parallel requests; it relies on internals of the MapLibre binding, so check it when upgrading that. It also reports the stored tile sizes (`packages/core/src/map-cache.js` splits them by map) from a separate process: MapLibre bundles its own SQLite, so never open its database from the app's process.
 - MeshCore must work in a crisis: the app never deletes cached map data on its own (no expiry, no periodic clearing). A map whose data may not stay on the device is not stored at all (online only) or not offered.
 - Do not hardcode colors: use `useTheme()` (`packages/core/src/themes.js`, kept equal to `apps/web/public/css/themes/*.css` by a test) and `packages/core/src/colors.js`.
-- Styles go above the components (`no-use-before-define`).
+- Styles go above the components (`no-use-before-define`). Build them from the tokens in `src/theme.js` (`radius`, `typography`, `control`, `card`, `surface`, `tint`).
+- Every message over the map is a `ui/Notice.js`: toasts through `useToast`, lasting ones as children of the screen's `ToastViewport`. Messages that can be closed are swiped away upwards (`ui/SwipeUpDismiss.js`), without a close icon. `OverlayModal` has its own viewport, because a native modal covers the screen.
 - Generated files: after changing `apps/web/public/icons/*.svg` run `npm run icons` (`src/ui/iconData.js`); marker badges come from `npm run badges`.
 - Privacy invariant: error reporting (`src/bugsnag.js`) requires user consent and production, and strips user, device identity and breadcrumbs. Keep it that way.

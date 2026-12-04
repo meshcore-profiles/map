@@ -1,18 +1,18 @@
 import { StyleSheet, Text } from 'react-native';
 import { useTheme } from '../state/ThemeContext';
-import { colors, MIN_TOUCH, radius, spacing } from '../theme';
+import { colors, control, spacing, typography } from '../theme';
 import { Icon } from './Icon';
 import { Touchable } from './Touchable';
 
 const styles = StyleSheet.create({
-	button: { minHeight: MIN_TOUCH, borderRadius: radius.md, flexDirection: 'row', gap: spacing.sm, alignItems: 'center', justifyContent: 'center', paddingHorizontal: spacing.lg },
-	secondary: { backgroundColor: colors.chip, borderWidth: 1, borderColor: colors.border },
-	ghost: { backgroundColor: 'transparent', borderWidth: 1, borderColor: colors.borderStrong },
+	button: { ...control, borderColor: 'transparent', flexDirection: 'row', gap: spacing.sm, alignItems: 'center', justifyContent: 'center', paddingHorizontal: spacing.lg },
+	secondary: { backgroundColor: colors.chip, borderColor: colors.border },
+	ghost: { backgroundColor: 'transparent', borderColor: colors.borderStrong },
 	danger: { backgroundColor: colors.red },
 	grow: { flex: 1, paddingHorizontal: spacing.sm },
 	pressed: { opacity: 0.8 },
 	disabled: { opacity: 0.45 },
-	text: { color: '#fff', fontWeight: '700', fontSize: 16 },
+	text: { ...typography.label, color: '#fff', fontWeight: '700', textAlign: 'center', flexShrink: 1 },
 	ghostText: { color: colors.text },
 });
 

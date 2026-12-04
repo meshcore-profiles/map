@@ -85,6 +85,8 @@ export const createArea = async ({ name, bounds, maxZoom }, onError) => {
 };
 
 export const resumeArea = async (id, onError) => {
+	// The app may have started without a connection, so the current tile version may still be unknown.
+	await followCurrentTiles(await readPin()).catch(err => console.warn('Current tile version unknown:', err.message));
 	await limitRequests(true);
 	// Subscribing makes the native side watch the pack again, which a restart of the app ends.
 	await OfflineManager.addListener(id, ignoreProgress, (_, error) => onError(error.message));

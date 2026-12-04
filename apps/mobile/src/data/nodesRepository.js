@@ -1,8 +1,12 @@
 import { File } from 'expo-file-system';
 import { unpack } from 'msgpackr';
+import { runWithTimeout } from '@meshcore-map/core/abort';
 import { prepareNodesAsync } from '@meshcore-map/core/nodes';
 import { fileOf, readJson, writeJson } from '../storage/files';
 import { apiFetch, apiHeaders, withTimeout } from './http';
+
+// A download is given up when nothing arrives for this long.
+const STALL_TIMEOUT_MS = 30000;
 
 const nodesUrl = (apiBase, region) => `${apiBase}/api/v1/nodes?region=${region}`;
 const dataName = region => `nodes-${region}.bin`;
@@ -41,7 +45,15 @@ export const downloadRegion = async (apiBase, region, { onProgress, signal } = {
 	let moved = false;
 	let index;
 	try {
-		await File.downloadFileAsync(nodesUrl(apiBase, region), tmp, { idempotent: true, headers: apiHeaders(), onProgress, signal });
+		await runWithTimeout((downloadSignal, keepAlive) => File.downloadFileAsync(nodesUrl(apiBase, region), tmp, {
+			idempotent: true,
+			headers: apiHeaders(),
+			signal: downloadSignal,
+			onProgress: progress => {
+				keepAlive();
+				onProgress?.(progress);
+			},
+		}), { timeoutMs: STALL_TIMEOUT_MS, signal });
 		index = await decode(tmp);
 		if (signal?.aborted) throw new Error('Download canceled.');
 

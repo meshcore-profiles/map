@@ -1,4 +1,4 @@
-import getBoardImage from './boardImage.js';
+import getBoardImage, { TYPE_SUFFIX } from './boardImage.js';
 import User from '../../../global/database/models/user.model.js';
 import PROFILE_VISIBILITY from '../../../global/utils/profileVisibility.js';
 
@@ -40,7 +40,7 @@ const isApproved = item => item.public && item.verification?.status === 'approve
 
 const match = publicKey => ({ publicKey, public: true, 'verification.status': 'approved' });
 
-const cleanModel = model => (model ? model.replace(/\s*\((?:esp32|nrf52|rp2040|noflash)\)/gi, '').trim() || null : null);
+const cleanModel = model => (model ? model.replace(TYPE_SUFFIX, '').trim() || null : null);
 
 const preview = (text, max) => {
 	const flat = String(text)

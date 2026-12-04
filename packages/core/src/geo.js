@@ -44,3 +44,8 @@ export const parseLatLng = text => {
 };
 
 export const formatDistance = meters => meters >= 1000 ? `${(meters / 1000).toFixed(2)} km` : `${Math.round(meters)} m`;
+
+// The stretches between consecutive points: { from, to, distance }.
+export const pathSegments = points => points.slice(1).map((to, i) => ({ from: points[i], to, distance: haversineDistance(points[i], to) }));
+
+export const totalDistance = segments => segments.reduce((sum, segment) => sum + segment.distance, 0);

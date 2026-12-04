@@ -1,8 +1,8 @@
 import { destinationPoint, curvatureDrop } from './geo.js';
 import { DEFAULT_ANTENNA_HEIGHTS } from './los.js';
 
-export const SPEED_OF_LIGHT = 299792458;
-export const FRESNEL_CLEARANCE_FACTOR = 0.6;
+const SPEED_OF_LIGHT = 299792458;
+const FRESNEL_CLEARANCE_FACTOR = 0.6;
 export const MAX_RANGE_M = 30000;
 export const RESOLUTIONS = { fast: 36, standard: 72, high: 144 };
 export const RESOLUTION_LABEL_KEYS = { fast: 'coverage:resolutionFast', standard: 'coverage:resolutionStandard', high: 'coverage:resolutionHigh' };
@@ -73,7 +73,7 @@ export const buildRayPoints = (origin, bearings, samplesPerRay, searchRangeM) =>
 	return points;
 };
 
-export const computeRayRanges = (elevations, base, samplesPerRay, distances, elevA, rxHeight, lambda, margin, linkBudgetRangeM) => {
+const computeRayRanges = (elevations, base, samplesPerRay, distances, elevA, rxHeight, lambda, margin, linkBudgetRangeM) => {
 	let opticalStopped = false, fresnelStopped = false;
 	let opticalRange = distances[samplesPerRay - 1];
 	let fresnelRange = distances[samplesPerRay - 1];
@@ -137,6 +137,23 @@ export const computeCoverage = ({ origin, elevations, bearings, samplesPerRay, s
 
 	return rayResults;
 };
+
+// Maximum, average and minimum of the ranges of all directions, and how many reach the cap.
+export const summarizeRanges = (ranges, capM) => ({
+	max: Math.max(...ranges),
+	avg: ranges.reduce((sum, range) => sum + range, 0) / ranges.length,
+	min: Math.min(...ranges),
+	clear: ranges.filter(range => range >= capM - 1).length,
+	count: ranges.length,
+});
+
+// The edges of the square the coverage grid covers.
+export const coverageBounds = (origin, capM) => ({
+	north: destinationPoint(origin, 0, capM).lat,
+	south: destinationPoint(origin, 180, capM).lat,
+	west: destinationPoint(origin, 270, capM).lng,
+	east: destinationPoint(origin, 90, capM).lng,
+});
 
 // Lightest to darkest - the darker the tile, the higher the chance of reception.
 export const GRID_SHADES = ['#d4f3b2', '#a9e6a0', '#7fd68f', '#58c47f', '#38ad6f', '#259460', '#167a50', '#0b5f3f'];

@@ -28,7 +28,6 @@
 		"link": "Link MeshCore"
 	},
 	"customPreset": "Niestandardowy",
-	"allPresetsOption": "Wszystkie presety",
 	"copyCoords": "Kopiuj współrzędne",
 	"copyPublicKey": "Kopiuj klucz publiczny",
 	"copyLinkButton": "Skopiuj do schowka",

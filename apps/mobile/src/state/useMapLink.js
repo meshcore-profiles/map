@@ -1,9 +1,10 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Linking } from 'react-native';
 import { parseMapLink } from '@meshcore-map/core/links';
 import { toMaplibreView } from '@meshcore-map/core/sites';
 
 const DEFAULT_LINK_ZOOM = 13;
+const TOOLS = ['measure', 'terrain', 'coverage'];
 
 // The links the app is opened with (initial URL and later ones): a map link is parsed and handed to onLink.
 const useIncomingLink = onLink => {
@@ -20,24 +21,57 @@ const useIncomingLink = onLink => {
 	}, [onLink]);
 };
 
-// Follows a map link: a link waits until the map is ready and, for a node, until that node is in the loaded data (it may still be downloading).
-// onNode(node) shows a node, onView({ center, zoom }) moves the camera.
-export const useMapLink = ({ ready, byKey, onNode, onView }) => {
+const toView = ({ lat, lon, zoom }) => toMaplibreView({ lat, lon, zoom: zoom ?? DEFAULT_LINK_ZOOM });
+
+// Follows a map link in steps: first its filters (they may switch the region), then whatever needs the nodes, which may still be downloading.
+// ready: the map can move. settled: the nodes of the current region are as complete as they get for now.
+// actions: applyFilters(filters) (may be async), showNode(node), showNodes(nodes), openTool(id, initial), moveTo({ center, zoom }), reportMissingNode().
+export const useMapLink = ({ ready, settled, byKey, actions }) => {
 	const [link, setLink] = useState(null);
+	const filtersTaken = useRef(null);
+	const actionsRef = useRef(actions);
+	actionsRef.current = actions;
 	useIncomingLink(setLink);
 
 	useEffect(() => {
 		if (!link || !ready) return;
 
-		if (link.node) {
-			const node = byKey.get(link.node);
-			if (!node) return;
+		const run = actionsRef.current;
+		if (link.filters) {
+			if (filtersTaken.current === link) return;
 
-			onNode(node);
-		} else {
-			onView(toMaplibreView({ lat: link.view.lat, lon: link.view.lon, zoom: link.view.zoom ?? DEFAULT_LINK_ZOOM }));
+			filtersTaken.current = link;
+			const { filters, ...rest } = link;
+			Promise.resolve(run.applyFilters(filters))
+				.catch(err => console.error('Failed to apply the filters of a link:', err))
+				.finally(() => setLink(current => current === link ? rest : current));
+			return;
+		}
+
+		const { node, view, preview } = link;
+		const tool = TOOLS.find(id => link[id]);
+		const loaded = settled && byKey.size > 0;
+
+		if (node) {
+			const found = byKey.get(node);
+			if (found) run.showNode(found);
+			else if (loaded) run.reportMissingNode();
+			else return;
+		} else if (preview) {
+			const found = preview.keys.map(key => byKey.get(key)).filter(Boolean);
+			if (!loaded && found.length < preview.keys.length) return;
+
+			if (found.length) run.showNodes(found);
+			else run.reportMissingNode();
+		} else if (tool) {
+			// The nodes only name the points of a tool, so a load that failed does not hold it back.
+			if (!settled && byKey.size === 0) return;
+
+			run.openTool(tool, link[tool]);
+		} else if (view) {
+			run.moveTo(toView(view));
 		}
 
 		setLink(null);
-	}, [link, ready, byKey, onNode, onView]);
+	}, [link, ready, settled, byKey]);
 };

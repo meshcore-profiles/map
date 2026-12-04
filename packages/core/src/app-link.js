@@ -1,10 +1,10 @@
 import { parseMapLink } from './links.js';
 
-export const ANDROID_PACKAGE = 'com.sefinek.meshcoremap';
+const ANDROID_PACKAGE = 'com.sefinek.meshcoremap';
 
 export const isAndroid = userAgent => (/\bAndroid\b/i).test(String(userAgent ?? ''));
 
-// A shared link to a node or to a view of the map (the same ones the app opens) is worth offering the app for; a plain visit is not.
+// A shared link (the same ones the app opens) is worth offering the app for; a plain visit is not.
 export const isMapLink = search => parseMapLink(String(search ?? '')) !== null;
 
 // Android "intent:" link that opens the app on this page's address, or the fallback (the downloads) when the app is not installed.

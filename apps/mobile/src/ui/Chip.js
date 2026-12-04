@@ -1,12 +1,12 @@
 import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useTheme } from '../state/ThemeContext';
-import { colors, spacing } from '../theme';
+import { colors, radius, spacing, tint, typography } from '../theme';
 import { Icon } from './Icon';
 import { Touchable } from './Touchable';
 
 const styles = StyleSheet.create({
-	chip: { minHeight: 34, paddingHorizontal: 14, borderRadius: 17, borderWidth: 1, borderColor: colors.border, flexDirection: 'row', gap: 6, alignItems: 'center', justifyContent: 'center' },
-	text: { color: colors.textMuted, fontSize: 14 },
+	chip: { minHeight: 36, paddingHorizontal: spacing.md, borderRadius: radius.full, borderWidth: 1, borderColor: colors.border, flexDirection: 'row', gap: 6, alignItems: 'center', justifyContent: 'center' },
+	text: typography.secondary,
 	textSelected: { color: colors.text, fontWeight: '600' },
 	row: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm },
 	scroll: { gap: spacing.sm, paddingRight: spacing.lg },
@@ -23,7 +23,7 @@ export const Chip = ({ label, selected, onPress, color, icon }) => {
 			onPress={onPress}
 			accessibilityRole="checkbox"
 			accessibilityState={{ checked: selected }}
-			style={[styles.chip, selected && { backgroundColor: `${fill}26`, borderColor: `${fill}99` }]}
+			style={[styles.chip, selected && tint(fill)]}
 		>
 			{icon && <Icon name={icon} size={16} color={selected ? (color ?? accentBright) : colors.textMuted} />}
 			<Text style={[styles.text, selected && styles.textSelected]}>{label}</Text>

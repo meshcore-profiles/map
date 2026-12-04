@@ -18,11 +18,32 @@ export const colors = {
 export const NODE_TYPE_ICONS = Object.fromEntries(Object.entries(NODE_TYPE_ICON_NAMES).map(([type, name]) => [type, `${name}-plain`]));
 
 export const spacing = { xs: 4, sm: 8, md: 12, lg: 16, xl: 24 };
-export const radius = { sm: 8, md: 12, lg: 20 };
+// sm: badges and tooltips, md: controls, cards and notices, lg: dialogs and sheets, full: chips and round buttons.
+export const radius = { sm: 6, md: 10, lg: 16, full: 999 };
 export const MIN_TOUCH = 44;
-// Height of the search bar and the quick chips; floating messages (toasts, the focus banner) sit below it.
+// Height of the search bar and the quick chips; floating notices sit below it.
 export const TOP_BAR_HEIGHT = 124;
 
-export const pill = { flexDirection: 'row', alignItems: 'center', gap: spacing.sm, minHeight: 44, paddingVertical: 10, paddingLeft: 14, paddingRight: 18, borderRadius: 999, borderWidth: 1, borderColor: colors.borderStrong, backgroundColor: colors.panelSolid };
-
 export const shadow = { elevation: 8, shadowColor: '#000', shadowOpacity: 0.4, shadowRadius: 14, shadowOffset: { width: 0, height: 4 } };
+
+// The text styles of the app.
+export const typography = {
+	display: { color: colors.text, fontSize: 22, fontWeight: '700' },
+	title: { color: colors.text, fontSize: 18, lineHeight: 24, fontWeight: '700' },
+	label: { color: colors.text, fontSize: 16, fontWeight: '600' },
+	body: { color: colors.text, fontSize: 15, lineHeight: 21 },
+	action: { color: colors.text, fontSize: 14, fontWeight: '700' },
+	secondary: { color: colors.textMuted, fontSize: 14, lineHeight: 20 },
+	caption: { color: colors.textMuted, fontSize: 13, lineHeight: 18 },
+	small: { color: colors.textMuted, fontSize: 12, fontWeight: '600' },
+	mono: { color: colors.textMuted, fontSize: 13, fontFamily: 'monospace' },
+};
+
+// A tappable field: buttons, inputs, dropdowns, options.
+export const control = { minHeight: MIN_TOUCH, borderRadius: radius.md, borderWidth: 1, borderColor: colors.border };
+// A block of related information inside a sheet or a dialog.
+export const card = { backgroundColor: colors.bg, borderRadius: radius.md, padding: spacing.md };
+// Whatever floats over the map or the screen: bars, menus, dialogs, notices.
+export const surface = { backgroundColor: colors.panelSolid, borderWidth: 1, borderColor: colors.borderStrong, ...shadow };
+// The look of a selected or marked element in the given color.
+export const tint = color => ({ backgroundColor: `${color}26`, borderColor: `${color}99` });

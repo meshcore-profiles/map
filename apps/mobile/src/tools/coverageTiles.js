@@ -1,5 +1,4 @@
-import { buildCoverageGrid, GRID_SHADES, gridAlpha } from '@meshcore-map/core/coverage';
-import { destinationPoint } from '@meshcore-map/core/geo';
+import { buildCoverageGrid, coverageBounds, GRID_SHADES, gridAlpha } from '@meshcore-map/core/coverage';
 
 // Coarser than on the website (90 m, up to 560 cells): every run of cells becomes a GeoJSON polygon, so the grid has to stay small for the phone.
 const CELL_TARGET_M = 250;
@@ -7,10 +6,7 @@ const MAX_CELLS = 160;
 
 export const coverageTileFeatures = ({ origin, rayResults, capM, linkBudgetRangeM }) => {
 	const { cells, items } = buildCoverageGrid({ rayResults, capM, linkBudgetRangeM, cellTargetM: CELL_TARGET_M, maxCells: MAX_CELLS });
-	const north = destinationPoint(origin, 0, capM).lat;
-	const south = destinationPoint(origin, 180, capM).lat;
-	const west = destinationPoint(origin, 270, capM).lng;
-	const east = destinationPoint(origin, 90, capM).lng;
+	const { north, south, west, east } = coverageBounds(origin, capM);
 	const lng = px => west + (px / cells) * (east - west);
 	const lat = py => north - (py / cells) * (north - south);
 

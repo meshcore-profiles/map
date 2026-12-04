@@ -17,7 +17,7 @@ import { Hint, Label } from '../ui/Field';
 import { Divider, Section } from '../ui/Section';
 import { Sheet } from '../ui/Sheet';
 import { openLink } from '../ui/openLink';
-import { colors } from '../theme';
+import { typography } from '../theme';
 
 // Languages are listed under their own names.
 const LANGUAGE_NAMES = { pl: 'Polski', en: 'English' };
@@ -26,7 +26,7 @@ const pad = value => String(value).padStart(2, '0');
 const formatBuildTime = date => `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())} ${pad(date.getHours())}:${pad(date.getMinutes())}`;
 
 const styles = StyleSheet.create({
-	value: { color: colors.text, fontSize: 16 },
+	value: typography.body,
 	version: { textAlign: 'center' },
 });
 

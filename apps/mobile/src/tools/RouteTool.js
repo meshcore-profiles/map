@@ -7,12 +7,12 @@ import { Button } from '../ui/Button';
 import { Field, Hint } from '../ui/Field';
 import { ActionRow, ValueRow } from '../ui/Layout';
 import { ToolPanel } from '../ui/ToolPanel';
-import { colors } from '../theme';
+import { colors, typography } from '../theme';
 import { boundsOf, buildPathFeatures } from './pathFeatures';
 import { useOverlayCleanup } from './useOverlayCleanup';
 
 const styles = StyleSheet.create({
-	total: { color: colors.text, fontSize: 18, fontWeight: '700' },
+	total: typography.title,
 	input: { minHeight: 64, textAlignVertical: 'top' },
 });
 

@@ -1,4 +1,4 @@
-import { MS_PER_DAY, STATS_PERIOD_DAYS, nodesInsertedSince } from '/core/nodes.js';
+import { MS_PER_DAY, STATS_PERIOD_DAYS, localDayRange, nodesInsertedBetween, nodesInsertedSince } from '/core/nodes.js';
 import { t } from './i18n.js';
 import { initModal } from './modal.js';
 
@@ -26,13 +26,9 @@ export const initStatsModal = ({ getNodes, getRepeaters, escapeHtml, timeAgo, on
 	let currentRepeaters = [];
 	let renderedCount = 0;
 
-	const getActiveRange = () => {
-		if (activePeriod !== 'custom') return { from: Date.now() - STATS_PERIOD_DAYS[activePeriod] * MS_PER_DAY, to: Date.now() };
-
-		const from = rangeFromEl.value ? new Date(`${rangeFromEl.value}T00:00:00`).getTime() : -Infinity;
-		const to = rangeToEl.value ? new Date(`${rangeToEl.value}T23:59:59.999`).getTime() : Date.now();
-		return { from, to };
-	};
+	const getActiveRange = () => activePeriod === 'custom'
+		? localDayRange(rangeFromEl.value, rangeToEl.value)
+		: { from: Date.now() - STATS_PERIOD_DAYS[activePeriod] * MS_PER_DAY };
 
 	// Rows are added in chunks as the list is scrolled, so a long period does not create hundreds of DOM nodes at once.
 	const renderChunk = () => {
@@ -50,10 +46,7 @@ export const initStatsModal = ({ getNodes, getRepeaters, escapeHtml, timeAgo, on
 	};
 
 	const renderList = () => {
-		const { from, to } = getActiveRange();
-		const repeaters = getRepeaters()
-			.filter(node => node.insertDate.getTime() > from && node.insertDate.getTime() <= to)
-			.toSorted((a, b) => b.insertDate.getTime() - a.insertDate.getTime());
+		const repeaters = nodesInsertedBetween(getRepeaters(), getActiveRange());
 
 		currentRepeaters = repeaters;
 		showOnMapBtn.disabled = repeaters.length === 0;

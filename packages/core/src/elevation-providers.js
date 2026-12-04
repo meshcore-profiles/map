@@ -1,4 +1,8 @@
+import { runWithTimeout } from './abort.js';
+
 const DEFAULT_CHUNK_SIZE = 100;
+// Per request; a whole coverage batch of our own backend fits well within it.
+const REQUEST_TIMEOUT_MS = 60000;
 
 export const DEFAULT_ELEVATION_SOURCE = 'sefinek';
 // The sources a user can choose from, in the order they are listed.
@@ -77,7 +81,11 @@ export const createElevationProviders = ({ getSefinekApi, pack, unpack, fetchImp
 	},
 });
 
-export const fetchElevations = (providers, points, source) => (providers[source] || providers[DEFAULT_ELEVATION_SOURCE]).fetch(points);
+export const fetchElevations = (providers, points, source, signal) => {
+	const provider = providers[source] || providers[DEFAULT_ELEVATION_SOURCE];
+
+	return runWithTimeout(requestSignal => provider.fetch(points, requestSignal), { timeoutMs: REQUEST_TIMEOUT_MS, signal });
+};
 
 export const fetchElevationsChunked = async (providers, points, source, onProgress, signal) => {
 	const provider = providers[source] || providers[DEFAULT_ELEVATION_SOURCE];
@@ -91,7 +99,7 @@ export const fetchElevationsChunked = async (providers, points, source, onProgre
 		if (signal?.aborted) throw new Error('Elevation request canceled.');
 
 		onProgress?.(c + 1, chunkCount);
-		const chunk = await provider.fetch(points.slice(start, end), signal);
+		const chunk = await runWithTimeout(requestSignal => provider.fetch(points.slice(start, end), requestSignal), { timeoutMs: REQUEST_TIMEOUT_MS, signal });
 		for (let k = 0; k < chunk.length; k++) elevations[start + k] = chunk[k];
 	}
 

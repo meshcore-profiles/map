@@ -16,7 +16,7 @@
 	"coverageStyleDesc": "Tiles: the darker the tile, the higher the chance of reception. Lines show the optical range and Fresnel zone boundaries.",
 	"elevationOpenMeteoDesc": "Copernicus DEM GLO-90 (90 m). A fast, reliable API, but the data is less detailed in uneven terrain.",
 	"apiKeysLabel": "Your map API keys",
-	"apiKeysDesc": "You can optionally enter your own keys for Esri, MapTiler and CARTO maps. They replace the built-in keys, whose quotas are shared by users. Keys are saved on this device and sent only to the relevant map provider. Use them according to the provider's terms.",
+	"apiKeysDesc": "You can enter your own API keys for the maps listed below. They replace the built-in keys, whose quotas are shared across users. Your keys are saved on this device and sent only to the relevant map provider. Follow the provider's terms when using your keys.",
 	"apiKeysPlaceholder": "Leave blank to use the built-in key",
 	"apiKeysGet": "get a key",
 	"apiKeysActive": "Your own key is in use.",

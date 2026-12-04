@@ -5,14 +5,14 @@ import { useI18n } from '../i18n';
 import { useSettings } from '../state/SettingsContext';
 import { useTheme } from '../state/ThemeContext';
 import { useRegionSwitch } from '../state/useRegionSwitch';
-import { colors, NODE_TYPE_ICONS, shadow, spacing } from '../theme';
+import { colors, NODE_TYPE_ICONS, radius, spacing, surface, typography } from '../theme';
 import { Icon } from '../ui/Icon';
 import { Tooltip } from '../ui/Tooltip';
 
 const styles = StyleSheet.create({
 	row: { gap: spacing.sm, paddingVertical: spacing.sm, paddingHorizontal: spacing.xs },
-	chip: { height: 36, flexDirection: 'row', alignItems: 'center', gap: 6, paddingHorizontal: spacing.md, borderRadius: 18, borderWidth: 1, borderColor: colors.border, backgroundColor: colors.panelSolid, ...shadow },
-	text: { color: colors.text, fontSize: 14, fontWeight: '600' },
+	chip: { ...surface, height: 36, flexDirection: 'row', alignItems: 'center', gap: 6, paddingHorizontal: spacing.md, borderRadius: radius.full },
+	text: typography.action,
 });
 
 const Chip = ({ icon, label, onPress, accessibilityLabel, accent }) => {

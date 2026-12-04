@@ -1,9 +1,11 @@
 /* global L */
 import { t } from './i18n.js';
 import { initModal } from './modal.js';
-import { ensurePane, escapeHtml, formatDistance, findNodeNearLatLng, loadJson, resolveNodeByQuery } from './pathtools.js';
-import { destinationPoint, ELEVATION_PROVIDERS, fetchElevationsChunked, parseLatLng, requireFeature, requireSefinekElevationSource } from './elevation.js';
-import { buildCoverageGrid, buildRayPoints, computeCoverage, GRID_SHADES, gridAlpha, MAX_RANGE_M, parseCoverageForm, planCoverage, RESOLUTIONS } from '/core/coverage.js';
+import { copyText, createModalPicker, ensurePane, escapeHtml, formatDistance, findNodeNearLatLng, resolveNodeByQuery } from './pathtools.js';
+import { readStoredJson, removeStored, writeStored } from './storage.js';
+import { buildCoverageQuery } from '/core/links.js';
+import { ELEVATION_PROVIDERS, fetchElevationsChunked, parseLatLng, requireFeature, requireSefinekElevationSource } from './elevation.js';
+import { buildCoverageGrid, buildRayPoints, computeCoverage, coverageBounds, GRID_SHADES, gridAlpha, MAX_RANGE_M, parseCoverageForm, planCoverage, RESOLUTIONS, summarizeRanges } from '/core/coverage.js';
 import { truncateKey } from './node-utils.js';
 import { NODE_TYPE_ICON_NAMES, PALETTE } from '/core/colors.js';
 import { updateToast } from './toast.js';
@@ -16,8 +18,6 @@ const COLOR_BLOCKED = PALETTE.red;
 
 const GRID_CELL_TARGET_M = 90;
 const GRID_MAX_CELLS = 560;
-
-const avg = arr => arr.reduce((a, b) => a + b, 0) / arr.length;
 
 const STORAGE_KEY = 'coverageToolState';
 
@@ -48,8 +48,7 @@ export const initCoverageTool = ({ map, setPicker, getNodes, showToast, getEleva
 	let coverageGroup = null;
 	let lastRender = null;
 	let legendControl = null;
-	let clearPicker = null;
-	let picking = false;
+	const picker = createModalPicker({ map, setPicker, modal });
 	let presetEntries = [];
 	let presetsLoaded = false;
 	let populatingPromise = null;
@@ -156,11 +155,11 @@ export const initCoverageTool = ({ map, setPicker, getNodes, showToast, getEleva
 
 	const saveState = () => {
 		if (!origin) {
-			localStorage.removeItem(STORAGE_KEY);
+			removeStored(STORAGE_KEY);
 			return;
 		}
 
-		localStorage.setItem(STORAGE_KEY, JSON.stringify({
+		writeStored(STORAGE_KEY, JSON.stringify({
 			origin,
 			txHeight: txHeightInput.value,
 			rxHeight: rxHeightInput.value,
@@ -199,45 +198,12 @@ export const initCoverageTool = ({ map, setPicker, getNodes, showToast, getEleva
 		pointInput.value = formatPointLabel(point);
 	};
 
-	const stopPicking = () => {
-		if (!picking) return;
-		picking = false;
-		pickBtn.classList.remove('active');
-		clearPicker?.();
-		clearPicker = null;
-		map.getContainer().classList.remove('pick-cursor');
-	};
+	const nodePoint = node => ({ lat: node.lat, lng: node.lon, label: node.adv_name, key: node.public_key, type: node.type, freq: node.params?.freq, sf: node.params?.sf, bw: node.params?.bw });
 
-	const startPicking = () => {
-		if (picking) {
-			stopPicking();
-			modal.open();
-			return;
-		}
-
-		stopPicking();
-		picking = true;
-		pickBtn.classList.add('active');
-		map.getContainer().classList.add('pick-cursor');
-
-		modal.close();
-		modal.toggle.classList.add('active');
-
-		clearPicker = setPicker({
-			onMap: latlng => {
-				setOriginFromPick({ lat: latlng.lat, lng: latlng.lng, label: null });
-				stopPicking();
-				modal.open();
-			},
-			onNode: node => {
-				setOriginFromPick({ lat: node.lat, lng: node.lon, label: node.adv_name, key: node.public_key, type: node.type, freq: node.params?.freq, sf: node.params?.sf, bw: node.params?.bw });
-				stopPicking();
-				modal.open();
-			},
-		});
-	};
-
-	pickBtn.addEventListener('click', startPicking);
+	pickBtn.addEventListener('click', () => picker.toggle(pickBtn, {
+		onMap: latlng => setOriginFromPick({ lat: latlng.lat, lng: latlng.lng, label: null }),
+		onNode: node => setOriginFromPick(nodePoint(node)),
+	}));
 
 	const syncFromInput = () => {
 		const text = pointInput.value;
@@ -248,12 +214,12 @@ export const initCoverageTool = ({ map, setPicker, getNodes, showToast, getEleva
 		}
 
 		const node = resolveNodeByQuery(text, getNodes());
-		if (node) applyOrigin({ lat: node.lat, lng: node.lon, label: node.adv_name, key: node.public_key, type: node.type, freq: node.params?.freq, sf: node.params?.sf, bw: node.params?.bw });
+		if (node) applyOrigin(nodePoint(node));
 	};
 
-	pointInput.addEventListener('input', syncFromInput);
-
+	// Resolved when the field is committed, not per keystroke: the first digits of a coordinate would match some node by its key and take over its radio settings.
 	pointInput.addEventListener('change', () => {
+		syncFromInput();
 		if (origin?.label) pointInput.value = formatPointLabel(origin);
 	});
 
@@ -309,11 +275,9 @@ export const initCoverageTool = ({ map, setPicker, getNodes, showToast, getEleva
 		return canvas.toDataURL();
 	};
 
-	const drawTiles = (group, rayResults, searchCapM, linkBudgetRangeM) => {
-		const gridBounds = L.latLngBounds(
-			[destinationPoint(origin, 180, searchCapM).lat, destinationPoint(origin, 270, searchCapM).lng],
-			[destinationPoint(origin, 0, searchCapM).lat, destinationPoint(origin, 90, searchCapM).lng]
-		);
+	const drawTiles = (group, { origin: center, rayResults, linkBudgetRangeM }, searchCapM) => {
+		const { north, south, west, east } = coverageBounds(center, searchCapM);
+		const gridBounds = L.latLngBounds([south, west], [north, east]);
 
 		L.imageOverlay(buildGridImage(rayResults, searchCapM, linkBudgetRangeM), gridBounds, {
 			pane: 'coveragePane',
@@ -322,7 +286,7 @@ export const initCoverageTool = ({ map, setPicker, getNodes, showToast, getEleva
 		}).addTo(group);
 	};
 
-	const drawLines = (group, rayResults, searchCapM) => {
+	const drawLines = (group, { rayResults }, searchCapM) => {
 		const opticalPoints = rayResults.map(r => r.opticalPoint);
 		const fresnelPoints = rayResults.map(r => r.fresnelPoint);
 
@@ -360,19 +324,21 @@ export const initCoverageTool = ({ map, setPicker, getNodes, showToast, getEleva
 		}
 	};
 
-	const renderLayer = (rayResults, linkBudgetRangeM, fit = true) => {
-		lastRender = { rayResults, linkBudgetRangeM };
+	// result: { origin, rayResults, linkBudgetRangeM }, with the origin it was computed for.
+	const renderLayer = (result, fit = true) => {
+		lastRender = result;
+		const { origin: center, rayResults, linkBudgetRangeM } = result;
 
 		const group = ensureCoverageLayer();
 		group.clearLayers();
 
 		const searchCapM = Math.min(MAX_RANGE_M, linkBudgetRangeM);
 		const tiles = getLayerStyle() === 'tiles';
-		(tiles ? drawTiles : drawLines)(group, rayResults, searchCapM, linkBudgetRangeM);
+		(tiles ? drawTiles : drawLines)(group, result, searchCapM);
 
 		const budgetLimits = linkBudgetRangeM < MAX_RANGE_M;
 		if (budgetLimits) {
-			L.circle([origin.lat, origin.lng], {
+			L.circle([center.lat, center.lng], {
 				pane: 'coveragePane',
 				radius: linkBudgetRangeM,
 				color: COLOR_BUDGET,
@@ -382,49 +348,49 @@ export const initCoverageTool = ({ map, setPicker, getNodes, showToast, getEleva
 			}).bindTooltip(t('coverage:linkBudgetRange', { range: formatDistance(linkBudgetRangeM) })).addTo(group);
 		}
 
-		L.circleMarker([origin.lat, origin.lng], {
+		L.circleMarker([center.lat, center.lng], {
 			pane: 'coveragePane',
 			radius: 7,
 			color: COLOR_ORIGIN,
 			weight: 3,
 			fillColor: COLOR_ORIGIN,
 			fillOpacity: 0.9,
-		}).bindTooltip(origin.label ? escapeHtml(origin.label) : t('coverage:originFallback')).addTo(group);
+		}).bindTooltip(center.label ? escapeHtml(center.label) : t('coverage:originFallback')).addTo(group);
 
 		ensureLegend(budgetLimits, tiles);
 		if (fit) {
 			const bounds = L.latLngBounds(rayResults.map(r => [r.opticalPoint.lat, r.opticalPoint.lng]));
-			bounds.extend([origin.lat, origin.lng]);
+			bounds.extend([center.lat, center.lng]);
 			map.fitBounds(bounds, { padding: [60, 60] });
 		}
 	};
 
 	const refreshLayer = () => {
-		if (lastRender) renderLayer(lastRender.rayResults, lastRender.linkBudgetRangeM, false);
+		if (lastRender) renderLayer(lastRender, false);
 	};
 
 	const renderSummary = (opticalRanges, fresnelRanges, linkBudgetRangeM) => {
 		const searchCapM = Math.min(MAX_RANGE_M, linkBudgetRangeM);
 
-		const group = (label, kind, ranges) => `
+		const group = (label, kind, { max, avg, min, clear, count }) => `
 			<div class="coverage-result-group">
 				<div class="coverage-result-group-title coverage-result-group-title-${kind}">${label}</div>
 				<div class="terrain-result-summary">
 					<div class="terrain-result-chip">
 						<span class="terrain-result-chip-label">${t('coverage:maxRangeLabel')}</span>
-						<span class="terrain-result-chip-value">${formatDistance(Math.max(...ranges))}</span>
+						<span class="terrain-result-chip-value">${formatDistance(max)}</span>
 					</div>
 					<div class="terrain-result-chip">
 						<span class="terrain-result-chip-label">${t('coverage:avgRangeLabel')}</span>
-						<span class="terrain-result-chip-value">${formatDistance(avg(ranges))}</span>
+						<span class="terrain-result-chip-value">${formatDistance(avg)}</span>
 					</div>
 					<div class="terrain-result-chip">
 						<span class="terrain-result-chip-label">${t('coverage:minRangeLabel')}</span>
-						<span class="terrain-result-chip-value">${formatDistance(Math.min(...ranges))}</span>
+						<span class="terrain-result-chip-value">${formatDistance(min)}</span>
 					</div>
 					<div class="terrain-result-chip">
 						<span class="terrain-result-chip-label">${t('coverage:clearDirectionsLabel')}</span>
-						<span class="terrain-result-chip-value">${ranges.filter(r => r >= searchCapM - 1).length}/${ranges.length}</span>
+						<span class="terrain-result-chip-value">${clear}/${count}</span>
 					</div>
 				</div>
 			</div>
@@ -433,8 +399,8 @@ export const initCoverageTool = ({ map, setPicker, getNodes, showToast, getEleva
 		resultEl.innerHTML = `
 			<p class="setting-desc tool-modal-desc">${t('coverage:linkBudgetRange', { range: formatDistance(linkBudgetRangeM) })}</p>
 			<div class="coverage-result-summary">
-				${group(t('coverage:opticalCriterion'), 'optical', opticalRanges)}
-				${group(t('coverage:fresnelCriterion'), 'fresnel', fresnelRanges)}
+				${group(t('coverage:opticalCriterion'), 'optical', summarizeRanges(opticalRanges, searchCapM))}
+				${group(t('coverage:fresnelCriterion'), 'fresnel', summarizeRanges(fresnelRanges, searchCapM))}
 			</div>
 		`;
 		resultEl.hidden = false;
@@ -457,20 +423,27 @@ export const initCoverageTool = ({ map, setPicker, getNodes, showToast, getEleva
 
 		const { linkBudgetRangeM, searchRangeM, bearings, samplesPerRay } = planCoverage(form);
 
+		// The form can change while the elevations load; the result belongs to what was asked for.
+		const point = origin;
 		computeBtn.disabled = true;
 		const loadingToast = showToast(t('common:fetchingElevation'), { duration: 0, status: 'loading' });
 
 		try {
-			const allPoints = [origin, ...buildRayPoints(origin, bearings, samplesPerRay, searchRangeM)];
+			const allPoints = [point, ...buildRayPoints(point, bearings, samplesPerRay, searchRangeM)];
 			const elevations = await fetchElevationsChunked(allPoints, 'sefinek', (current, total) => {
 				if (total > 1) updateToast(loadingToast, t('coverage:fetchingElevationProgress', { current, total }), { duration: 0, status: 'loading' });
 			});
 
-			const rayResults = computeCoverage({ origin, elevations, bearings, samplesPerRay, searchRangeM, txHeight, rxHeight, freqMHz, margin, linkBudgetRangeM });
+			if (point !== origin) {
+				loadingToast.remove();
+				return;
+			}
+
+			const rayResults = computeCoverage({ origin: point, elevations, bearings, samplesPerRay, searchRangeM, txHeight, rxHeight, freqMHz, margin, linkBudgetRangeM });
 			const opticalRanges = rayResults.map(r => r.opticalRange);
 			const fresnelRanges = rayResults.map(r => r.fresnelRange);
 
-			renderLayer(rayResults, linkBudgetRangeM);
+			renderLayer({ origin: point, rayResults, linkBudgetRangeM });
 			renderSummary(opticalRanges, fresnelRanges, linkBudgetRangeM);
 			updateShareButton();
 
@@ -485,7 +458,7 @@ export const initCoverageTool = ({ map, setPicker, getNodes, showToast, getEleva
 	});
 
 	const reset = () => {
-		stopPicking();
+		picker.stop();
 		origin = null;
 		pointInput.value = '';
 		updatePointIcon(null);
@@ -493,14 +466,14 @@ export const initCoverageTool = ({ map, setPicker, getNodes, showToast, getEleva
 		lastRender = null;
 		resultEl.hidden = true;
 		resultEl.innerHTML = '';
-		localStorage.removeItem(STORAGE_KEY);
+		removeStored(STORAGE_KEY);
 		updateShareButton();
 	};
 
 	clearBtn.addEventListener('click', reset);
 
 	const closeAndSave = () => {
-		stopPicking();
+		picker.stop();
 		saveState();
 		modal.close();
 	};
@@ -510,19 +483,11 @@ export const initCoverageTool = ({ map, setPicker, getNodes, showToast, getEleva
 	shareBtn.addEventListener('click', () => {
 		if (!origin) return;
 
-		const params = [
-			origin.lat.toFixed(5), origin.lng.toFixed(5),
-			txHeightInput.value, rxHeightInput.value, freqInput.value,
-			resolutionSelect.value, marginInput.value,
-			erpInput.value, sfInput.value, bwInput.value,
-		].join(',');
-
-		const url = `${location.origin}${location.pathname}?coverage=${params}`;
-		void navigator.clipboard.writeText(url).then(() => showToast(t('common:copiedToClipboard')));
+		void copyText(`${location.origin}${location.pathname}?${buildCoverageQuery(origin, readForm())}`, showToast);
 	});
 
 	const restoreState = () => {
-		const saved = loadJson(STORAGE_KEY);
+		const saved = readStoredJson(STORAGE_KEY);
 		if (!saved?.origin) return;
 
 		setOriginFromPick(saved.origin);
@@ -546,17 +511,15 @@ export const initCoverageTool = ({ map, setPicker, getNodes, showToast, getEleva
 		return { lat, lng, label: match ? match.adv_name : null, key: match?.public_key, type: match?.type, freq: match?.params?.freq, sf: match?.params?.sf, bw: match?.params?.bw };
 	};
 
-	const loadFromUrlState = (lat, lng, txHeight, rxHeight, freq, resolution, terrainMargin, erp, sf, bw) => {
+	const loadFromUrlState = ({ origin: { lat, lng }, form }) => {
 		setOriginFromPick(resolveUrlPoint(lat, lng));
-		if (Number.isFinite(txHeight)) txHeightInput.value = txHeight;
-		if (Number.isFinite(rxHeight)) rxHeightInput.value = rxHeight;
-		if (Number.isFinite(freq)) freqInput.value = freq;
-		if (resolution && RESOLUTIONS[resolution]) resolutionSelect.value = resolution;
-		if (Number.isFinite(terrainMargin)) marginInput.value = terrainMargin;
-		if (Number.isFinite(erp)) erpInput.value = erp;
-		if (Number.isFinite(sf)) sfInput.value = sf;
-		if (Number.isFinite(bw)) bwInput.value = bw;
+		const fields = { txHeight: txHeightInput, rxHeight: rxHeightInput, freq: freqInput, margin: marginInput, erp: erpInput, sf: sfInput, bw: bwInput };
+		for (const [name, input] of Object.entries(fields)) {
+			if (name in form) input.value = form[name];
+		}
+		if (Object.hasOwn(RESOLUTIONS, form.resolution ?? '')) resolutionSelect.value = form.resolution;
 		updateEstimate();
+		saveState();
 		modal.open();
 		map.setView([lat, lng], 12);
 	};

@@ -6,11 +6,11 @@ import { SHEET_HEADER_HEIGHT, SheetHeader } from './SheetHeader';
 import { useHardwareBack } from './useHardwareBack';
 import { useKeyboardHeight } from './useKeyboardHeight';
 import { useSheetMotion } from './useSheetMotion';
-import { colors, radius, shadow, spacing } from '../theme';
+import { radius, spacing, surface } from '../theme';
 
 const styles = StyleSheet.create({
 	root: { position: 'absolute', left: 0, right: 0, bottom: 0 },
-	panel: { backgroundColor: colors.panelSolid, borderWidth: 1, borderBottomWidth: 0, borderColor: colors.border, borderTopLeftRadius: radius.lg, borderTopRightRadius: radius.lg, ...shadow },
+	panel: { ...surface, borderBottomWidth: 0, borderTopLeftRadius: radius.lg, borderTopRightRadius: radius.lg },
 	content: { paddingHorizontal: spacing.lg, paddingBottom: spacing.sm, gap: spacing.md },
 });
 

@@ -1,19 +1,19 @@
 import { useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
-import { colors, MIN_TOUCH, radius, spacing } from '../theme';
+import { card, colors, MIN_TOUCH, spacing, typography } from '../theme';
 import { Chevron } from './Chevron';
 import { Touchable } from './Touchable';
 
 const styles = StyleSheet.create({
 	section: { gap: spacing.md },
-	heading: { color: colors.textMuted, fontSize: 14, fontWeight: '700', textTransform: 'uppercase', letterSpacing: 0.6 },
+	heading: { ...typography.secondary, fontWeight: '700', textTransform: 'uppercase', letterSpacing: 0.6 },
 	divider: { height: StyleSheet.hairlineWidth, backgroundColor: colors.border },
-	stat: { flexGrow: 1, flexBasis: '30%', backgroundColor: colors.bg, borderRadius: radius.sm, padding: spacing.md, gap: 2 },
-	statLabel: { color: colors.textMuted, fontSize: 14 },
-	statValue: { color: colors.text, fontSize: 17, fontWeight: '700' },
+	stat: { ...card, flexGrow: 1, flexBasis: '30%', gap: 2 },
+	statLabel: typography.secondary,
+	statValue: typography.title,
 	collapseHead: { minHeight: MIN_TOUCH, flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
-	collapseTitle: { flex: 1, color: colors.text, fontSize: 16 },
-	collapseSummary: { color: colors.textMuted, fontSize: 14 },
+	collapseTitle: { ...typography.label, flex: 1, fontWeight: '400' },
+	collapseSummary: typography.secondary,
 	collapseBody: { gap: spacing.md, paddingBottom: spacing.md },
 });
 

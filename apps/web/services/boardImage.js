@@ -4,7 +4,7 @@ import { FLASHER_ORIGIN } from '../config/profiles.js';
 
 const REFRESH_MS = 5 * 60 * 1000;
 const IMAGE_SRC = /<img[^>]+src=['"](\/img\/[\w.-]+\.svg)['"]/i;
-const TYPE_SUFFIX = /\((?:esp32|nrf52|rp2040|noflash)\)/gi;
+export const TYPE_SUFFIX = /\s*\((?:esp32|nrf52|rp2040|noflash)\)/gi;
 
 // Same key as in meshcoreprofiles.com, so a model saved there resolves to the same board
 const boardKey = model => String(model ?? '').toLowerCase().replace(TYPE_SUFFIX, '').replace(/[^a-z0-9]/g, '');
@@ -33,7 +33,8 @@ const load = async () => {
 const getBoardImage = async model => {
 	if (!model) return null;
 	if (Date.now() - loadedAt > REFRESH_MS) loading ??= load();
-	if (!loadedAt || loading) await loading;
+	// Only the very first load is waited for; later refreshes run behind the images already known.
+	if (!loadedAt) await loading;
 	return images.get(boardKey(model)) || null;
 };
 

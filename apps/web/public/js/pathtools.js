@@ -1,18 +1,56 @@
 /* global L */
 import { t } from './i18n.js';
-import { formatDistance } from '/core/geo.js';
+import { formatDistance, pathSegments, totalDistance } from '/core/geo.js';
 import { escapeHtml } from '/core/node-utils.js';
 import { PALETTE } from '/core/colors.js';
 
 export { formatDistance } from '/core/geo.js';
 export { escapeHtml, resolveNodeByQuery, findNodeNearLatLng } from '/core/node-utils.js';
 
-export const loadJson = key => {
-	try {
-		return JSON.parse(localStorage.getItem(key));
-	} catch {
-		return null;
-	}
+export const copyText = (text, showToast, message = t('common:copiedToClipboard')) => navigator.clipboard.writeText(text).then(
+	() => showToast(message),
+	() => showToast(t('common:copyFailed'), { status: 'error' })
+);
+
+// Picking a point on the map for a tool in a modal: the modal steps aside until the map or a node is clicked.
+// toggle(button, handlers) starts it for the field of that button; the same button again gives up.
+export const createModalPicker = ({ map, setPicker, modal }) => {
+	let activeButton = null;
+	let release = null;
+
+	const stop = () => {
+		if (!activeButton) return;
+
+		activeButton.classList.remove('active');
+		activeButton = null;
+		release?.();
+		release = null;
+		map.getContainer().classList.remove('pick-cursor');
+	};
+
+	const toggle = (button, { onMap, onNode }) => {
+		const again = activeButton === button;
+		stop();
+		if (again) {
+			modal.open();
+			return;
+		}
+
+		activeButton = button;
+		button.classList.add('active');
+		map.getContainer().classList.add('pick-cursor');
+		modal.close();
+		modal.toggle.classList.add('active');
+
+		const finish = (handler, value) => {
+			handler(value);
+			stop();
+			modal.open();
+		};
+		release = setPicker({ onMap: latlng => finish(onMap, latlng), onNode: node => finish(onNode, node) });
+	};
+
+	return { toggle, stop, isActive: () => activeButton !== null };
 };
 
 const readyPanes = new Set();
@@ -29,15 +67,7 @@ export const createPathLayer = ({ map, color = PALETTE.blue }) => {
 	const group = L.layerGroup().addTo(map);
 	let points = [];
 
-	const getSegments = () => {
-		const segments = [];
-		for (let i = 1; i < points.length; i++) {
-			const a = L.latLng(points[i - 1].lat, points[i - 1].lng);
-			const b = L.latLng(points[i].lat, points[i].lng);
-			segments.push({ from: points[i - 1], to: points[i], distance: a.distanceTo(b) });
-		}
-		return segments;
-	};
+	const getSegments = () => pathSegments(points);
 
 	const render = () => {
 		group.clearLayers();
@@ -89,7 +119,7 @@ export const createPathLayer = ({ map, color = PALETTE.blue }) => {
 		render();
 	};
 
-	const getTotalDistance = (segments = getSegments()) => segments.reduce((sum, s) => sum + s.distance, 0);
+	const getTotalDistance = (segments = getSegments()) => totalDistance(segments);
 
 	const fitBounds = () => {
 		if (points.length > 1) map.fitBounds(L.latLngBounds(points.map(p => [p.lat, p.lng])), { padding: [60, 60] });

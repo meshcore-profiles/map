@@ -6,13 +6,14 @@ import { buildContactUrl } from '@meshcore-map/core/contact';
 import { CONTACT_ADDABLE_TYPES, NODE_TYPE_KEYS, formatTimeAgo } from '@meshcore-map/core/nodes';
 import { truncateKey } from '@meshcore-map/core/node-utils';
 import { radioPresetName } from '@meshcore-map/core/presets';
+import { formatRadioValue, RADIO_FILTER_KEYS } from '@meshcore-map/core/radio-filter-utils';
 import { COPY_FEEDBACK_MS } from '@meshcore-map/core/toast';
 import { API_BASE } from '../config';
 import { useRadioPresets } from '../data/appConfig';
 import { useI18n } from '../i18n';
 import { NodeDeletionDialog } from './NodeDeletionDialog';
 import { useTheme } from '../state/ThemeContext';
-import { colors, NODE_TYPE_ICONS, radius, spacing } from '../theme';
+import { card, colors, MIN_TOUCH, NODE_TYPE_ICONS, radius, spacing, typography } from '../theme';
 import { Button } from '../ui/Button';
 import { useDialog } from '../ui/Dialog';
 import { haptics } from '../ui/haptics';
@@ -25,33 +26,26 @@ import { DockedSheet } from '../ui/Sheet';
 const styles = StyleSheet.create({
 	meta: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm, flexWrap: 'wrap' },
 	metaItem: { flexDirection: 'row', alignItems: 'center', gap: 6 },
-	metaText: { color: colors.textMuted, fontSize: 14 },
+	metaText: typography.secondary,
 	dot: { width: 8, height: 8, borderRadius: 4 },
-	separator: { color: colors.borderStrong, fontSize: 14 },
+	separator: { ...typography.secondary, color: colors.borderStrong },
 	header: { flexDirection: 'row', alignItems: 'flex-start', gap: spacing.lg },
 	qr: { borderRadius: radius.sm, overflow: 'hidden' },
 	info: { flex: 1, gap: spacing.sm },
-	infoLabel: { color: colors.textMuted, fontSize: 14, fontWeight: '600' },
-	infoValue: { color: colors.text, fontSize: 16, fontWeight: '600' },
-	infoSub: { color: colors.textMuted, fontSize: 14 },
+	infoLabel: { ...typography.secondary, fontWeight: '600' },
+	infoValue: typography.label,
+	infoSub: typography.secondary,
 	radio: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm },
 	radioChip: { backgroundColor: colors.chip, borderWidth: 1, borderColor: colors.border, borderRadius: radius.sm, paddingHorizontal: spacing.md, paddingVertical: 6 },
-	radioText: { color: colors.text, fontSize: 13, fontVariant: ['tabular-nums'] },
-	key: { flexDirection: 'row', alignItems: 'center', gap: spacing.md, backgroundColor: colors.bg, borderRadius: radius.sm, paddingLeft: spacing.md, minHeight: 44 },
-	keyText: { flex: 1, color: colors.text, fontFamily: 'monospace', fontSize: 13 },
-	copy: { width: 44, height: 44, alignItems: 'center', justifyContent: 'center' },
-	report: { alignSelf: 'flex-start', minHeight: 44, justifyContent: 'center' },
-	reportText: { color: colors.redBright, fontSize: 14, fontWeight: '600' },
+	radioText: { ...typography.caption, color: colors.text, fontVariant: ['tabular-nums'] },
+	key: { ...card, flexDirection: 'row', alignItems: 'center', gap: spacing.md, padding: 0, paddingLeft: spacing.md, minHeight: MIN_TOUCH },
+	keyText: { ...typography.mono, flex: 1, color: colors.text },
+	copy: { width: MIN_TOUCH, height: MIN_TOUCH, alignItems: 'center', justifyContent: 'center' },
+	report: { alignSelf: 'flex-start', minHeight: MIN_TOUCH, justifyContent: 'center' },
+	reportText: { ...typography.action, color: colors.redBright },
 });
 
 const QR_SIZE = 128;
-
-const RADIO_FORMATS = {
-	freq: value => `${value} MHz`,
-	bw: value => `${value} kHz`,
-	sf: value => `SF${value}`,
-	cr: value => `CR${value}`,
-};
 
 const Meta = ({ node }) => {
 	const { t } = useI18n();
@@ -122,7 +116,7 @@ const NodePanel = ({ node, visible, onClose, onExited }) => {
 		return () => clearTimeout(timer);
 	}, [copied]);
 
-	const radio = Object.keys(RADIO_FORMATS).filter(key => node.radio[key] !== 'unknown');
+	const radio = RADIO_FILTER_KEYS.filter(key => node.radio[key] !== 'unknown');
 
 	const copyKey = async () => {
 		await Clipboard.setStringAsync(node.public_key);
@@ -166,7 +160,7 @@ const NodePanel = ({ node, visible, onClose, onExited }) => {
 					<View style={styles.radio}>
 						{radio.map(key => (
 							<Tooltip key={key} text={t(`map:radioParams.${key}`)} style={styles.radioChip} accessibilityLabel={`${t(`map:radioParams.${key}`)}: ${node.params[key]}`}>
-								<Text style={styles.radioText}>{RADIO_FORMATS[key](node.params[key])}</Text>
+								<Text style={styles.radioText}>{formatRadioValue(key, node.params[key])}</Text>
 							</Tooltip>
 						))}
 					</View>

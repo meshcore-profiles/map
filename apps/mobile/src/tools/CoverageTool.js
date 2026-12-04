@@ -1,7 +1,9 @@
 import { useEffect, useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
-import { BANDWIDTHS, buildRayPoints, computeCoverage, COVERAGE_DEFAULTS, MAX_RANGE_M, parseCoverageForm, planCoverage, RESOLUTION_LABEL_KEYS } from '@meshcore-map/core/coverage';
+import { BANDWIDTHS, buildRayPoints, computeCoverage, COVERAGE_DEFAULTS, MAX_RANGE_M, parseCoverageForm, planCoverage, RESOLUTION_LABEL_KEYS, summarizeRanges } from '@meshcore-map/core/coverage';
+import { DEFAULT_ELEVATION_SOURCE } from '@meshcore-map/core/elevation-providers';
 import { destinationPoint, formatDistance } from '@meshcore-map/core/geo';
+import { buildCoverageQuery } from '@meshcore-map/core/links';
 import { findPreset } from '@meshcore-map/core/presets';
 import { getElevations, useRadioPresets } from '../data/appConfig';
 import { useI18n } from '../i18n';
@@ -13,10 +15,11 @@ import { ErrorText, Field, Hint } from '../ui/Field';
 import { ActionRow } from '../ui/Layout';
 import { Heading, Stat } from '../ui/Section';
 import { ToolPanel } from '../ui/ToolPanel';
-import { colors, spacing } from '../theme';
+import { colors, spacing, typography } from '../theme';
 import { coverageTileFeatures } from './coverageTiles';
 import { boundsOf, pointFeature } from './pathFeatures';
 import { PointField } from './PointField';
+import { pointFromLink } from './points';
 import { useMapPicker } from './useMapPicker';
 import { useOverlayCleanup } from './useOverlayCleanup';
 import { usePointInput } from './usePointInput';
@@ -26,7 +29,7 @@ const styles = StyleSheet.create({
 	grid: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm },
 	gridField: { flexGrow: 1, flexBasis: '45%' },
 	stats: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm },
-	section: { color: colors.text, fontWeight: '700' },
+	section: typography.action,
 });
 
 const COLOR_OPTICAL = colors.blue;
@@ -37,7 +40,11 @@ const DEFAULTS = Object.fromEntries(Object.entries(COVERAGE_DEFAULTS).map(([key,
 // The form with the radio settings of a node or a preset; the values it lacks are kept.
 const withRadio = (form, radio) => radio?.freq ? { ...form, freq: String(radio.freq), sf: String(radio.sf ?? form.sf), bw: String(radio.bw ?? form.bw) } : form;
 
-const shareQuery = (origin, form) => `coverage=${[origin.lat.toFixed(5), origin.lng.toFixed(5), form.txHeight, form.rxHeight, form.freq, form.resolution, form.margin, form.erp, form.sf, form.bw].join(',')}`;
+// The form a shared link asks for, on top of the radio settings of the node at its point.
+const linkedForm = (point, form) => {
+	const merged = { ...withRadio(DEFAULTS, point.radio), ...form };
+	return Object.hasOwn(RESOLUTION_LABEL_KEYS, merged.resolution) ? merged : { ...merged, resolution: DEFAULTS.resolution };
+};
 
 const polygon = (points, color, opacity) => ({
 	type: 'Feature',
@@ -52,13 +59,6 @@ const budgetRing = (origin, rangeM) => ({
 	type: 'Feature',
 	geometry: { type: 'LineString', coordinates: Array.from({ length: 73 }, (_, i) => destinationPoint(origin, (i % 72) * 5, rangeM)).map(p => [p.lng, p.lat]) },
 	properties: { kind: 'line', color: colors.textMuted, width: 1.5 },
-});
-
-const rangeStats = (ranges, capM) => ({
-	max: Math.max(...ranges),
-	avg: ranges.reduce((sum, range) => sum + range, 0) / ranges.length,
-	min: Math.min(...ranges),
-	clear: ranges.filter(range => range >= capM - 1).length,
 });
 
 const RangeStats = ({ title, stats }) => {
@@ -78,8 +78,14 @@ const RangeStats = ({ title, stats }) => {
 
 export const CoverageTool = ({ ctx }) => {
 	const { t } = useI18n();
-	const { nodes, config, elevationSource, coverageStyle, defaultRadio, setOverlay, setPicker, fitTo, onClose } = ctx;
-	const [form, setForm] = useState(DEFAULTS);
+	const { initial, nodes, config, elevationSource, coverageStyle, defaultRadio, setOverlay, setPicker, fitTo, onClose } = ctx;
+	const [linked] = useState(() => {
+		if (!initial) return null;
+
+		const point = pointFromLink(initial.origin, nodes);
+		return { point, form: linkedForm(point, initial.form) };
+	});
+	const [form, setForm] = useState(linked?.form ?? DEFAULTS);
 	const [picking, setPicking] = useState(false);
 	const [progress, setProgress] = useState(null);
 	const [summary, setSummary] = useState(null);
@@ -94,11 +100,11 @@ export const CoverageTool = ({ ctx }) => {
 		setSummary(null);
 		setOverlay(point ? [originFeature(point)] : null);
 		setForm(current => withRadio(current, point?.radio));
-	});
+	}, linked?.point);
 
 	// The region's usual preset is filled in once the list arrives; a node chosen before that keeps its own settings.
 	useEffect(() => {
-		if (defaultPreset && !origin.point?.radio?.freq) setForm(current => withRadio(current, defaultPreset.params));
+		if (defaultPreset && !origin.point?.radio?.freq && !initial?.form.freq) setForm(current => withRadio(current, defaultPreset.params));
 	}, [defaultPreset?.name]);
 
 	useMapPicker(setPicker, picking, point => {
@@ -107,6 +113,13 @@ export const CoverageTool = ({ ctx }) => {
 	});
 
 	useOverlayCleanup(setOverlay);
+
+	useEffect(() => {
+		if (!linked) return;
+
+		setOverlay([originFeature(linked.point)]);
+		fitTo(boundsOf([linked.point]));
+	}, []);
 
 	const setField = key => value => setForm(current => ({ ...current, [key]: value }));
 
@@ -125,7 +138,6 @@ export const CoverageTool = ({ ctx }) => {
 
 		return task.run(async signal => {
 			const elevations = await getElevations(config.sefinekApi, [point, ...buildRayPoints(point, bearings, samplesPerRay, searchRangeM)], {
-				source: elevationSource,
 				signal,
 				onProgress: (current, total) => total > 1 && setProgress({ current, total }),
 			});
@@ -140,10 +152,10 @@ export const CoverageTool = ({ ctx }) => {
 			setOverlay([...layer, ...(linkBudgetRangeM < MAX_RANGE_M ? [budgetRing(point, linkBudgetRangeM)] : []), originFeature(point)]);
 			fitTo(boundsOf(opticalRing));
 			setSummary({
-				query: shareQuery(point, values),
+				query: buildCoverageQuery(point, values),
 				tiles,
-				optical: rangeStats(rays.map(ray => ray.opticalRange), searchRangeM),
-				fresnel: rangeStats(rays.map(ray => ray.fresnelRange), searchRangeM),
+				optical: summarizeRanges(rays.map(ray => ray.opticalRange), searchRangeM),
+				fresnel: summarizeRanges(rays.map(ray => ray.fresnelRange), searchRangeM),
 			});
 		}, t('common:fetchElevationFailed'));
 	};
@@ -157,6 +169,7 @@ export const CoverageTool = ({ ctx }) => {
 	};
 
 	const unavailable = !config?.features?.coverage || !config?.sefinekApi;
+	const blocked = unavailable ? 'common:toolUnavailable' : elevationSource !== DEFAULT_ELEVATION_SOURCE ? 'common:elevationSourceUnsupported' : null;
 	const plan = planCoverage(form);
 	const busyLabel = progress ? t('coverage:fetchingElevationProgress', progress) : t('common:fetchingElevation');
 
@@ -166,7 +179,7 @@ export const CoverageTool = ({ ctx }) => {
 
 	return (
 		<ToolPanel icon="coverage" title={t('coverage:title')} onClose={onClose}>
-			{unavailable ? <Hint>{t('common:toolUnavailable')}</Hint> : (
+			{blocked ? <Hint>{t(blocked)}</Hint> : (
 				<>
 					{!origin.point && <Hint>{t('coverage:desc')}</Hint>}
 					<Hint>{t('mobile:tools.needsConnection')}</Hint>

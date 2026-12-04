@@ -3,14 +3,14 @@ import { Linking, StyleSheet, Text, View } from 'react-native';
 import { buildDeletionMailUrl } from '@meshcore-map/core/deletion';
 import { API_BASE } from '../config';
 import { useI18n } from '../i18n';
-import { colors, radius, spacing } from '../theme';
+import { card, spacing, typography } from '../theme';
 import { Dialog, DialogText } from '../ui/Dialog';
 import { ErrorText } from '../ui/Field';
 
 const styles = StyleSheet.create({
-	identity: { backgroundColor: colors.bg, borderRadius: radius.sm, padding: spacing.md, gap: 4 },
-	name: { color: colors.text, fontSize: 16, fontWeight: '600' },
-	key: { color: colors.textMuted, fontFamily: 'monospace', fontSize: 12 },
+	identity: { ...card, gap: spacing.xs },
+	name: typography.label,
+	key: typography.mono,
 });
 
 const SITE_HOST = new URL(API_BASE).host;

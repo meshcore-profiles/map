@@ -4,6 +4,7 @@
 	"clear": "Wyczyść",
 	"share": "Udostępnij",
 	"copiedToClipboard": "Skopiowano do schowka",
+	"copyFailed": "Nie udało się skopiować do schowka",
 	"langLabel": "Język",
 	"mapWord": "mapa",
 	"nodeNamePlaceholder": "Nazwa węzła lub współrzędne (lat, lon)",

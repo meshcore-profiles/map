@@ -1,9 +1,9 @@
 import { StyleSheet, Text, View } from 'react-native';
-import { colors, radius, spacing } from '../theme';
+import { colors, radius, spacing, tint, typography } from '../theme';
 
 const styles = StyleSheet.create({
 	badge: { borderWidth: 1, borderRadius: radius.sm, paddingHorizontal: spacing.sm, paddingVertical: 1 },
-	text: { fontSize: 12, fontWeight: '600' },
+	text: typography.small,
 	neutral: { borderColor: colors.borderStrong },
 	neutralText: { color: colors.textMuted },
 });
@@ -15,7 +15,7 @@ export const Badge = ({ label, tone = 'good' }) => {
 	const color = TONES[tone];
 
 	return (
-		<View style={[styles.badge, color ? { borderColor: `${color}99`, backgroundColor: `${color}26` } : styles.neutral]}>
+		<View style={[styles.badge, color ? tint(color) : styles.neutral]}>
 			<Text style={[styles.text, color ? { color } : styles.neutralText]}>{label}</Text>
 		</View>
 	);

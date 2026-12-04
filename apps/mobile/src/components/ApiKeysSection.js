@@ -10,9 +10,10 @@ import { haptics } from '../ui/haptics';
 import { useToast } from '../ui/Toast';
 import { openLink } from '../ui/openLink';
 import { useTheme } from '../state/ThemeContext';
+import { typography } from '../theme';
 
 const styles = StyleSheet.create({
-	getKey: { fontSize: 14, fontWeight: '400' },
+	getKey: { ...typography.secondary, fontWeight: '400' },
 });
 
 // Only for the providers whose maps the app offers.

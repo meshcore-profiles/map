@@ -1,4 +1,5 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
+import { AppState } from 'react-native';
 import { OFFLINE_DOWNLOAD, pinStyle } from '@meshcore-map/core/offline-areas';
 import { areaStatus, createArea, deleteArea, dropPin, followCurrentTiles, limitRequests, listAreas, pauseArea, readPin, resumeArea } from '../data/offlineAreas';
 import { useI18n } from '../i18n';
@@ -9,17 +10,19 @@ import { useOnResume } from './useOnResume';
 const POLL_MS = 1000;
 
 const OfflineAreasContext = createContext(null);
+const OfflineDownloadContext = createContext(null);
 
 const refreshTileVersion = pin => followCurrentTiles(pin).catch(err => console.warn('Current tile version unknown:', err.message));
 
 // The saved areas and the one download that can run. It lives above the screen, so closing the panel does not stop a download.
+// The progress has its own context: it ticks every second, and only the offline panel has to follow it.
 export const OfflineAreasProvider = ({ children }) => {
 	const { t } = useI18n();
 	const showToast = useToast();
 	const [areas, setAreas] = useState([]);
 	// undefined while it is being read, null without saved areas.
 	const [pin, setPin] = useState(undefined);
-	// The running download: { id, percent, bytes, stalled }. id is null while it is being prepared.
+	// The running download: { id, name, percent, bytes, stalled }. id is null while it is being prepared.
 	const [download, setDownload] = useState(null);
 	const busy = useRef(false);
 	const activeId = download?.id ?? null;
@@ -51,12 +54,20 @@ export const OfflineAreasProvider = ({ children }) => {
 		if (pin) void refreshTileVersion(pin);
 	});
 
+	// The pin lives only as long as some area uses it. A download still being prepared already holds it, though its area is not listed yet.
+	const dropUnusedPin = useCallback(async () => {
+		if ((await reload()).length > 0 || busy.current) return;
+
+		dropPin();
+		setPin(null);
+	}, [reload]);
+
 	const finish = useCallback(async () => {
 		busy.current = false;
 		setDownload(null);
 		await limitRequests(false);
-		await reload();
-	}, [reload]);
+		await dropUnusedPin();
+	}, [dropUnusedPin]);
 
 	const report = useCallback((message, err) => {
 		console.error(message, err);
@@ -105,34 +116,63 @@ export const OfflineAreasProvider = ({ children }) => {
 		};
 	}, [activeId, finish, report, showToast, t]);
 
+	// The size limit is checked from JS, which sleeps in the background, so a download is paused on leaving the app and resumed on coming back.
+	// The ref holds a promise of the id paused that way, of null when pausing failed.
+	const suspended = useRef(null);
+	const suspend = useCallback(id => {
+		suspended.current = pauseArea(id).then(finish).then(() => id).catch(err => {
+			console.warn('Download not paused in the background:', err.message);
+
+			return null;
+		});
+	}, [finish]);
+
 	// One download at a time: the provider's limits are per download, and so is the limit on parallel requests. begin() resolves to the pack id.
-	const run = useCallback(async begin => {
+	const run = useCallback(async (name, begin) => {
 		if (busy.current) return;
 
 		busy.current = true;
-		setDownload({ id: null, percent: 0, bytes: 0, stalled: false });
+		setDownload({ id: null, name, percent: 0, bytes: 0, stalled: false });
 		try {
 			const id = await begin();
 			setDownload(current => current && { ...current, id });
 			await reload();
+			if (AppState.currentState === 'background') suspend(id);
 		} catch (err) {
 			report(t('mobile:offlineAreas.failed'), err);
 			await finish().catch(error => console.error('Failed to clean up after the download:', error));
 		}
-	}, [reload, finish, report, t]);
+	}, [reload, finish, report, suspend, t]);
 
-	const start = useCallback(area => run(async () => {
+	const start = useCallback(area => run(area.name, async () => {
 		const { id, pin: used } = await createArea(area, markStalled);
 		setPin(used);
 
 		return id;
 	}), [run, markStalled]);
 
-	const resume = useCallback(id => run(async () => {
+	const resume = useCallback((id, name) => run(name, async () => {
 		await resumeArea(id, markStalled);
 
 		return id;
 	}), [run, markStalled]);
+
+	useEffect(() => {
+		const subscription = AppState.addEventListener('change', state => {
+			if (state === 'background' && activeId) {
+				suspend(activeId);
+			} else if (state === 'active' && suspended.current) {
+				const pending = suspended.current;
+				suspended.current = null;
+				pending.then(async id => {
+					const area = id && (await reload()).find(item => item.id === id);
+					if (area && AppState.currentState === 'active') await resume(area.id, area.name);
+				}).catch(err => console.warn('Download not resumed:', err.message));
+			}
+		});
+
+		return () => subscription.remove();
+	}, [activeId, suspend, resume, reload]);
 
 	const pause = useCallback(async () => {
 		if (!activeId) return;
@@ -141,30 +181,32 @@ export const OfflineAreasProvider = ({ children }) => {
 			await pauseArea(activeId);
 			await finish();
 		} catch (err) {
-			report(t('mobile:offlineAreas.failed'), err);
+			report(t('mobile:offlineAreas.pauseFailed'), err);
 		}
 	}, [activeId, finish, report, t]);
 
 	const remove = useCallback(async id => {
 		try {
 			await deleteArea(id);
-			if (id === activeId) await finish();
-
-			if ((await reload()).length === 0) {
-				dropPin();
-				setPin(null);
-			}
+			await (id === activeId ? finish() : dropUnusedPin());
 		} catch (err) {
 			report(t('mobile:offlineAreas.deleteFailed'), err);
 		}
-	}, [activeId, finish, reload, report, t]);
+	}, [activeId, finish, dropUnusedPin, report, t]);
 
 	// The OpenFreeMap style the saved areas are drawn with; null without any.
 	const style = useMemo(() => (pin ? pinStyle(pin.style, pin.tileJson) : null), [pin]);
 
-	const value = useMemo(() => ({ areas, loaded: pin !== undefined, style, savedAt: pin?.createdAt ?? null, download, start, resume, pause, remove, reload }), [areas, pin, style, download, start, resume, pause, remove, reload]);
+	const value = useMemo(() => ({ areas, loaded: pin !== undefined, style, savedAt: pin?.createdAt ?? null, start, resume, pause, remove, reload }), [areas, pin, style, start, resume, pause, remove, reload]);
 
-	return <OfflineAreasContext.Provider value={value}>{children}</OfflineAreasContext.Provider>;
+	return (
+		<OfflineAreasContext.Provider value={value}>
+			<OfflineDownloadContext.Provider value={download}>{children}</OfflineDownloadContext.Provider>
+		</OfflineAreasContext.Provider>
+	);
 };
 
 export const useOfflineAreas = () => useContext(OfflineAreasContext);
+
+// The running download: { id, name, percent, bytes, stalled }, null without one.
+export const useOfflineDownload = () => useContext(OfflineDownloadContext);

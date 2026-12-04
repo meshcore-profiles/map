@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { StyleSheet, Text, useWindowDimensions, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { colors, radius, shadow, spacing } from '../theme';
+import { colors, radius, spacing, surface, typography } from '../theme';
 import { haptics } from './haptics';
 import { Backdrop, OverlayModal } from './Overlay';
 import { Touchable } from './Touchable';
@@ -11,8 +11,8 @@ const MIN_ROOM_ABOVE = 56;
 const HIDE_AFTER_MS = 3000;
 
 const styles = StyleSheet.create({
-	bubble: { position: 'absolute', maxWidth: 260, backgroundColor: colors.panelSolid, borderWidth: 1, borderColor: colors.borderStrong, borderRadius: radius.sm, paddingHorizontal: spacing.md, paddingVertical: spacing.sm, ...shadow },
-	text: { color: colors.text, fontSize: 13, fontWeight: '500' },
+	bubble: { ...surface, position: 'absolute', maxWidth: 260, borderRadius: radius.sm, paddingHorizontal: spacing.md, paddingVertical: spacing.sm },
+	text: { ...typography.caption, color: colors.text },
 });
 
 // The touch counterpart of a browser's "title" tooltip. Without onPress a tap shows it (an element that does nothing on its own, like a radio parameter chip);

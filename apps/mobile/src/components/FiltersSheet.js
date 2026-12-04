@@ -3,12 +3,12 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { NODE_TYPE_COLORS } from '@meshcore-map/core/colors';
 import { buildFilterParams } from '@meshcore-map/core/filter-share';
 import { CLUSTERING_ZOOM, collectFilteredNodes, createDefaultFilters, MS_PER_DAY, NODE_TYPES, NODE_TYPE_KEYS, parseDay } from '@meshcore-map/core/nodes';
-import { isRadioValueSelected, RADIO_FILTER_KEYS, updateRadioSelection } from '@meshcore-map/core/radio-filter-utils';
+import { compareRadioValues, isRadioValueSelected, RADIO_FILTER_KEYS, updateRadioSelection } from '@meshcore-map/core/radio-filter-utils';
 import { useI18n } from '../i18n';
 import { useSettings } from '../state/SettingsContext';
 import { useShareLink } from '../state/useShareLink';
 import { useTheme } from '../state/ThemeContext';
-import { colors, NODE_TYPE_ICONS, spacing } from '../theme';
+import { NODE_TYPE_ICONS, spacing, typography } from '../theme';
 import { Button } from '../ui/Button';
 import { Chip, ChipRow } from '../ui/Chip';
 import { Stepper } from '../ui/Choice';
@@ -20,22 +20,20 @@ import { Sheet } from '../ui/Sheet';
 
 const styles = StyleSheet.create({
 	top: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: spacing.md },
-	summary: { flex: 1, color: colors.textMuted, fontSize: 14 },
+	summary: { ...typography.secondary, flex: 1 },
 	link: { flexDirection: 'row', alignItems: 'center', gap: 6, paddingVertical: spacing.xs },
-	linkText: { fontSize: 14, fontWeight: '600' },
+	linkText: typography.action,
 	section: { gap: spacing.sm },
 	bulk: { flexDirection: 'row', gap: spacing.lg },
-	bulkText: { fontSize: 14, fontWeight: '600', paddingVertical: spacing.xs },
+	bulkText: { ...typography.action, paddingVertical: spacing.xs },
 	zoomRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
-	zoomLabel: { color: colors.text, fontSize: 16 },
+	zoomLabel: { ...typography.label, fontWeight: '400' },
 });
 
 const RADIO_LABEL_KEYS = { freq: 'frequency', sf: 'sf', cr: 'cr', bw: 'bw' };
 const DAY_PRESETS = [0, 1, 7, 30, 90];
 
 const toDateString = days => (days ? new Date(Date.now() - days * MS_PER_DAY).toISOString().slice(0, 10) : '');
-
-const sortValues = values => [...values].sort((a, b) => a === 'unknown' ? 1 : b === 'unknown' ? -1 : Number(a) - Number(b));
 
 const DateFilter = ({ label, value, onChange }) => {
 	const { t } = useI18n();
@@ -159,7 +157,7 @@ export const FiltersSheet = ({ visible, filters, byType, radioOptions, total, on
 			<View style={styles.section}>
 				<Heading>{t('filters:radioTitle')}</Heading>
 				{RADIO_FILTER_KEYS.map(key => {
-					const values = sortValues(radioOptions[key] ?? []);
+					const values = [...radioOptions[key] ?? []].sort(compareRadioValues);
 					const isFreq = key === 'freq';
 
 					return (
