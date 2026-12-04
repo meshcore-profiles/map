@@ -66,7 +66,7 @@ export const createBasemapCatalog = (options = {}) => {
 	const isAvailable = definition => !isExcluded(definition) && (!keyOf(definition) || Boolean(keys[keyOf(definition)]));
 	// Only a client that keeps tiles can offer a map offline.
 	const isOffline = definition => Boolean(options.cachesTiles && providerOf(definition).offline);
-	const basemaps = BASEMAP_DEFINITIONS.filter(isAvailable).map(definition => ({ ...definition, requires: keyOf(definition), offline: isOffline(definition), onlineOnly: isOnlineOnly(definition), url: definition.url(keys) }));
+	const basemaps = BASEMAP_DEFINITIONS.filter(isAvailable).map(definition => ({ ...definition, requires: keyOf(definition), logo: providerOf(definition).logo, offline: isOffline(definition), onlineOnly: isOnlineOnly(definition), url: definition.url(keys) }));
 	const names = new Set(basemaps.map(basemap => basemap.name));
 
 	// A client that keeps tiles prefers the maps it can keep: the default must not be one that vanishes with the connection. (The sort is stable.)

@@ -9,9 +9,11 @@ export const MAP_PROVIDERS = {
 	// The app has never stored Esri data, and its map here is a vector one, so the app does not offer it. The product terms (E300, November 2026) grant no
 	// right to keep basemap data.
 	esri: { permanentCache: false, offline: false, hosts: ['arcgis.com'], terms: 'https://www.esri.com/legal/scope-of-use', apiKey: { id: 'esriApiKey', name: 'Esri', url: 'https://location.arcgis.com' } },
+	// "logo": shown in a bottom corner of the map next to the credits; MapTiler requires it on its free plan:
+	// https://docs.maptiler.com/guides/map-design/attribution/add-attribution/
 	// Section 5.7: a temporary cache on the end user's device is allowed, with no stated time limit; bulk downloading is not (6.3). Offline use is not mentioned.
 	// The free plan is for non-commercial use only (1.2).
-	maptiler: { permanentCache: true, offline: false, hosts: ['maptiler.com'], terms: 'https://www.maptiler.com/terms/cloud/', apiKey: { id: 'maptilerApiKey', name: 'MapTiler', url: 'https://cloud.maptiler.com/account/keys' } },
+	maptiler: { permanentCache: true, offline: false, hosts: ['maptiler.com'], terms: 'https://www.maptiler.com/terms/cloud/', apiKey: { id: 'maptilerApiKey', name: 'MapTiler', url: 'https://cloud.maptiler.com/account/keys' }, logo: { src: 'https://api.maptiler.com/resources/logo.svg', url: 'https://www.maptiler.com', alt: 'MapTiler logo', width: 67, height: 20 } },
 	// Section 9.c: map content may stay on a device for 30 days at most, so the app does not store it at all.
 	carto: { permanentCache: false, offline: false, hosts: ['cartocdn.com'], terms: 'https://carto.com/legal/basemap-terms/', apiKey: { id: 'cartoApiKey', name: 'CARTO', url: 'https://carto.com/basemaps/apikey' } },
 	// Viewed tiles must be cached as their headers say, but "offline use is not permitted".

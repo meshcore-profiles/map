@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { pack, unpack } from 'msgpackr';
-import { createElevationProviders, DEFAULT_ELEVATION_SOURCE, fetchElevationsChunked } from '@meshcore-map/core/elevation-providers';
+import { createElevationProvider, fetchElevationsChunked } from '@meshcore-map/core/elevation-providers';
 import { normalizeRadioPresets } from '@meshcore-map/core/presets';
 import { API_BASE, SEFINEK_API } from '../config';
 import { readJson, writeJson } from '../storage/files';
@@ -86,10 +86,9 @@ export const useRadioPresets = () => {
 	return presets;
 };
 
-// Like on the website, the tools ask our own service only: the public ones limit batches and requests too tightly to be relied on.
 export const getElevations = async (sefinekApi, points, { onProgress, signal } = {}) => {
-	const providers = createElevationProviders({ getSefinekApi: () => sefinekApi, pack, unpack, fetchImpl: apiFetch });
-	const elevations = await fetchElevationsChunked(providers, points, DEFAULT_ELEVATION_SOURCE, onProgress, signal);
+	const provider = createElevationProvider({ getSefinekApi: () => sefinekApi, pack, unpack, fetchImpl: apiFetch });
+	const elevations = await fetchElevationsChunked(provider, points, onProgress, signal);
 	if (signal?.aborted) throw new Error('Elevation request canceled.');
 
 	return elevations;

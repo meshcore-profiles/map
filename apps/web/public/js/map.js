@@ -15,7 +15,6 @@ import { initNodeDeletionDialog } from './node-deletion.js';
 import { initRadioFilters } from './radio-filters.js';
 import { loadRadioFilters } from '/core/radio-filter-utils.js';
 import { buildFilterParams, parseSharedFilters } from '/core/filter-share.js';
-import { normalizeElevationSource } from '/core/elevation-providers.js';
 import { initLegendPanel } from './legend.js';
 import { initLoadingOverlay } from './loading.js';
 import { initRegionWarning } from './region-warning.js';
@@ -74,8 +73,6 @@ const basemapToggle = document.getElementById('basemap-toggle');
 const basemapMenu = document.getElementById('basemap-menu');
 const settingsModal = initModal('settings-toggle', 'settings-overlay');
 const closeFiltersOnApplyCheckbox = document.getElementById('setting-close-filters-on-apply');
-const elevationSourceSelect = document.getElementById('setting-elevation-source');
-const elevationSourceDesc = document.getElementById('setting-elevation-desc');
 const coverageStyleSelect = document.getElementById('setting-coverage-style');
 if (window.MAP_CONFIG.features?.appBanner) initMeshCoreMapBanner();
 initTelemavixBanner();
@@ -229,12 +226,11 @@ document.getElementById('settings-version').addEventListener('click', () => {
 });
 const measureTool = initMeasureTool({ map, setPicker, escapeHtml, getNodes: () => state.nodes, showToast });
 const routeTool = initRouteTool({ map, getNodes: () => state.nodes, escapeHtml });
-let elevationSource = normalizeElevationSource(readStored('elevationSource'));
-const terrainTool = initTerrainTool({ map, setPicker, getNodes: () => state.nodes, showToast, getElevationSource: () => elevationSource });
+const terrainTool = initTerrainTool({ map, setPicker, getNodes: () => state.nodes, showToast });
 const COVERAGE_STYLES = ['tiles', 'lines'];
 const savedCoverageStyle = readStored('coverageStyle');
 let coverageStyle = COVERAGE_STYLES.includes(savedCoverageStyle) ? savedCoverageStyle : 'tiles';
-const coverageTool = initCoverageTool({ map, setPicker, getNodes: () => state.nodes, showToast, getElevationSource: () => elevationSource, getLayerStyle: () => coverageStyle, getPresets });
+const coverageTool = initCoverageTool({ map, setPicker, getNodes: () => state.nodes, showToast, getLayerStyle: () => coverageStyle, getPresets });
 
 const closableTools = [settingsModal, legendPanelUi, statsModal, changelogModal, measureTool, routeTool, terrainTool, coverageTool];
 for (const a of closableTools) {
@@ -525,26 +521,6 @@ closeFiltersOnApplyCheckbox.checked = readFlag('closeFiltersOnApply', true);
 
 closeFiltersOnApplyCheckbox.addEventListener('change', () => {
 	writeFlag('closeFiltersOnApply', closeFiltersOnApplyCheckbox.checked);
-});
-
-const ELEVATION_SOURCE_DESC_KEYS = {
-	sefinek: 'settings:elevationSefinekDesc',
-	'open-elevation': 'settings:elevationOpenElevationDesc',
-	'open-meteo': 'settings:elevationOpenMeteoDesc',
-};
-
-const updateElevationSourceDesc = () => {
-	const sourceDescKey = ELEVATION_SOURCE_DESC_KEYS[elevationSource];
-	elevationSourceDesc.textContent = sourceDescKey ? `${t('settings:elevationDesc')}\n${t(sourceDescKey)}` : t('settings:elevationDesc');
-};
-
-elevationSourceSelect.value = elevationSource;
-updateElevationSourceDesc();
-
-elevationSourceSelect.addEventListener('change', () => {
-	elevationSource = elevationSourceSelect.value;
-	writeStored('elevationSource', elevationSource);
-	updateElevationSourceDesc();
 });
 
 const scaleControl = L.control.scale({ imperial: false, position: 'bottomleft' });

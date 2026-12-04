@@ -4,7 +4,7 @@ import { initModal } from './modal.js';
 import { copyText, createModalPicker, ensurePane, escapeHtml, formatDistance, findNodeNearLatLng, resolveNodeByQuery } from './pathtools.js';
 import { readStoredJson, removeStored, writeStored } from './storage.js';
 import { buildCoverageQuery } from '/core/links.js';
-import { ELEVATION_PROVIDERS, fetchElevationsChunked, parseLatLng, requireFeature, requireSefinekElevationSource } from './elevation.js';
+import { ELEVATION_PROVIDER, fetchElevationsChunked, parseLatLng, requireFeature } from './elevation.js';
 import { buildCoverageGrid, buildRayPoints, computeCoverage, coverageBounds, GRID_SHADES, gridAlpha, MAX_RANGE_M, parseCoverageForm, planCoverage, RESOLUTIONS, summarizeRanges } from '/core/coverage.js';
 import { truncateKey } from './node-utils.js';
 import { NODE_TYPE_ICON_NAMES, PALETTE } from '/core/colors.js';
@@ -21,7 +21,7 @@ const GRID_MAX_CELLS = 560;
 
 const STORAGE_KEY = 'coverageToolState';
 
-export const initCoverageTool = ({ map, setPicker, getNodes, showToast, getElevationSource, getLayerStyle, getPresets }) => {
+export const initCoverageTool = ({ map, setPicker, getNodes, showToast, getLayerStyle, getPresets }) => {
 	const modal = initModal('coverage-toggle', 'coverage-overlay');
 	const titleEl = document.getElementById('coverage-title');
 	const closeBtn = document.getElementById('coverage-close-btn');
@@ -94,7 +94,7 @@ export const initCoverageTool = ({ map, setPicker, getNodes, showToast, getEleva
 		return populatingPromise;
 	};
 
-	const isAvailable = () => requireFeature('coverage', showToast) && requireSefinekElevationSource(getElevationSource, showToast);
+	const isAvailable = () => requireFeature('coverage', showToast);
 
 	new MutationObserver(() => {
 		if (!modal.overlay.hidden) {
@@ -103,7 +103,7 @@ export const initCoverageTool = ({ map, setPicker, getNodes, showToast, getEleva
 				return;
 			}
 
-			titleEl.textContent = t('coverage:titleWithSource', { source: ELEVATION_PROVIDERS.sefinek.label });
+			titleEl.textContent = t('coverage:titleWithSource', { source: ELEVATION_PROVIDER.label });
 			populatePresets();
 		}
 	}).observe(modal.overlay, { attributes: true, attributeFilter: ['hidden'] });
@@ -430,7 +430,7 @@ export const initCoverageTool = ({ map, setPicker, getNodes, showToast, getEleva
 
 		try {
 			const allPoints = [point, ...buildRayPoints(point, bearings, samplesPerRay, searchRangeM)];
-			const elevations = await fetchElevationsChunked(allPoints, 'sefinek', (current, total) => {
+			const elevations = await fetchElevationsChunked(allPoints, (current, total) => {
 				if (total > 1) updateToast(loadingToast, t('coverage:fetchingElevationProgress', { current, total }), { duration: 0, status: 'loading' });
 			});
 

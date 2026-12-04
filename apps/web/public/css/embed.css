@@ -62,6 +62,14 @@ html, body, #map {
 	color: var(--blue-bright);
 }
 
+.leaflet-left .basemap-logo {
+	margin: 0 0 8px 8px;
+}
+
+.basemap-logo img {
+	display: block;
+}
+
 .leaflet-top.leaflet-right .leaflet-control-zoom {
 	margin: 10px 10px 0 0;
 }
@@ -294,7 +302,7 @@ html, body, #map {
 	pointer-events: none;
 }
 
-.is-cover .leaflet-control-attribution {
+.is-cover .leaflet-control-attribution, .is-cover .basemap-logo {
 	pointer-events: auto;
 }
 

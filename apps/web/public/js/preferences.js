@@ -5,7 +5,7 @@ const VIEW_KEY = 'lastView';
 const MAP_LANGUAGE_KEY = 'mapLanguage';
 
 // Keys restored by "Reset settings" (filters and tool data stay).
-export const SETTING_KEYS = ['closeFiltersOnApply', 'elevationSource', 'coverageStyle', 'customApiKeys', 'baseMapSelected', 'haptics', 'rememberView', 'showScale', 'showAddButton', MAP_LANGUAGE_KEY, VIEW_KEY];
+export const SETTING_KEYS = ['closeFiltersOnApply', 'coverageStyle', 'customApiKeys', 'baseMapSelected', 'haptics', 'rememberView', 'showScale', 'showAddButton', MAP_LANGUAGE_KEY, VIEW_KEY];
 
 export const readFlag = (key, fallback) => {
 	const value = readStored(key);

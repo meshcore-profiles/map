@@ -2,10 +2,15 @@
 	"entries": [
 		{
 			"version": "0.15.3",
-			"date": "03.12.2026",
+			"date": "04.12.2026",
 			"changes": [
-				"Grupowanie węzłów na mapie działa szybciej i zużywa mniej pamięci (Leaflet.markercluster 2.0.0).",
+				"Grupowanie węzłów na mapie działa szybciej i zużywa mniej pamięci (Supercluster 9.1.0 zamiast Leaflet.markercluster).",
+				"Węzły o identycznych współrzędnych są rozsuwane po kliknięciu.",
 				"Czytniki ekranu podają liczbę węzłów w grupie, a rozsuniętą grupę można zwinąć klawiszem Escape.",
+				"Zmniejszono rozmiar pobieranej listy węzłów.",
+				"Wprowadzono poprawki w wyszukiwaniu, analizie terenu i warstwie zasięgu.",
+				"Usunięto wybór źródła danych wysokościowych; narzędzia korzystają z Sefinek API.",
+				"Dodano logo MapTiler oraz informację o źródle danych wysokościowych (GEDTM30).",
 				"Kody QR kontaktów pozostają teraz ostre po powiększeniu (bibliotekę qrcode zastąpiono uqr).",
 				"Zaktualizowano MapLibre GL JS do wersji 6.20.0 i pozostałe zależności."
 			]

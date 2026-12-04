@@ -3,6 +3,7 @@ import { baseMapAttributions, baseMapInfo, catalog, getMaplibreBaseMapLayer, map
 import { t } from './i18n.js';
 import { readStored, removeStored, writeStored } from './storage.js';
 import { escapeHtml } from './pathtools.js';
+import { createBasemapLogo } from './basemap-logo.js';
 import { showToast, updateToast } from './toast.js';
 
 const STORAGE_KEY = 'baseMapSelected';
@@ -72,6 +73,7 @@ export const initBasemapManager = ({ map, toggle, menu, onOpenKeys }) => {
 	let failures = {};
 	let requestId = 0;
 	let attribution = null;
+	const showLogo = createBasemapLogo(map);
 
 	const state = () => resolveBasemap({ catalog, selected, failures });
 
@@ -90,6 +92,7 @@ export const initBasemapManager = ({ map, toggle, menu, onOpenKeys }) => {
 		if (attribution) map.attributionControl.removeAttribution(attribution);
 		attribution = layer.options.esriAttribution || baseMapAttributions[name];
 		map.attributionControl.addAttribution(attribution);
+		showLogo(name);
 
 		if (!wasOnMap) {
 			try {

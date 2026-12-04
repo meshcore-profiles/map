@@ -4,7 +4,6 @@ import { getNodeStatus } from '../../../global/utils/nodeStats.js';
 import { runWithTimeout } from '../src/abort.js';
 import { basemapItemState } from '../src/basemaps.js';
 import { BANDWIDTHS, COVERAGE_DEFAULTS, parseCoverageForm, planCoverage, RESOLUTION_LABEL_KEYS, RESOLUTIONS } from '../src/coverage.js';
-import { ELEVATION_SOURCES, normalizeElevationSource } from '../src/elevation-providers.js';
 import { buildCoverageQuery, buildMeasureQuery, buildTerrainQuery, parseMapLink } from '../src/links.js';
 import { localizeMapStyle } from '../src/map-language.js';
 import { MEASURE_LABEL_MODES, measureLabelModeKey, measurePointLabel } from '../src/measure.js';
@@ -81,11 +80,6 @@ test('an empty coverage form falls back to the defaults, but keeps a missing fre
 	assert.equal(plan.bearings, RESOLUTIONS.high);
 	assert.equal(plan.totalPoints, plan.bearings * plan.samplesPerRay + 1);
 	assert.ok(plan.linkBudgetRangeM > 0);
-});
-
-test('unknown elevation sources fall back to the default', () => {
-	assert.equal(normalizeElevationSource('open-meteo'), 'open-meteo');
-	assert.equal(normalizeElevationSource('nonsense'), ELEVATION_SOURCES[0].id);
 });
 
 test('measurement point labels follow the mode and fall back to the name', () => {

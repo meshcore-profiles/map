@@ -327,15 +327,6 @@ const seo = buildSeo(locals); %>
 				<p class="settings-pane-desc"><%= t('settings:toolsDesc') %></p>
 				<div class="settings-card">
 					<div class="settings-row settings-row-stack">
-						<label for="setting-elevation-source" class="settings-row-label"><%= t('settings:elevationSourceLabel') %></label>
-						<p class="setting-desc" id="setting-elevation-desc"><%= t('settings:elevationDesc') %></p>
-						<select class="date-input settings-row-control" id="setting-elevation-source" aria-describedby="setting-elevation-desc">
-							<% toolForms.ELEVATION_SOURCES.forEach(source => { %>
-								<option value="<%= source.id %>"<%= source.id === toolForms.DEFAULT_ELEVATION_SOURCE ? ' selected' : '' %>><%= t(source.labelKey) %></option>
-							<% }); %>
-						</select>
-					</div>
-					<div class="settings-row settings-row-stack">
 						<label for="setting-coverage-style" class="settings-row-label"><%= t('settings:coverageStyleLabel') %></label>
 						<p class="setting-desc" id="setting-coverage-style-desc"><%= t('settings:coverageStyleDesc') %></p>
 						<select class="date-input settings-row-control" id="setting-coverage-style" aria-describedby="setting-coverage-style-desc">

@@ -25,6 +25,7 @@ import { StatusBanner } from '../components/StatusBanner';
 import { TopBar } from '../components/TopBar';
 import { DEFAULT_VIEW } from '../config';
 import { configureMapCache } from '../data/mapCache';
+import { disableMapPrefetch } from '../data/mapPrefetch';
 import { syncBugsnag } from '../bugsnag';
 import { useAppConfig } from '../state/AppConfigContext';
 import { useNodes } from '../state/NodesContext';
@@ -63,7 +64,7 @@ export const MapScreen = () => {
 	const config = useAppConfig();
 	const { region } = settings;
 
-	const { basemaps, mapStyle, attribution, handleStyleFailed, selectBasemap: chooseBasemap, basemapView } = useBasemap({ config, settings, update });
+	const { basemaps, mapStyle, attribution, logo, handleStyleFailed, selectBasemap: chooseBasemap, basemapView } = useBasemap({ config, settings, update });
 	const { styleEpoch, handleStyleLoaded } = useStyleEpoch(mapStyle);
 	const { savedCamera, handleRegionDidChange } = useSavedCamera();
 	// The map waits for the app config (it carries the basemap keys) and for a style that is known to load, so it never starts on an empty or the wrong one.
@@ -174,7 +175,7 @@ export const MapScreen = () => {
 		fitTo(bounds);
 	}, [chooseBasemap, closeSheet, fitTo]);
 
-	const toolContext = useMemo(() => ({ initial: tool?.initial ?? null, nodes, config, elevationSource: settings.elevationSource, coverageStyle: settings.coverageStyle, defaultRadio: SITES[region].defaultRadio, setOverlay, setPicker, fitTo, getBoundsWithin, viewVersion, activeBasemap: basemapView.active, onClose: closeTool }), [tool, nodes, config, settings.elevationSource, settings.coverageStyle, region, setOverlay, setPicker, fitTo, getBoundsWithin, viewVersion, basemapView.active, closeTool]);
+	const toolContext = useMemo(() => ({ initial: tool?.initial ?? null, nodes, config, coverageStyle: settings.coverageStyle, defaultRadio: SITES[region].defaultRadio, setOverlay, setPicker, fitTo, getBoundsWithin, viewVersion, activeBasemap: basemapView.active, onClose: closeTool }), [tool, nodes, config, settings.coverageStyle, region, setOverlay, setPicker, fitTo, getBoundsWithin, viewVersion, basemapView.active, closeTool]);
 	const ActiveTool = tool ? TOOLS[tool.id] : null;
 	const view = DEFAULT_VIEW[region];
 	// Cluster options are fixed when the native source is created, so a new clustering zoom needs a new source, just like a new style does.
@@ -183,7 +184,7 @@ export const MapScreen = () => {
 	return (
 		<View style={styles.root}>
 			{mapReady && (
-				<MapView ref={mapRef} style={styles.map} mapStyle={mapStyle} logo={false} attribution={false} compass={settings.rotateTilt} compassPosition={compassPosition} onDidFinishLoadingStyle={handleStyleLoaded} touchRotate={settings.rotateTilt} touchPitch={settings.rotateTilt} onPress={handleMapPress} onRegionDidChange={onRegionDidChange} onDidFailLoadingMap={handleStyleFailed}>
+				<MapView ref={mapRef} style={styles.map} mapStyle={mapStyle} logo={false} attribution={false} compass={settings.rotateTilt} compassPosition={compassPosition} onWillStartLoadingMap={disableMapPrefetch} onDidFinishLoadingStyle={handleStyleLoaded} touchRotate={settings.rotateTilt} touchPitch={settings.rotateTilt} onPress={handleMapPress} onRegionDidChange={onRegionDidChange} onDidFailLoadingMap={handleStyleFailed}>
 					<Camera ref={cameraRef} initialViewState={savedCamera ?? { center: view.center, zoom: view.zoom }} />
 					{styleEpoch > 0 && <MarkerImages key={`images-${styleEpoch}`} glyphBatches={glyphs.batches} />}
 					{styleEpoch > 0 && <NodeLayer key={`nodes-${nodeScope}`} scope={nodeScope} nodes={focused ?? filtered} selected={selected} clusteringZoom={filters.clusteringZoom} sourceRef={sourceRef} onPress={handleNodePress} />}
@@ -193,7 +194,7 @@ export const MapScreen = () => {
 			{glyphs.rasterizer}
 			<OfflineNotice />
 			{mapReady && styleEpoch === 0 && <View pointerEvents="none" style={styles.curtain} />}
-			{mapReady && <MapAttribution html={attribution} />}
+			{mapReady && <MapAttribution html={attribution} logo={logo} />}
 
 			<TopBar nodes={filtered} filters={filters} onSelectNode={showNode} onOpenSheet={openSheet} />
 

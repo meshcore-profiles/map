@@ -53,6 +53,14 @@
 	text-decoration: underline;
 }
 
+.leaflet-left .basemap-logo {
+	margin: 0 0 8px 10px;
+}
+
+.basemap-logo img {
+	display: block;
+}
+
 .leaflet-attribution-flag {
 	display: none!important;
 }

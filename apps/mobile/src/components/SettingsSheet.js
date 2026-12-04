@@ -1,5 +1,4 @@
 import { StyleSheet, Text } from 'react-native';
-import { ELEVATION_SOURCES } from '@meshcore-map/core/elevation-providers';
 import { MAP_LANGUAGES } from '@meshcore-map/core/map-language';
 import { NODES_MAX_AGE_MS } from '@meshcore-map/core/nodes-refresh';
 import { GITHUB_URL } from '@meshcore-map/core/sites';
@@ -40,7 +39,6 @@ export const SettingsSheet = ({ visible, onClose }) => {
 	const { phase } = useNodesStatus();
 	const switchRegion = useRegionSwitch();
 	const config = useAppConfig();
-	const elevation = ELEVATION_SOURCES.find(source => source.id === settings.elevationSource);
 
 	return (
 		<Sheet visible={visible} title={t('settings:title')} onClose={onClose}>
@@ -85,14 +83,6 @@ export const SettingsSheet = ({ visible, onClose }) => {
 
 			<Divider />
 			<Section title={t('settings:tabTools')}>
-				<Label>{t('settings:elevationSourceLabel')}</Label>
-				<Dropdown
-					options={ELEVATION_SOURCES.map(source => ({ value: source.id, label: t(source.labelKey) }))}
-					value={settings.elevationSource}
-					onChange={elevationSource => update({ elevationSource })}
-					accessibilityLabel={t('settings:elevationSourceLabel')}
-				/>
-				<Hint>{t(elevation.descriptionKey)}</Hint>
 				<Label>{t('settings:coverageStyleLabel')}</Label>
 				<SegmentedControl
 					value={settings.coverageStyle}

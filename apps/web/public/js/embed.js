@@ -4,6 +4,7 @@ import { escapeHtml } from './pathtools.js';
 import { PALETTE } from '/core/colors.js';
 import { haversineDistance } from '/core/geo.js';
 import { resolveBasemap, withBasemapFailure } from '/core/basemaps.js';
+import { createBasemapLogo } from './basemap-logo.js';
 import { catalog, getMaplibreBaseMapLayer, maplibreBaseMapOptions, tileBaseMaps, baseMapAttributions } from './basemaps.js';
 
 const TYPE_ICONS = { repeater: 'repeater', roomServer: 'room-server' };
@@ -73,6 +74,9 @@ map.attributionControl.setPrefix(false);
 if (cover) map.attributionControl.setPosition('topleft');
 if (!cover) L.control.zoom({ position: 'topright' }).addTo(map);
 
+// The bottom of the cover is darkened as well, so the logo joins the attribution at the top
+const showLogo = createBasemapLogo(map, cover ? 'topleft' : 'bottomleft');
+
 let attribution = null;
 let activeLayer = null;
 let failures = {};
@@ -88,6 +92,7 @@ const useBaseMap = async () => {
 		if (attribution) map.attributionControl.removeAttribution(attribution);
 		attribution = layer.options.esriAttribution || baseMapAttributions[name];
 		map.attributionControl.addAttribution(attribution);
+		showLogo(name);
 	} catch (err) {
 		console.error(`Base map "${name}" failed:`, err);
 		const next = withBasemapFailure(failures, name, err?.status);

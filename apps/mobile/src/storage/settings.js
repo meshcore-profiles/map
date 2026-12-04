@@ -1,5 +1,4 @@
 import { normalizeBasemapSelection, sanitizeCustomApiKeys } from '@meshcore-map/core/basemaps';
-import { DEFAULT_ELEVATION_SOURCE, normalizeElevationSource } from '@meshcore-map/core/elevation-providers';
 import { normalizeMapLanguage } from '@meshcore-map/core/map-language';
 import { CLUSTERING_ZOOM, createDefaultFilters } from '@meshcore-map/core/nodes';
 import { regionForLocale } from '@meshcore-map/core/sites';
@@ -21,7 +20,6 @@ export const createDefaultSettings = () => ({
 	showAddButton: true,
 	closeFiltersOnApply: true,
 	errorReporting: true,
-	elevationSource: DEFAULT_ELEVATION_SOURCE,
 	coverageStyle: 'tiles',
 	filters: createDefaultFilters(),
 });
@@ -42,7 +40,6 @@ const sanitize = saved => {
 		showAddButton: saved?.showAddButton !== false,
 		closeFiltersOnApply: saved?.closeFiltersOnApply !== false,
 		errorReporting: saved?.errorReporting !== false,
-		elevationSource: normalizeElevationSource(saved?.elevationSource),
 		coverageStyle: saved?.coverageStyle === 'lines' ? 'lines' : 'tiles',
 		filters: {
 			...filters,

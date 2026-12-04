@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import { BANDWIDTHS, buildRayPoints, computeCoverage, COVERAGE_DEFAULTS, MAX_RANGE_M, parseCoverageForm, planCoverage, RESOLUTION_LABEL_KEYS, summarizeRanges } from '@meshcore-map/core/coverage';
-import { DEFAULT_ELEVATION_SOURCE } from '@meshcore-map/core/elevation-providers';
 import { destinationPoint, formatDistance } from '@meshcore-map/core/geo';
 import { buildCoverageQuery } from '@meshcore-map/core/links';
 import { findPreset } from '@meshcore-map/core/presets';
@@ -78,7 +77,7 @@ const RangeStats = ({ title, stats }) => {
 
 export const CoverageTool = ({ ctx }) => {
 	const { t } = useI18n();
-	const { initial, nodes, config, elevationSource, coverageStyle, defaultRadio, setOverlay, setPicker, fitTo, onClose } = ctx;
+	const { initial, nodes, config, coverageStyle, defaultRadio, setOverlay, setPicker, fitTo, onClose } = ctx;
 	const [linked] = useState(() => {
 		if (!initial) return null;
 
@@ -169,7 +168,7 @@ export const CoverageTool = ({ ctx }) => {
 	};
 
 	const unavailable = !config?.features?.coverage || !config?.sefinekApi;
-	const blocked = unavailable ? 'common:toolUnavailable' : elevationSource !== DEFAULT_ELEVATION_SOURCE ? 'common:elevationSourceUnsupported' : null;
+	const blocked = unavailable ? 'common:toolUnavailable' : null;
 	const plan = planCoverage(form);
 	const busyLabel = progress ? t('coverage:fetchingElevationProgress', progress) : t('common:fetchingElevation');
 

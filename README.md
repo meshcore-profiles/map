@@ -68,5 +68,7 @@ GET /api/v2/nodes?region=all
 ## Credits
 This project is built on top of [map.meshcore.io](https://github.com/meshcore-dev/map.meshcore.io) by [recrof](https://github.com/recrof) (Rastislav Vysoký).
 
+Elevation data served by the Sefinek API comes from [GEDTM30](https://codeberg.org/openlandmap/GEDTM30) by OpenLandMap (Ho & Hengl, [doi:10.5281/zenodo.14900181](https://doi.org/10.5281/zenodo.14900181)), licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
 ## License
 Since [map.meshcore.io](https://github.com/meshcore-dev/map.meshcore.io) is MIT licensed, this project is available under the same license. See the [LICENSE](LICENSE) file for details.

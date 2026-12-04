@@ -3,7 +3,7 @@
 	"closeAria": "Zamknij warstwę zasięgu",
 	"title": "Warstwa zasięgu (beta)",
 	"titleWithSource": "Warstwa zasięgu (beta, źródło: {{source}})",
-	"desc": "Wskaż punkt na mapie albo podaj nazwę węzła lub współrzędne. Narzędzie szacuje zasięg radiowy we wszystkich kierunkach na podstawie ukształtowania terenu i uproszczonego bilansu łącza (moc ERP, tłumienie w wolnej przestrzeni, czułość odbiornika). Model nie uwzględnia dyfrakcji ani tłumienia sygnału przez lasy i zabudowę.",
+	"desc": "Wskaż punkt na mapie albo podaj nazwę węzła lub współrzędne. Narzędzie szacuje zasięg radiowy we wszystkich kierunkach na podstawie ukształtowania terenu i uproszczonego bilansu łącza (moc ERP, tłumienie w wolnej przestrzeni, czułość odbiornika). Model nie uwzględnia dyfrakcji ani tłumienia sygnału przez lasy i zabudowę. Dane wysokościowe: model GEDTM30 (OpenLandMap, CC BY 4.0).",
 	"preset": "Preset ustawień radiowych",
 	"presetCustom": "Własne ustawienia...",
 	"txHeight": "Wysokość anteny nadawczej (m)",

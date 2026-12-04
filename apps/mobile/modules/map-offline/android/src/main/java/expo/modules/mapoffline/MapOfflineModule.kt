@@ -1,16 +1,19 @@
 package expo.modules.mapoffline
 
 import android.net.Uri
+import android.view.View
+import android.view.ViewGroup
 import expo.modules.kotlin.functions.Queues
 import expo.modules.kotlin.modules.Module
 import expo.modules.kotlin.modules.ModuleDefinition
 import okhttp3.Dispatcher
 import okhttp3.OkHttpClient
+import org.maplibre.android.maps.MapView
 import org.maplibre.android.module.http.HttpRequestUtil
 import org.maplibre.android.offline.OfflineManager
 import org.maplibre.reactnative.modules.TransformRequestInterceptor
 
-// What offline downloads need and the React Native binding of MapLibre does not offer.
+// What offline downloads and the terms of the tile providers need and the React Native binding of MapLibre does not offer.
 class MapOfflineModule : Module() {
 	private val dispatcher = Dispatcher()
 
@@ -22,6 +25,12 @@ class MapOfflineModule : Module() {
 			.build()
 	}
 
+	private fun mapViews(view: View): List<MapView> = when (view) {
+		is MapView -> listOf(view)
+		is ViewGroup -> (0 until view.childCount).flatMap { mapViews(view.getChildAt(it)) }
+		else -> emptyList()
+	}
+
 	override fun definition() = ModuleDefinition {
 		Name("MapOffline")
 
@@ -29,6 +38,12 @@ class MapOfflineModule : Module() {
 		AsyncFunction("setParallelRequests") { perHost: Int ->
 			dispatcher.maxRequestsPerHost = perHost
 			HttpRequestUtil.setOkHttpClient(client)
+		}.runOnQueue(Queues.MAIN)
+
+		// By default the map also requests tiles of lower zoom levels ahead of the ones in view, which the tile policy of OpenStreetMap forbids.
+		AsyncFunction("disablePrefetch") {
+			val activity = requireNotNull(appContext.currentActivity) { "No activity." }
+			mapViews(activity.window.decorView).forEach { view -> view.getMapAsync { map -> map.setPrefetchZoomDelta(0) } }
 		}.runOnQueue(Queues.MAIN)
 
 		// The stored tiles by address: [{ template, saved, bytes }].

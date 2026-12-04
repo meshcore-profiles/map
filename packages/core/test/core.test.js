@@ -11,7 +11,7 @@ import { regionForLocale } from '../src/sites.js';
 import { parseMapLink } from '../src/links.js';
 import { sampleLine, analyzeLineOfSight } from '../src/los.js';
 import { buildCoverageGrid, buildRayPoints, computeCoverage, computeLinkBudgetRangeM, computeSamplesPerRay, GRID_SHADES } from '../src/coverage.js';
-import { createElevationProviders, fetchElevationsChunked } from '../src/elevation-providers.js';
+import { createElevationProvider, fetchElevationsChunked } from '../src/elevation-providers.js';
 import { buildFilterParams, parseSharedFilters } from '../src/filter-share.js';
 
 test('haversineDistance: Warszawa - Krakow ok. 252 km', () => {
@@ -109,14 +109,14 @@ test('computeLinkBudgetRangeM rosnie z mocą i maleje z SF', () => {
 	assert.ok(computeLinkBudgetRangeM(22, 869, 12, 250) > computeLinkBudgetRangeM(22, 869, 7, 250));
 });
 
-test('createElevationProviders: sefinek odrzuca niepelne dane', async () => {
-	const providers = createElevationProviders({
+test('createElevationProvider: odrzuca niepelne dane', async () => {
+	const provider = createElevationProvider({
 		getSefinekApi: () => 'http://x',
 		pack: v => v,
 		unpack: () => ({ results: [{ elevation: 1 }, { elevation: null }] }),
 		fetchImpl: async () => ({ ok: true, arrayBuffer: async () => new ArrayBuffer(0) }),
 	});
-	await assert.rejects(() => providers.sefinek.fetch([{ lat: 0, lng: 0 }, { lat: 1, lng: 1 }]), /incomplete/);
+	await assert.rejects(() => provider.fetch([{ lat: 0, lng: 0 }, { lat: 1, lng: 1 }]), /incomplete/);
 });
 
 test('fetchElevationsChunked dzieli na paczki', async () => {
@@ -125,8 +125,7 @@ test('fetchElevationsChunked dzieli na paczki', async () => {
 		calls.push(pts.length);
 		return pts.map((_, i) => i);
 	};
-	const providers = { sefinek: { maxBatchSize: 2, fetch } };
-	const out = await fetchElevationsChunked(providers, [1, 2, 3, 4, 5], 'sefinek');
+	const out = await fetchElevationsChunked({ maxBatchSize: 2, fetch }, [1, 2, 3, 4, 5]);
 	assert.deepEqual(calls, [2, 2, 1]);
 	assert.equal(out.length, 5);
 });
@@ -140,7 +139,7 @@ test('fetchElevationsChunked przekazuje sygnal i konczy po anulowaniu', async ()
 		return points;
 	};
 
-	await assert.rejects(() => fetchElevationsChunked({ sefinek: { maxBatchSize: 1, fetch } }, [1, 2], 'sefinek', undefined, controller.signal), /canceled/);
+	await assert.rejects(() => fetchElevationsChunked({ maxBatchSize: 1, fetch }, [1, 2], undefined, controller.signal), /canceled/);
 	assert.deepEqual(signals.map(signal => signal.aborted), [true]);
 });
 

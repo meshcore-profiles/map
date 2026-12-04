@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import Svg, { Circle, Line, Polygon } from 'react-native-svg';
-import { DEFAULT_ELEVATION_SOURCE } from '@meshcore-map/core/elevation-providers';
 import { formatDistance, haversineDistance } from '@meshcore-map/core/geo';
 import { buildTerrainQuery } from '@meshcore-map/core/links';
 import { analyzeLineOfSight, clearanceAt, DEFAULT_ANTENNA_HEIGHTS, LOS_MIN_DISTANCE_M, LOS_SAMPLE_COUNT, sampleLine } from '@meshcore-map/core/los';
@@ -66,7 +65,7 @@ const ElevationProfile = ({ result }) => {
 
 export const TerrainTool = ({ ctx }) => {
 	const { t } = useI18n();
-	const { initial, nodes, config, elevationSource, setOverlay, setPicker, fitTo, onClose } = ctx;
+	const { initial, nodes, config, setOverlay, setPicker, fitTo, onClose } = ctx;
 	const [heights, setHeights] = useState(() => ({ a: String(initial?.heightA ?? DEFAULT_ANTENNA_HEIGHTS.a), b: String(initial?.heightB ?? DEFAULT_ANTENNA_HEIGHTS.b) }));
 	const [linked] = useState(() => initial && { a: pointFromLink(initial.a, nodes), b: pointFromLink(initial.b, nodes) });
 	const [picking, setPicking] = useState(null);
@@ -156,7 +155,7 @@ export const TerrainTool = ({ ctx }) => {
 	);
 
 	const unavailable = !config?.features?.terrain || !config?.sefinekApi;
-	const blocked = unavailable ? 'common:toolUnavailable' : elevationSource !== DEFAULT_ELEVATION_SOURCE ? 'common:elevationSourceUnsupported' : null;
+	const blocked = unavailable ? 'common:toolUnavailable' : null;
 
 	return (
 		<ToolPanel icon="terrain" title={t('terrain:title')} onClose={onClose}>

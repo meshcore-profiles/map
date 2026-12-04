@@ -8,7 +8,6 @@ import path from 'node:path';
 import pkg from '../../package.json' with { type: 'json' };
 import { parseAppVersion } from '@meshcore-map/core/version';
 import { BANDWIDTHS, COVERAGE_DEFAULTS, RESOLUTION_LABEL_KEYS } from '@meshcore-map/core/coverage';
-import { DEFAULT_ELEVATION_SOURCE, ELEVATION_SOURCES } from '@meshcore-map/core/elevation-providers';
 import { DEFAULT_ANTENNA_HEIGHTS } from '@meshcore-map/core/los';
 
 import MongooseConnection from '../../global/database/mongoose.js';
@@ -58,7 +57,7 @@ app.locals.v = release.version;
 app.locals.releaseDate = release.date;
 app.locals.features = features;
 // Choices and starting values of the tool forms, shared with the app
-app.locals.toolForms = { BANDWIDTHS, COVERAGE_DEFAULTS, RESOLUTION_LABEL_KEYS, DEFAULT_ANTENNA_HEIGHTS, DEFAULT_ELEVATION_SOURCE, ELEVATION_SOURCES };
+app.locals.toolForms = { BANDWIDTHS, COVERAGE_DEFAULTS, RESOLUTION_LABEL_KEYS, DEFAULT_ANTENNA_HEIGHTS };
 app.locals.buildSeo = buildSeo;
 
 // Safe origins allowed to read this app's resources cross-origin (e.g. the flasher app loading static JS)
@@ -103,7 +102,7 @@ app.use(helmet({
 			styleSrc: ['\'self\'', 'https://fonts.googleapis.com', (req, res) => `'nonce-${res.locals.cspNonce}'`],
 			fontSrc: ['\'self\'', 'https://fonts.gstatic.com'],
 			imgSrc: ['\'self\'', 'data:', 'blob:', 'https://meshcorepolska.org', PROFILES_ORIGIN, FLASHER_ORIGIN, ...TILE_HOSTS],
-			connectSrc: ['\'self\'', 'https://challenges.cloudflare.com', 'https://meshcorepolska.org', 'https://api.open-elevation.com', 'https://api.open-meteo.com', ...(process.env.SEFINEK_API ? [process.env.SEFINEK_API] : []), ...TILE_HOSTS],
+			connectSrc: ['\'self\'', 'https://challenges.cloudflare.com', 'https://meshcorepolska.org', ...(process.env.SEFINEK_API ? [process.env.SEFINEK_API] : []), ...TILE_HOSTS],
 			workerSrc: ['\'self\'', 'blob:'],
 			childSrc: ['\'self\'', 'blob:'],
 			frameSrc: ['\'self\'', 'blob:', 'https://challenges.cloudflare.com'],

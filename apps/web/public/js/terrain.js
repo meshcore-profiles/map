@@ -5,7 +5,7 @@ import { readStoredJson, removeStored, writeStored } from './storage.js';
 import { buildTerrainQuery } from '/core/links.js';
 import { PALETTE } from '/core/colors.js';
 import { analyzeLineOfSight, clearanceAt, LOS_MIN_DISTANCE_M, LOS_SAMPLE_COUNT, sampleLine } from '/core/los.js';
-import { ELEVATION_PROVIDERS, fetchElevations, haversineDistance, parseLatLng, requireFeature, requireSefinekElevationSource } from './elevation.js';
+import { ELEVATION_PROVIDER, fetchElevations, haversineDistance, parseLatLng, requireFeature } from './elevation.js';
 
 
 const getCssVar = (name, fallback) => getComputedStyle(document.documentElement).getPropertyValue(name).trim() || fallback;
@@ -67,7 +67,7 @@ const buildChartSvg = ({ samples, distances, total, elevA, elevB, obstructed }) 
 const STORAGE_KEY = 'terrainToolState';
 const HEIGHTS_STORAGE_KEY = 'terrainToolHeights';
 
-export const initTerrainTool = ({ map, setPicker, getNodes, showToast, getElevationSource }) => {
+export const initTerrainTool = ({ map, setPicker, getNodes, showToast }) => {
 	const modal = initModal('terrain-toggle', 'terrain-overlay');
 	const titleEl = document.getElementById('terrain-title');
 	const closeBtn = document.getElementById('terrain-close-btn');
@@ -88,7 +88,7 @@ export const initTerrainTool = ({ map, setPicker, getNodes, showToast, getElevat
 	const points = { a: null, b: null };
 	const picker = createModalPicker({ map, setPicker, modal });
 
-	const isAvailable = () => requireFeature('terrain', showToast) && requireSefinekElevationSource(getElevationSource, showToast);
+	const isAvailable = () => requireFeature('terrain', showToast);
 
 	new MutationObserver(() => {
 		if (modal.overlay.hidden) {
@@ -100,7 +100,7 @@ export const initTerrainTool = ({ map, setPicker, getNodes, showToast, getElevat
 			}
 
 			preview.show();
-			titleEl.textContent = t('terrain:titleWithSource', { source: ELEVATION_PROVIDERS.sefinek.label });
+			titleEl.textContent = t('terrain:titleWithSource', { source: ELEVATION_PROVIDER.label });
 		}
 	}).observe(modal.overlay, { attributes: true, attributeFilter: ['hidden'] });
 
@@ -233,7 +233,7 @@ export const initTerrainTool = ({ map, setPicker, getNodes, showToast, getElevat
 
 		try {
 			const samplePoints = sampleLine(a, b, LOS_SAMPLE_COUNT);
-			const elevations = await fetchElevations(samplePoints, 'sefinek');
+			const elevations = await fetchElevations(samplePoints);
 			if (a !== points.a || b !== points.b) {
 				loadingToast.remove();
 				return;

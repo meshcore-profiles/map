@@ -149,5 +149,5 @@ export const useBasemap = ({ config, settings, update }) => {
 	// A tile or glyph request failing later reaches us from the native map, without a status.
 	const handleStyleFailed = useCallback(() => fail(active), [fail, active]);
 
-	return { basemaps, mapStyle, attribution: attributions[active], handleStyleFailed, selectBasemap, basemapView: { wanted, active, usingFallback, followsDefault, defaultResolved, failures, describeFailure } };
+	return { basemaps, mapStyle, attribution: attributions[active], logo: basemaps.byName(active)?.logo, handleStyleFailed, selectBasemap, basemapView: { wanted, active, usingFallback, followsDefault, defaultResolved, failures, describeFailure } };
 };
