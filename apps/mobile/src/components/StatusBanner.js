@@ -3,6 +3,7 @@ import { useNodes, useNodesStatus } from '../state/NodesContext';
 import { useRegionSwitch } from '../state/useRegionSwitch';
 import { Notice } from '../ui/Notice';
 import { SwipeUpDismiss } from '../ui/SwipeUpDismiss';
+import { SyncProgress } from './SyncProgress';
 
 // What the node synchronization has to say for as long as it lasts. A refresh the app started by itself runs silently behind the shown nodes.
 export const StatusBanner = () => {
@@ -12,13 +13,9 @@ export const StatusBanner = () => {
 	const switchRegion = useRegionSwitch();
 	const missing = region !== status.region;
 
-	if (status.phase === 'reading') return <Notice loading message={t('mobile:loading.reading')} />;
+	if (status.phase === 'reading') return <SyncProgress />;
 
-	if (status.phase === 'downloading') {
-		if (!missing && !status.manual) return null;
-
-		return <Notice loading message={t('mobile:loading.downloading', { percent: status.progress })} progress={status.progress} action={{ label: t('common:cancel'), onPress: sync.cancel }} />;
-	}
+	if (status.phase === 'downloading') return missing || status.manual ? <SyncProgress /> : null;
 
 	if (status.phase !== 'failed') return null;
 

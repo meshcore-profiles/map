@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { Fragment, useEffect, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { NODES_MAX_AGE_MS } from '@meshcore-map/core/nodes-refresh';
 import { isSyncing } from '@meshcore-map/core/nodes-sync';
@@ -72,10 +72,13 @@ export const NodeDataSettings = () => {
 	return (
 		<View style={styles.root}>
 			{REGIONS.map(region => (
-				<Option key={region} label={t(`mobile:nodeData.${region}`)} info={describe(region)} selected={settings.region === region} onPress={() => switchRegion(region)} />
+				<Fragment key={region}>
+					<Option label={t(`mobile:nodeData.${region}`)} info={describe(region)} selected={settings.region === region} onPress={() => switchRegion(region)} />
+					{syncing && status.region === region && <SyncProgress arrowLeft={spacing.lg} />}
+				</Fragment>
 			))}
 			{failed && <Hint style={styles.warning}>{t(status.switching ? 'mobile:loading.switchFailed' : nodes.length ? 'mobile:offline.usingCache' : 'mobile:loading.failed')}</Hint>}
-			{syncing ? <SyncProgress /> : <Button variant="secondary" label={t('mobile:nodeData.refresh')} onPress={refresh} />}
+			{!syncing && <Button variant="secondary" label={t('mobile:nodeData.refresh')} onPress={refresh} />}
 			<Hint>{t('mobile:nodeData.auto', { minutes: NODES_MAX_AGE_MS[settings.region] / MINUTE_MS })}</Hint>
 		</View>
 	);

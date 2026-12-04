@@ -4,7 +4,7 @@
 	},
 	"loading": {
 		"reading": "Wczytywanie węzłów...",
-		"downloading": "Pobieranie danych węzłów... {{percent}}%",
+		"downloading": "Pobieranie węzłów",
 		"failed": "Nie udało się pobrać danych. Sprawdź połączenie z internetem.",
 		"retry": "Ponów",
 		"canceled": "Anulowano pobieranie.",

@@ -11,7 +11,9 @@
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "automatic",
     "plugins": [
-      "@maplibre/maplibre-react-native"
+      "@maplibre/maplibre-react-native",
+      "./plugins/withDialogNavigationBar",
+      "./plugins/withWindowsCmake"
     ],
     "ios": {
       "bundleIdentifier": "com.sefinek.meshcoremap"

@@ -4,7 +4,7 @@
 	},
 	"loading": {
 		"reading": "Loading nodes...",
-		"downloading": "Downloading node data... {{percent}}%",
+		"downloading": "Downloading nodes",
 		"failed": "Could not download the data. Check your internet connection.",
 		"retry": "Retry",
 		"canceled": "Download canceled.",

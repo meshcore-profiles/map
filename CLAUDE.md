@@ -53,6 +53,7 @@ Shared verbatim by every MeshCore backend repo (`cronjobs`, `meshcoreprofiles.co
 ## Mobile app
 
 - Needs a dev build (Expo Go lacks MapLibre Native).
+- `apps/mobile/android` is generated and `expo prebuild` wipes it: native changes go into config plugins (`apps/mobile/plugins`, listed in `app.json`) or a local module.
 - Offline areas are OpenFreeMap only (`packages/core/src/offline-areas.js`, limits of its terms in `basemap-config.js`). All saved areas share one pinned style and tile version (`src/data/offlineAreas.js`). The local Expo module `modules/map-offline` (Android only) puts them into the map database and caps parallel requests; it relies on internals of the MapLibre binding, so check it when upgrading that. It also turns off MapLibre's tile prefetching (the OpenStreetMap tile policy forbids it) and reports the stored tile sizes (`packages/core/src/map-cache.js` splits them by map) from a separate process: MapLibre bundles its own SQLite, so never open its database from the app's process.
 - MeshCore must work in a crisis: the app never deletes cached map data on its own (no expiry, no periodic clearing). A map whose data may not stay on the device is not stored at all (online only) or not offered.
 - A tool that needs a particular map (picking an offline area needs OpenFreeMap) shows it with `previewBasemap` of `screens/useBasemap.js`, which never replaces the saved choice.

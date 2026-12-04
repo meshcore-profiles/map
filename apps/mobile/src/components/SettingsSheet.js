@@ -39,10 +39,11 @@ export const SettingsSheet = ({ visible, onClose }) => {
 		<Sheet visible={visible} title={t('settings:title')} onClose={onClose}>
 			<Group title={t('mobile:settings.app')}>
 				<Setting key="language" label={t('common:langLabel')}>
-					<SegmentedControl
+					<Dropdown
+						options={[{ value: 'auto', label: t('mobile:settings.languageAuto') }, ...Object.entries(LANGUAGE_NAMES).map(([value, label]) => ({ value, label }))]}
 						value={settings.language}
 						onChange={language => update({ language })}
-						options={[{ value: 'auto', label: t('mobile:settings.languageAuto') }, ...Object.entries(LANGUAGE_NAMES).map(([value, label]) => ({ value, label }))]}
+						accessibilityLabel={t('common:langLabel')}
 					/>
 				</Setting>
 				{toggle('haptics', t('mobile:settings.haptics'), t('mobile:settings.hapticsDesc'))}

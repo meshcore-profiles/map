@@ -27,11 +27,11 @@ export const hasCachedRegion = region => fileOf(dataName(region)).exists;
 
 const cachedRegionSize = region => hasCachedRegion(region) ? fileOf(dataName(region)).size : 0;
 
-// About the saved copy of a region without decoding it: { size (bytes), fetchedAt, count }, null without one. count is null for a copy saved without it.
+// About the saved copy of a region without decoding it: { fetchedAt, count }, null without one. count is null for a copy saved without it.
 export const readCachedInfo = async region => {
 	const meta = hasCachedRegion(region) ? await readJson(metaName(region)) : null;
 
-	return meta && { size: cachedRegionSize(region), fetchedAt: meta.fetchedAt, count: meta.count ?? null };
+	return meta && { fetchedAt: meta.fetchedAt, count: meta.count ?? null };
 };
 
 const decode = async file => prepareNodesAsync(unpack(await file.bytes()));
