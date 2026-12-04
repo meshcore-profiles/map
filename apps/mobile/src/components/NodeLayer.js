@@ -1,41 +1,12 @@
 import { memo, useMemo } from 'react';
 import { GeoJSONSource, Layer } from '@maplibre/maplibre-react-native';
-import { discColor, discHue, discImageName } from '@meshcore-map/core/client-discs';
 import { useTheme } from '../state/ThemeContext';
-import { NODE_TYPE_ICON_NAMES } from '@meshcore-map/core/colors';
-import { CLIENT_CIRCLE_DP, CLIENT_ICON_SIZE, CLIENT_LABEL_DP, glyphImageName, splitClientLabel } from './clientGlyphs';
-
-const featureCache = new WeakMap();
+import { toFeature } from '../data/nodeFeatures';
+import { CLIENT_CIRCLE_DP, CLIENT_ICON_SIZE, CLIENT_LABEL_DP } from './clientGlyphs';
 
 // Where markers may lie on top of each other (nothing clusters them any more) they are drawn one after another, which costs a draw call or two each,
 // so never further out than this.
 const MIN_SORTED_ZOOM = 11;
-
-const clientMarker = node => {
-	const { text, glyph } = splitClientLabel(node);
-	const hue = discHue(node.adv_name);
-	// color: of the disc under a rasterized marker, which shows until its image is ready.
-	if (glyph) return { icon: glyphImageName(glyph, hue), label: '', color: discColor(hue) };
-
-	return { icon: text ? discImageName(hue) : 'client-glyph', label: text, color: '' };
-};
-
-// GeoJSON feature built once per node, so changing filters does not recompute labels, colors and coordinates.
-const toFeature = node => {
-	let feature = featureCache.get(node);
-	if (!feature) {
-		const marker = node.type === 1 ? clientMarker(node) : { icon: `${NODE_TYPE_ICON_NAMES[node.type]}-${node.status}`, label: '', color: '' };
-		feature = {
-			type: 'Feature',
-			geometry: { type: 'Point', coordinates: [node.lon, node.lat] },
-			// order: a marker further south lies on top, as on the website.
-			properties: { key: node.public_key, type: node.type, order: -node.lat, ...marker },
-		};
-		featureCache.set(node, feature);
-	}
-
-	return feature;
-};
 
 const createThemedPaints = ({ accent, accentBright }) => ({
 	clusterHalo: {
