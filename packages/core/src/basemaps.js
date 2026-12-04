@@ -1,6 +1,6 @@
 // Base map catalog shared by the website (Leaflet) and the mobile app (MapLibre Native): key requirements, default and fallback order, failures.
 // Each renderer turns the plain descriptors into its own layer type. The maps and what their providers allow are listed in basemap-config.js.
-import { APP_BASEMAP_PRIORITY, BASEMAP_CATEGORIES, BASEMAP_DEFINITIONS, fitsTileCache, MAP_PROVIDERS, WEB_BASEMAP_PRIORITY } from './basemap-config.js';
+import { APP_BASEMAP_PRIORITY, BASEMAP_CATEGORIES, BASEMAP_DEFINITIONS, MAP_PROVIDERS, WEB_BASEMAP_PRIORITY } from './basemap-config.js';
 
 export { BASEMAP_CATEGORIES, CARTO_DARK_NAME, CARTO_POSITRON_NAME, ESRI_HYBRID_NAME, MAPTILER_HYBRID_NAME, MAPTILER_OUTDOOR_NAME, OPENFREEMAP_NAME, OPENSTREETMAP_NAME } from './basemap-config.js';
 
@@ -8,10 +8,7 @@ export const normalizeBasemapSelection = value => (typeof value === 'string' && 
 
 // Providers whose maps need a key. A visitor can enter their own (website: localStorage, app: settings); it replaces the one the server hands out,
 // so a shared key that ran out of quota, or one the visitor's plan does not cover, does not lock the map.
-// fitsTileCache: a client that keeps tiles offers at least one map of this provider.
-export const API_KEY_PROVIDERS = Object.entries(MAP_PROVIDERS)
-	.filter(([, provider]) => provider.apiKey)
-	.map(([id, provider]) => ({ ...provider.apiKey, fitsTileCache: BASEMAP_DEFINITIONS.some(definition => definition.provider === id && fitsTileCache(definition)) }));
+export const API_KEY_PROVIDERS = Object.values(MAP_PROVIDERS).filter(provider => provider.apiKey).map(provider => provider.apiKey);
 
 // Why a map failed, from the HTTP status of the failing request: 0 is a request that never got an answer (offline, timeout), undefined a failure
 // without any status (e.g. the native map or a tile layer only says "failed"). Used to pick the explanation shown to the user.
@@ -51,7 +48,7 @@ export const sanitizeCustomApiKeys = raw => Object.fromEntries(API_KEY_PROVIDERS
 export const mergeApiKeys = (serverKeys, customKeys) => ({ ...serverKeys, ...sanitizeCustomApiKeys(customKeys) });
 
 // options: { esriApiKey, cartoApiKey, maptilerApiKey, maptilerHybridMapId, mapLanguage, cachesTiles }. Maps whose key is missing are left out of "basemaps",
-// and so are those that forbid caching when the client caches tiles (cachesTiles, the app, which also has its own order of preference).
+// A client that caches tiles (cachesTiles, the app, which also has its own order of preference) shows the maps that forbid it as online only.
 export const createBasemapCatalog = (options = {}) => {
 	const keys = {
 		...options,
@@ -61,9 +58,8 @@ export const createBasemapCatalog = (options = {}) => {
 
 	const providerOf = definition => MAP_PROVIDERS[definition.provider];
 	const keyOf = definition => providerOf(definition).apiKey?.id;
-	const isExcluded = definition => Boolean(options.cachesTiles && !fitsTileCache(definition));
-	const isOnlineOnly = definition => Boolean(options.cachesTiles && !providerOf(definition).permanentCache && !isExcluded(definition));
-	const isAvailable = definition => !isExcluded(definition) && (!keyOf(definition) || Boolean(keys[keyOf(definition)]));
+	const isOnlineOnly = definition => Boolean(options.cachesTiles && !providerOf(definition).permanentCache);
+	const isAvailable = definition => !keyOf(definition) || Boolean(keys[keyOf(definition)]);
 	// Only a client that keeps tiles can offer a map offline.
 	const isOffline = definition => Boolean(options.cachesTiles && providerOf(definition).offline);
 	const basemaps = BASEMAP_DEFINITIONS.filter(isAvailable).map(definition => ({ ...definition, requires: keyOf(definition), logo: providerOf(definition).logo, offline: isOffline(definition), onlineOnly: isOnlineOnly(definition), url: definition.url(keys) }));
@@ -76,7 +72,7 @@ export const createBasemapCatalog = (options = {}) => {
 	// Every known map, the unavailable ones included, so a UI can list them as disabled instead of hiding them. Grouped by category; within a group the maps
 	// of the priority list come first, in its order, then the others as they are defined (the sort is stable).
 	const rank = ({ name }) => priority.includes(name) ? priority.indexOf(name) : priority.length;
-	// reason: 'key' (no API key) or 'caching' (left out by the client). offline: the app advertises offline use; onlineOnly: the app does not cache the map.
+	// disabled: no API key. offline: the app advertises offline use; onlineOnly: the app does not cache the map.
 	const listed = BASEMAP_DEFINITIONS.map(definition => ({
 		name: definition.name,
 		group: definition.group,
@@ -84,7 +80,6 @@ export const createBasemapCatalog = (options = {}) => {
 		offline: isOffline(definition),
 		onlineOnly: isOnlineOnly(definition),
 		disabled: !isAvailable(definition),
-		reason: isExcluded(definition) ? 'caching' : isAvailable(definition) ? null : 'key',
 		isDefault: definition.name === defaultName,
 	})).sort((a, b) => BASEMAP_CATEGORIES.indexOf(a.category) - BASEMAP_CATEGORIES.indexOf(b.category) || rank(a) - rank(b));
 
@@ -95,7 +90,7 @@ export const createBasemapCatalog = (options = {}) => {
 		fallbackChain,
 		byName: name => basemaps.find(basemap => basemap.name === name),
 		// A known map that exists only with an API key the server did not provide.
-		isMissingKey: name => BASEMAP_DEFINITIONS.some(definition => definition.name === name && !isExcluded(definition) && !isAvailable(definition)),
+		isMissingKey: name => BASEMAP_DEFINITIONS.some(definition => definition.name === name && !isAvailable(definition)),
 	};
 };
 

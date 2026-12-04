@@ -65,7 +65,7 @@ export const MapScreen = () => {
 	const config = useAppConfig();
 	const { region } = settings;
 
-	const { basemaps, mapStyle, attribution, logo, handleStyleFailed, selectBasemap: chooseBasemap, previewBasemap, basemapView } = useBasemap({ config, settings, update });
+	const { basemaps, mapStyle, attribution, logo, handleStyleFailed, selectBasemap, previewBasemap, basemapView } = useBasemap({ config, settings, update });
 	const { styleEpoch, handleStyleLoaded } = useStyleEpoch(mapStyle);
 	const { savedCamera, handleRegionDidChange } = useSavedCamera();
 	// The map waits for the app config (it carries the basemap keys) and for a style that is known to load, so it never starts on an empty or the wrong one.
@@ -142,11 +142,6 @@ export const MapScreen = () => {
 		if (settings.closeFiltersOnApply) closeSheet();
 	}, [setLinkFilters, update, settings.closeFiltersOnApply, closeSheet]);
 
-	const selectBasemap = useCallback(name => {
-		chooseBasemap(name);
-		closeSheet();
-	}, [chooseBasemap, closeSheet]);
-
 	const mapRef = useRef(null);
 	// The geographic box under a rectangle of the screen, [west, south, east, north].
 	const getBoundsWithin = useCallback(async ({ left, top, right, bottom }) => {
@@ -172,9 +167,9 @@ export const MapScreen = () => {
 	const switchToOfflineMap = useCallback(() => {
 		if (basemapView.own === OPENFREEMAP_NAME) return;
 
-		chooseBasemap(OPENFREEMAP_NAME);
+		selectBasemap(OPENFREEMAP_NAME);
 		showToast(t('mobile:offlineAreas.switched'), { status: 'info', group: 'basemap' });
-	}, [basemapView.own, chooseBasemap, showToast, t]);
+	}, [basemapView.own, selectBasemap, showToast, t]);
 	const showArea = useCallback(bounds => {
 		switchToOfflineMap();
 		closeSheet();

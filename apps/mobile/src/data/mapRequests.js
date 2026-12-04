@@ -1,6 +1,6 @@
 import { TransformRequestManager } from '@maplibre/maplibre-react-native';
 import { appIdentityHeaders } from '@meshcore-map/core/app-identity';
-import { BASEMAP_DEFINITIONS, fitsTileCache, MAP_PROVIDERS } from '@meshcore-map/core/basemap-config';
+import { BASEMAP_DEFINITIONS, MAP_PROVIDERS } from '@meshcore-map/core/basemap-config';
 import Constants from 'expo-constants';
 import { Platform } from 'react-native';
 import { ANDROID_CERT_SHA1, API_BASE } from '../config';
@@ -10,7 +10,7 @@ import { USER_AGENT } from './http';
 const hostPattern = hosts => String.raw`^https://([^/]+\.)?(${hosts.map(host => host.replaceAll('.', String.raw`\.`)).join('|')})/`;
 
 // The providers of the maps the app offers.
-const APP_PROVIDERS = new Set(BASEMAP_DEFINITIONS.filter(fitsTileCache).map(definition => definition.provider));
+const APP_PROVIDERS = new Set(BASEMAP_DEFINITIONS.map(definition => definition.provider));
 const MAP_HOSTS = hostPattern([...APP_PROVIDERS].flatMap(id => MAP_PROVIDERS[id].hosts));
 const CARTO_HOSTS = hostPattern(MAP_PROVIDERS.carto.hosts);
 

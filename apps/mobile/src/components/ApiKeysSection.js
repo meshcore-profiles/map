@@ -17,10 +17,7 @@ const styles = StyleSheet.create({
 	getKey: { ...typography.secondary, color: colors.blue, textDecorationLine: 'underline' },
 });
 
-// Only for the providers whose maps the app offers.
-const PROVIDERS = API_KEY_PROVIDERS.filter(provider => provider.fitsTileCache);
-
-const fromSettings = apiKeys => Object.fromEntries(PROVIDERS.map(({ id }) => [id, apiKeys[id] ?? '']));
+const fromSettings = apiKeys => Object.fromEntries(API_KEY_PROVIDERS.map(({ id }) => [id, apiKeys[id] ?? '']));
 
 // Own keys for the maps that need one. They replace the keys the server hands out (a shared key can run out of its quota) and stay on the device.
 export const ApiKeysSection = () => {
@@ -35,12 +32,12 @@ export const ApiKeysSection = () => {
 		setDrafts(fromSettings(settings.apiKeys));
 	}, [settings.apiKeys]);
 
-	const changed = PROVIDERS.some(({ id }) => drafts[id].trim() !== (settings.apiKeys[id] ?? ''));
+	const changed = API_KEY_PROVIDERS.some(({ id }) => drafts[id].trim() !== (settings.apiKeys[id] ?? ''));
 
 	const save = () => {
 		const next = {};
 		const errors = {};
-		for (const { id } of PROVIDERS) {
+		for (const { id } of API_KEY_PROVIDERS) {
 			const value = drafts[id].trim();
 			const key = sanitizeApiKey(value);
 			if (key) next[id] = key;
@@ -61,7 +58,7 @@ export const ApiKeysSection = () => {
 	return (
 		<View style={styles.root}>
 			<Hint>{t('settings:apiKeysDesc')}</Hint>
-			{PROVIDERS.map(({ id, name, url }) => (
+			{API_KEY_PROVIDERS.map(({ id, name, url }) => (
 				<Setting key={id} label={name}>
 					<Field
 						value={drafts[id]}

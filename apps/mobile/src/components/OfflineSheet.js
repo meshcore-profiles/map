@@ -14,7 +14,7 @@ import { useDialog } from '../ui/Dialog';
 import { ErrorText, Hint } from '../ui/Field';
 import { ActionRow, ValueRow } from '../ui/Layout';
 import { ProgressBar } from '../ui/ProgressBar';
-import { Section } from '../ui/Section';
+import { Collapsible, Section } from '../ui/Section';
 import { Sheet } from '../ui/Sheet';
 
 const styles = StyleSheet.create({
@@ -24,7 +24,8 @@ const styles = StyleSheet.create({
 });
 
 export const OfflineSheet = ({ visible, activeBasemap, onClose, onPickArea, onShowArea, onSwitchMap }) => {
-	const { formatDate, t } = useI18n();
+	const { formatDate, t, tRaw } = useI18n();
+	const whyOffline = tRaw('mobile:basemap.whyOffline') ?? [];
 	const dialog = useDialog();
 	const { areas, savedAt, resume, pause, remove, reload } = useOfflineAreas();
 	const download = useOfflineDownload();
@@ -103,6 +104,12 @@ export const OfflineSheet = ({ visible, activeBasemap, onClose, onPickArea, onSh
 				{areas.map(renderArea)}
 				{areas.length > 0 && savedAt && <Hint>{t('mobile:offlineAreas.dataDate', { date: dateOf(savedAt) })}</Hint>}
 			</Section>
+
+			<Collapsible title={t('mobile:basemap.whyOfflineTitle')}>
+				<View style={styles.card}>
+					{whyOffline.map(paragraph => <Hint key={paragraph}>{paragraph}</Hint>)}
+				</View>
+			</Collapsible>
 		</Sheet>
 	);
 };

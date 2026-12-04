@@ -63,8 +63,7 @@
 		"needsConnection": "Do pobrania danych wysokościowych potrzebujesz połączenia z internetem."
 	},
 	"basemap": {
-		"noCache": "Ta mapa jest niedostępna w aplikacji, ponieważ dostawca nie zezwala na zapisywanie jej danych na stałe.",
-		"needsKey": "Wybierz tę mapę, aby dodać wymagany klucz API.",
+		"followDefault": "Używaj domyślnej mapy",
 		"offline": "Obszary do pobrania",
 		"cachedSize": "Obejrzane fragmenty na telefonie: {{size}} MB",
 		"onlineOnly": "Wymaga internetu",
@@ -74,6 +73,7 @@
 		"offlineIntro": "Pobrane obszary i zapisane fragmenty map",
 		"info": {
 			"OpenFreeMap": "Mapa uliczna. Możesz pobrać obszary i używać ich bez internetu.",
+			"Esri Hybrid": "Zdjęcia satelitarne Esri z nazwami miejsc. Wymaga klucza API.",
 			"MapTiler Hybrid": "Zdjęcia satelitarne z nazwami miejsc. Wymaga klucza API, darmowy plan tylko niekomercyjnie.",
 			"OpenStreetMap": "Standardowa mapa uliczna z publicznego serwera, bez gwarancji dostępności.",
 			"CartoDB Dark": "Ciemna mapa uliczna. Wymaga klucza API.",
@@ -86,7 +86,7 @@
 		"whyOfflineTitle": "Dlaczego nie każda mapa działa offline?",
 		"whyOffline": [
 			"Tylko OpenFreeMap pozwala pobierać obszary do użycia offline. Dostawcy ustalają zasady zapisywania swoich map.",
-			"Na niektórych mapach bez internetu widać tylko wcześniej zapisane fragmenty. Mapy CARTO wymagają połączenia z internetem."
+			"Na niektórych mapach bez internetu widać tylko wcześniej zapisane fragmenty. Mapy CARTO i Esri wymagają połączenia z internetem."
 		]
 	},
 	"offlineAreas": {

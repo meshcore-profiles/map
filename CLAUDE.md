@@ -31,7 +31,7 @@ Shared verbatim by every MeshCore backend repo (`cronjobs`, `meshcoreprofiles.co
 - The frontend never calls the upstream radio presets API directly; `/api/v1/radio-presets` reads what `cronjobs` stores in Redis.
 - `/api/v1/repeater-stats` has CORS `*` and is used by meshcorepolska.org.
 - The app builds the node deletion `mailto:` itself (`packages/core/src/deletion.js`), without the Turnstile captcha used on the web. The recipient is re-checked in `public/js/node-deletion.js`.
-- The app gets only `MAPTILER_API_KEY_MOBILE` and `CARTO_API_KEY_MOBILE` from `/api/v1/app-config`, with no fallback to the site's referrer-restricted keys. A domain-restricted key is refused on localhost.
+- The app gets only `ESRI_API_KEY_MOBILE`, `MAPTILER_API_KEY_MOBILE` and `CARTO_API_KEY_MOBILE` from `/api/v1/app-config`, with no fallback to the site's referrer-restricted keys. A domain-restricted key is refused on localhost.
 - `config/features.js` toggles features for both web and app.
 
 ## i18n and CSS
@@ -47,7 +47,7 @@ Shared verbatim by every MeshCore backend repo (`cronjobs`, `meshcoreprofiles.co
 - Tools that pick a point on the map share one picker slot (`setPicker` in `map.js`).
 - Nodes are drawn by `public/js/node-layer.js` over a Supercluster index (`cluster-index.js`), rebuilt on every change of the shown set. Markers exist only for what is in view: never keep one on a node, ask the layer (`reveal`). Nodes sharing a position stay a cluster at every zoom and spread out on a click.
 - Desktop node popups use a custom `nodePopupPane` outside `mapPane`, between `#stats-bar` and `#fab-stack`, synced by `syncPopupPane`. Popups have `autoPan: false` (`panPopupIntoView` pans), and `.node-qr` has a fixed size to keep popup height stable.
-- Basemaps and their providers are configured in `packages/core/src/basemap-config.js` (`WEB_BASEMAP_PRIORITY` and `APP_BASEMAP_PRIORITY` set the default and fallback; the app defaults to OpenFreeMap, the only map it can save for offline use). `MAP_PROVIDERS` flags (`permanentCache`, `offline`) follow the providers' terms; check the linked terms before changing one. A failing map changes only what is shown in the session; the web and the app save a choice only after the map loads. The app shows CARTO online only (its tiles may not stay on the device, so the raster source is `volatile`) and has no Esri. The MapTiler Hybrid style IDs are per site in `packages/core/src/sites.js` and are bundled into app builds.
+- Basemaps and their providers are configured in `packages/core/src/basemap-config.js` (`WEB_BASEMAP_PRIORITY` and `APP_BASEMAP_PRIORITY` set the default and fallback; the app defaults to OpenFreeMap, the only map it can save for offline use). `MAP_PROVIDERS` flags (`permanentCache`, `offline`) follow the providers' terms; check the linked terms before changing one. A failing map changes only what is shown in the session; the web and the app save a choice only after the map loads. The app shows CARTO and Esri online only: their sources are `volatile`, and for a vector style `packages/core/src/vector-styles.js` also keeps its other documents out of the native cache (Esri icons are dropped with the sprite). The MapTiler Hybrid style IDs are per site in `packages/core/src/sites.js` and are bundled into app builds.
 - Never hand-edit `public/vendor/**`; replace files following `public/vendor/README.md`.
 
 ## Mobile app

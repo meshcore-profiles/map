@@ -1,0 +1,44 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { tidyEsriStyle, toUnstoredStyle } from '../src/vector-styles.js';
+
+const style = {
+	version: 8,
+	sprite: 'https://provider.test/sprite',
+	glyphs: 'https://provider.test/{fontstack}/{range}.pbf',
+	sources: {
+		imagery: { type: 'raster', tiles: ['https://provider.test/{z}/{y}/{x}'], url: 'https://provider.test/imagery', copyrightText: 'x' },
+		labels: { type: 'vector', url: 'https://provider.test/labels/VectorTileServer/' },
+	},
+	layers: [
+		{ id: 'land', type: 'fill', paint: { 'fill-pattern': 'dots', 'fill-opacity': 1 } },
+		{ id: 'road', type: 'line', 'source-layer': 'Road', minzoom: 5 },
+		{ id: 'shield', type: 'symbol', layout: { 'icon-image': 'shield' } },
+		{ id: 'city', type: 'symbol', layout: { 'icon-image': 'dot', 'text-field': '{name}', 'text-font': ['Arial Bold'] } },
+	],
+};
+
+test('an unstored style leaves the native map nothing but volatile tiles to ask its provider for', async () => {
+	const asked = [];
+	const result = await toUnstoredStyle(tidyEsriStyle(style), {
+		glyphs: 'https://fonts.test/{fontstack}/{range}.pbf',
+		loadDocument: async url => {
+			asked.push(url);
+			return { tiles: ['tile/{z}/{y}/{x}.pbf'], maxzoom: 19 };
+		},
+	});
+
+	assert.deepEqual(asked, ['https://provider.test/labels/VectorTileServer/']);
+	assert.deepEqual(result.sources.imagery, { type: 'raster', tiles: ['https://provider.test/{z}/{y}/{x}'], volatile: true });
+	assert.deepEqual(result.sources.labels, { type: 'vector', tiles: ['https://provider.test/labels/VectorTileServer/tile/{z}/{y}/{x}.pbf'], maxzoom: 19, volatile: true });
+	assert.equal('sprite' in result, false);
+	assert.equal(result.glyphs, 'https://fonts.test/{fontstack}/{range}.pbf');
+	assert.deepEqual(result.layers.map(layer => layer.id), ['land', 'road', 'city']);
+	assert.deepEqual(result.layers[0].paint, { 'fill-opacity': 1 });
+	assert.equal(result.layers[1].minzoom, 11);
+	assert.deepEqual(result.layers[2].layout, { 'text-field': '{name}', 'text-font': ['Noto Sans Bold'] });
+});
+
+test('a source without tiles fails instead of being left for the native map to fetch and store', async () => {
+	await assert.rejects(toUnstoredStyle(style, { glyphs: '', loadDocument: async () => ({}) }), /lists no tiles/);
+});

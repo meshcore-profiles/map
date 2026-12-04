@@ -2,7 +2,8 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { basemapFailureKey, failuresByName, mergeApiKeys, OPENFREEMAP_NAME, resolveBasemap, withBasemapFailure } from '@meshcore-map/core/basemaps';
 import { localizeMapStyle } from '@meshcore-map/core/map-language';
 import { SITES } from '@meshcore-map/core/sites';
-import { createBasemaps } from '../data/basemaps';
+import { tidyEsriStyle, toUnstoredStyle } from '@meshcore-map/core/vector-styles';
+import { createBasemaps, GLYPHS_URL } from '../data/basemaps';
 import { fetchMapDocument } from '../data/basemapStyle';
 import { useI18n } from '../i18n';
 import { useOfflineAreas } from '../state/OfflineAreasContext';
@@ -15,10 +16,23 @@ const styleFile = name => `basemap-style-${name.toLowerCase().replace(/[^a-z0-9]
 // sitting there until the native side reports the failure and the busy JS thread gets to react.
 // The last style that loaded is kept so the app can start offline (the tiles come from the native map cache). Only a network failure falls back to it:
 // a refused request (e.g. a revoked key) must not be answered with an old copy.
-const loadStyle = async (name, url) => {
+const fetchStyle = async (url, options) => {
+	const style = await fetchMapDocument(url, options);
+	if (!Array.isArray(style?.layers) || !style.sources) throw new Error('Invalid map style');
+
+	return style;
+};
+
+// A map whose data may not stay on the device: nothing is saved, so it needs a connection every time.
+const loadUnstoredStyle = async ({ provider, url }) => {
+	const style = await fetchStyle(url, { noStore: true });
+
+	return toUnstoredStyle(provider === 'esri' ? tidyEsriStyle(style) : style, { glyphs: GLYPHS_URL, loadDocument: source => fetchMapDocument(source, { noStore: true }) });
+};
+
+const loadStoredStyle = async (name, url) => {
 	try {
-		const style = await fetchMapDocument(url);
-		if (!Array.isArray(style?.layers)) throw new Error('Invalid map style');
+		const style = await fetchStyle(url);
 		writeJson(styleFile(name), style).catch(err => console.warn('Basemap style not saved:', err.message));
 
 		return style;
@@ -36,7 +50,8 @@ export const useBasemap = ({ config, settings, update }) => {
 
 	const attributions = useMemo(() => tRaw('map:tilesAttribution') ?? {}, [tRaw]);
 	// The app's own keys from the server, replaced by the ones the user entered.
-	const basemaps = useMemo(() => createBasemaps(mergeApiKeys(config?.basemaps, settings.apiKeys), settings.region, attributions), [config, settings.apiKeys, settings.region, attributions]);
+	const language = settings.mapLanguage ?? SITES[settings.region].mapLanguage;
+	const basemaps = useMemo(() => createBasemaps(mergeApiKeys(config?.basemaps, settings.apiKeys), settings.region, language, attributions), [config, settings.apiKeys, settings.region, language, attributions]);
 	// Addresses that failed to load in this session. The wanted map is replaced only for the session: saving the fallback would keep the app on it for good, even after the keys are fixed or the network is back.
 	const [failureLog, setFailureLog] = useState({});
 	// The native side can report one failing style several times, so a failure is recognized against the latest value, not the one of the last render.
@@ -64,8 +79,6 @@ export const useBasemap = ({ config, settings, update }) => {
 	const { wanted, active, usingFallback, followsDefault } = useMemo(() => resolveBasemap({ catalog: basemaps, selected, failures }), [basemaps, selected, failures]);
 	// The user's own map, which a preview does not change.
 	const own = useMemo(() => resolveBasemap({ catalog: basemaps, selected: chosen, failures }).active, [basemaps, chosen, failures]);
-	// What the default comes to right now, after the fallbacks.
-	const defaultResolved = useMemo(() => resolveBasemap({ catalog: basemaps, selected: null, failures }).active, [basemaps, failures]);
 	const activeBasemap = basemaps.byName(active);
 	// With saved areas OpenFreeMap is drawn with the style they were saved with, which needs no request.
 	const offlineAreas = useOfflineAreas();
@@ -115,7 +128,7 @@ export const useBasemap = ({ config, settings, update }) => {
 		if (!offlineAreas.loaded || !url || fetched[url]) return undefined;
 
 		let canceled = false;
-		loadStyle(active, url)
+		(activeBasemap.onlineOnly ? loadUnstoredStyle(activeBasemap) : loadStoredStyle(active, url))
 			.then(style => !canceled && setFetched(current => ({ ...current, [url]: style })))
 			.catch(err => {
 				if (canceled) return;
@@ -127,7 +140,7 @@ export const useBasemap = ({ config, settings, update }) => {
 		return () => {
 			canceled = true;
 		};
-	}, [offlineAreas.loaded, url, fetched, active, fail]);
+	}, [offlineAreas.loaded, url, fetched, active, activeBasemap, fail]);
 
 	// Raster styles are built locally; comparing the serialized form keeps the map from reloading an identical one when the config arrives.
 	const rasterKey = typeof activeBasemap.style === 'string' ? null : JSON.stringify(activeBasemap.style);
@@ -143,9 +156,8 @@ export const useBasemap = ({ config, settings, update }) => {
 	}, [choice, active, readyStyle, update]);
 
 	// Vector maps get their labels in the chosen language (raster tiles come with the names drawn in).
-	const language = settings.mapLanguage ?? SITES[settings.region].mapLanguage;
-	const isVector = Boolean(savedStyle) || typeof activeBasemap.style === 'string';
-	const localizedStyle = useMemo(() => readyStyle && isVector ? localizeMapStyle(readyStyle, language) : readyStyle, [readyStyle, isVector, language]);
+	const translated = Boolean(savedStyle) || (typeof activeBasemap.style === 'string' && !activeBasemap.localizedByUrl);
+	const localizedStyle = useMemo(() => readyStyle && translated ? localizeMapStyle(readyStyle, language) : readyStyle, [readyStyle, translated, language]);
 
 	// While the next style is being fetched the previous one stays: without a style the map would be unmounted and come back at its launch position.
 	const shownStyle = useRef(null);
@@ -164,7 +176,7 @@ export const useBasemap = ({ config, settings, update }) => {
 	const handleStyleFailed = useCallback(() => fail(active), [fail, active]);
 
 	const loading = !readyStyle;
-	const basemapView = useMemo(() => ({ wanted, active, own, loading, usingFallback, followsDefault, defaultResolved, failures, describeFailure }), [wanted, active, own, loading, usingFallback, followsDefault, defaultResolved, failures, describeFailure]);
+	const basemapView = useMemo(() => ({ wanted, active, own, loading, usingFallback, followsDefault, failures, describeFailure }), [wanted, active, own, loading, usingFallback, followsDefault, failures, describeFailure]);
 
 	return { basemaps, mapStyle, attribution: attributions[active], logo: basemaps.byName(active)?.logo, handleStyleFailed, selectBasemap, previewBasemap, basemapView };
 };

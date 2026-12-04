@@ -33,8 +33,8 @@ test('basemap catalog without keys defaults to the keyless OpenStreetMap', () =>
 	assert.equal(catalog.isMissingKey('Unknown map'), false);
 
 	const esri = catalog.listed.find(item => item.name === ESRI_HYBRID_NAME);
-	assert.deepEqual([esri.disabled, esri.reason], [true, 'key']);
-	assert.deepEqual(catalog.listed.find(item => item.name === OPENFREEMAP_NAME), { name: OPENFREEMAP_NAME, group: 'vector', category: 'maps', offline: false, onlineOnly: false, disabled: false, reason: null, isDefault: false });
+	assert.equal(esri.disabled, true);
+	assert.deepEqual(catalog.listed.find(item => item.name === OPENFREEMAP_NAME), { name: OPENFREEMAP_NAME, group: 'vector', category: 'maps', offline: false, onlineOnly: false, disabled: false, isDefault: false });
 });
 
 test('the default is the first available map by priority: Esri, MapTiler Hybrid, CARTO Dark, OpenStreetMap, OpenFreeMap', () => {
@@ -98,14 +98,12 @@ test('maps are grouped by what they show and an empty selection means no choice'
 	assert.equal(normalizeBasemapSelection(OPENSTREETMAP_NAME), OPENSTREETMAP_NAME);
 });
 
-test('a client that keeps tiles stores nothing it may not keep: such raster maps are online only, vector ones are left out', () => {
+test('a client that keeps tiles stores nothing it may not keep: such maps are online only', () => {
 	const options = { esriApiKey: 'abcdefgh', maptilerApiKey: 'abcdefgh', cartoApiKey: 'abcdefgh' };
 	assert.ok(createBasemapCatalog(options).byName(ESRI_HYBRID_NAME));
 
 	const cached = createBasemapCatalog({ ...options, cachesTiles: true });
-	assert.equal(cached.byName(ESRI_HYBRID_NAME), undefined);
-	assert.equal(cached.isMissingKey(ESRI_HYBRID_NAME), false);
-	assert.equal(cached.listed.find(item => item.name === ESRI_HYBRID_NAME).reason, 'caching');
+	assert.deepEqual([cached.byName(ESRI_HYBRID_NAME).onlineOnly, cached.byName(ESRI_HYBRID_NAME).offline], [true, false]);
 	assert.deepEqual([cached.byName(CARTO_DARK_NAME).onlineOnly, cached.byName(CARTO_DARK_NAME).offline], [true, false]);
 	assert.equal(cached.byName(MAPTILER_HYBRID_NAME).onlineOnly, false);
 	assert.deepEqual(cached.fallbackChain, [OPENFREEMAP_NAME, MAPTILER_HYBRID_NAME, OPENSTREETMAP_NAME, CARTO_DARK_NAME]);

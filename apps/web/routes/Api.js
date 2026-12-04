@@ -28,8 +28,8 @@ router.get('/node-link/:publicKey', createNodeLinkHandler(nodeSources));
 router.get('/health', createHealthHandler({ getLastRefreshedAt }));
 
 // Basemap keys for the mobile app: its own keys (*_MOBILE, created for the app without the website's referrer restriction), never the site's.
-// Esri is left out on purpose: its terms forbid storing its map data, and the native map caches tiles on disk.
 const getBasemapConfig = () => ({
+	esriApiKey: process.env.ESRI_API_KEY_MOBILE || null,
 	cartoApiKey: process.env.CARTO_API_KEY_MOBILE || null,
 	maptilerApiKey: process.env.MAPTILER_API_KEY_MOBILE || null,
 });

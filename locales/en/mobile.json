@@ -63,8 +63,7 @@
 		"needsConnection": "An internet connection is required to download elevation data."
 	},
 	"basemap": {
-		"noCache": "This map is unavailable in the app because the provider does not allow its data to be stored permanently.",
-		"needsKey": "Select this map to add the required API key.",
+		"followDefault": "Use the default map",
 		"offline": "Downloadable areas",
 		"cachedSize": "Viewed tiles on this phone: {{size}} MB",
 		"onlineOnly": "Needs internet",
@@ -74,6 +73,7 @@
 		"offlineIntro": "Downloaded areas and stored map tiles",
 		"info": {
 			"OpenFreeMap": "Street map. You can download areas and use them without the internet.",
+			"Esri Hybrid": "Esri satellite imagery with place names. Needs an API key.",
 			"MapTiler Hybrid": "Satellite imagery with place names. Needs an API key; the free plan is non-commercial only.",
 			"OpenStreetMap": "Standard street map from a public server, with no availability guarantee.",
 			"CartoDB Dark": "Dark street map. Needs an API key.",
@@ -86,7 +86,7 @@
 		"whyOfflineTitle": "Why doesn't every map work offline?",
 		"whyOffline": [
 			"OpenFreeMap is the only map that supports area downloads for offline use. Each provider sets its own rules for saving maps.",
-			"On some maps, only previously saved tiles are available offline. CARTO maps require an internet connection."
+			"On some maps, only previously saved tiles are available offline. CARTO and Esri maps require an internet connection."
 		]
 	},
 	"offlineAreas": {

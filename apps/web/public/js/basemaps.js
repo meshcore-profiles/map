@@ -1,6 +1,7 @@
 /* global L */
 import { createBasemapCatalog, ESRI_HYBRID_NAME, mergeApiKeys } from '/core/basemaps.js';
 import { localizeMapStyle } from '/core/map-language.js';
+import { tidyEsriStyle } from '/core/vector-styles.js';
 import { loadCustomApiKeys } from './api-keys.js';
 import { readMapLanguage } from './preferences.js';
 import { t, tRaw } from './i18n.js';
@@ -8,7 +9,6 @@ import { escapeHtml } from './pathtools.js';
 
 // Language of the labels on the vector maps: the visitor's choice, else the site's.
 const mapLanguage = readMapLanguage() || window.MAP_CONFIG.mapLanguage || 'local';
-const ESRI_ROADS_MIN_ZOOM = 12;
 
 // Names, URLs, default and fallback order are shared with the mobile app (packages/core/src/basemaps.js). Keys the visitor entered replace the server's.
 const catalog = createBasemapCatalog({
@@ -81,16 +81,7 @@ const loadEsriStyle = async url => {
 	const style = await fetchStyleJson(url);
 	if (!Array.isArray(style.layers) || !style.sources) throw new Error('Invalid Esri basemap style');
 
-	for (const layer of style.layers) {
-		if ((/^Road(?:[ /]|$)|^Exit$/).test(layer['source-layer'] || '')) {
-			layer.minzoom = Math.max(layer.minzoom || 0, ESRI_ROADS_MIN_ZOOM - 1);
-		}
-	}
-	for (const source of Object.values(style.sources)) {
-		if (source.tiles?.length) delete source.url;
-		delete source.copyrightText;
-	}
-	return style;
+	return tidyEsriStyle(style);
 };
 
 const getMaplibreBaseMapLayer = async name => {
