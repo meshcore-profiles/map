@@ -104,6 +104,10 @@ a:active {
 	cursor: pointer;
 }
 
+.btn[hidden] {
+	display: none;
+}
+
 .btn:hover {
 	text-decoration: none;
 }
@@ -159,7 +163,6 @@ a:active {
 	--node-color: var(--status-extinct);
 }
 
-/* Form controls and checkboxes shared by the panels, settings and tools */
 .date-input, #route-input, .terrain-height-field input {
 	padding: 9px 11px;
 	border: 1px solid var(--border);
@@ -249,7 +252,6 @@ select.date-input option {
 	box-shadow: var(--focus-ring);
 }
 
-/* Shared by the map and the embed (/embed) */
 .svg-node-icon {
 	border: none!important;
 	background: none!important;

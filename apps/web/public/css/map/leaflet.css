@@ -106,6 +106,12 @@
 	}
 }
 
+.leaflet-overlay-pane path.spider-leg {
+	fill: none;
+	stroke: var(--text-muted);
+	stroke-width: 1.5;
+}
+
 .marker-cluster {
 	border-radius: 20px;
 	background-clip: padding-box;

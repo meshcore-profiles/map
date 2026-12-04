@@ -1,11 +1,13 @@
 /* global L */
-import { convexHull, createClusterIndex } from './cluster-index.js';
+import { convexHull, createClusterIndex, spreadOffsets } from './cluster-index.js';
 import { createNodeMarker } from './node-markers.js';
 
 // Drawn beyond the edges of the view, so a short pan does not show an empty strip.
 const VIEW_PADDING = 0.25;
 const CLUSTER_SIZE = 40;
 const CLUSTER_ZOOM_PADDING = [40, 40];
+const SPREAD_Z_OFFSET = 1000;
+const SPREAD_CLUSTER_OPACITY = 0.3;
 // As long as the transition of .node-moving in css/map/leaflet.css.
 const MOVE_MS = 250;
 // A jump over more zoom levels is shown at once.
@@ -24,6 +26,8 @@ export const createNodeLayer = ({ map, clusterLabel }) => {
 	let nodeClick = null;
 	// The node whose popup is open: its marker stays while it can be seen by itself, also outside the view.
 	let held = null;
+	// The cluster whose nodes are spread around it: { id, cluster, parts: node to marker, legs }.
+	let spread = null;
 	// The zoom of what is drawn, null before the first drawing of a set.
 	let drawnZoom = null;
 	// Markers on their way, and those among them which are removed on arrival.
@@ -89,16 +93,55 @@ export const createNodeLayer = ({ map, clusterLabel }) => {
 		if (held === key) held = null;
 	};
 
-	const drawNode = node => {
+	const placeNode = node => {
 		const marker = createNodeMarker(node);
 		marker.on('click', () => nodeClick?.(node));
 		marker.on('popupclose', () => {
 			if (held === node) held = null;
 		});
 		group.addLayer(marker);
+
+		return marker;
+	};
+
+	const drawNode = node => {
+		const marker = placeNode(node);
 		drawn.set(node, marker);
 
 		return marker;
+	};
+
+	const unspread = () => {
+		if (!spread) return;
+
+		const { cluster, parts, legs } = spread;
+		spread = null;
+		for (const leg of legs) leg.remove();
+		for (const marker of parts.values()) group.removeLayer(marker);
+		cluster.setOpacity(1);
+		cluster.getElement()?.setAttribute('aria-expanded', 'false');
+	};
+
+	// Shows the nodes no zoom would pull apart, each at the end of a line from their cluster.
+	const spreadOut = (id, cluster) => {
+		const nodes = index.nodesOf(id);
+		const center = cluster.getLatLng();
+		const origin = map.latLngToLayerPoint(center);
+		const parts = new Map();
+		const legs = [];
+
+		spreadOffsets(nodes.length).forEach(([x, y], i) => {
+			const position = map.layerPointToLatLng(L.point(origin.x + x, origin.y + y));
+			legs.push(L.polyline([center, position], { className: 'spider-leg', interactive: false }).addTo(map));
+			const marker = placeNode(nodes[i]);
+			marker.setLatLng(position);
+			marker.setZIndexOffset(SPREAD_Z_OFFSET);
+			parts.set(nodes[i], marker);
+		});
+
+		cluster.setOpacity(SPREAD_CLUSTER_OPACITY);
+		cluster.getElement()?.setAttribute('aria-expanded', 'true');
+		spread = { id, cluster, parts, legs };
 	};
 
 	const zoomInto = id => {
@@ -115,9 +158,17 @@ export const createNodeLayer = ({ map, clusterLabel }) => {
 			alt: label,
 		});
 		marker.on('add', () => marker.getElement()?.setAttribute('aria-label', label));
-		marker.on('click', () => {
+		const activate = () => {
 			hideOutline();
-			zoomInto(id);
+			const wasSpread = spread?.id === id;
+			unspread();
+			if (!index.staysTogether(id)) zoomInto(id);
+			else if (!wasSpread) spreadOut(id, marker);
+		};
+		marker.on('click', activate);
+		// Leaflet makes no click out of Enter on a focused marker.
+		marker.on('keypress', ({ originalEvent }) => {
+			if (originalEvent.key === 'Enter') activate();
 		});
 		marker.on('mouseover', () => {
 			hideOutline();
@@ -136,6 +187,7 @@ export const createNodeLayer = ({ map, clusterLabel }) => {
 
 		hideOutline();
 		finishMoves();
+		if (spread && (zoom !== drawnZoom || !visible.has(spread.id))) unspread();
 		const steps = drawnZoom === null ? 0 : zoom - drawnZoom;
 		const animated = steps !== 0 && Math.abs(steps) <= MAX_ANIMATED_STEPS;
 		drawnZoom = zoom;
@@ -175,6 +227,10 @@ export const createNodeLayer = ({ map, clusterLabel }) => {
 	};
 
 	map.on('moveend', render);
+	map.on('zoomstart click', unspread);
+	map.on('keydown', ({ originalEvent }) => {
+		if (originalEvent.key === 'Escape') unspread();
+	});
 
 	return {
 		onNodeClick(handler) {
@@ -183,6 +239,7 @@ export const createNodeLayer = ({ map, clusterLabel }) => {
 		// Replaces what the map shows; open popups close with their markers.
 		setNodes(nodes, zoom) {
 			finishMoves();
+			unspread();
 			for (const key of [...drawn.keys()]) remove(key);
 			drawnZoom = null;
 			clusteringZoom = zoom;
@@ -191,7 +248,14 @@ export const createNodeLayer = ({ map, clusterLabel }) => {
 		},
 		// The marker of one node, drawn if it is not, to open a popup at. It is kept while that popup stays open.
 		reveal(node) {
-			const marker = drawn.get(node) ?? drawNode(node);
+			// A node sharing its spot is picked out of the others first.
+			const spot = index.spotOf(node);
+			if (!spread?.parts.has(node) && drawn.has(spot)) {
+				unspread();
+				spreadOut(spot, drawn.get(spot));
+			}
+
+			const marker = spread?.parts.get(node) ?? drawn.get(node) ?? drawNode(node);
 			held = node;
 			return marker;
 		},

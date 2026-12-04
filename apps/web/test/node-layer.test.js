@@ -20,8 +20,13 @@ const createLayerObject = extra => {
 	const handlers = {};
 	return {
 		handlers,
-		on(type, handler) { (handlers[type] ??= []).push(handler); return this; },
-		fire(type) { handlers[type]?.forEach(handler => handler()); },
+		on(types, handler) {
+			for (const type of types.split(' ')) (handlers[type] ??= []).push(handler);
+			return this;
+		},
+		fire(type, event) {
+			handlers[type]?.forEach(handler => handler(event));
+		},
 		...extra,
 	};
 };
@@ -32,7 +37,13 @@ const createBounds = points => ({ points, getCenter: () => points[0] });
 
 globalThis.L = {
 	divIcon: options => options,
-	point: value => value,
+	point: (x, y) => (y === undefined ? x : { x, y }),
+	polyline: () => ({
+		addTo() {
+			return this;
+		},
+		remove: () => undefined,
+	}),
 	latLngBounds: createBounds,
 	marker(position, options) {
 		const classes = new Set();
@@ -53,6 +64,7 @@ globalThis.L = {
 			setOpacity(next) {
 				this.opacity = next;
 			},
+			setZIndexOffset: () => undefined,
 		});
 	},
 	polygon: points => {
@@ -83,6 +95,8 @@ const createMap = () => {
 		getBounds: () => ({ pad: () => ({ getWest: () => box.west, getSouth: () => box.south, getEast: () => box.east, getNorth: () => box.north }) }),
 		getZoom: () => zoom,
 		getBoundsZoom: () => 6,
+		latLngToLayerPoint: ([lat, lon]) => ({ x: lon * 1000, y: lat * 1000 }),
+		layerPointToLatLng: ({ x, y }) => [y / 1000, x / 1000],
 		setView(center, next) {
 			zoom = next;
 			this.fire('moveend');
@@ -97,7 +111,7 @@ const createMap = () => {
 	return map;
 };
 
-const { convexHull, createClusterIndex } = await import('../public/js/cluster-index.js');
+const { convexHull, createClusterIndex, spreadOffsets } = await import('../public/js/cluster-index.js');
 const { createNodeLayer } = await import('../public/js/node-layer.js');
 
 const WORLD = { west: -180, south: -85, east: 180, north: 85 };
@@ -219,6 +233,63 @@ test('markers split out of a cluster when zooming in and join it when zooming ou
 	assert.ok(parts.every(marker => marker.opacity === 0));
 	context.mock.timers.tick(1000);
 	assert.deepEqual(titles(), ['3 nodes']);
+});
+
+test('nodes at one position are spread around their cluster, since no zoom separates them', () => {
+	const { map, layer, clicked } = setup();
+	const twins = [node('x', 52, 21), node('y', 52, 21)];
+	layer.setNodes(twins, 11);
+	const [cluster] = shown;
+
+	cluster.fire('click');
+	assert.equal(map.getZoom(), 3);
+	assert.deepEqual(titles(), ['2 nodes', 'x', 'y']);
+	const parts = [...shown].filter(marker => marker !== cluster);
+	assert.notDeepEqual(parts[0].position, parts[1].position);
+	assert.equal(layer.reveal(twins[0]), parts.find(marker => marker.options.title === 'x'));
+	parts[0].fire('click');
+	assert.equal(clicked.length, 1);
+
+	map.move(WORLD);
+	assert.equal(shown.size, 3);
+	map.fire('keydown', { originalEvent: { key: 'Escape' } });
+	assert.deepEqual(titles(), ['2 nodes']);
+	assert.equal(cluster.opacity, 1);
+
+	cluster.fire('keypress', { originalEvent: { key: 'Enter' } });
+	assert.equal(shown.size, 3);
+	cluster.fire('click');
+	assert.equal(shown.size, 1);
+	cluster.fire('click');
+	map.fire('zoomstart');
+	assert.equal(shown.size, 1);
+});
+
+test('nodes sharing a spot stay one cluster at every zoom, and one of them is picked out when revealed', () => {
+	const { map, layer } = setup();
+	const twins = [node('x', 52, 21), node('y', 52, 21), node('z', 52.001, 21)];
+	layer.setNodes(twins, 11);
+
+	map.move(WORLD, 15);
+	assert.deepEqual(titles(), ['2 nodes', 'z']);
+
+	const marker = layer.reveal(twins[1]);
+	assert.equal(marker.options.title, 'y');
+	assert.deepEqual(titles(), ['2 nodes', 'x', 'y', 'z']);
+
+	map.fire('click');
+	assert.deepEqual(titles(), ['2 nodes', 'z']);
+});
+
+test('spread nodes keep apart, however many there are', () => {
+	for (const count of [2, 8, 9, 40]) {
+		const offsets = spreadOffsets(count);
+
+		assert.equal(offsets.length, count);
+		for (const [i, [x, y]] of offsets.entries()) {
+			for (const [otherX, otherY] of offsets.slice(i + 1)) assert.ok(Math.hypot(x - otherX, y - otherY) > 20, `${count} nodes`);
+		}
+	}
 });
 
 test('the outline of points leaves out the ones inside', () => {

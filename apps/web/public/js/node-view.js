@@ -9,10 +9,7 @@ const POPUP_MARKER_CLEARANCE = 40;
 const POPUP_WIDTH = 430;
 const POPUP_WIDTH_WITH_OWNER = 880;
 const POPUP_VIEWPORT_GUTTER = 32;
-const MOBILE_NODE_VIEW_BREAKPOINT = 700;
 const OWNER_PRELOAD_MS = 600;
-
-const isMobileNodeView = () => window.innerWidth <= MOBILE_NODE_VIEW_BREAKPOINT;
 
 const renderQrCode = qrEl => {
 	if (!qrEl) return;
@@ -47,6 +44,7 @@ const waitForOwner = node => {
 export const initNodeView = ({ map, getMarker, onChange }) => {
 	const statsBar = document.getElementById('stats-bar');
 	const panelContent = document.getElementById('node-panel-content');
+	const mobileNodeView = window.matchMedia('(max-width: 700px)');
 
 	document.documentElement.style.setProperty('--node-main-width', `${POPUP_WIDTH}px`);
 
@@ -149,7 +147,7 @@ export const initNodeView = ({ map, getMarker, onChange }) => {
 		await waitForOwner(node);
 		if (token !== openToken || openedNode !== node) return;
 
-		if (isMobileNodeView()) {
+		if (mobileNodeView.matches) {
 			showPanel(node);
 			return;
 		}

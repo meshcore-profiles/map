@@ -35,18 +35,6 @@
 	text-decoration: none;
 }
 
-.owner-card__chevron {
-	flex-shrink: 0;
-	margin-left: auto;
-	color: var(--text-muted);
-	transition: transform 0.2s var(--ease), color 0.15s ease;
-}
-
-.owner-card__main:hover .owner-card__chevron {
-	transform: translateX(3px);
-	color: var(--owner-accent);
-}
-
 .owner-card.is-loading {
 	min-height: 220px;
 }
@@ -458,7 +446,7 @@ a.node-spotlight:hover, .leaflet-popup-content a.node-spotlight:hover {
 	min-width: 0;
 }
 
-@media (min-width: 701px) {
+@media (width > 700px) {
 	.node-layout > .owner-card {
 		margin: 0 0 0 16px;
 		padding: 0 0 0 16px;

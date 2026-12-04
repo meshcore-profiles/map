@@ -42,18 +42,12 @@
 	background: var(--red-bright);
 }
 
-#node-filter, #search-results {
-	position: fixed;
-	z-index: 1001;
-	max-width: calc(100vw - 40px);
-}
-
 #node-filter {
 	--filter-font-size: 14px;
 	--filter-small-font-size: 13px;
+	position: fixed;
+	z-index: 1001;
 	display: flex;
-	font-size: var(--filter-font-size);
-	line-height: 1.4;
 	overflow: hidden;
 	flex-direction: column;
 	width: 530px;
@@ -65,11 +59,14 @@
 	border-radius: var(--radius);
 	background: var(--bg-panel);
 	color: var(--text);
+	font-size: var(--filter-font-size);
+	line-height: 1.4;
 	list-style: none;
 	box-shadow: var(--shadow-lg);
 	-webkit-backdrop-filter: blur(6px);
 	backdrop-filter: blur(6px);
-	transition: opacity 0.18s var(--ease), transform 0.18s var(--ease), display 0.18s allow-discrete;
+	transition: opacity 0.18s var(--ease), transform 0.18s var(--ease), display 0.18s;
+	transition-behavior: allow-discrete;
 }
 
 #node-filter[hidden] {
