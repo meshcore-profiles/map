@@ -120,49 +120,59 @@
 	stroke-width: 1.5;
 }
 
-.marker-cluster {
-	border-radius: 20px;
-	background-clip: padding-box;
+.leaflet-marker-icon.marker-cluster {
+	display: flex;
+	align-items: center;
+	justify-content: center;
 }
 
 .marker-cluster div {
-	width: 30px;
-	height: 30px;
-	margin: 5px 0 0 5px;
-	border-radius: 15px;
-	text-align: center;
+	display: flex;
+	flex-shrink: 0;
+	align-items: center;
+	justify-content: center;
+	width: var(--size);
+	height: var(--size);
+	border-radius: 50%;
+	background: var(--red-dark);
+	transition: transform 0.15s var(--ease);
+}
+
+.marker-cluster:hover div, .marker-cluster:focus-visible div {
+	transform: scale(1.12);
 }
 
 .marker-cluster span {
 	color: #fff;
 	font-family: var(--font-mono);
-	font-size: 12px;
 	font-weight: 800;
-	line-height: 30px;
-}
-
-.marker-cluster-small {
-	background-color: color-mix(in srgb, var(--red) 25%, transparent);
+	line-height: 1;
 }
 
 .marker-cluster-small div {
-	background-color: color-mix(in srgb, var(--red) 65%, transparent);
-}
-
-.marker-cluster-medium {
-	background-color: color-mix(in srgb, var(--red) 32%, transparent);
+	--size: 28px;
+	font-size: 12px;
 }
 
 .marker-cluster-medium div {
-	background-color: color-mix(in srgb, var(--red) 78%, transparent);
-}
-
-.marker-cluster-large {
-	background-color: color-mix(in srgb, var(--red-dark) 40%, transparent);
+	--size: 34px;
+	font-size: 12px;
 }
 
 .marker-cluster-large div {
-	background-color: color-mix(in srgb, var(--red-dark) 90%, transparent);
+	--size: 42px;
+	font-size: 13px;
+}
+
+.marker-cluster-huge div {
+	--size: 50px;
+	font-size: 14px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.marker-cluster div {
+		transition: none;
+	}
 }
 
 .leaflet-popup {

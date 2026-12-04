@@ -1,9 +1,11 @@
 /* global L */
+import { clusterTier, formatClusterCount } from '/core/clusters.js';
 import { convexHull, createClusterIndex, spreadOffsets } from './cluster-index.js';
 import { createNodeMarker } from './node-markers.js';
 
 // Drawn beyond the edges of the view, so a short pan does not show an empty strip.
 const VIEW_PADDING = 0.25;
+// The area that takes a click; the disc drawn in it is as large as its count asks for, up to wider than this.
 const CLUSTER_SIZE = 40;
 const CLUSTER_ZOOM_PADDING = [40, 40];
 const SPREAD_Z_OFFSET = 1000;
@@ -12,8 +14,6 @@ const SPREAD_CLUSTER_OPACITY = 0.3;
 const MOVE_MS = 250;
 // A jump over more zoom levels is shown at once.
 const MAX_ANIMATED_STEPS = 4;
-
-const clusterSize = count => count < 10 ? 'small' : count < 100 ? 'medium' : 'large';
 
 // The nodes on the map, clustered. Markers exist only for what is in view, so the number of nodes does not decide how many objects the map holds.
 export const createNodeLayer = ({ map, clusterLabel }) => {
@@ -154,7 +154,7 @@ export const createNodeLayer = ({ map, clusterLabel }) => {
 	const drawCluster = ({ id, count, lat, lon }) => {
 		const label = clusterLabel(count);
 		const marker = L.marker([lat, lon], {
-			icon: L.divIcon({ html: `<div><span>${count}</span></div>`, className: `marker-cluster marker-cluster-${clusterSize(count)}`, iconSize: [CLUSTER_SIZE, CLUSTER_SIZE] }),
+			icon: L.divIcon({ html: `<div><span>${formatClusterCount(count)}</span></div>`, className: `marker-cluster marker-cluster-${clusterTier(count).name}`, iconSize: [CLUSTER_SIZE, CLUSTER_SIZE] }),
 			alt: label,
 		});
 		marker.on('add', () => marker.getElement()?.setAttribute('aria-label', label));

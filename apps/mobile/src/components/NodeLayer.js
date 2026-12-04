@@ -1,5 +1,6 @@
 import { memo, useMemo } from 'react';
 import { GeoJSONSource, Layer } from '@maplibre/maplibre-react-native';
+import { CLUSTER_TIERS } from '@meshcore-map/core/clusters';
 import { useTheme } from '../state/ThemeContext';
 import { toFeature } from '../data/nodeFeatures';
 import { colors } from '../theme';
@@ -9,17 +10,12 @@ import { CLIENT_CIRCLE_DP, CLIENT_ICON_SIZE, CLIENT_LABEL_DP } from './clientGly
 // so never further out than this.
 const MIN_SORTED_ZOOM = 11;
 
-const createClusterPaints = accent => ({
-	clusterHalo: {
-		'circle-color': accent,
-		'circle-opacity': 0.3,
-		'circle-radius': ['step', ['get', 'point_count'], 22, 50, 27, 500, 33],
-	},
-	cluster: {
-		'circle-color': accent,
-		'circle-opacity': ['step', ['get', 'point_count'], 0.65, 50, 0.78, 500, 0.9],
-		'circle-radius': ['step', ['get', 'point_count'], 16, 50, 20, 500, 25],
-	},
+// A value of the cluster's size, picked by its count.
+const byTier = value => ['step', ['get', 'point_count'], value(CLUSTER_TIERS[0]), ...CLUSTER_TIERS.slice(1).flatMap(tier => [tier.min, value(tier)])];
+
+const createCirclePaint = accent => ({
+	'circle-color': accent,
+	'circle-radius': byTier(tier => tier.size / 2),
 });
 
 const createRingPaint = color => ({
@@ -47,7 +43,7 @@ const CLUSTER_COUNT_LABEL = ['case',
 const CLUSTER_LABEL_LAYOUT = {
 	'text-field': CLUSTER_COUNT_LABEL,
 	'text-font': ['Noto Sans Bold'],
-	'text-size': 13,
+	'text-size': byTier(tier => tier.fontSize),
 	'text-allow-overlap': true,
 };
 
@@ -77,15 +73,14 @@ const MARKER_TEXT_PAINT = { 'text-color': colors.onAccent };
 // The source serializes all of its data whenever it renders, and its layers are new elements each time, so this component must render only when the
 // nodes or their look change: whatever follows a tap belongs elsewhere.
 const NodeSource = memo(({ scope, nodes, clusteringZoom, sourceRef, onPress }) => {
-	const { accent } = useTheme();
+	const { accentDark } = useTheme();
 	const sortedZoom = Math.max(clusteringZoom, MIN_SORTED_ZOOM);
 	const data = useMemo(() => ({ type: 'FeatureCollection', features: nodes.map(toFeature) }), [nodes]);
-	const paints = useMemo(() => createClusterPaints(accent), [accent]);
+	const circlePaint = useMemo(() => createCirclePaint(accentDark), [accentDark]);
 
 	return (
 		<GeoJSONSource id={`nodes-${scope}`} ref={sourceRef} data={data} cluster clusterRadius={50} clusterMaxZoom={clusteringZoom - 1} onPress={onPress}>
-			<Layer id={`node-clusters-halo-${scope}`} type="circle" filter={CLUSTERS} paint={paints.clusterHalo} />
-			<Layer id={`node-clusters-${scope}`} type="circle" filter={CLUSTERS} paint={paints.cluster} />
+			<Layer id={`node-clusters-${scope}`} type="circle" filter={CLUSTERS} paint={circlePaint} />
 			<Layer id={`node-cluster-count-${scope}`} type="symbol" filter={CLUSTERS} layout={CLUSTER_LABEL_LAYOUT} paint={MARKER_TEXT_PAINT} />
 			<Layer id={`node-pending-discs-${scope}`} type="circle" filter={PENDING_DISCS} paint={PENDING_DISC_PAINT} />
 			<Layer id={`node-markers-${scope}`} type="symbol" filter={MARKERS} maxzoom={sortedZoom} layout={MARKER_LAYOUT} paint={MARKER_TEXT_PAINT} />
