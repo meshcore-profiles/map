@@ -10,10 +10,13 @@ import { useI18n } from '../i18n';
 // Share of the window height the docked panel may take; the camera padding in MapScreen relies on it.
 export const DOCKED_MAX_HEIGHT = 0.5;
 export const DOCKED_EXPANDED_MAX_HEIGHT = 0.88;
+// Bottom sheets reach this far past the sides and the bottom of the screen: their outermost pixels would otherwise let the map show through as a thin gap.
+export const SHEET_BLEED = 1;
+export const sheetEdges = { marginHorizontal: -SHEET_BLEED, marginBottom: -SHEET_BLEED };
 
 const styles = StyleSheet.create({
 	root: { flex: 1, justifyContent: 'flex-end' },
-	sheet: { backgroundColor: colors.panelSolid, borderWidth: 1, borderBottomWidth: 0, borderColor: colors.borderStrong, borderTopLeftRadius: radius.lg, borderTopRightRadius: radius.lg },
+	sheet: { backgroundColor: colors.panelSolid, borderWidth: 1, borderBottomWidth: 0, borderColor: colors.borderStrong, borderTopLeftRadius: radius.lg, borderTopRightRadius: radius.lg, ...sheetEdges },
 	docked: { position: 'absolute', left: 0, right: 0, bottom: 0 },
 	dockedSheet: surface,
 	content: { paddingHorizontal: spacing.lg, paddingTop: 0, paddingBottom: spacing.lg, gap: spacing.md },
@@ -30,7 +33,7 @@ export const Sheet = ({ visible, title, onClose, children, footer }) => {
 		<OverlayModal visible={visible} onRequestClose={close}>
 			<KeyboardAvoidingView style={styles.root} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
 				<Backdrop opacity={backdropOpacity} onPress={close} label={t('close')} />
-				<Animated.View style={[styles.sheet, { maxHeight: height * 0.88, paddingBottom: insets.bottom, transform: [{ translateY }] }]}>
+				<Animated.View style={[styles.sheet, { maxHeight: height * 0.88, paddingBottom: insets.bottom + SHEET_BLEED, transform: [{ translateY }] }]}>
 					<SheetHeader title={title} onClose={close} panHandlers={panHandlers} />
 					<ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">{children}</ScrollView>
 					{footer && <View style={styles.footer}>{footer}</View>}
@@ -50,7 +53,7 @@ export const DockedSheet = ({ title, visible = true, onClose, onExited, children
 	return (
 		// Two nodes: an Animated node cannot mix drivers, and the slide (transform) is native while the resize (maxHeight, a layout property) is not.
 		<Animated.View style={[styles.docked, { transform: [{ translateY }] }]}>
-			<Animated.View style={[styles.sheet, styles.dockedSheet, { maxHeight, paddingBottom: insets.bottom }]}>
+			<Animated.View style={[styles.sheet, styles.dockedSheet, { maxHeight, paddingBottom: insets.bottom + SHEET_BLEED }]}>
 				<SheetHeader title={title} onClose={close} panHandlers={panHandlers} />
 				<ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled" bounces={false}>{children}</ScrollView>
 				{footer && <View style={styles.footer}>{footer}</View>}

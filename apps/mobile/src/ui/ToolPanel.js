@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { Animated, ScrollView, StyleSheet, useWindowDimensions } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { DOCKED_EXPANDED_MAX_HEIGHT, DOCKED_MAX_HEIGHT } from './Sheet';
+import { DOCKED_EXPANDED_MAX_HEIGHT, DOCKED_MAX_HEIGHT, SHEET_BLEED, sheetEdges } from './Sheet';
 import { SHEET_HEADER_HEIGHT, SheetHeader } from './SheetHeader';
 import { useHardwareBack } from './useHardwareBack';
 import { useKeyboardHeight } from './useKeyboardHeight';
@@ -10,7 +10,7 @@ import { radius, spacing, surface } from '../theme';
 
 const styles = StyleSheet.create({
 	root: { position: 'absolute', left: 0, right: 0, bottom: 0 },
-	panel: { ...surface, borderBottomWidth: 0, borderTopLeftRadius: radius.lg, borderTopRightRadius: radius.lg },
+	panel: { ...surface, borderBottomWidth: 0, borderTopLeftRadius: radius.lg, borderTopRightRadius: radius.lg, ...sheetEdges },
 	content: { paddingHorizontal: spacing.lg, paddingBottom: spacing.sm, gap: spacing.md },
 });
 
@@ -19,7 +19,7 @@ export const ToolPanel = ({ title, icon, onClose, children }) => {
 	const { height } = useWindowDimensions();
 	// With the keyboard open the panel sits on top of it (the keyboard covers the window, it does not resize it) and never grows past the space left above it.
 	const keyboard = useKeyboardHeight();
-	const bottomInset = keyboard > 0 ? 0 : insets.bottom;
+	const bottomInset = (keyboard > 0 ? 0 : insets.bottom) + SHEET_BLEED;
 	const available = height - keyboard - insets.top - spacing.lg;
 	const { translateY, maxHeight, panHandlers, snapTo } = useSheetMotion({
 		visible: true,
