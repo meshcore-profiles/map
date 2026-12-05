@@ -1,11 +1,11 @@
 import { t } from './i18n.js';
 import { escapeHtml } from './pathtools.js';
 import { openLightbox } from './lightbox.js';
+import { PATH_HASH_SIZES } from '/core/measure.js';
 
 const COLOR_REGEX = /^#[0-9a-f]{6}$/;
 const POWER_KEYS = ['grid', 'solar', 'battery', 'poe', 'other'];
 const ANTENNA_TYPES = ['omni', 'dir'];
-const PATH_HASH_SIZES = [1, 2, 3];
 
 const CACHE_TTL = 5 * 60 * 1000;
 

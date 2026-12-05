@@ -1,4 +1,4 @@
-import { ScrollView, StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, Text, View } from 'react-native';
 import { useTheme } from '../state/ThemeContext';
 import { colors, radius, spacing, tint, typography } from '../theme';
 import { Icon } from './Icon';
@@ -9,7 +9,6 @@ const styles = StyleSheet.create({
 	text: typography.secondary,
 	textSelected: { color: colors.text, fontWeight: '600' },
 	row: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm },
-	scroll: { gap: spacing.sm, paddingRight: spacing.lg },
 });
 
 // A toggle chip; color overrides the theme accent (e.g. a node type's color).
@@ -30,9 +29,5 @@ export const Chip = ({ label, selected, onPress, color, icon }) => {
 		</Touchable>
 	);
 };
-
-export const ChipScroll = ({ children }) => (
-	<ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.scroll} keyboardShouldPersistTaps="handled">{children}</ScrollView>
-);
 
 export const ChipRow = ({ children }) => <View style={styles.row}>{children}</View>;
