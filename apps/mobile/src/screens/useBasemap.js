@@ -1,10 +1,10 @@
 import { useCallback, useEffect, useEffectEvent, useMemo, useRef, useState } from 'react';
 import { AppState } from 'react-native';
-import { basemapFailureKey, basemapRetryDelay, failuresByName, mergeApiKeys, OPENFREEMAP_NAME, resolveBasemap, withBasemapFailure, withoutBasemapFailure } from '@meshcore-map/core/basemaps';
+import { basemapFailureKey, basemapRetryDelay, ESRI_HYBRID_NAME, failuresByName, mergeApiKeys, OPENFREEMAP_NAME, resolveBasemap, withBasemapFailure, withoutBasemapFailure } from '@meshcore-map/core/basemaps';
 import { localizeMapStyle } from '@meshcore-map/core/map-language';
 import { isRefusal, loadWithSavedCopy } from '@meshcore-map/core/saved-fallback';
 import { SITES } from '@meshcore-map/core/sites';
-import { tidyEsriStyle, toUnstoredStyle } from '@meshcore-map/core/vector-styles';
+import { ESRI_POWERED_BY, esriSourceCredits, tidyEsriStyle, toUnstoredStyle } from '@meshcore-map/core/vector-styles';
 import { createBasemaps, GLYPHS_URL } from '../data/basemaps';
 import { fetchMapDocument } from '../data/basemapStyle';
 import { useI18n } from '../i18n';
@@ -249,9 +249,15 @@ export const useBasemap = ({ config, settings, update, enabled = true }) => {
 	const localizedStyle = useMemo(() => readyStyle && translated ? localizeMapStyle(readyStyle, language) : readyStyle, [readyStyle, translated, language]);
 
 	// While the next style is being fetched the previous one stays: without a style the map would be unmounted and come back at its launch position.
+	// Its name stays with it, so the credits always belong to the map on screen.
 	const shownStyle = useRef(null);
-	if (localizedStyle) shownStyle.current = localizedStyle;
-	const style = localizedStyle ?? shownStyle.current;
+	if (localizedStyle) shownStyle.current = { name: active, style: localizedStyle };
+	const { name: shownName = active, style = null } = shownStyle.current ?? {};
+	const attribution = useMemo(() => {
+		const credits = shownName === ESRI_HYBRID_NAME && style ? esriSourceCredits(style) : [];
+
+		return credits.length ? `${ESRI_POWERED_BY} | ${credits.join(' | ')}` : attributions[shownName];
+	}, [shownName, style, attributions]);
 	// The native map takes the style as text. Given an object, it would write out the whole of it again on every render of the screen.
 	const mapStyle = useMemo(() => style && JSON.stringify(style), [style]);
 
@@ -269,5 +275,5 @@ export const useBasemap = ({ config, settings, update, enabled = true }) => {
 	const loading = !readyStyle;
 	const basemapView = useMemo(() => ({ wanted, active, own, loading, usingFallback, followsDefault, failures, describeFailure }), [wanted, active, own, loading, usingFallback, followsDefault, failures, describeFailure]);
 
-	return { basemaps, mapStyle, attribution: attributions[active], logo: basemaps.byName(active)?.logo, handleStyleFailed, selectBasemap, previewBasemap, basemapView };
+	return { basemaps, mapStyle, attribution, logo: basemaps.byName(shownName)?.logo, handleStyleFailed, selectBasemap, previewBasemap, basemapView };
 };

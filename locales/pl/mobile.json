@@ -73,7 +73,33 @@
 	},
 	"tools": {
 		"picking": "Wskaż punkt na mapie...",
-		"needsConnection": "Pobranie danych wysokościowych wymaga połączenia z internetem."
+		"needsConnection": "Pobranie danych wysokościowych wymaga połączenia z internetem.",
+		"howItWorks": "Jak to działa",
+		"parameters": "Parametry radiowe",
+		"tapCoverage": "Dotknij węzła lub miejsca na mapie albo wpisz nazwę węzła.",
+		"tapTerrain": "Dotknij na mapie punktu A, a potem B. Możesz też wpisać nazwy węzłów.",
+		"tapRoute": "Dotykaj węzłów na mapie, aby dodawać je do trasy.",
+		"computing": "Obliczanie...",
+		"computingProgress": "Obliczanie {{current}}/{{total}}",
+		"resolution": {
+			"fast": "Szybki",
+			"standard": "Standard",
+			"high": "Dokładny"
+		},
+		"resolutionInfo": "Kierunki: {{bearings}} · Punkty wysokościowe: {{points}}",
+		"results": {
+			"max": "Maks.",
+			"avg": "Śr.",
+			"min": "Min.",
+			"fresnel": {
+				"title": "Fresnel 60%",
+				"info": "realistyczny"
+			},
+			"optical": {
+				"title": "Optyczny",
+				"info": "teoretyczny"
+			}
+		}
 	},
 	"basemap": {
 		"legend": "Wszystkie mapy działają online. OpenFreeMap jest dostępna również offline po pobraniu obszaru.",

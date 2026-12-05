@@ -4,10 +4,10 @@ import { colors, radius, surface } from '../theme';
 import { Icon } from './Icon';
 import { Tooltip } from './Tooltip';
 
-const SIZE = 46;
+export const FAB_SIZE = 46;
 
 const styles = StyleSheet.create({
-	fab: { ...surface, width: SIZE, height: SIZE, borderRadius: radius.full, alignItems: 'center', justifyContent: 'center' },
+	fab: { ...surface, width: FAB_SIZE, height: FAB_SIZE, borderRadius: radius.full, alignItems: 'center', justifyContent: 'center' },
 	pressed: { opacity: 0.8, transform: [{ scale: 0.95 }] },
 });
 

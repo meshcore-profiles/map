@@ -73,7 +73,33 @@
 	},
 	"tools": {
 		"picking": "Tap a point on the map...",
-		"needsConnection": "An internet connection is required to download elevation data."
+		"needsConnection": "An internet connection is required to download elevation data.",
+		"howItWorks": "How it works",
+		"parameters": "Radio parameters",
+		"tapCoverage": "Tap a node or a place on the map, or type a node name.",
+		"tapTerrain": "Tap point A on the map, then point B. You can also type node names.",
+		"tapRoute": "Tap nodes on the map to add them to the route.",
+		"computing": "Calculating...",
+		"computingProgress": "Calculating {{current}}/{{total}}",
+		"resolution": {
+			"fast": "Fast",
+			"standard": "Standard",
+			"high": "Detailed"
+		},
+		"resolutionInfo": "Directions: {{bearings}} · Elevation points: {{points}}",
+		"results": {
+			"max": "Max",
+			"avg": "Avg",
+			"min": "Min",
+			"fresnel": {
+				"title": "Fresnel 60%",
+				"info": "realistic"
+			},
+			"optical": {
+				"title": "Optical",
+				"info": "theoretical"
+			}
+		}
 	},
 	"basemap": {
 		"legend": "All maps work online. OpenFreeMap is also available offline after downloading an area.",

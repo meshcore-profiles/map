@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { planAreasAround } from '@meshcore-map/core/home-location';
 import { formatBytes } from '@meshcore-map/core/node-utils';
 import { toMegabytes } from '@meshcore-map/core/map-cache';
-import { detailLevel, OFFLINE_DOWNLOAD } from '@meshcore-map/core/offline-areas';
+import { detailLevel, OFFLINE_DOWNLOAD, reachesSizeLimit } from '@meshcore-map/core/offline-areas';
 import { useI18n } from '../i18n';
 import { LocationFeedback } from '../location/LocationFeedback';
 import { useLocationRequest } from '../location/useLocationRequest';
@@ -31,7 +31,7 @@ export const OfflineStep = ({ progress, nextLabel, onNext, onPickOnMap, onPrevie
 	const plan = plans.find(item => item.radiusKm === radius) ?? plans[0];
 	const saved = download ? null : areas.find(area => area.complete) ?? null;
 	const unfinished = download || saved ? null : areas.find(area => !area.complete) ?? null;
-	const overLimit = unfinished !== null && unfinished.bytes > OFFLINE_DOWNLOAD.maxBytes;
+	const overLimit = unfinished !== null && reachesSizeLimit(unfinished.bytes);
 	// An area being downloaded or already on the phone keeps its own frame, whatever the plan says by now.
 	const framed = (download ?? saved ?? unfinished ?? plan)?.bounds ?? null;
 	// The area offered here lies around the user, who may have left the place unset on the way.

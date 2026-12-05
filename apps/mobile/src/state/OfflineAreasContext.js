@@ -1,6 +1,6 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import { AppState } from 'react-native';
-import { OFFLINE_DOWNLOAD, pinStyle } from '@meshcore-map/core/offline-areas';
+import { pinStyle, reachesSizeLimit } from '@meshcore-map/core/offline-areas';
 import { areaStatus, createArea, deleteArea, dropPin, followCurrentTiles, limitRequests, listAreas, pauseArea, readPin, resumeArea } from '../data/offlineAreas';
 import { useI18n } from '../i18n';
 import { haptics } from '../ui/haptics';
@@ -95,7 +95,7 @@ export const OfflineAreasProvider = ({ children }) => {
 				// Refresh the area list before clearing the active download so the UI can show the completed area immediately.
 				await reload().catch(err => console.warn('Saved areas not read:', err.message));
 				await finish();
-			} else if (status.completedResourceSize > OFFLINE_DOWNLOAD.maxBytes) {
+			} else if (reachesSizeLimit(status.completedResourceSize)) {
 				stopped = true;
 				// A download that could not be paused goes on, so the next poll tries again.
 				await pauseArea(activeId).catch(err => {

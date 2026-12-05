@@ -16,6 +16,7 @@ import { ToolPanel } from '../ui/ToolPanel';
 import { card, colors, spacing, typography } from '../theme';
 import { boundsOf, buildPathFeatures } from './pathFeatures';
 import { PointField } from './PointField';
+import { ToolHelp } from './ToolHelp';
 import { useMapPicker } from './useMapPicker';
 import { useOnMount } from './useOnMount';
 import { useOverlayCleanup } from './useOverlayCleanup';
@@ -28,7 +29,7 @@ const CHART_PAD = 8;
 const COLOR = colors.amber;
 
 const styles = StyleSheet.create({
-	heights: { flexDirection: 'row', gap: spacing.sm },
+	heights: { flexDirection: 'row', alignItems: 'flex-end', gap: spacing.sm },
 	heightField: { flex: 1 },
 	stats: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm },
 	chart: { ...card, padding: 0, overflow: 'hidden' },
@@ -83,10 +84,12 @@ export const TerrainTool = ({ ctx }) => {
 	const { point: a } = points.a;
 	const { point: b } = points.b;
 
-	useMapPicker(setPicker, picking !== null, point => {
-		points[picking].assign(point);
-		setPicking(picking === 'a' ? 'b' : null);
-	});
+	// A tap fills the point being picked, else the first empty one. With both set, only a tap on a node does anything: it replaces B.
+	const slot = picking ?? (!a ? 'a' : !b ? 'b' : null);
+	useMapPicker(setPicker, point => {
+		points[slot ?? 'b'].assign(point);
+		setPicking(null);
+	}, { node: true, map: slot !== null });
 
 	useOverlayCleanup(setOverlay);
 
@@ -136,6 +139,8 @@ export const TerrainTool = ({ ctx }) => {
 		points.b.clear();
 	};
 
+	const unavailable = !config?.features?.terrain || !config?.sefinekApi;
+
 	const renderPoint = key => (
 		<PointField
 			label={key.toUpperCase()}
@@ -155,26 +160,24 @@ export const TerrainTool = ({ ctx }) => {
 		</View>
 	);
 
-	const unavailable = !config?.features?.terrain || !config?.sefinekApi;
+	const footer = unavailable ? null : (
+		<>
+			{task.error && <ErrorText>{task.error}</ErrorText>}
+			<ActionRow>
+				<Button grow label={task.busy ? t('mobile:tools.computing') : t('terrain:analyze')} disabled={task.busy} onPress={analyze} />
+				<Button grow variant="secondary" label={t('common:share')} disabled={!points.a.text || !points.b.text} onPress={sharePoints} />
+				<Button variant="ghost" label={t('common:clear')} onPress={reset} />
+			</ActionRow>
+		</>
+	);
 
 	return (
-		<ToolPanel icon="terrain" title={t('terrain:title')} onClose={onClose}>
+		<ToolPanel icon="terrain" title={t('terrain:title')} onClose={onClose} footer={footer}>
 			{unavailable ? <Hint>{t('common:toolUnavailable')}</Hint> : (
 				<>
-					<Hint>{t('terrain:desc')}</Hint>
-					<Hint>{t('mobile:tools.needsConnection')}</Hint>
+					{!(a && b) && <Hint>{t('mobile:tools.tapTerrain')}</Hint>}
 					{renderPoint('a')}
 					{renderPoint('b')}
-					<View style={styles.heights}>
-						{heightField('a')}
-						{heightField('b')}
-					</View>
-					{task.error && <ErrorText>{task.error}</ErrorText>}
-					<ActionRow>
-						<Button grow label={task.busy ? t('common:fetchingElevation') : t('terrain:analyze')} disabled={task.busy} onPress={analyze} />
-						<Button grow variant="secondary" label={t('common:share')} disabled={!points.a.text || !points.b.text} onPress={sharePoints} />
-						<Button grow variant="ghost" label={t('common:clear')} onPress={reset} />
-					</ActionRow>
 					{result && (
 						<>
 							<View style={styles.stats}>
@@ -189,6 +192,12 @@ export const TerrainTool = ({ ctx }) => {
 							</View>
 						</>
 					)}
+					<View style={styles.heights}>
+						{heightField('a')}
+						{heightField('b')}
+					</View>
+					<Hint>{t('mobile:tools.needsConnection')}</Hint>
+					<ToolHelp>{t('terrain:desc')}</ToolHelp>
 				</>
 			)}
 		</ToolPanel>

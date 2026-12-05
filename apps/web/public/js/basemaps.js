@@ -1,7 +1,7 @@
 /* global L */
 import { createBasemapCatalog, ESRI_HYBRID_NAME, mergeApiKeys } from '/core/basemaps.js';
 import { localizeMapStyle } from '/core/map-language.js';
-import { tidyEsriStyle } from '/core/vector-styles.js';
+import { ESRI_POWERED_BY, esriSourceCredits, tidyEsriStyle } from '/core/vector-styles.js';
 import { loadCustomApiKeys } from './api-keys.js';
 import { readMapLanguage } from './preferences.js';
 import { t, tRaw } from './i18n.js';
@@ -92,8 +92,8 @@ const getMaplibreBaseMapLayer = async name => {
 			const options = { ...maplibreBaseMapOptions[name] };
 			if (name === ESRI_HYBRID_NAME) {
 				options.style = await loadEsriStyle(options.style);
-				const sources = [...new Set(Object.values(options.style.sources).map(source => source.attribution).filter(Boolean))];
-				options.esriAttribution = 'Powered by <a href="https://www.esri.com/">Esri</a> | ' +
+				const sources = esriSourceCredits(options.style);
+				options.esriAttribution = `${ESRI_POWERED_BY} | ` +
 					`<details class="map-attribution-details"><summary>${escapeHtml(t('map:attributionSources'))}</summary>` +
 					`<div class="map-attribution-sources">${sources.map(escapeHtml).join('<br>')}</div></details>`;
 			} else if (mapLanguage !== 'local') {

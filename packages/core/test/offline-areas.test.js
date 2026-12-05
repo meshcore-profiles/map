@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { detailLevel, isTileJson, MAX_DETAIL_ZOOM, OFFLINE_DOWNLOAD, pinStyle, planOfflineArea, tileVersionRewrite } from '../src/offline-areas.js';
+import { detailLevel, isTileJson, MAX_DETAIL_ZOOM, OFFLINE_DOWNLOAD, pinStyle, planOfflineArea, tileVersionRewrite, reachesSizeLimit } from '../src/offline-areas.js';
 
 const tileJson = version => ({ tiles: [`https://tiles.openfreemap.org/planet/${version}/{z}/{x}/{y}.pbf`], minzoom: 0, maxzoom: 14 });
 
@@ -49,4 +49,9 @@ test('requests for the pinned version are rewritten to the current one', () => {
 	assert.equal(url.replace(new RegExp(rewrite.find), rewrite.replace), 'https://tiles.openfreemap.org/planet/20261129_001_pt/14/1/2.pbf');
 	assert.equal(tileVersionRewrite(tileJson('v1'), tileJson('v1')), null);
 	assert.equal(tileVersionRewrite(tileJson('v1'), null), null);
+});
+
+test('a download is stopped before the size limit of the provider, and no planned one gets that far', () => {
+	assert.equal(reachesSizeLimit(OFFLINE_DOWNLOAD.maxBytes), true);
+	assert.equal(reachesSizeLimit(OFFLINE_DOWNLOAD.maxBytes * 0.9), false);
 });

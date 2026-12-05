@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { Animated, ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { DOCKED_EXPANDED_MAX_HEIGHT, DOCKED_MAX_HEIGHT, SHEET_BLEED, sheetEdges } from './Sheet';
+import { DOCKED_MAX_HEIGHT, expandedPanelHeight, SHEET_BLEED, sheetEdges } from './Sheet';
 import { SHEET_HEADER_HEIGHT, SheetHeader } from './SheetHeader';
 import { useHardwareBack } from './useHardwareBack';
 import { useKeyboardHeight } from './useKeyboardHeight';
@@ -26,7 +26,7 @@ export const ToolPanel = ({ title, icon, onClose, children, footer }) => {
 	const { translateY, maxHeight, panHandlers, snapTo } = useSheetMotion({
 		visible: true,
 		onClose,
-		snaps: [SHEET_HEADER_HEIGHT + bottomInset, Math.min(height * DOCKED_MAX_HEIGHT, available), Math.min(height * DOCKED_EXPANDED_MAX_HEIGHT, available)],
+		snaps: [SHEET_HEADER_HEIGHT + bottomInset, Math.min(height * DOCKED_MAX_HEIGHT, available), Math.min(keyboard > 0 ? available : expandedPanelHeight(height, insets.top), available)],
 		initialSnap: 1,
 		dismissable: false,
 	});

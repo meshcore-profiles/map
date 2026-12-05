@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { tidyEsriStyle, toUnstoredStyle } from '../src/vector-styles.js';
+import { esriSourceCredits, tidyEsriStyle, toUnstoredStyle } from '../src/vector-styles.js';
 
 const style = {
 	version: 8,
@@ -41,4 +41,8 @@ test('an unstored style leaves the native map nothing but volatile tiles to ask 
 
 test('a source without tiles fails instead of being left for the native map to fetch and store', async () => {
 	await assert.rejects(toUnstoredStyle(style, { glyphs: '', loadDocument: async () => ({}) }), /lists no tiles/);
+});
+
+test('the Esri data credits are those of the style sources, each once', () => {
+	assert.deepEqual(esriSourceCredits({ sources: { a: { attribution: 'Esri' }, b: { attribution: 'Esri' }, c: {}, d: { attribution: 'TomTom' } } }), ['Esri', 'TomTom']);
 });

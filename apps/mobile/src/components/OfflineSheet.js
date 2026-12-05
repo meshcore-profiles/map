@@ -2,7 +2,7 @@ import { useEffect } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import { OPENFREEMAP_NAME } from '@meshcore-map/core/basemaps';
 import { toMegabytes } from '@meshcore-map/core/map-cache';
-import { detailLevel, OFFLINE_DOWNLOAD } from '@meshcore-map/core/offline-areas';
+import { detailLevel, OFFLINE_DOWNLOAD, reachesSizeLimit } from '@meshcore-map/core/offline-areas';
 import { AMBIENT_CACHE_BYTES } from '../data/mapCache';
 import { canDownloadAreas } from '../data/offlineAreas';
 import { useI18n } from '../i18n';
@@ -48,7 +48,7 @@ export const OfflineSheet = ({ visible, activeBasemap, onClose, onPickArea, onSh
 	const renderArea = area => {
 		const active = download?.id === area.id;
 		const percent = active ? download.percent : area.percent;
-		const overLimit = !area.complete && !active && area.bytes > OFFLINE_DOWNLOAD.maxBytes;
+		const overLimit = !area.complete && !active && reachesSizeLimit(area.bytes);
 		const state = area.complete
 			? t(`mobile:offlineAreas.detail.${detailLevel(area.maxZoom)}`)
 			: t(active ? 'mobile:offlineAreas.downloading' : 'mobile:offlineAreas.incomplete', { percent: Math.floor(percent) });

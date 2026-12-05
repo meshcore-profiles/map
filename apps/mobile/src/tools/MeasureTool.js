@@ -31,7 +31,7 @@ export const MeasureTool = ({ ctx }) => {
 	const [labelMode, setLabelMode] = useState('name');
 	const share = useShareLink();
 
-	useMapPicker(setPicker, true, point => setPoints(current => [...current, point]));
+	useMapPicker(setPicker, point => setPoints(current => [...current, point]), { map: true, node: true });
 
 	useOverlayCleanup(setOverlay);
 
@@ -49,8 +49,16 @@ export const MeasureTool = ({ ctx }) => {
 	const total = totalDistance(segments);
 	const nameOf = (p, i) => labelMode === 'name' && !p.label && p.key ? truncateKey(p.key) : labelOf(p, i);
 
+	const footer = (
+		<ActionRow>
+			<Button grow variant="secondary" label={t('measure:undo')} disabled={points.length === 0} onPress={() => setPoints(current => current.slice(0, -1))} />
+			<Button grow variant="ghost" label={t('common:clear')} disabled={points.length === 0} onPress={() => setPoints([])} />
+			<Button grow variant="secondary" label={t('common:share')} disabled={points.length === 0} onPress={() => share(buildMeasureQuery(points))} />
+		</ActionRow>
+	);
+
 	return (
-		<ToolPanel icon="ruler" title={t('measure:title')} onClose={onClose}>
+		<ToolPanel icon="ruler" title={t('measure:title')} onClose={onClose} footer={footer}>
 			{points.length === 0 && <Hint>{t('measure:hint')}</Hint>}
 			{points.length === 1 && <Hint>{t('measure:selectSecondPoint')}</Hint>}
 			{points.length > 1 && <Text style={styles.total}>{formatDistance(total)}</Text>}
@@ -63,11 +71,6 @@ export const MeasureTool = ({ ctx }) => {
 					</ChipScroll>
 				</>
 			)}
-			<ActionRow>
-				<Button grow variant="secondary" label={t('measure:undo')} disabled={points.length === 0} onPress={() => setPoints(current => current.slice(0, -1))} />
-				<Button grow variant="ghost" label={t('common:clear')} disabled={points.length === 0} onPress={() => setPoints([])} />
-				<Button grow variant="secondary" label={t('common:share')} disabled={points.length === 0} onPress={() => share(buildMeasureQuery(points))} />
-			</ActionRow>
 		</ToolPanel>
 	);
 };

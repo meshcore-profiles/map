@@ -1,5 +1,5 @@
 import { useEffect, useEffectEvent, useState } from 'react';
-import { StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 import { BANDWIDTHS, buildRayPoints, computeCoverage, COVERAGE_DEFAULTS, MAX_RANGE_M, parseCoverageForm, planCoverage, RESOLUTION_LABEL_KEYS, summarizeRanges } from '@meshcore-map/core/coverage';
 import { destinationPoint, formatDistance } from '@meshcore-map/core/geo';
 import { buildCoverageQuery } from '@meshcore-map/core/links';
@@ -10,16 +10,19 @@ import { useRadioPresets } from '../data/radioPresets';
 import { useI18n } from '../i18n';
 import { useShareLink } from '../state/useShareLink';
 import { Button } from '../ui/Button';
-import { Chip, ChipScroll } from '../ui/Chip';
+import { Chip, ChipRow } from '../ui/Chip';
+import { SegmentedControl } from '../ui/Choice';
 import { Dropdown } from '../ui/Dropdown';
 import { ErrorText, Field, Hint } from '../ui/Field';
 import { ActionRow } from '../ui/Layout';
-import { Heading, Stat } from '../ui/Section';
+import { Collapsible, Heading } from '../ui/Section';
 import { ToolPanel } from '../ui/ToolPanel';
-import { colors, spacing, typography } from '../theme';
+import { colors, spacing } from '../theme';
+import { CoverageResults } from './CoverageResults';
 import { coverageTileFeatures } from './coverageTiles';
 import { boundsOf, pointFeature } from './pathFeatures';
 import { PointField } from './PointField';
+import { ToolHelp } from './ToolHelp';
 import { useMapPicker } from './useMapPicker';
 import { useOnMount } from './useOnMount';
 import { useOverlayCleanup } from './useOverlayCleanup';
@@ -27,10 +30,9 @@ import { usePointInput } from './usePointInput';
 import { useTask } from './useTask';
 
 const styles = StyleSheet.create({
-	grid: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm },
+	// Aligned to the bottom, so the inputs of a row stay level when one label takes two lines.
+	grid: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'flex-end', gap: spacing.sm },
 	gridField: { flexGrow: 1, flexBasis: '45%' },
-	stats: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm },
-	section: typography.action,
 });
 
 const COLOR_OPTICAL = colors.blue;
@@ -61,21 +63,6 @@ const budgetRing = (origin, rangeM) => ({
 	geometry: { type: 'LineString', coordinates: Array.from({ length: 73 }, (_, i) => destinationPoint(origin, (i % 72) * 5, rangeM)).map(p => [p.lng, p.lat]) },
 	properties: { kind: 'line', color: colors.textMuted, width: 1.5 },
 });
-
-const RangeStats = ({ title, stats }) => {
-	const { t } = useI18n();
-
-	return (
-		<>
-			<Text style={styles.section}>{title}</Text>
-			<View style={styles.stats}>
-				<Stat label={t('coverage:maxRangeLabel')} value={formatDistance(stats.max)} />
-				<Stat label={t('coverage:avgRangeLabel')} value={formatDistance(stats.avg)} />
-				<Stat label={t('coverage:minRangeLabel')} value={formatDistance(stats.min)} />
-			</View>
-		</>
-	);
-};
 
 export const CoverageTool = ({ ctx }) => {
 	const { t } = useI18n();
@@ -112,10 +99,11 @@ export const CoverageTool = ({ ctx }) => {
 		fillDefaultPreset();
 	}, [defaultPreset?.name]);
 
-	useMapPicker(setPicker, picking, point => {
+	// A tap on a node always sets the origin; a tap elsewhere only while there is none or one is being picked.
+	useMapPicker(setPicker, point => {
 		origin.assign(point);
 		setPicking(false);
-	});
+	}, { node: true, map: picking || !origin.point });
 
 	useOverlayCleanup(setOverlay);
 
@@ -175,18 +163,28 @@ export const CoverageTool = ({ ctx }) => {
 
 	const unavailable = !config?.features?.coverage || !config?.sefinekApi;
 	const plan = planCoverage(form);
-	const busyLabel = progress ? t('coverage:fetchingElevationProgress', progress) : t('common:fetchingElevation');
+	const busyLabel = progress ? t('mobile:tools.computingProgress', progress) : t('mobile:tools.computing');
 
 	const numberField = (key, label) => (
 		<View style={styles.gridField}><Field label={label} value={form[key]} onChangeText={setField(key)} keyboardType="numeric" /></View>
 	);
 
+	const footer = unavailable ? null : (
+		<>
+			{task.error && <ErrorText>{task.error}</ErrorText>}
+			<ActionRow>
+				<Button grow label={task.busy ? busyLabel : t('coverage:compute')} disabled={task.busy} onPress={compute} />
+				{summary && <Button grow variant="secondary" label={t('common:share')} onPress={() => share(summary.query)} />}
+				<Button variant="ghost" label={t('common:clear')} onPress={reset} />
+			</ActionRow>
+		</>
+	);
+
 	return (
-		<ToolPanel icon="coverage" title={t('coverage:title')} onClose={onClose}>
+		<ToolPanel icon="coverage" title={t('coverage:title')} onClose={onClose} footer={footer}>
 			{unavailable ? <Hint>{t('common:toolUnavailable')}</Hint> : (
 				<>
-					{!origin.point && <Hint>{t('coverage:desc')}</Hint>}
-					<Hint>{t('mobile:tools.needsConnection')}</Hint>
+					{!origin.point && <Hint>{t('mobile:tools.tapCoverage')}</Hint>}
 					<PointField
 						value={origin.text}
 						placeholder={t('common:nodeNamePlaceholder')}
@@ -196,6 +194,15 @@ export const CoverageTool = ({ ctx }) => {
 						onEndEditing={origin.resolve}
 						onTogglePick={() => setPicking(current => !current)}
 					/>
+					{summary && (
+						<>
+							{summary.tiles && <Hint>{t('coverage:legendChance')}</Hint>}
+							<CoverageResults rows={[
+								{ id: 'fresnel', stats: summary.fresnel, color: summary.tiles ? null : COLOR_FRESNEL },
+								{ id: 'optical', stats: summary.optical, color: summary.tiles ? null : COLOR_OPTICAL },
+							]} />
+						</>
+					)}
 					{presets.length > 0 && (
 						<>
 							<Heading>{t('coverage:preset')}</Heading>
@@ -211,34 +218,25 @@ export const CoverageTool = ({ ctx }) => {
 					<View style={styles.grid}>
 						{numberField('txHeight', t('coverage:txHeight'))}
 						{numberField('rxHeight', t('coverage:rxHeight'))}
-						{numberField('freq', t('coverage:frequency'))}
-						{numberField('sf', t('coverage:spreadingFactor'))}
-						{numberField('erp', t('coverage:erp'))}
-						{numberField('margin', t('coverage:terrainMargin'))}
 					</View>
-					<Hint>{t('coverage:linkBudgetRange', { range: formatDistance(plan.linkBudgetRangeM) })}</Hint>
-					<Heading>{t('coverage:bandwidth')}</Heading>
-					<ChipScroll>
-						{BANDWIDTHS.map(bw => <Chip key={bw} label={String(bw)} selected={Number(form.bw) === bw} onPress={() => setField('bw')(String(bw))} />)}
-					</ChipScroll>
-					<Heading>{t('coverage:resolution')}</Heading>
-					<ChipScroll>
-						{Object.keys(RESOLUTION_LABEL_KEYS).map(key => <Chip key={key} label={t(RESOLUTION_LABEL_KEYS[key])} selected={form.resolution === key} onPress={() => setField('resolution')(key)} />)}
-					</ChipScroll>
-					<Hint>{t('coverage:estimate', { points: plan.totalPoints })}</Hint>
-					{task.error && <ErrorText>{task.error}</ErrorText>}
-					<ActionRow>
-						<Button grow label={task.busy ? busyLabel : t('coverage:compute')} disabled={task.busy} onPress={compute} />
-						{summary && <Button grow variant="secondary" label={t('common:share')} onPress={() => share(summary.query)} />}
-						<Button grow variant="ghost" label={t('common:clear')} onPress={reset} />
-					</ActionRow>
-					{summary && (
-						<>
-							{summary.tiles && <Hint>{t('coverage:legendChance')}</Hint>}
-							<RangeStats title={t('coverage:fresnelCriterion')} stats={summary.fresnel} />
-							<RangeStats title={t('coverage:opticalCriterion')} stats={summary.optical} />
-						</>
-					)}
+					<Collapsible title={t('mobile:tools.parameters')} summary={`${form.freq || '-'} MHz · SF${form.sf} · ${form.bw} kHz`}>
+						<View style={styles.grid}>
+							{numberField('freq', t('coverage:frequency'))}
+							{numberField('sf', t('coverage:spreadingFactor'))}
+							{numberField('erp', t('coverage:erp'))}
+							{numberField('margin', t('coverage:terrainMargin'))}
+						</View>
+						<Heading>{t('coverage:bandwidth')}</Heading>
+						<ChipRow>
+							{BANDWIDTHS.map(bw => <Chip key={bw} label={String(bw)} selected={Number(form.bw) === bw} onPress={() => setField('bw')(String(bw))} />)}
+						</ChipRow>
+						<Heading>{t('coverage:resolution')}</Heading>
+						<SegmentedControl value={form.resolution} onChange={setField('resolution')} options={Object.keys(RESOLUTION_LABEL_KEYS).map(key => ({ value: key, label: t(`mobile:tools.resolution.${key}`) }))} />
+						<Hint>{t('mobile:tools.resolutionInfo', { bearings: plan.bearings, points: plan.totalPoints })}</Hint>
+						{plan.linkBudgetRangeM < MAX_RANGE_M && <Hint>{t('coverage:linkBudgetRange', { range: formatDistance(plan.linkBudgetRangeM) })}</Hint>}
+					</Collapsible>
+					<Hint>{t('mobile:tools.needsConnection')}</Hint>
+					<ToolHelp>{t('coverage:desc')}</ToolHelp>
 				</>
 			)}
 		</ToolPanel>

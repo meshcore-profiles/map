@@ -2,20 +2,21 @@ import { useEffect, useEffectEvent } from 'react';
 import { pointFromCoords, pointFromNode } from '@meshcore-map/core/points';
 import { haptics } from '../ui/haptics';
 
-export const useMapPicker = (setPicker, active, onPick) => {
+// Hands the taps of the map to a tool: on nodes (node), elsewhere on the map (map). A kind not asked for behaves as without a tool.
+export const useMapPicker = (setPicker, onPick, { map = false, node = false }) => {
 	const pick = useEffectEvent(point => {
 		haptics.confirm();
 		onPick(point);
 	});
 
 	useEffect(() => {
-		if (!active) return undefined;
+		if (!map && !node) return undefined;
 
 		setPicker({
-			onMap: coords => pick(pointFromCoords(coords)),
-			onNode: node => pick(pointFromNode(node)),
+			onMap: map ? coords => pick(pointFromCoords(coords)) : undefined,
+			onNode: node ? tapped => pick(pointFromNode(tapped)) : undefined,
 		});
 
 		return () => setPicker(null);
-	}, [active, setPicker]);
+	}, [map, node, setPicker]);
 };

@@ -229,6 +229,8 @@ export const MapScreen = () => {
 
 	const toolContext = useMemo(() => ({ initial: tool?.initial ?? null, nodes, config, coverageStyle: settings.coverageStyle, defaultRadio: SITES[region].defaultRadio, setOverlay, setPicker, fitTo, getBoundsWithin, viewVersion, basemap: basemapView, previewBasemap, onClose: closeTool }), [tool, nodes, config, settings.coverageStyle, region, setOverlay, setPicker, fitTo, getBoundsWithin, viewVersion, basemapView, previewBasemap, closeTool]);
 	const ActiveTool = tool ? TOOLS[tool.id] : null;
+	// A tool or a node is shown in a panel at the bottom, so the map credits move to the top meanwhile.
+	const bottomPanel = Boolean(ActiveTool || selected);
 	const view = DEFAULT_VIEW[region];
 	// Cluster options are fixed when the native source is created, so a new clustering zoom needs a new source, just like a new style does.
 	const nodeScope = `${styleEpoch}-${filters.clusteringZoom}`;
@@ -248,7 +250,7 @@ export const MapScreen = () => {
 			<NodesNotice />
 			{mapReady && styleEpoch === 0 && <View pointerEvents="none" style={styles.curtain} />}
 			<SystemBarShade />
-			{mapReady && <MapAttribution html={attribution} logo={logo} />}
+			{mapReady && !bottomPanel && <MapAttribution html={attribution} logo={logo} />}
 
 			{!placing && <TopBar nodes={filtered} filters={filters} onSelectNode={showNode} onOpenSheet={openSheet} />}
 
@@ -262,6 +264,7 @@ export const MapScreen = () => {
 
 			{placing ? <LocationPickOverlay mapRef={mapRef} onConfirm={place} onCancel={stopPlacing} /> : (
 				<ToastViewport top={insets.top + TOP_BAR_HEIGHT}>
+					{mapReady && bottomPanel && <MapAttribution inline html={attribution} logo={logo} />}
 					{settings.showLocationBadge && location.position && !tool && !selected && <FloatingLocationBadge position={location.position} onPress={() => openSheet('location')} />}
 					<StatusBanner />
 					<OfflineDownloadNotice onOpen={openOfflineSheet} />

@@ -3,6 +3,11 @@ import { MAP_PROVIDERS, OPENFREEMAP_TILE_SOURCE } from './basemap-config.js';
 
 export const OFFLINE_DOWNLOAD = MAP_PROVIDERS.openFreeMap.offlineDownload;
 
+// A running download is checked only now and then, so it is stopped this far short of the provider's size limit.
+const STOP_MARGIN_BYTES = 2_000_000;
+
+export const reachesSizeLimit = bytes => bytes > OFFLINE_DOWNLOAD.maxBytes - STOP_MARGIN_BYTES;
+
 // The most detailed vector tiles (closer zooms enlarge them), and the least detail still worth saving.
 export const MAX_DETAIL_ZOOM = 14;
 const MIN_DETAIL_ZOOM = 8;

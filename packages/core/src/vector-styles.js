@@ -14,6 +14,11 @@ export const tidyEsriStyle = style => ({
 	sources: Object.fromEntries(Object.entries(style.sources).map(([id, source]) => [id, without(source, 'copyrightText', ...(source.tiles?.length ? ['url'] : []))])),
 });
 
+// Esri requires "Powered by Esri" and the credits of the data, which its style lists per source. The list is empty when the style names none.
+export const ESRI_POWERED_BY = 'Powered by <a href="https://www.esri.com/">Esri</a>';
+
+export const esriSourceCredits = style => [...new Set(Object.values(style.sources).map(source => source.attribution).filter(Boolean))];
+
 const fontFor = layer => {
 	const asked = JSON.stringify(layer.layout['text-font'] ?? '');
 	if ((/bold/i).test(asked)) return 'Noto Sans Bold';
