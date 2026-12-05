@@ -1,20 +1,26 @@
 import { useState } from 'react';
+import { StyleSheet } from 'react-native';
 import { NODES_MAX_AGE_MS } from '@meshcore-map/core/nodes-refresh';
 import { isSyncing } from '@meshcore-map/core/nodes-sync';
 import { useI18n } from '../i18n';
 import { useNodes, useNodesStatus } from '../state/NodesContext';
 import { useSettings } from '../state/SettingsContext';
+import { typography } from '../theme';
 import { Button } from '../ui/Button';
-import { Option } from '../ui/Choice';
 import { ErrorText, Hint } from '../ui/Field';
 import { ProgressBar } from '../ui/ProgressBar';
 import { freeSpace } from './freeSpace';
 import { NodeSummary } from './NodeSummary';
-import { clear, Facts, InfoCard, Surface } from './parts';
+import { Facts, InfoCard } from './parts';
+import { RegionPicker } from './RegionPicker';
 import { StepLayout } from './StepLayout';
-import { REGIONS, useRegionSizes } from './useRegionSizes';
+import { useRegionSizes } from './useRegionSizes';
 
 const MINUTE_MS = 60 * 1000;
+
+const styles = StyleSheet.create({
+	source: { ...typography.caption, textAlign: 'center' },
+});
 
 // The user can continue without nodes after a failed or canceled download.
 export const NodesStep = ({ progress, offerRegion, nextLabel, onNext }) => {
@@ -61,19 +67,7 @@ export const NodesStep = ({ progress, offerRegion, nextLabel, onNext }) => {
 
 	return (
 		<StepLayout progress={progress} icon="list" iconBeside title={t('mobile:onboarding.nodes.title')} text={t(offerRegion ? 'mobile:onboarding.region.text' : 'mobile:onboarding.nodes.text')} footer={renderFooter()}>
-			{offerRegion && REGIONS.map(scope => (
-				<Surface key={scope}>
-					<Option
-						style={clear}
-						label={t(`mobile:onboarding.region.${scope}.title`)}
-						info={t(`mobile:onboarding.region.${scope}.info`)}
-						detail={t('mobile:onboarding.region.sizes', sizes[scope])}
-						selected={scope === region}
-						disabled={busy}
-						onPress={() => update({ region: scope })}
-					/>
-				</Surface>
-			))}
+			{offerRegion && <RegionPicker region={region} disabled={busy} onChange={scope => update({ region: scope })} />}
 			{busy && (
 				<InfoCard>
 					<ProgressBar percent={status.progress ?? 0} />
@@ -84,14 +78,13 @@ export const NodesStep = ({ progress, offerRegion, nextLabel, onNext }) => {
 			{failed && <Hint>{t('mobile:onboarding.nodes.laterHint')}</Hint>}
 			{ready ? <NodeSummary byType={byType} location={settings.location} /> : (
 				<Facts rows={[
-					[t('mobile:onboarding.facts.transfer'), offerRegion ? null : sizes[region].transfer],
-					[t('mobile:onboarding.facts.stored'), offerRegion ? null : sizes[region].stored],
+					[t('mobile:onboarding.facts.transfer'), sizes[region].transfer],
+					[t('mobile:onboarding.facts.stored'), sizes[region].stored],
 					[t('mobile:onboarding.facts.refresh'), t('mobile:onboarding.facts.refreshEvery', { minutes: NODES_MAX_AGE_MS[region] / MINUTE_MS })],
 					[t('mobile:onboarding.facts.free'), free],
 				]} />
 			)}
-			{offerRegion && <Hint>{t('mobile:onboarding.region.note')}</Hint>}
-			<Hint>{t('mobile:onboarding.nodes.source')}</Hint>
+			<Hint style={styles.source}>{t('mobile:onboarding.nodes.source')}</Hint>
 		</StepLayout>
 	);
 };

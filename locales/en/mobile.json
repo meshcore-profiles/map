@@ -76,29 +76,28 @@
 		"needsConnection": "An internet connection is required to download elevation data."
 	},
 	"basemap": {
-		"legend": "The label next to a name tells whether the map works without internet.",
-		"offline": "Offline after download",
-		"offlineUnsure": "Offline not guaranteed",
-		"onlineOnly": "Online only",
-		"areasNone": "Download your area to use the map without internet.",
+		"legend": "All maps work online. OpenFreeMap is also available offline after downloading an area.",
+		"offline": "Online and offline",
+		"online": "Online",
+		"areasNone": "Download a map of your area for offline use.",
 		"areasSummary": "Downloaded areas: {{count}} ({{size}} MB)",
-		"whyOfflineTitle": "Why can only OpenFreeMap be downloaded?",
-		"whyOffline": [
-			"Each map provider decides what may be stored on your device. Only OpenFreeMap allows downloading areas.",
-			"On maps labeled \"Offline not guaranteed\", places you viewed before may show up without internet, but do not rely on it. Maps labeled \"Online only\" are not stored."
-		],
 		"info": {
-			"OpenFreeMap": "Street map. You can download an area of your choice.",
-			"Esri Hybrid": "Esri satellite imagery with place names. Requires an API key.",
-			"MapTiler Hybrid": "Satellite imagery with place names. Requires an API key. The free plan is for non-commercial use only.",
-			"OpenStreetMap": "Standard street map served by a public tile server. Availability is not guaranteed.",
+			"OpenFreeMap": "Street map with offline area downloads.",
+			"Esri Hybrid": "Satellite imagery with place labels. Requires an API key.",
+			"MapTiler Hybrid": "Satellite imagery with place labels. Requires an API key. Free plan for non-commercial use only.",
+			"OpenStreetMap": "Standard street map. Public server with no availability guarantee.",
 			"CartoDB Dark": "Dark street map. Requires an API key.",
 			"CartoDB Positron": "Light, minimalist street map. Requires an API key.",
 			"OpenTopoMap": "Community-maintained topographic map.",
-			"MapTiler Outdoor": "Terrain map with trails. Requires an API key. The free plan is for non-commercial use only.",
+			"MapTiler Outdoor": "Outdoor map with trails. Requires an API key. Free plan for non-commercial use only.",
 			"CyclOSM": "Community-maintained cycling map.",
-			"Humanitarian OSM": "Community-maintained map designed for humanitarian work."
-		}
+			"Humanitarian OSM": "Community-maintained map for humanitarian efforts."
+		},
+		"whyOfflineTitle": "Why is only OpenFreeMap available offline?",
+		"whyOffline": [
+			"Map downloads are subject to each provider's terms.",
+			"OpenFreeMap allows areas to be saved on your device. Other maps are available online only."
+		]
 	},
 	"offlineAreas": {
 		"title": "Offline maps",
@@ -106,7 +105,7 @@
 		"browsed": "Viewed maps",
 		"browsedOf": "{{size}} of {{limit}} MB",
 		"areasStorage": "Downloaded areas",
-		"autoHint": "Places you view are saved automatically where the map provider permits it. When the limit is reached, the least recently used ones are removed. Downloaded areas stay until you delete them.",
+		"autoHint": "The app may keep map tiles you have viewed, as their providers permit, so they load faster. When the limit is reached, the least recently used ones are removed. To be ready for no internet, download an area - it stays on your device until you delete it.",
 		"newArea": "Download a new area",
 		"empty": "No areas downloaded yet. Use the button below to download your first one.",
 		"pickTitle": "New offline area",
@@ -285,8 +284,7 @@
 				"title": "Worldwide",
 				"info": "All MeshCore nodes shown on the public map."
 			},
-			"note": "If you're near the Polish border, choose Worldwide to include nodes in neighboring countries. You can change the region later under Nodes in settings.",
-			"sizes": "Download: {{transfer}} · On device: {{stored}}"
+			"note": "If you're near the Polish border, choose Worldwide to include nodes in neighboring countries. You can change the region later under Nodes in settings."
 		},
 		"nodes": {
 			"title": "Node list",

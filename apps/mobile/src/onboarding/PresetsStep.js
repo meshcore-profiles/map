@@ -5,7 +5,7 @@ import { InfoCard, InfoRow } from './parts';
 import { StepLayout } from './StepLayout';
 
 const USES = [
-	{ id: 'node', icon: 'radio' },
+	{ id: 'node', icon: 'repeater-plain' },
 	{ id: 'coverage', icon: 'coverage' },
 ];
 
@@ -26,13 +26,13 @@ export const PresetsStep = ({ progress, nextLabel, onNext }) => {
 	);
 
 	const status = {
-		ready: { icon: 'check', title: t('mobile:presets.count', { count: formatNumber(count) }), info: t('mobile:presets.offline') },
+		ready: { icon: 'preset', title: t('mobile:presets.count', { count: formatNumber(count) }), info: t('mobile:presets.offline') },
 		pending: { icon: 'info', title: t('mobile:presets.downloading') },
 		failed: { icon: 'warning', title: t('mobile:presets.missing'), info: t('mobile:onboarding.presets.failed') },
 	}[state];
 
 	return (
-		<StepLayout progress={progress} icon="radio" title={t('mobile:presets.title')} text={t('mobile:onboarding.presets.text')} footer={footer}>
+		<StepLayout progress={progress} icon="preset" title={t('mobile:presets.title')} text={t('mobile:onboarding.presets.text')} footer={footer}>
 			<InfoCard>
 				<InfoRow {...status} />
 			</InfoCard>

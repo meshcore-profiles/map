@@ -76,29 +76,28 @@
 		"needsConnection": "Pobranie danych wysokościowych wymaga połączenia z internetem."
 	},
 	"basemap": {
-		"legend": "Etykieta przy nazwie mówi, czy mapa działa bez internetu.",
-		"offline": "Offline po pobraniu",
-		"offlineUnsure": "Offline bez gwarancji",
-		"onlineOnly": "Tylko online",
-		"areasNone": "Pobierz swoją okolicę, aby korzystać z mapy bez internetu.",
+		"legend": "Wszystkie mapy działają online. OpenFreeMap jest dostępna również offline po pobraniu obszaru.",
+		"offline": "Online i offline",
+		"online": "Online",
+		"areasNone": "Pobierz mapę okolicy, aby korzystać z niej offline.",
 		"areasSummary": "Pobrane obszary: {{count}} ({{size}} MB)",
-		"whyOfflineTitle": "Dlaczego pobrać można tylko OpenFreeMap?",
-		"whyOffline": [
-			"O tym, co wolno zapisać na urządzeniu, decyduje dostawca mapy. Pobieranie wybranych obszarów umożliwia tylko OpenFreeMap.",
-			"Przy mapach z etykietą \"Offline bez gwarancji\" oglądane wcześniej miejsca mogą wyświetlić się bez internetu, ale nie należy na tym polegać. Mapy z etykietą \"Tylko online\" nie są zapisywane."
-		],
 		"info": {
-			"OpenFreeMap": "Mapa uliczna. Pozwala pobrać wybraną okolicę.",
-			"Esri Hybrid": "Zdjęcia satelitarne Esri z nazwami miejsc. Wymaga klucza API.",
-			"MapTiler Hybrid": "Zdjęcia satelitarne z nazwami miejsc. Wymaga klucza API. Darmowy plan wyłącznie do użytku niekomercyjnego.",
-			"OpenStreetMap": "Standardowa mapa uliczna z publicznego serwera, bez gwarancji dostępności.",
+			"OpenFreeMap": "Mapa uliczna z możliwością pobierania obszarów.",
+			"Esri Hybrid": "Zdjęcia satelitarne z nazwami miejsc. Wymaga klucza API.",
+			"MapTiler Hybrid": "Zdjęcia satelitarne z nazwami miejsc. Wymaga klucza API. Darmowy plan tylko do użytku niekomercyjnego.",
+			"OpenStreetMap": "Standardowa mapa uliczna. Publiczny serwer bez gwarancji dostępności.",
 			"CartoDB Dark": "Ciemna mapa uliczna. Wymaga klucza API.",
 			"CartoDB Positron": "Jasna, minimalistyczna mapa uliczna. Wymaga klucza API.",
-			"OpenTopoMap": "Mapa topograficzna udostępniana przez społeczność.",
-			"MapTiler Outdoor": "Mapa terenowa z oznaczeniami szlaków. Wymaga klucza API. Darmowy plan wyłącznie do użytku niekomercyjnego.",
-			"CyclOSM": "Mapa rowerowa udostępniana przez społeczność.",
-			"Humanitarian OSM": "Mapa opracowana na potrzeby działań humanitarnych, udostępniana przez społeczność."
-		}
+			"OpenTopoMap": "Społecznościowa mapa topograficzna.",
+			"MapTiler Outdoor": "Mapa terenowa ze szlakami. Wymaga klucza API. Darmowy plan tylko do użytku niekomercyjnego.",
+			"CyclOSM": "Społecznościowa mapa rowerowa.",
+			"Humanitarian OSM": "Społecznościowa mapa na potrzeby działań humanitarnych."
+		},
+		"whyOfflineTitle": "Dlaczego tylko OpenFreeMap działa offline?",
+		"whyOffline": [
+			"Możliwość pobierania map zależy od zasad ich dostawców.",
+			"OpenFreeMap umożliwia zapisywanie obszarów na urządzeniu. Pozostałe mapy są dostępne tylko online."
+		]
 	},
 	"offlineAreas": {
 		"title": "Mapy offline",
@@ -106,7 +105,7 @@
 		"browsed": "Oglądane mapy",
 		"browsedOf": "{{size}} z {{limit}} MB",
 		"areasStorage": "Pobrane obszary",
-		"autoHint": "Oglądane miejsca zapisują się same, jeśli pozwala na to dostawca mapy. Po zapełnieniu limitu znikają te najdawniej używane. Pobrane obszary zostają do czasu, aż je usuniesz.",
+		"autoHint": "Aplikacja może zachowywać oglądane fragmenty map zgodnie z zasadami ich dostawców, aby wczytywały się szybciej. Po zapełnieniu limitu znikają te najdawniej używane. Na brak internetu pobierz obszar - zostanie na urządzeniu, aż go usuniesz.",
 		"newArea": "Pobierz nowy obszar",
 		"empty": "Nie masz jeszcze pobranych obszarów. Użyj przycisku na dole, aby pobrać pierwszy.",
 		"pickTitle": "Nowy obszar offline",
@@ -285,8 +284,7 @@
 				"title": "Cały świat",
 				"info": "Pełna lista węzłów MeshCore dostępnych na publicznej mapie."
 			},
-			"note": "Jeśli jesteś w pobliżu polskiej granicy, wybierz opcję \"Cały świat\", aby uwzględnić węzły w sąsiednich krajach. Region możesz później zmienić w ustawieniach, w sekcji \"Węzły\".",
-			"sizes": "Do pobrania: {{transfer}} · Na urządzeniu: {{stored}}"
+			"note": "Jeśli jesteś w pobliżu polskiej granicy, wybierz opcję \"Cały świat\", aby uwzględnić węzły w sąsiednich krajach. Region możesz później zmienić w ustawieniach, w sekcji \"Węzły\"."
 		},
 		"nodes": {
 			"title": "Lista węzłów",
@@ -348,7 +346,7 @@
 		},
 		"summary": {
 			"total": "Łączna liczba węzłów",
-			"nearby": "Repeatery w promieniu {{radius}} km",
+			"nearby": "Repeatery do {{radius}} km",
 			"nearest": "Repeater najbliżej Ciebie",
 			"nearestDistance": "Odległość"
 		}

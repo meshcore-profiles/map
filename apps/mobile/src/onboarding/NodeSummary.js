@@ -1,18 +1,38 @@
 import { useMemo } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { StyleSheet, Text, View } from 'react-native';
+import { NODE_TYPE_COLORS } from '@meshcore-map/core/colors';
 import { formatDistance } from '@meshcore-map/core/geo';
 import { NEARBY_RADIUS_KM, summarizeNodes } from '@meshcore-map/core/node-summary';
 import { NODE_IMAGES } from '../components/nodeImages';
 import { useI18n } from '../i18n';
-import { spacing } from '../theme';
-import { ValueRow } from '../ui/Layout';
-import { Facts, InfoCard, InfoRow } from './parts';
+import { card, colors, NODE_TYPE_ICONS, spacing, typography } from '../theme';
+import { Icon } from '../ui/Icon';
+import { InfoCard, InfoRow } from './parts';
 
 const TYPES = [[2, 'filters:repeaters'], [1, 'filters:clients'], [3, 'filters:roomServers'], [4, 'filters:sensors']];
 
 const styles = StyleSheet.create({
-	root: { gap: spacing.sm },
+	root: { gap: spacing.md },
+	total: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: spacing.md },
+	totalLabel: { ...typography.label, flexShrink: 1 },
+	totalValue: typography.display,
+	grid: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm },
+	tile: { ...card, backgroundColor: colors.chip, flexGrow: 1, flexBasis: '45%', flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
+	words: { flex: 1 },
+	value: typography.label,
+	label: typography.caption,
 });
+
+// A number with what it counts, a few of them side by side.
+const Tile = ({ icon, color, value, label }) => (
+	<View style={styles.tile} accessible>
+		{icon && <Icon name={icon} size={22} color={color} />}
+		<View style={styles.words}>
+			<Text style={styles.value}>{value}</Text>
+			<Text style={styles.label}>{label}</Text>
+		</View>
+	</View>
+);
 
 // What has just been downloaded: the nodes by type and, with a known location, the repeaters around the user.
 export const NodeSummary = ({ byType, location }) => {
@@ -21,15 +41,22 @@ export const NodeSummary = ({ byType, location }) => {
 
 	return (
 		<View style={styles.root}>
-			<Facts rows={[
-				[t('mobile:onboarding.summary.total'), formatNumber(total)],
-				...TYPES.map(([type, label]) => [t(label), formatNumber(counts[type])]),
-			]} />
+			<InfoCard>
+				<View style={styles.total} accessible>
+					<Text style={styles.totalLabel}>{t('mobile:onboarding.summary.total')}</Text>
+					<Text style={styles.totalValue}>{formatNumber(total)}</Text>
+				</View>
+				<View style={styles.grid}>
+					{TYPES.map(([type, label]) => <Tile key={type} icon={NODE_TYPE_ICONS[type]} color={NODE_TYPE_COLORS[type]} value={formatNumber(counts[type])} label={t(label)} />)}
+				</View>
+			</InfoCard>
 			{nearest && (
 				<InfoCard>
 					<InfoRow image={NODE_IMAGES[`repeater-${nearest.node.status}`]} title={nearest.node.adv_name} info={t('mobile:onboarding.summary.nearest')} />
-					<ValueRow label={t('mobile:onboarding.summary.nearestDistance')} value={formatDistance(nearest.distance)} />
-					<ValueRow label={t('mobile:onboarding.summary.nearby', { radius: NEARBY_RADIUS_KM })} value={formatNumber(nearby)} />
+					<View style={styles.grid}>
+						<Tile value={formatDistance(nearest.distance)} label={t('mobile:onboarding.summary.nearestDistance')} />
+						<Tile value={formatNumber(nearby)} label={t('mobile:onboarding.summary.nearby', { radius: NEARBY_RADIUS_KM })} />
+					</View>
 				</InfoCard>
 			)}
 		</View>

@@ -28,12 +28,8 @@ export const BasemapSheet = ({ visible, onClose, basemaps, view, onSelect, onOpe
 	// A map that only lacks a key stays tappable: it leads to the place where one is entered.
 	const needsKey = item => item.disabled;
 
-	// Every map says how it does without a connection. Viewed tiles of the middle kind may stay on the device, but use without a connection is not promised.
-	const offlineBadge = item => {
-		if (item.offline) return <Badge label={t('mobile:basemap.offline')} />;
-
-		return <Badge tone="neutral" label={t(item.onlineOnly ? 'mobile:basemap.onlineOnly' : 'mobile:basemap.offlineUnsure')} />;
-	};
+	// Every map says whether it is for use with a connection only or without one too. Only the latter may be advertised as offline (basemap-config.js).
+	const offlineBadge = item => item.offline ? <Badge label={t('mobile:basemap.offline')} /> : <Badge tone="neutral" label={t('mobile:basemap.online')} />;
 
 	const problemBadge = (item, failed) => {
 		if (needsKey(item)) return <Badge tone="warn" label={t('map:basemapNeedsKeyShort')} />;
