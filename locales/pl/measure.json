@@ -20,16 +20,15 @@
 	"pointCount_other": "{{count}} punktu",
 	"removePoint": "Usuń punkt {{n}}",
 	"path": {
-		"title": "Trasa MeshCore",
-		"desc": "Skopiuj te prefiksy kluczy i wklej je w polu trasy w aplikacji MeshCore.",
-		"hashSize": "Długość skrótu klucza",
-		"copy": "Kopiuj trasę",
-		"copied": "Skopiowano trasę",
+		"title": "Ścieżka MeshCore",
+		"desc": "Prefiksy kluczy kolejnych repeaterów w formacie aplikacji MeshCore.",
+		"hashSize": "Rozmiar hasha ścieżki",
+		"copied": "Skopiowano ścieżkę",
 		"empty": "Dodaj do pomiaru węzeł przekazujący pakiety, np. repeater.",
 		"skipped_one": "Pominięto {{count}} punkt, który nie przekazuje pakietów.",
 		"skipped_few": "Pominięto {{count}} punkty, które nie przekazują pakietów.",
 		"skipped_many": "Pominięto {{count}} punktów, które nie przekazują pakietów.",
 		"skipped_other": "Pominięte punkty, które nie przekazują pakietów: {{count}}.",
-		"tooLong": "Trasa przekracza limit {{max}} przeskoków dla wybranej długości skrótu."
+		"tooLong": "Ścieżka przekracza limit {{max}} hopów dla wybranego rozmiaru hasha."
 	}
 }

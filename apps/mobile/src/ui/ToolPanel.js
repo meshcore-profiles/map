@@ -11,6 +11,8 @@ import { colors, radius, spacing, surface } from '../theme';
 const styles = StyleSheet.create({
 	root: { position: 'absolute', left: 0, right: 0, bottom: 0 },
 	panel: { ...surface, borderBottomWidth: 0, borderTopLeftRadius: radius.lg, borderTopRightRadius: radius.lg, overflow: 'hidden', ...sheetEdges },
+	// Everything under the header. It gives up its height to a collapsed panel and clips the footer, which would otherwise spill into the bottom inset.
+	body: { flexShrink: 1, overflow: 'hidden' },
 	content: { paddingHorizontal: spacing.lg, paddingBottom: spacing.sm, gap: spacing.md },
 	footer: { paddingHorizontal: spacing.lg, paddingVertical: spacing.sm, gap: spacing.sm, borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: colors.border },
 });
@@ -46,8 +48,10 @@ export const ToolPanel = ({ title, icon, onClose, children, footer }) => {
 		<Animated.View style={[styles.root, { bottom: keyboard, transform: [{ translateY }] }]}>
 			<Animated.View style={[styles.panel, { paddingBottom: bottomInset, maxHeight }]}>
 				<SheetHeader title={title} icon={icon} onClose={onClose} panHandlers={panHandlers} />
-				<ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">{children}</ScrollView>
-				{footer && <View style={styles.footer}>{footer}</View>}
+				<View style={styles.body}>
+					<ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">{children}</ScrollView>
+					{footer && <View style={styles.footer}>{footer}</View>}
+				</View>
 			</Animated.View>
 		</Animated.View>
 	);

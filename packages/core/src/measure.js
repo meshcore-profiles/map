@@ -17,6 +17,7 @@ export const measurePointLabel = ({ mode, key, name, fallback }) => {
 
 // The path field of the MeshCore app: the first 1-3 bytes of the public key of every hop, in hex, separated by commas.
 export const PATH_HASH_SIZES = [1, 2, 3];
+export const DEFAULT_PATH_HASH_SIZE = 2;
 // How many hops the 64-byte path of a packet holds at each hash size.
 const PATH_HOP_LIMITS = { 1: 63, 2: 32, 3: 21 };
 // Companions and sensors do not forward packets.

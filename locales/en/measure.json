@@ -19,9 +19,8 @@
 	"removePoint": "Remove point {{n}}",
 	"path": {
 		"title": "MeshCore path",
-		"desc": "Copy these key prefixes into the path field in the MeshCore app.",
+		"desc": "Key prefixes of the repeaters in order, in the format of the MeshCore app.",
 		"hashSize": "Path hash size",
-		"copy": "Copy path",
 		"copied": "Path copied",
 		"empty": "Add a node that forwards packets, such as a repeater, to build a path.",
 		"skipped_one": "Skipped {{count}} point that does not forward packets.",

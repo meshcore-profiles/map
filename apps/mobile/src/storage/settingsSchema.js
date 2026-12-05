@@ -1,5 +1,6 @@
 import { normalizeBasemapSelection, sanitizeCustomApiKeys } from '@meshcore-map/core/basemaps';
 import { sanitizeLocation } from '@meshcore-map/core/home-location';
+import { DEFAULT_PATH_HASH_SIZE, MEASURE_LABEL_MODES, PATH_HASH_SIZES } from '@meshcore-map/core/measure';
 import { normalizeMapLanguage } from '@meshcore-map/core/map-language';
 import { CLUSTERING_ZOOM, createDefaultFilters } from '@meshcore-map/core/nodes';
 import { regionForLocale } from '@meshcore-map/core/sites';
@@ -24,6 +25,9 @@ export const createDefaultSettings = locale => ({
 	// Whether error reports may be sent; null until the user has answered, and nothing is sent until then.
 	errorReportingConsent: null,
 	coverageStyle: 'tiles',
+	// How the distance measurement labels its points, and the hash size of the MeshCore path it builds.
+	measureLabelMode: 'name',
+	measureHashSize: DEFAULT_PATH_HASH_SIZE,
 	filters: createDefaultFilters(),
 });
 
@@ -55,6 +59,8 @@ export const sanitizeSettings = (saved, locale) => {
 		closeFiltersOnApply: saved?.closeFiltersOnApply !== false,
 		errorReportingConsent: readConsent(saved),
 		coverageStyle: saved?.coverageStyle === 'lines' ? 'lines' : 'tiles',
+		measureLabelMode: MEASURE_LABEL_MODES.includes(saved?.measureLabelMode) ? saved.measureLabelMode : defaults.measureLabelMode,
+		measureHashSize: PATH_HASH_SIZES.includes(saved?.measureHashSize) ? saved.measureHashSize : defaults.measureHashSize,
 		filters: {
 			...filters,
 			radioFilters: { ...defaults.filters.radioFilters, ...filters.radioFilters },

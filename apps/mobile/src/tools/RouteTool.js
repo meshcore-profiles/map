@@ -1,8 +1,10 @@
 import { useState } from 'react';
 import { StyleSheet, Text } from 'react-native';
 import { formatDistance } from '@meshcore-map/core/geo';
+import { buildRouteQuery } from '@meshcore-map/core/links';
 import { appendRouteToken, buildRoute, lastRouteToken, replaceLastRouteToken, routeTokenForNode } from '@meshcore-map/core/route';
 import { useI18n } from '../i18n';
+import { useShareLink } from '../state/useShareLink';
 import { Button } from '../ui/Button';
 import { Field, Hint } from '../ui/Field';
 import { ActionRow, ValueRow } from '../ui/Layout';
@@ -28,6 +30,7 @@ export const RouteTool = ({ ctx }) => {
 	const [input, setInput] = useState(initial ?? '');
 	const [route, setRoute] = useState(null);
 	const [suggesting, setSuggesting] = useState(false);
+	const share = useShareLink();
 
 	useOverlayCleanup(setOverlay);
 
@@ -37,6 +40,8 @@ export const RouteTool = ({ ctx }) => {
 		setRoute(result);
 		setOverlay(buildPathFeatures(result.points, { color: COLOR, labelFor: p => p.label }));
 		if (fit && result.points.length > 0) fitTo(boundsOf(result.points));
+
+		return result;
 	};
 
 	useOnMount(() => {
@@ -66,11 +71,17 @@ export const RouteTool = ({ ctx }) => {
 		setOverlay(null);
 	};
 
+	// The link carries what the field says now, drawn first so a route without a single known node is not shared.
+	const shareRoute = () => {
+		if (draw(input, { fit: false }).points.length > 0) share(buildRouteQuery(input));
+	};
+
 	let segmentIndex = 0;
 
 	const footer = (
 		<ActionRow>
 			<Button grow label={t('route:draw')} disabled={!input.trim()} onPress={() => draw(input)} />
+			<Button grow variant="secondary" label={t('common:share')} disabled={!input.trim()} onPress={shareRoute} />
 			<Button variant="ghost" label={t('common:clear')} onPress={clear} />
 		</ActionRow>
 	);

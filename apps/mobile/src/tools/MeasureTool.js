@@ -7,33 +7,55 @@ import { buildMeshCorePath, MEASURE_LABEL_MODES, measureLabelModeKey, measurePoi
 import { truncateKey } from '@meshcore-map/core/node-utils';
 import { pointFromLink } from '@meshcore-map/core/points';
 import { useI18n } from '../i18n';
+import { useSettings } from '../state/SettingsContext';
+import { useTheme } from '../state/ThemeContext';
 import { useShareLink } from '../state/useShareLink';
 import { Button } from '../ui/Button';
-import { Chip, ChipScroll } from '../ui/Chip';
 import { ErrorText, Hint } from '../ui/Field';
 import { SegmentedControl } from '../ui/Choice';
+import { Dropdown } from '../ui/Dropdown';
 import { haptics } from '../ui/haptics';
 import { Icon } from '../ui/Icon';
 import { ActionRow } from '../ui/Layout';
-import { Heading, Stat } from '../ui/Section';
+import { Heading } from '../ui/Section';
 import { useToast } from '../ui/Toast';
 import { ToolPanel } from '../ui/ToolPanel';
 import { Touchable } from '../ui/Touchable';
-import { card, colors, MIN_TOUCH, spacing, typography } from '../theme';
+import { card, colors, CONTROL_HEIGHT, MIN_TOUCH, radius, spacing, tint, typography } from '../theme';
 import { boundsOf, buildPathFeatures } from './pathFeatures';
 import { useMapPicker } from './useMapPicker';
 import { useOnMount } from './useOnMount';
 import { useOverlayCleanup } from './useOverlayCleanup';
 
+const MARKER_SIZE = 24;
+const LABEL_MENU_WIDTH = 170;
+
 const styles = StyleSheet.create({
-	point: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
-	number: { width: 24, height: 24, borderRadius: 12, backgroundColor: colors.blue, alignItems: 'center', justifyContent: 'center' },
-	numberText: { color: colors.text, fontSize: 12, fontWeight: '700' },
+	summary: { ...card, borderWidth: 1, gap: 2 },
+	summaryRow: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: spacing.sm },
+	total: { ...typography.display, fontSize: 30, fontFamily: 'monospace' },
+	count: { ...typography.caption, color: colors.text, backgroundColor: colors.chip, borderRadius: radius.full, paddingHorizontal: spacing.md, paddingVertical: 2 },
+	box: { backgroundColor: colors.bg, borderRadius: radius.md, borderWidth: 1, borderColor: colors.border, overflow: 'hidden' },
+	boxHead: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm, minHeight: MIN_TOUCH, paddingLeft: spacing.md, paddingRight: spacing.sm, paddingVertical: spacing.sm, borderBottomWidth: 1, borderBottomColor: colors.border },
+	boxTitle: { flex: 1 },
+	boxBody: { gap: spacing.sm, padding: spacing.md },
+	labelMenu: { width: LABEL_MENU_WIDTH },
+	points: { paddingVertical: spacing.xs },
+	point: { minHeight: MIN_TOUCH, flexDirection: 'row', alignItems: 'center', gap: spacing.sm, paddingLeft: spacing.md },
+	marker: { width: MARKER_SIZE, alignSelf: 'stretch', alignItems: 'center', justifyContent: 'center' },
+	// The line joining a point with its neighbors, from the edge of the row to the number.
+	link: { position: 'absolute', width: 2, height: (MIN_TOUCH - MARKER_SIZE) / 2, backgroundColor: `${colors.blue}80` },
+	linkUp: { top: 0 },
+	linkDown: { bottom: 0 },
+	number: { width: MARKER_SIZE, height: MARKER_SIZE, borderRadius: radius.full, borderWidth: 2, borderColor: colors.blue, backgroundColor: `${colors.blue}40`, alignItems: 'center', justifyContent: 'center' },
+	numberText: { ...typography.small, color: colors.text, fontWeight: '700' },
 	name: { ...typography.body, flex: 1 },
-	distance: typography.secondary,
+	distance: { ...typography.mono, color: colors.text, fontWeight: '700', backgroundColor: colors.chip, borderRadius: radius.full, paddingHorizontal: spacing.sm, paddingVertical: 2 },
 	remove: { width: MIN_TOUCH, height: MIN_TOUCH, alignItems: 'center', justifyContent: 'center' },
-	path: { ...card, padding: spacing.md },
-	pathText: typography.mono,
+	pathRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
+	path: { flex: 1, minHeight: CONTROL_HEIGHT, justifyContent: 'center', borderRadius: radius.md, backgroundColor: colors.chip, paddingHorizontal: spacing.md, paddingVertical: spacing.sm },
+	pathText: { ...typography.mono, color: colors.blue },
+	note: typography.caption,
 });
 
 const COLOR = colors.blue;
@@ -41,9 +63,10 @@ export const MeasureTool = ({ ctx }) => {
 	const { t } = useI18n();
 	const { initial, nodes, setOverlay, setPicker, fitTo, onClose } = ctx;
 	const [points, setPoints] = useState(() => initial?.map(point => pointFromLink(point, nodes)) ?? []);
-	const [labelMode, setLabelMode] = useState('name');
-	const [hashSize, setHashSize] = useState(PATH_HASH_SIZES[0]);
+	const { settings, update } = useSettings();
+	const { measureLabelMode: labelMode, measureHashSize: hashSize } = settings;
 	const share = useShareLink();
+	const { accent, accentBright } = useTheme();
 	const showToast = useToast();
 
 	useMapPicker(setPicker, point => setPoints(current => [...current, point]), { map: true, node: true });
@@ -73,9 +96,9 @@ export const MeasureTool = ({ ctx }) => {
 
 	const footer = (
 		<ActionRow>
-			<Button grow variant="secondary" label={t('measure:undo')} disabled={points.length === 0} onPress={() => setPoints(current => current.slice(0, -1))} />
-			<Button grow variant="ghost" label={t('common:clear')} disabled={points.length === 0} onPress={() => setPoints([])} />
-			<Button grow variant="secondary" label={t('common:share')} disabled={points.length === 0} onPress={() => share(buildMeasureQuery(points))} />
+			<Button fit variant="secondary" icon="undo" label={t('measure:undo')} disabled={points.length === 0} onPress={() => setPoints(current => current.slice(0, -1))} />
+			<Button fit variant="ghost" icon="trash" label={t('common:clear')} disabled={points.length === 0} onPress={() => setPoints([])} />
+			<Button fit icon="share" label={t('common:share')} disabled={points.length === 0} onPress={() => share(buildMeasureQuery(points))} />
 		</ActionRow>
 	);
 
@@ -83,34 +106,61 @@ export const MeasureTool = ({ ctx }) => {
 		<ToolPanel icon="ruler" title={t('measure:title')} onClose={onClose} footer={footer}>
 			{points.length === 0 && <Hint>{t('measure:hint')}</Hint>}
 			{points.length === 1 && <Hint>{t('measure:selectSecondPoint')}</Hint>}
-			{segments.length > 0 && <Stat label={t('measure:total')} value={formatDistance(total)} />}
-			{points.map((point, i) => (
-				<View key={i} style={styles.point}>
-					<View style={styles.number}><Text style={styles.numberText}>{i + 1}</Text></View>
-					<Text style={styles.name} numberOfLines={1}>{nameOf(point, i)}</Text>
-					{i > 0 && <Text style={styles.distance}>+{formatDistance(segments[i - 1].distance)}</Text>}
-					<Touchable style={styles.remove} onPress={() => setPoints(current => current.filter((_, index) => index !== i))} accessibilityLabel={t('measure:removePoint', { n: i + 1 })}>
-						<Icon name="close" size={16} color={colors.textMuted} />
-					</Touchable>
+			{segments.length > 0 && (
+				<View style={[styles.summary, tint(accent)]}>
+					<Heading>{t('measure:total')}</Heading>
+					<View style={styles.summaryRow}>
+						<Text style={[styles.total, { color: accentBright }]}>{formatDistance(total)}</Text>
+						<Text style={styles.count}>{t('measure:pointCount', { count: points.length })}</Text>
+					</View>
 				</View>
-			))}
+			)}
 			{points.length > 0 && (
 				<>
-					<Heading>{t('measure:labelsTitle')}</Heading>
-					<ChipScroll>
-						{MEASURE_LABEL_MODES.map(mode => <Chip key={mode} label={t(measureLabelModeKey(mode))} selected={labelMode === mode} onPress={() => setLabelMode(mode)} />)}
-					</ChipScroll>
-					<Heading>{t('measure:path.title')}</Heading>
-					<Hint>{t('measure:path.desc')}</Hint>
-					<SegmentedControl value={hashSize} onChange={setHashSize} options={PATH_HASH_SIZES.map(size => ({ value: size, label: t(measureLabelModeKey(String(size))) }))} />
-					{meshPath.text ? (
-						<>
-							<View style={styles.path}><Text style={styles.pathText} selectable>{meshPath.text}</Text></View>
-							{meshPath.tooLong && <ErrorText>{t('measure:path.tooLong', { max: meshPath.maxHops })}</ErrorText>}
-							{!meshPath.tooLong && meshPath.skipped > 0 && <Hint>{t('measure:path.skipped', { count: meshPath.skipped })}</Hint>}
-							<Button variant="secondary" label={t('measure:path.copy')} onPress={copyPath} />
-						</>
-					) : <Hint>{t('measure:path.empty')}</Hint>}
+					<View style={styles.box}>
+						<View style={styles.boxHead}>
+							<View style={styles.boxTitle}><Heading>{t('measure:labelsTitle')}</Heading></View>
+							<View style={styles.labelMenu}>
+								<Dropdown value={labelMode} onChange={mode => update({ measureLabelMode: mode })} options={MEASURE_LABEL_MODES.map(mode => ({ value: mode, label: t(measureLabelModeKey(mode)) }))} accessibilityLabel={t('measure:labelsTitle')} />
+							</View>
+						</View>
+						<View style={styles.points}>
+							{points.map((point, i) => (
+								<View key={i} style={styles.point}>
+									<View style={styles.marker}>
+										{i > 0 && <View style={[styles.link, styles.linkUp]} />}
+										{i < points.length - 1 && <View style={[styles.link, styles.linkDown]} />}
+										<View style={styles.number}><Text style={styles.numberText}>{i + 1}</Text></View>
+									</View>
+									<Text style={styles.name} numberOfLines={1}>{nameOf(point, i)}</Text>
+									{i > 0 && <Text style={styles.distance}>+{formatDistance(segments[i - 1].distance)}</Text>}
+									<Touchable style={styles.remove} onPress={() => setPoints(current => current.filter((_, index) => index !== i))} accessibilityLabel={t('measure:removePoint', { n: i + 1 })}>
+										<Icon name="close" size={16} color={colors.textMuted} />
+									</Touchable>
+								</View>
+							))}
+						</View>
+					</View>
+					<View style={styles.box}>
+						<View style={styles.boxHead}>
+							<Heading>{t('measure:path.title')}</Heading>
+						</View>
+						<View style={styles.boxBody}>
+							<SegmentedControl value={hashSize} onChange={size => update({ measureHashSize: size })} options={PATH_HASH_SIZES.map(size => ({ value: size, label: t(measureLabelModeKey(String(size))) }))} />
+							{meshPath.text ? (
+								<>
+									<View style={styles.pathRow}>
+										{/* Zero-width spaces let a long path wrap between hops, not inside one; the button copies the text without them. */}
+										<View style={styles.path}><Text style={styles.pathText}>{meshPath.text.replaceAll(',', ',\u200b')}</Text></View>
+										<Button variant="secondary" icon="copy" label={t('common:copy')} onPress={copyPath} />
+									</View>
+									<Hint style={styles.note}>{t('measure:path.desc')}</Hint>
+									{meshPath.tooLong && <ErrorText>{t('measure:path.tooLong', { max: meshPath.maxHops })}</ErrorText>}
+									{!meshPath.tooLong && meshPath.skipped > 0 && <Hint style={styles.note}>{t('measure:path.skipped', { count: meshPath.skipped })}</Hint>}
+								</>
+							) : <Hint style={styles.note}>{t('measure:path.empty')}</Hint>}
+						</View>
+					</View>
 				</>
 			)}
 		</ToolPanel>

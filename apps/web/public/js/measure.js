@@ -4,7 +4,7 @@ import { readStored, readStoredJson, removeStored, writeStored } from './storage
 import { buildMeasureQuery } from '/core/links.js';
 import { PALETTE } from '/core/colors.js';
 import { pointFromCoords, pointFromLink, pointFromNode } from '/core/points.js';
-import { buildMeshCorePath, MEASURE_LABEL_MODES, measureLabelModeKey, measurePointLabel, PATH_HASH_SIZES } from '/core/measure.js';
+import { buildMeshCorePath, DEFAULT_PATH_HASH_SIZE, MEASURE_LABEL_MODES, measureLabelModeKey, measurePointLabel, PATH_HASH_SIZES } from '/core/measure.js';
 
 const STORAGE_KEY = 'measureToolPoints';
 const LABEL_MODE_STORAGE_KEY = 'measureLabelMode';
@@ -45,7 +45,7 @@ export const initMeasureTool = ({ map, setPicker, escapeHtml, getNodes, showToas
 	const savedLabelMode = readStored(LABEL_MODE_STORAGE_KEY);
 	const labelMode = savedLabelMode === 'bytes' ? '2' : MEASURE_LABEL_MODES.includes(savedLabelMode) ? savedLabelMode : 'name';
 	const savedHashSize = Number(readStored(HASH_SIZE_STORAGE_KEY));
-	let hashSize = PATH_HASH_SIZES.includes(savedHashSize) ? savedHashSize : PATH_HASH_SIZES[0];
+	let hashSize = PATH_HASH_SIZES.includes(savedHashSize) ? savedHashSize : DEFAULT_PATH_HASH_SIZE;
 	let meshPath = '';
 
 	const getPointLabel = (point, index) => measurePointLabel({
@@ -59,7 +59,9 @@ export const initMeasureTool = ({ map, setPicker, escapeHtml, getNodes, showToas
 		const { text, skipped, maxHops, tooLong } = buildMeshCorePath(points, hashSize);
 		meshPath = text;
 
-		pathEl.textContent = text || t('measure:path.empty');
+		// A long path wraps between hops; <wbr> adds nothing to a selected or copied text.
+		if (text) pathEl.replaceChildren(...text.split(/(?<=,)/).flatMap(hop => [hop, document.createElement('wbr')]));
+		else pathEl.textContent = t('measure:path.empty');
 		pathEl.classList.toggle('empty', !text);
 		copyPathBtn.hidden = !text;
 		pathHelpEl.hidden = !text;
