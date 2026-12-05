@@ -139,7 +139,7 @@ export const FiltersSheet = ({ visible, filters, byType, radioOptions, total, on
 			<View style={styles.top}>
 				<Text style={styles.summary}>{t('filters:summary', { matching: formatNumber(matching), total: formatNumber(total) })}</Text>
 				<Pressable style={styles.link} onPress={copyLink} hitSlop={8} accessibilityRole="button" accessibilityLabel={t('filters:shareTitle')}>
-					<Icon name="link" size={16} color={accentBright} />
+					<Icon name="share" size={16} color={accentBright} />
 					<Text style={[styles.linkText, { color: accentBright }]}>{t('common:share')}</Text>
 				</Pressable>
 			</View>

@@ -28,8 +28,6 @@ const styles = StyleSheet.create({
 	optionTitle: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: spacing.sm },
 	optionLabel: typography.body,
 	optionInfo: typography.caption,
-	optionDetail: { ...typography.caption, fontWeight: '600' },
-	optionDetailGood: { color: colors.green },
 });
 
 export const SwitchRow = ({ label, value, onValueChange, description }) => {
@@ -91,8 +89,8 @@ export const Stepper = ({ value, min, max, onChange, label }) => {
 	);
 };
 
-// detail: a fact about the option, set apart from its description; detailTone 'good' marks a positive one. marked: shown in place of the selected option. dimmed: looks unavailable, but may still react to a tap.
-export const Option = ({ label, badge, info, detail, detailTone, selected, marked, dimmed, disabled, onPress, style }) => {
+// marked: shown in place of the selected option. dimmed: looks unavailable, but may still react to a tap.
+export const Option = ({ label, badge, info, selected, marked, dimmed, disabled, onPress, style }) => {
 	const { accentBright } = useTheme();
 
 	return (
@@ -110,7 +108,6 @@ export const Option = ({ label, badge, info, detail, detailTone, selected, marke
 					{badge}
 				</View>
 				{info ? <Text style={styles.optionInfo}>{info}</Text> : null}
-				{detail ? <Text style={[styles.optionDetail, detailTone === 'good' && styles.optionDetailGood]}>{detail}</Text> : null}
 			</View>
 			{selected && <Icon name="check" size={20} color={accentBright} />}
 		</Touchable>

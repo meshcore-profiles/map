@@ -76,16 +76,19 @@
 		"needsConnection": "Pobranie danych wysokościowych wymaga połączenia z internetem."
 	},
 	"basemap": {
-		"followDefault": "Użyj domyślnej mapy",
-		"offline": "Obszary do pobrania",
-		"cachedSize": "Zapisane fragmenty mapy: {{size}} MB",
-		"onlineOnly": "Wymaga połączenia z internetem",
-		"cachedWithAreas": "Zapisane dane: {{size}} MB (w tym pobrane obszary: {{areas}} MB)",
-		"nothingCached": "Brak zapisanych fragmentów mapy",
-		"offlineSummary": "Zajęte miejsce: {{size}} MB · Pobrane obszary: {{count}}",
-		"offlineIntro": "Zarządzaj pobranymi obszarami i zapisanymi fragmentami map.",
+		"legend": "Etykieta przy nazwie mówi, czy mapa działa bez internetu.",
+		"offline": "Offline po pobraniu",
+		"offlineUnsure": "Offline bez gwarancji",
+		"onlineOnly": "Tylko online",
+		"areasNone": "Pobierz swoją okolicę, aby korzystać z mapy bez internetu.",
+		"areasSummary": "Pobrane obszary: {{count}} ({{size}} MB)",
+		"whyOfflineTitle": "Dlaczego pobrać można tylko OpenFreeMap?",
+		"whyOffline": [
+			"O tym, co wolno zapisać na urządzeniu, decyduje dostawca mapy. Pobieranie wybranych obszarów umożliwia tylko OpenFreeMap.",
+			"Przy mapach z etykietą \"Offline bez gwarancji\" oglądane wcześniej miejsca mogą wyświetlić się bez internetu, ale nie należy na tym polegać. Mapy z etykietą \"Tylko online\" nie są zapisywane."
+		],
 		"info": {
-			"OpenFreeMap": "Mapa uliczna z możliwością pobierania obszarów do użytku offline.",
+			"OpenFreeMap": "Mapa uliczna. Pozwala pobrać wybraną okolicę.",
 			"Esri Hybrid": "Zdjęcia satelitarne Esri z nazwami miejsc. Wymaga klucza API.",
 			"MapTiler Hybrid": "Zdjęcia satelitarne z nazwami miejsc. Wymaga klucza API. Darmowy plan wyłącznie do użytku niekomercyjnego.",
 			"OpenStreetMap": "Standardowa mapa uliczna z publicznego serwera, bez gwarancji dostępności.",
@@ -95,22 +98,17 @@
 			"MapTiler Outdoor": "Mapa terenowa z oznaczeniami szlaków. Wymaga klucza API. Darmowy plan wyłącznie do użytku niekomercyjnego.",
 			"CyclOSM": "Mapa rowerowa udostępniana przez społeczność.",
 			"Humanitarian OSM": "Mapa opracowana na potrzeby działań humanitarnych, udostępniana przez społeczność."
-		},
-		"whyOfflineTitle": "Dlaczego nie wszystkie mapy działają offline?",
-		"whyOffline": [
-			"Tylko OpenFreeMap umożliwia pobieranie całych obszarów do użytku offline. Zasady przechowywania danych zależą od dostawcy mapy.",
-			"Niektóre mapy pozwalają wyświetlać wcześniej zapisane fragmenty bez internetu. Mapy CARTO i Esri wymagają połączenia z internetem."
-		]
+		}
 	},
 	"offlineAreas": {
 		"title": "Mapy offline",
 		"storage": "Zajęte miejsce",
-		"browsed": "Automatycznie zapisane fragmenty",
+		"browsed": "Oglądane mapy",
 		"browsedOf": "{{size}} z {{limit}} MB",
 		"areasStorage": "Pobrane obszary",
-		"autoHint": "Przeglądane fragmenty map zapisują się automatycznie, jeśli pozwala na to dostawca mapy. Po osiągnięciu limitu usuwane są najdawniej używane fragmenty. Pobrane obszary pozostają na urządzeniu do momentu ich usunięcia.",
+		"autoHint": "Oglądane miejsca zapisują się same, jeśli pozwala na to dostawca mapy. Po zapełnieniu limitu znikają te najdawniej używane. Pobrane obszary zostają do czasu, aż je usuniesz.",
 		"newArea": "Pobierz nowy obszar",
-		"empty": "Nie pobrano jeszcze żadnych obszarów.",
+		"empty": "Nie masz jeszcze pobranych obszarów. Użyj przycisku na dole, aby pobrać pierwszy.",
 		"pickTitle": "Nowy obszar offline",
 		"pickHint": "Przesuń i przybliż mapę tak, aby wybrany obszar znalazł się w ramce.",
 		"measuring": "Szacowanie rozmiaru...",
@@ -130,7 +128,7 @@
 		"preparing": "Przygotowywanie pobierania...",
 		"notice": "Pobieranie obszaru \"{{name}}\": {{percent}}%",
 		"details": "Szczegóły",
-		"saved": "Pobrane obszary",
+		"saved": "Twoje obszary",
 		"size": "{{size}} MB",
 		"downloading": "Pobieranie ({{percent}}%)",
 		"incomplete": "Pobrano {{percent}}%",
@@ -157,9 +155,10 @@
 		"mapFailed": "Nie udało się wczytać mapy OpenFreeMap. Sprawdź połączenie z internetem.",
 		"retry": "Spróbuj ponownie",
 		"savedFrames": "Prostokąty na mapie oznaczają wcześniej pobrane obszary.",
-		"otherMap": "Wybrana mapa: {{map}}. Przełącz na OpenFreeMap, aby zobaczyć pobrane obszary.",
+		"otherMap": "Pobrane obszary działają tylko na mapie OpenFreeMap, a teraz wybrana jest mapa {{map}}.",
 		"switchMap": "Przełącz na OpenFreeMap",
-		"switched": "Przełączono na OpenFreeMap. Pobrane obszary są teraz widoczne na mapie."
+		"switched": "Przełączono na OpenFreeMap. Pobrane obszary są teraz widoczne na mapie.",
+		"intro": "Pobrany obszar działa bez internetu na mapie OpenFreeMap."
 	},
 	"presets": {
 		"title": "Presety radiowe",

@@ -5,7 +5,7 @@ import { InfoCard, InfoRow } from './parts';
 import { StepLayout } from './StepLayout';
 
 const USES = [
-	{ id: 'node', icon: 'repeater-plain' },
+	{ id: 'node', icon: 'radio' },
 	{ id: 'coverage', icon: 'coverage' },
 ];
 
@@ -32,7 +32,7 @@ export const PresetsStep = ({ progress, nextLabel, onNext }) => {
 	}[state];
 
 	return (
-		<StepLayout progress={progress} icon="coverage" title={t('mobile:presets.title')} text={t('mobile:onboarding.presets.text')} footer={footer}>
+		<StepLayout progress={progress} icon="radio" title={t('mobile:presets.title')} text={t('mobile:onboarding.presets.text')} footer={footer}>
 			<InfoCard>
 				<InfoRow {...status} />
 			</InfoCard>

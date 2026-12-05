@@ -1,5 +1,5 @@
 import { useContext } from 'react';
-import { StyleSheet, Text, View } from 'react-native';
+import { Image, StyleSheet, Text, View } from 'react-native';
 import { BlurView } from 'expo-blur';
 import { useTheme } from '../state/ThemeContext';
 import { card, colors, radius, spacing, tint, typography } from '../theme';
@@ -18,6 +18,7 @@ const styles = StyleSheet.create({
 	content: { padding: card.padding, gap: spacing.md },
 	row: { flexDirection: 'row', alignItems: 'flex-start', gap: spacing.sm },
 	icon: { width: ICON_BOX, height: ICON_BOX, borderRadius: radius.md, borderWidth: 1, alignItems: 'center', justifyContent: 'center' },
+	image: { width: ICON_BOX, height: ICON_BOX },
 	text: { flex: 1 },
 	title: { ...typography.label, lineHeight: 20 },
 	info: { ...typography.secondary, lineHeight: 18 },
@@ -37,12 +38,15 @@ export const Surface = ({ children }) => {
 
 export const InfoCard = ({ children }) => <Surface><View style={styles.content}>{children}</View></Surface>;
 
-export const InfoRow = ({ icon, title, info }) => {
+// image: shown as it is in place of the icon, such as the marker of a node.
+export const InfoRow = ({ icon, image, title, info }) => {
 	const { accent, accentBright } = useTheme();
 
 	return (
 		<View style={styles.row}>
-			<View style={[styles.icon, tint(accent)]}><Icon name={icon} size={22} color={accentBright} /></View>
+			{image
+				? <Image source={image} style={styles.image} />
+				: <View style={[styles.icon, tint(accent)]}><Icon name={icon} size={22} color={accentBright} /></View>}
 			<View style={styles.text}>
 				<Text style={styles.title}>{title}</Text>
 				{info && <Text style={styles.info}>{info}</Text>}

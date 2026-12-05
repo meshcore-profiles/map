@@ -76,16 +76,19 @@
 		"needsConnection": "An internet connection is required to download elevation data."
 	},
 	"basemap": {
-		"followDefault": "Use the default map",
-		"offline": "Downloadable areas",
-		"cachedSize": "Saved map tiles: {{size}} MB",
-		"onlineOnly": "Requires an internet connection",
-		"cachedWithAreas": "Saved data: {{size}} MB (including {{areas}} MB of downloaded areas)",
-		"nothingCached": "No saved map tiles",
-		"offlineSummary": "Storage used: {{size}} MB · Downloaded areas: {{count}}",
-		"offlineIntro": "Manage downloaded areas and automatically saved map tiles.",
+		"legend": "The label next to a name tells whether the map works without internet.",
+		"offline": "Offline after download",
+		"offlineUnsure": "Offline not guaranteed",
+		"onlineOnly": "Online only",
+		"areasNone": "Download your area to use the map without internet.",
+		"areasSummary": "Downloaded areas: {{count}} ({{size}} MB)",
+		"whyOfflineTitle": "Why can only OpenFreeMap be downloaded?",
+		"whyOffline": [
+			"Each map provider decides what may be stored on your device. Only OpenFreeMap allows downloading areas.",
+			"On maps labeled \"Offline not guaranteed\", places you viewed before may show up without internet, but do not rely on it. Maps labeled \"Online only\" are not stored."
+		],
 		"info": {
-			"OpenFreeMap": "Street map with downloadable areas for offline use.",
+			"OpenFreeMap": "Street map. You can download an area of your choice.",
 			"Esri Hybrid": "Esri satellite imagery with place names. Requires an API key.",
 			"MapTiler Hybrid": "Satellite imagery with place names. Requires an API key. The free plan is for non-commercial use only.",
 			"OpenStreetMap": "Standard street map served by a public tile server. Availability is not guaranteed.",
@@ -95,22 +98,17 @@
 			"MapTiler Outdoor": "Terrain map with trails. Requires an API key. The free plan is for non-commercial use only.",
 			"CyclOSM": "Community-maintained cycling map.",
 			"Humanitarian OSM": "Community-maintained map designed for humanitarian work."
-		},
-		"whyOfflineTitle": "Why don't all maps work offline?",
-		"whyOffline": [
-			"OpenFreeMap is the only map that supports area downloads for offline use. Each map provider sets its own rules for storing map data.",
-			"Some maps can show previously saved tiles offline. CARTO and Esri maps require an internet connection."
-		]
+		}
 	},
 	"offlineAreas": {
 		"title": "Offline maps",
 		"storage": "Storage used",
-		"browsed": "Automatically saved tiles",
+		"browsed": "Viewed maps",
 		"browsedOf": "{{size}} of {{limit}} MB",
 		"areasStorage": "Downloaded areas",
-		"autoHint": "Map tiles are saved automatically as you browse, where permitted by the map provider. When the storage limit is reached, the least recently used tiles are removed. Downloaded areas stay on your device until you delete them.",
+		"autoHint": "Places you view are saved automatically where the map provider permits it. When the limit is reached, the least recently used ones are removed. Downloaded areas stay until you delete them.",
 		"newArea": "Download a new area",
-		"empty": "No areas downloaded yet.",
+		"empty": "No areas downloaded yet. Use the button below to download your first one.",
 		"pickTitle": "New offline area",
 		"pickHint": "Pan and zoom the map until the area you want fits inside the frame.",
 		"measuring": "Estimating download size...",
@@ -130,7 +128,7 @@
 		"preparing": "Preparing download...",
 		"notice": "Downloading \"{{name}}\": {{percent}}%",
 		"details": "Details",
-		"saved": "Downloaded areas",
+		"saved": "Your areas",
 		"size": "{{size}} MB",
 		"downloading": "Downloading ({{percent}}%)",
 		"incomplete": "{{percent}}% downloaded",
@@ -157,9 +155,10 @@
 		"mapFailed": "Could not load OpenFreeMap. Check your internet connection.",
 		"retry": "Try again",
 		"savedFrames": "Rectangles on the map indicate previously downloaded areas.",
-		"otherMap": "Current map: {{map}}. Switch to OpenFreeMap to view your downloaded areas.",
+		"otherMap": "Downloaded areas work only on the OpenFreeMap map, but {{map}} is currently selected.",
 		"switchMap": "Switch to OpenFreeMap",
-		"switched": "Switched to OpenFreeMap. Your downloaded areas are now visible."
+		"switched": "Switched to OpenFreeMap. Your downloaded areas are now visible.",
+		"intro": "A downloaded area works without internet on the OpenFreeMap map."
 	},
 	"presets": {
 		"title": "Radio presets",

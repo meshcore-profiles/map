@@ -2,6 +2,7 @@ import { useMemo } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { formatDistance } from '@meshcore-map/core/geo';
 import { NEARBY_RADIUS_KM, summarizeNodes } from '@meshcore-map/core/node-summary';
+import { NODE_IMAGES } from '../components/nodeImages';
 import { useI18n } from '../i18n';
 import { spacing } from '../theme';
 import { ValueRow } from '../ui/Layout';
@@ -26,7 +27,7 @@ export const NodeSummary = ({ byType, location }) => {
 			]} />
 			{nearest && (
 				<InfoCard>
-					<InfoRow icon="locate" title={nearest.node.adv_name} info={t('mobile:onboarding.summary.nearest')} />
+					<InfoRow image={NODE_IMAGES[`repeater-${nearest.node.status}`]} title={nearest.node.adv_name} info={t('mobile:onboarding.summary.nearest')} />
 					<ValueRow label={t('mobile:onboarding.summary.nearestDistance')} value={formatDistance(nearest.distance)} />
 					<ValueRow label={t('mobile:onboarding.summary.nearby', { radius: NEARBY_RADIUS_KM })} value={formatNumber(nearby)} />
 				</InfoCard>

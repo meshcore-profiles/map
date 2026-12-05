@@ -139,8 +139,8 @@ const NodePanel = ({ node, visible, onClose, onExited }) => {
 				onExited={onExited}
 				footer={(
 					<ActionRow>
-						<Button grow variant="secondary" icon="link" label={t('common:share')} onPress={share} />
-						{CONTACT_ADDABLE_TYPES.includes(node.type) && <Button grow icon="plus" label={t('map:addContact')} onPress={addContact} />}
+						<Button grow variant="secondary" icon="share" label={t('common:share')} onPress={share} />
+						{CONTACT_ADDABLE_TYPES.includes(node.type) && <Button grow icon="user-plus" label={t('map:addContact')} onPress={addContact} />}
 					</ActionRow>
 				)}
 			>

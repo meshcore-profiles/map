@@ -11,7 +11,7 @@ import { StepLayout } from './StepLayout';
 const APP_ICON = require('../../assets/icon.png');
 const FEATURES = [
 	{ id: 'nodes', icon: 'globe' },
-	{ id: 'offline', icon: 'layers' },
+	{ id: 'offline', icon: 'download' },
 	{ id: 'tools', icon: 'wrench' },
 ];
 

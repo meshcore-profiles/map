@@ -72,32 +72,20 @@ export const OfflineSheet = ({ visible, activeBasemap, onClose, onPickArea, onSh
 
 	const footer = canDownloadAreas ? (
 		<>
-			<Button icon="plus" label={t('mobile:offlineAreas.newArea')} disabled={Boolean(download)} onPress={onPickArea} />
+			<Button icon="download" label={t('mobile:offlineAreas.newArea')} disabled={Boolean(download)} onPress={onPickArea} />
 			{download && <Hint>{t('mobile:offlineAreas.busy')}</Hint>}
 		</>
 	) : <Hint>{t('mobile:offlineAreas.unsupported')}</Hint>;
 
 	return (
 		<Sheet visible={visible} title={t('mobile:offlineAreas.title')} onClose={onClose} footer={footer}>
+			<Hint>{t('mobile:offlineAreas.intro')}</Hint>
 			{areas.length > 0 && activeBasemap !== OPENFREEMAP_NAME && (
 				<View style={styles.card}>
 					<Hint style={styles.warning}>{t('mobile:offlineAreas.otherMap', { map: activeBasemap })}</Hint>
 					<Button variant="secondary" label={t('mobile:offlineAreas.switchMap')} onPress={onSwitchMap} />
 				</View>
 			)}
-			<Section title={t('mobile:offlineAreas.storage')}>
-				<View style={styles.card}>
-					{usage && (
-						<>
-							<ValueRow label={t('mobile:offlineAreas.browsed')} value={t('mobile:offlineAreas.browsedOf', { size: toMegabytes(usage.browsed), limit: Math.round(AMBIENT_CACHE_BYTES / 1_000_000) })} />
-							<ProgressBar percent={usage.browsed / AMBIENT_CACHE_BYTES * 100} />
-						</>
-					)}
-					<ValueRow label={t('mobile:offlineAreas.areasStorage')} value={sizeOf(areaBytes)} />
-				</View>
-				<Hint>{t('mobile:offlineAreas.autoHint')}</Hint>
-			</Section>
-
 			<Section title={t('mobile:offlineAreas.saved')}>
 				{areas.length === 0 && !download && <Hint>{t('mobile:offlineAreas.empty')}</Hint>}
 				{download && !download.id && <Hint>{t('mobile:offlineAreas.preparing')}</Hint>}
@@ -105,11 +93,25 @@ export const OfflineSheet = ({ visible, activeBasemap, onClose, onPickArea, onSh
 				{areas.length > 0 && savedAt && <Hint>{t('mobile:offlineAreas.dataDate', { date: dateOf(savedAt) })}</Hint>}
 			</Section>
 
-			<Collapsible title={t('mobile:basemap.whyOfflineTitle')}>
-				<View style={styles.card}>
-					{whyOffline.map(paragraph => <Hint key={paragraph}>{paragraph}</Hint>)}
-				</View>
-			</Collapsible>
+			<View>
+				<Collapsible title={t('mobile:offlineAreas.storage')} summary={sizeOf(areaBytes + (usage?.browsed ?? 0))}>
+					<View style={styles.card}>
+						<ValueRow label={t('mobile:offlineAreas.areasStorage')} value={sizeOf(areaBytes)} />
+						{usage && (
+							<>
+								<ValueRow label={t('mobile:offlineAreas.browsed')} value={t('mobile:offlineAreas.browsedOf', { size: toMegabytes(usage.browsed), limit: Math.round(AMBIENT_CACHE_BYTES / 1_000_000) })} />
+								<ProgressBar percent={usage.browsed / AMBIENT_CACHE_BYTES * 100} />
+							</>
+						)}
+					</View>
+					<Hint>{t('mobile:offlineAreas.autoHint')}</Hint>
+				</Collapsible>
+				<Collapsible title={t('mobile:basemap.whyOfflineTitle')}>
+					<View style={styles.card}>
+						{whyOffline.map(paragraph => <Hint key={paragraph}>{paragraph}</Hint>)}
+					</View>
+				</Collapsible>
+			</View>
 		</Sheet>
 	);
 };

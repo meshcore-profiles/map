@@ -60,7 +60,7 @@ export const NodesStep = ({ progress, offerRegion, nextLabel, onNext }) => {
 	};
 
 	return (
-		<StepLayout progress={progress} icon="repeater-plain" iconBeside title={t('mobile:onboarding.nodes.title')} text={t(offerRegion ? 'mobile:onboarding.region.text' : 'mobile:onboarding.nodes.text')} footer={renderFooter()}>
+		<StepLayout progress={progress} icon="list" iconBeside title={t('mobile:onboarding.nodes.title')} text={t(offerRegion ? 'mobile:onboarding.region.text' : 'mobile:onboarding.nodes.text')} footer={renderFooter()}>
 			{offerRegion && REGIONS.map(scope => (
 				<Surface key={scope}>
 					<Option

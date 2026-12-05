@@ -91,7 +91,7 @@ export const SettingsSheet = ({ visible, position, onClose, onPickLocation }) =>
 			<AboutSection />
 
 			<View style={styles.actions}>
-				<Button variant="secondary" icon="info" label={t('mobile:settings.replayGuide')} onPress={() => setGuideOpen(true)} />
+				<Button variant="secondary" icon="book" label={t('mobile:settings.replayGuide')} onPress={() => setGuideOpen(true)} />
 				<Button variant="ghost" icon="github" label={t('common:githubRepoTitle')} onPress={() => openLink(GITHUB_URL)} />
 			</View>
 		</Sheet>

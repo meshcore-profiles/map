@@ -14,7 +14,7 @@ import { StepLayout } from './StepLayout';
 
 const USES = [
 	{ id: 'map', icon: 'map-pin' },
-	{ id: 'offline', icon: 'layers' },
+	{ id: 'offline', icon: 'download' },
 	{ id: 'nodes', icon: 'repeater-plain' },
 ].filter(({ id }) => id !== 'offline' || canDownloadAreas);
 

@@ -114,7 +114,7 @@ export const OfflineAreaTool = ({ ctx }) => {
 	return (
 		<>
 			<View pointerEvents="none" style={[styles.frame, { left: frame.left, top: frame.top, width: frame.right - frame.left, height: frame.bottom - frame.top, borderColor: accentBright }]} />
-			<ToolPanel icon="layers" title={t('mobile:offlineAreas.pickTitle')} onClose={onClose} footer={footer}>
+			<ToolPanel icon="download" title={t('mobile:offlineAreas.pickTitle')} onClose={onClose} footer={footer}>
 				<Hint>{t('mobile:offlineAreas.pickHint')}</Hint>
 				<View style={styles.card}>{renderSize()}</View>
 				<Hint>{basemap.own === OPENFREEMAP_NAME ? t('mobile:offlineAreas.mapNote') : t('mobile:offlineAreas.mapNoteReturns', { map: basemap.own })}</Hint>
