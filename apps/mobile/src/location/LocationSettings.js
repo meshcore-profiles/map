@@ -44,20 +44,20 @@ export const LocationSettings = ({ position, onPickOnMap, onLocated }) => {
 
 	return (
 		<View style={styles.root}>
-			{shown ? <LocationSummary position={shown} /> : <Hint>{t('mobile:location.state.none')}</Hint>}
+			{shown ? <LocationSummary position={shown} /> : <Hint>{t('location:state.none')}</Hint>}
 			<LocationFeedback busy={busy} fix={fix} problem={problem} />
 			<GnssDetails active={busy || location?.source === 'gps'} />
 			<ActionRow>
-				<Button grow variant="secondary" icon="locate" label={t(busy ? 'mobile:location.searchingShort' : 'mobile:location.fromDevice')} disabled={busy} onPress={readDevice} />
-				<Button grow variant="secondary" icon="map-pin" label={t('mobile:location.onMap')} onPress={pickOnMap} />
+				<Button grow variant="secondary" icon="locate" label={t(busy ? 'location:searchingShort' : 'location:fromDevice')} disabled={busy} onPress={readDevice} />
+				<Button grow variant="secondary" icon="map-pin" label={t('location:onMap')} onPress={pickOnMap} />
 			</ActionRow>
-			<Collapsible title={t('mobile:location.about')}>
-				<Hint>{t('mobile:location.privacy')}</Hint>
-				{Platform.OS === 'android' && <Hint>{t('mobile:location.gnss.note')}</Hint>}
+			<Collapsible title={t('location:about')}>
+				<Hint>{t('location:privacy')}</Hint>
+				{Platform.OS === 'android' && <Hint>{t('location:gnss.note')}</Hint>}
 			</Collapsible>
 			{location && (
 				<Touchable style={styles.remove} onPress={remove}>
-					<Text style={styles.removeText}>{t('mobile:location.remove')}</Text>
+					<Text style={styles.removeText}>{t('location:remove')}</Text>
 				</Touchable>
 			)}
 		</View>

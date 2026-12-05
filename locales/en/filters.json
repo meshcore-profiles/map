@@ -1,37 +1,51 @@
 {
-	"toggleTitle": "Toggle filters",
+	"toggleTooltip": "Toggle filters",
 	"title": "Customize filters",
-	"nodeTypesLegend": "Node types",
-	"clients": "Companions",
-	"repeaters": "Repeaters",
-	"roomServers": "Room servers",
-	"sensors": "Sensors",
-	"lastUpdate": "Updated after",
-	"added": "Added after",
-	"summary": "{{matching}} of {{total}} nodes",
-	"shareTitle": "Copy a link with these filters",
-	"linkCopied": "Filter link copied",
-	"linkCopyFailed": "Failed to copy the link",
-	"sharedApplied": "Filters from the link were applied. They won't be saved in this browser.",
-	"datesTitle": "Dates",
-	"mapTitle": "Map",
-	"clusteringZoom": "Cluster below zoom level",
-	"radioTitle": "Radio parameters",
-	"frequency": "Frequency",
-	"sf": "SF · Spreading factor",
-	"cr": "CR · Coding rate",
-	"bw": "BW · Bandwidth",
-	"unknownFreq": "No data",
-	"unknownHint": "Nodes with no value set for this parameter or that have not reported it to the map",
-	"selectAll": "All",
-	"selectNone": "None",
-	"searchFrequency": "Find a frequency, e.g. 868",
-	"noFrequencies": "No matching frequencies.",
+	"nodeTypes": {
+		"title": "Node types",
+		"client": "Companions",
+		"repeater": "Repeaters",
+		"roomServer": "Room servers",
+		"sensor": "Sensors"
+	},
+	"radio": {
+		"title": "Radio parameters",
+		"freq": "Frequency",
+		"sf": "SF · Spreading factor",
+		"cr": "CR · Coding rate",
+		"bw": "BW · Bandwidth",
+		"unknown": "No data",
+		"unknownHint": "Nodes with no value set for this parameter or that have not reported it to the map",
+		"searchFrequency": "Find a frequency, e.g. 868",
+		"noFrequencies": "No matching frequencies.",
+		"selectAll": "All",
+		"selectNone": "None"
+	},
+	"dates": {
+		"title": "Dates",
+		"updatedAfter": "Updated after",
+		"addedAfter": "Added after"
+	},
+	"map": {
+		"title": "Map",
+		"clusteringZoom": "Cluster below zoom level"
+	},
+	"share": {
+		"tooltip": "Copy a link with these filters",
+		"copied": "Filter link copied",
+		"applied": "Filters from the link were applied. They won't be saved in this browser."
+	},
 	"apply": "Apply filters",
-	"restore": "Restore mine",
-	"restoreTitle": "Restore my saved filters",
-	"clearFilters": "Reset",
-	"updating": "Updating data...",
-	"updated": "Data updated",
-	"updateFailed": "Failed to update data"
+	"restore": {
+		"label": "Restore mine",
+		"tooltip": "Restore my saved filters"
+	},
+	"reset": "Reset",
+	"update": {
+		"pending": "Updating data...",
+		"done": "Data updated",
+		"failed": "Failed to update data"
+	},
+	"summary_one": "{{matching}} of {{total}} node",
+	"summary_other": "{{matching}} of {{total}} nodes"
 }

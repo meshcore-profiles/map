@@ -70,7 +70,7 @@ export const initSearch = ({ getNodes, onSelect }) => {
 	input.addEventListener('focus', () => {
 		if (readStored('shiftSearchHintShown')) return;
 		writeStored('shiftSearchHintShown', '1');
-		showToast(t('map:shiftSearchHint'), { status: 'info' });
+		showToast(t('map:search.shiftHint'), { status: 'info' });
 	}, { once: true });
 
 	input.addEventListener('input', render);

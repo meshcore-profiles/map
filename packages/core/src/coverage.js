@@ -5,7 +5,7 @@ const SPEED_OF_LIGHT = 299792458;
 const FRESNEL_CLEARANCE_FACTOR = 0.6;
 export const MAX_RANGE_M = 30000;
 export const RESOLUTIONS = { fast: 36, standard: 72, high: 144 };
-export const RESOLUTION_LABEL_KEYS = { fast: 'coverage:resolutionFast', standard: 'coverage:resolutionStandard', high: 'coverage:resolutionHigh' };
+export const RESOLUTION_LABEL_KEYS = { fast: 'coverage:resolution.fast', standard: 'coverage:resolution.standard', high: 'coverage:resolution.high' };
 // LoRa channel bandwidths in kHz.
 export const BANDWIDTHS = [7.8, 10.4, 15.6, 20.8, 31.25, 41.7, 62.5, 125, 250, 500];
 // What the form starts with (a region's radio preset replaces freq, sf and bw once loaded).

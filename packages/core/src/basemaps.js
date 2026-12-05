@@ -22,7 +22,7 @@ export const basemapFailureReason = (status, { requiresKey = false } = {}) => {
 };
 
 // The translation key explaining why a map of the catalog failed.
-export const basemapFailureKey = (catalog, name, status) => `map:basemapFailure.${basemapFailureReason(status, { requiresKey: Boolean(catalog.byName(name)?.requires) })}`;
+export const basemapFailureKey = (catalog, name, status) => `basemap:failure.${basemapFailureReason(status, { requiresKey: Boolean(catalog.byName(name)?.requires) })}`;
 
 // How a switcher marks one map. current: the user's own choice (following the default has its own entry); shownInstead: drawn because the wanted
 // map failed. view: the result of resolveBasemap.
@@ -47,7 +47,8 @@ export const sanitizeCustomApiKeys = raw => Object.fromEntries(API_KEY_PROVIDERS
 // The visitor's own keys win over the server's.
 export const mergeApiKeys = (serverKeys, customKeys) => ({ ...serverKeys, ...sanitizeCustomApiKeys(customKeys) });
 
-// options: { esriApiKey, cartoApiKey, maptilerApiKey, maptilerHybridMapId, mapLanguage, cachesTiles }. Maps whose key is missing are left out of "basemaps",
+// options: { esriApiKey, cartoApiKey, maptilerApiKey, maptilerHybridMapId, mapLanguage, cachesTiles, prefetches }. prefetches: the client fetches tiles
+// ahead of the view and cannot stop, so the maps whose provider forbids that do not exist for it. Maps whose key is missing are left out of "basemaps",
 // A client that caches tiles (cachesTiles, the app, which also has its own order of preference) shows the maps that forbid it as online only.
 export const createBasemapCatalog = (options = {}) => {
 	const keys = {
@@ -62,7 +63,8 @@ export const createBasemapCatalog = (options = {}) => {
 	const isAvailable = definition => !keyOf(definition) || Boolean(keys[keyOf(definition)]);
 	// Only a client that keeps tiles can offer a map offline.
 	const isOffline = definition => Boolean(options.cachesTiles && providerOf(definition).offline);
-	const basemaps = BASEMAP_DEFINITIONS.filter(isAvailable).map(definition => ({ ...definition, requires: keyOf(definition), logo: providerOf(definition).logo, offline: isOffline(definition), onlineOnly: isOnlineOnly(definition), url: definition.url(keys) }));
+	const definitions = BASEMAP_DEFINITIONS.filter(definition => !(options.prefetches && providerOf(definition).forbidsPrefetch));
+	const basemaps = definitions.filter(isAvailable).map(definition => ({ ...definition, requires: keyOf(definition), logo: providerOf(definition).logo, offline: isOffline(definition), onlineOnly: isOnlineOnly(definition), url: definition.url(keys) }));
 	const names = new Set(basemaps.map(basemap => basemap.name));
 
 	const priority = options.cachesTiles ? APP_BASEMAP_PRIORITY : WEB_BASEMAP_PRIORITY;
@@ -73,7 +75,7 @@ export const createBasemapCatalog = (options = {}) => {
 	// of the priority list come first, in its order, then the others as they are defined (the sort is stable).
 	const rank = ({ name }) => priority.includes(name) ? priority.indexOf(name) : priority.length;
 	// disabled: no API key. offline: the app advertises offline use; onlineOnly: the app does not cache the map.
-	const listed = BASEMAP_DEFINITIONS.map(definition => ({
+	const listed = definitions.map(definition => ({
 		name: definition.name,
 		group: definition.group,
 		category: definition.category,

@@ -39,7 +39,7 @@ export const MeasureTool = ({ ctx }) => {
 		if (initial) fitTo(boundsOf(initial));
 	});
 
-	const labelOf = useCallback((point, index) => measurePointLabel({ mode: labelMode, key: point.key, name: point.label, fallback: t('common:pointFallback', { n: index + 1 }) }), [labelMode, t]);
+	const labelOf = useCallback((point, index) => measurePointLabel({ mode: labelMode, key: point.key, name: point.label, fallback: t('common:point.fallback', { n: index + 1 }) }), [labelMode, t]);
 
 	useEffect(() => {
 		setOverlay(buildPathFeatures(points, { color: COLOR, labelFor: (p, i) => String(labelOf(p, i)) }));
@@ -65,7 +65,7 @@ export const MeasureTool = ({ ctx }) => {
 			{segments.map((s, i) => <ValueRow key={i} label={`${nameOf(s.from, i)} → ${nameOf(s.to, i + 1)}`} value={formatDistance(s.distance)} />)}
 			{points.length > 0 && (
 				<>
-					<Heading>{t('measure:labelsHeading')}</Heading>
+					<Heading>{t('measure:labelsTitle')}</Heading>
 					<ChipScroll>
 						{MEASURE_LABEL_MODES.map(mode => <Chip key={mode} label={t(measureLabelModeKey(mode))} selected={labelMode === mode} onPress={() => setLabelMode(mode)} />)}
 					</ChipScroll>

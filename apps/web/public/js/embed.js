@@ -1,5 +1,5 @@
 /* global L */
-import { t, tRaw, plural } from './i18n.js';
+import { t } from './i18n.js';
 import { escapeHtml } from './pathtools.js';
 import { PALETTE } from '/core/colors.js';
 import { haversineDistance } from '/core/geo.js';
@@ -120,7 +120,7 @@ const pinIcon = kind => L.divIcon({
 	tooltipAnchor: [0, 16],
 });
 
-const typeLabel = kind => t(`map:nodeTypes.${kind}`);
+const typeLabel = kind => t(`node:types.${kind}`);
 
 const formatCoord = value => value.toFixed(5);
 
@@ -168,7 +168,7 @@ summary.onAdd = () => {
 	const el = L.DomUtil.create('div', 'embed-summary');
 	const parts = ['repeater', 'roomServer'].flatMap(kind => {
 		const n = count(kind);
-		return n ? [`<span class="embed-chip embed-chip--${kind}"><b>${n}</b> ${escapeHtml(plural(n, tRaw('embed:' + kind)))}</span>`] : [];
+		return n ? [`<span class="embed-chip embed-chip--${kind}"><b>${n}</b> ${escapeHtml(t(`node:units.${kind}`, { count: n }))}</span>`] : [];
 	});
 	if (points.length > 1) parts.push(`<span class="embed-chip">${escapeHtml(t('embed:span'))} <b>${escapeHtml(formatDistance(maxSpanKm(points)))}</b></span>`);
 	el.innerHTML = parts.join('');

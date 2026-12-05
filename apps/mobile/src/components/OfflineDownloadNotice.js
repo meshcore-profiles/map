@@ -9,8 +9,8 @@ export const OfflineDownloadNotice = ({ onOpen }) => {
 	if (!download) return null;
 
 	const message = download.id
-		? t('mobile:offlineAreas.notice', { name: download.name, percent: Math.floor(download.percent) })
-		: t('mobile:offlineAreas.preparing');
+		? t('offlineAreas:notice', { name: download.name, percent: Math.floor(download.percent) })
+		: t('offlineAreas:preparing');
 
-	return <Notice loading message={message} progress={download.percent} action={{ label: t('mobile:offlineAreas.details'), onPress: onOpen }} />;
+	return <Notice loading message={message} progress={download.percent} action={{ label: t('offlineAreas:details'), onPress: onOpen }} />;
 };

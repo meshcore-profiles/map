@@ -42,7 +42,7 @@ export const initNodeDeletionDialog = () => {
 	};
 
 	const showError = (key, message) => {
-		setStatus(message || t(`map:deletion.errors.${key}`));
+		setStatus(message || t(`deletion:errors.${key}`));
 		retry.hidden = false;
 		retry.focus();
 	};
@@ -76,7 +76,7 @@ export const initNodeDeletionDialog = () => {
 			captcha.hidden = true;
 			retry.hidden = true;
 			setStatus('');
-			text.textContent = t('map:deletion.ready');
+			text.textContent = t('deletion:ready');
 			email.href = data.data.mailto;
 			email.hidden = false;
 			email.focus();
@@ -94,10 +94,10 @@ export const initNodeDeletionDialog = () => {
 		no.hidden = true;
 		retry.hidden = true;
 		done.hidden = false;
-		text.textContent = t('map:deletion.captchaPrompt');
+		text.textContent = t('deletion:captchaPrompt');
 		el('close').focus();
 		if (!window.MAP_CONFIG.turnstileSitekey) {
-			setStatus(t('map:deletion.errors.unavailable'));
+			setStatus(t('deletion:errors.unavailable'));
 			return;
 		}
 
@@ -130,7 +130,7 @@ export const initNodeDeletionDialog = () => {
 		publicKey = button.dataset.deleteNode;
 		el('name').textContent = button.dataset.nodeName;
 		el('key').textContent = publicKey;
-		text.textContent = t('map:deletion.ownerQuestion');
+		text.textContent = t('deletion:ownerQuestion');
 		setStatus('');
 		captcha.hidden = true;
 		yes.hidden = false;
@@ -146,7 +146,7 @@ export const initNodeDeletionDialog = () => {
 	yes.addEventListener('click', () => void startChallenge());
 	retry.addEventListener('click', () => void startChallenge());
 	no.addEventListener('click', () => {
-		text.textContent = t('map:deletion.ownerOnly');
+		text.textContent = t('deletion:ownerOnly');
 		yes.hidden = true;
 		no.hidden = true;
 		done.hidden = false;

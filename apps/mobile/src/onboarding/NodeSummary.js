@@ -9,7 +9,7 @@ import { card, colors, NODE_TYPE_ICONS, spacing, typography } from '../theme';
 import { Icon } from '../ui/Icon';
 import { InfoCard, InfoRow } from './parts';
 
-const TYPES = [[2, 'filters:repeaters'], [1, 'filters:clients'], [3, 'filters:roomServers'], [4, 'filters:sensors']];
+const TYPES = [[2, 'filters:nodeTypes.repeater'], [1, 'filters:nodeTypes.client'], [3, 'filters:nodeTypes.roomServer'], [4, 'filters:nodeTypes.sensor']];
 
 const styles = StyleSheet.create({
 	root: { gap: spacing.md },
@@ -43,7 +43,7 @@ export const NodeSummary = ({ byType, location }) => {
 		<View style={styles.root}>
 			<InfoCard>
 				<View style={styles.total} accessible>
-					<Text style={styles.totalLabel}>{t('mobile:onboarding.summary.total')}</Text>
+					<Text style={styles.totalLabel}>{t('onboarding:summary.total')}</Text>
 					<Text style={styles.totalValue}>{formatNumber(total)}</Text>
 				</View>
 				<View style={styles.grid}>
@@ -52,10 +52,10 @@ export const NodeSummary = ({ byType, location }) => {
 			</InfoCard>
 			{nearest && (
 				<InfoCard>
-					<InfoRow image={NODE_IMAGES[`repeater-${nearest.node.status}`]} title={nearest.node.adv_name} info={t('mobile:onboarding.summary.nearest')} />
+					<InfoRow image={NODE_IMAGES[`repeater-${nearest.node.status}`]} title={nearest.node.adv_name} info={t('onboarding:summary.nearest')} />
 					<View style={styles.grid}>
-						<Tile value={formatDistance(nearest.distance)} label={t('mobile:onboarding.summary.nearestDistance')} />
-						<Tile value={formatNumber(nearby)} label={t('mobile:onboarding.summary.nearby', { radius: NEARBY_RADIUS_KM })} />
+						<Tile value={formatDistance(nearest.distance)} label={t('onboarding:summary.nearestDistance')} />
+						<Tile value={formatNumber(nearby)} label={t('onboarding:summary.nearby', { radius: NEARBY_RADIUS_KM })} />
 					</View>
 				</InfoCard>
 			)}

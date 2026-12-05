@@ -3,10 +3,10 @@
 		"noResults": "Brak wyników"
 	},
 	"loading": {
+		"usingCache": "Nie udało się odświeżyć danych. Wyświetlane są ostatnio zapisane dane.",
 		"reading": "Wczytywanie listy węzłów...",
 		"downloading": "Pobieranie danych węzłów... {{percent}}%",
 		"failed": "Nie udało się pobrać danych węzłów. Sprawdź połączenie z internetem.",
-		"retry": "Spróbuj ponownie",
 		"canceled": "Anulowano pobieranie.",
 		"updated": "Zaktualizowano listę węzłów.",
 		"switchFailed": "Nie udało się pobrać listy węzłów dla wybranego regionu.",
@@ -14,14 +14,13 @@
 		"downloaded": "Pobrano listę węzłów.",
 		"processing": "Przetwarzanie danych węzłów... {{percent}}%"
 	},
-	"link": {
-		"filtersApplied": "Tymczasowo zastosowano filtry z udostępnionego linku."
-	},
-	"offline": {
-		"usingCache": "Nie udało się odświeżyć danych. Wyświetlane są ostatnio zapisane dane."
-	},
-	"deletion": {
-		"yes": "Tak, potwierdzam"
+	"filters": {
+		"linkApplied": "Tymczasowo zastosowano filtry z udostępnionego linku.",
+		"anyTime": "Bez ograniczeń czasowych",
+		"lastDays_one": "Ostatnia doba",
+		"lastDays_few": "Ostatnie {{count}} dni",
+		"lastDays_many": "Ostatnie {{count}} dni",
+		"lastDays_other": "Ostatnie {{count}} dnia"
 	},
 	"errorConsent": {
 		"title": "Raportowanie błędów",
@@ -58,18 +57,12 @@
 		"advanced": "Zaawansowane",
 		"ownKeys": "Własne: {{count}}",
 		"builtInKeys": "Wbudowane",
-		"keyPlaceholder": "Pozostaw puste, aby użyć wbudowanego klucza",
 		"showAddButtonDesc": "Wyświetla w rogu mapy przycisk z instrukcją dodawania węzła.",
 		"closeFiltersDesc": "Zamyka panel po zastosowaniu filtrów.",
 		"coverageStyleDesc": "Kafelki: im ciemniejszy kolor, tym większa szansa na odbiór sygnału. Linie: granice widoczności bezpośredniej (LOS) i strefy Fresnela.",
 		"filtersTools": "Filtry i narzędzia",
 		"locationBadge": "Dokładność lokalizacji",
 		"locationBadgeDesc": "Wyświetla źródło i dokładność lokalizacji pod paskiem wyszukiwania."
-	},
-	"filters": {
-		"anyTime": "Bez ograniczeń czasowych",
-		"lastDay": "Ostatnia doba",
-		"lastDays": "Ostatnie {{count}} dni"
 	},
 	"tools": {
 		"picking": "Wskaż punkt na mapie...",
@@ -125,66 +118,6 @@
 			"OpenFreeMap umożliwia zapisywanie obszarów na urządzeniu. Pozostałe mapy są dostępne tylko online."
 		]
 	},
-	"offlineAreas": {
-		"title": "Mapy offline",
-		"storage": "Zajęte miejsce",
-		"browsed": "Oglądane mapy",
-		"browsedOf": "{{size}} z {{limit}} MB",
-		"areasStorage": "Pobrane obszary",
-		"autoHint": "Aplikacja może zachowywać oglądane fragmenty map zgodnie z zasadami ich dostawców, aby wczytywały się szybciej. Po zapełnieniu limitu znikają te najdawniej używane. Na brak internetu pobierz obszar - zostanie na urządzeniu, aż go usuniesz.",
-		"newArea": "Pobierz nowy obszar",
-		"empty": "Nie masz jeszcze pobranych obszarów. Użyj przycisku na dole, aby pobrać pierwszy.",
-		"pickTitle": "Nowy obszar offline",
-		"pickHint": "Przesuń i przybliż mapę tak, aby wybrany obszar znalazł się w ramce.",
-		"measuring": "Szacowanie rozmiaru...",
-		"estimate": "ok. {{size}} z {{limit}} MB",
-		"detail": {
-			"full": "Szczegółowa mapa",
-			"roads": "Mapa drogowa",
-			"overview": "Widok ogólny"
-		},
-		"name": "Nazwa obszaru (opcjonalnie)",
-		"defaultName": "Obszar {{number}}",
-		"download": "Pobierz obszar",
-		"busy": "Zakończ lub wstrzymaj bieżące pobieranie przed rozpoczęciem kolejnego.",
-		"keepOpen": "Po wyjściu z aplikacji pobieranie zostanie wstrzymane i automatycznie wznowione po powrocie.",
-		"tooLarge": "Wybrany obszar jest zbyt duży. Przybliż mapę.",
-		"unsupported": "Pobieranie obszarów offline nie jest dostępne w tej wersji aplikacji.",
-		"preparing": "Przygotowywanie pobierania...",
-		"notice": "Pobieranie obszaru \"{{name}}\": {{percent}}%",
-		"details": "Szczegóły",
-		"saved": "Twoje obszary",
-		"size": "{{size}} MB",
-		"downloading": "Pobieranie ({{percent}}%)",
-		"incomplete": "Pobrano {{percent}}%",
-		"waiting": "Wystąpił problem z pobieraniem. Aplikacja automatycznie ponawia próbę.",
-		"overLimit": "Przekroczono limit {{limit}} MB. Usuń ten obszar i wybierz mniejszy.",
-		"pause": "Wstrzymaj",
-		"resume": "Wznów",
-		"show": "Pokaż na mapie",
-		"delete": "Usuń",
-		"deleteTitle": "Usunąć pobrany obszar?",
-		"deleteMessage": "Pobrany obszar \"{{name}}\" zostanie usunięty z urządzenia.",
-		"dataDate": "Dane pobranych map pochodzą z {{date}}. Aby je odświeżyć, usuń wszystkie pobrane obszary i pobierz je ponownie po połączeniu z internetem.",
-		"done": "Pobrano obszar. Jest dostępny offline na mapie OpenFreeMap.",
-		"failed": "Nie udało się pobrać obszaru. Sprawdź połączenie z internetem i spróbuj ponownie.",
-		"pauseFailed": "Nie udało się wstrzymać pobierania.",
-		"tooLargeStopped": "Pobieranie wstrzymano z powodu przekroczenia limitu rozmiaru. Usuń ten obszar i wybierz mniejszy.",
-		"deleteFailed": "Nie udało się usunąć pobranego obszaru.",
-		"sizeLabel": "Rozmiar",
-		"detailLabel": "Poziom szczegółowości",
-		"zoomForDetail": "Przybliż mapę, aby zwiększyć poziom szczegółowości.",
-		"mapNote": "Pobieranie obszarów jest dostępne wyłącznie dla mapy OpenFreeMap.",
-		"mapNoteReturns": "Podczas wyboru obszaru wyświetlana jest mapa OpenFreeMap. Po zamknięciu tego widoku aplikacja powróci do mapy {{map}}.",
-		"mapLoading": "Wczytywanie mapy OpenFreeMap...",
-		"mapFailed": "Nie udało się wczytać mapy OpenFreeMap. Sprawdź połączenie z internetem.",
-		"retry": "Spróbuj ponownie",
-		"savedFrames": "Prostokąty na mapie oznaczają wcześniej pobrane obszary.",
-		"otherMap": "Pobrane obszary działają tylko na mapie OpenFreeMap, a teraz wybrana jest mapa {{map}}.",
-		"switchMap": "Przełącz na OpenFreeMap",
-		"switched": "Przełączono na OpenFreeMap. Pobrane obszary są teraz widoczne na mapie.",
-		"intro": "Pobrany obszar działa bez internetu na mapie OpenFreeMap."
-	},
 	"presets": {
 		"title": "Presety radiowe",
 		"count": "Presety: {{count}}",
@@ -205,177 +138,6 @@
 		"auto": "Pobrana lista węzłów jest dostępna offline. Dane są automatycznie odświeżane co {{minutes}} min, gdy aplikacja jest otwarta i ma dostęp do internetu.",
 		"cancel": "Anuluj pobieranie",
 		"cancelUpdate": "Anuluj aktualizację"
-	},
-	"location": {
-		"gnss": {
-			"fixStatus": "Pozycja",
-			"fixAvailable": "Ustalona",
-			"fixPending": "Ustalanie...",
-			"precisePermissionRequired": "Wymaga dostępu do dokładnej lokalizacji",
-			"count": "Satelity",
-			"countValue": "{{used}} z {{visible}}",
-			"signal": "Sygnał",
-			"note": "Pozycję udostępnia system Android, który może korzystać również z danych sieciowych."
-		},
-		"fromDevice": "Z urządzenia",
-		"onMap": "Na mapie",
-		"searchingShort": "Ustalanie...",
-		"about": "Prywatność i dokładność",
-		"title": "Moja lokalizacja",
-		"useDevice": "Użyj lokalizacji urządzenia",
-		"locating": "Ustalanie lokalizacji...",
-		"pickOnMap": "Wskaż na mapie",
-		"remove": "Usuń lokalizację",
-		"openSettings": "Otwórz ustawienia aplikacji",
-		"pickTitle": "Wskaż swoją lokalizację",
-		"pickHint": "Przesuń mapę tak, aby czubek znacznika wskazywał Twoją pozycję. Przybliż mapę, aby zwiększyć dokładność.",
-		"confirm": "Ustaw lokalizację",
-		"privacy": "Współrzędne Twojej lokalizacji pozostają na urządzeniu. Dostawca mapy otrzymuje jedynie zapytania o wczytywane lub pobierane fragmenty mapy.",
-		"state": {
-			"none": "Nie ustawiono lokalizacji."
-		},
-		"problem": {
-			"denied": "Brak dostępu do lokalizacji urządzenia. Zezwól na dostęp lub wskaż swoją pozycję na mapie.",
-			"blocked": "Zezwól na dostęp do lokalizacji w ustawieniach aplikacji lub wskaż swoją pozycję na mapie.",
-			"servicesOff": "Włącz usługi lokalizacyjne urządzenia i spróbuj ponownie lub wskaż swoją pozycję na mapie.",
-			"unavailable": "Nie udało się ustalić lokalizacji. Spróbuj ponownie na otwartej przestrzeni lub wskaż swoją pozycję na mapie.",
-			"approximateOnly": "Aplikacja ma dostęp tylko do przybliżonej lokalizacji. Zezwól na dokładną lokalizację w ustawieniach aplikacji."
-		},
-		"searching": "Ustalanie lokalizacji. Na otwartej przestrzeni zwykle trwa to krócej.",
-		"refining": "Szacowana dokładność: ±{{accuracy}}. Oczekiwanie na dokładniejszy odczyt.",
-		"badge": {
-			"manual": "Ustawiona ręcznie",
-			"precise": "Dokładność ±{{accuracy}}",
-			"rough": "Przybliżona ±{{accuracy}}",
-			"live": "Z urządzenia",
-			"saved": "Ostatnia znana",
-			"savedAccuracy": "Ostatnia znana ±{{accuracy}}"
-		}
-	},
-	"onboarding": {
-		"next": "Dalej",
-		"back": "Wstecz",
-		"skip": "Pomiń",
-		"step": "Krok {{step}} z {{count}}",
-		"welcome": {
-			"title": "Witaj w MeshCore Map",
-			"text": "Skonfiguruj aplikację i wybierz dane, które chcesz mieć dostępne również offline.",
-			"start": "Rozpocznij",
-			"nodes": {
-				"title": "Węzły sieci MeshCore",
-				"info": "Znajduj repeatery, companiony, room serwery i czujniki."
-			},
-			"offline": {
-				"title": "Dostęp offline",
-				"info": "Przeglądaj pobraną listę węzłów bez dostępu do internetu."
-			},
-			"tools": {
-				"title": "Narzędzia terenowe",
-				"info": "Analizuj ukształtowanie terenu i zasięg radiowy, wyznaczaj trasy między węzłami oraz mierz odległości."
-			}
-		},
-		"location": {
-			"title": "Twoja lokalizacja",
-			"text": "Ustaw lokalizację, aby zobaczyć swoją pozycję na mapie i znaleźć pobliskie repeatery. Możesz to zrobić później.",
-			"allow": "Użyj lokalizacji urządzenia",
-			"retry": "Spróbuj ponownie",
-			"set": {
-				"gps": "Ustalono lokalizację",
-				"manual": "Lokalizacja ustawiona ręcznie",
-				"rough": "Ustalono przybliżoną lokalizację"
-			},
-			"roughHint": "Lokalizacja zostanie zaktualizowana po uzyskaniu dokładniejszego odczytu.",
-			"uses": {
-				"map": {
-					"title": "Twoja pozycja na mapie",
-					"info": "Jeśli użyjesz lokalizacji urządzenia, Twoja pozycja będzie odświeżana, gdy aplikacja jest otwarta."
-				},
-				"offline": {
-					"title": "Mapa okolicy offline",
-					"info": "Pobierz mapę swojej okolicy i korzystaj z niej bez internetu."
-				},
-				"nodes": {
-					"title": "Repeatery w pobliżu",
-					"info": "Sprawdź odległość do najbliższego repeatera na mapie."
-				}
-			}
-		},
-		"region": {
-			"text": "Wybierz region, dla którego chcesz pobrać listę węzłów MeshCore.",
-			"pl": {
-				"title": "Tylko Polska",
-				"info": "Pobierzesz mniej danych, a mapa może działać płynniej na starszych urządzeniach."
-			},
-			"all": {
-				"title": "Cały świat",
-				"info": "Pełna lista węzłów MeshCore dostępnych na publicznej mapie."
-			},
-			"note": "Jeśli jesteś w pobliżu polskiej granicy, wybierz opcję \"Cały świat\", aby uwzględnić węzły w sąsiednich krajach. Region możesz później zmienić w ustawieniach, w sekcji \"Węzły\"."
-		},
-		"nodes": {
-			"title": "Lista węzłów",
-			"text": "Pobrana lista węzłów jest dostępna offline i automatycznie aktualizowana, gdy aplikacja jest otwarta i ma dostęp do internetu.",
-			"download": "Pobierz listę węzłów",
-			"later": "Kontynuuj bez pobierania",
-			"laterHint": "Aplikacja ponowi próbę pobrania listy po zakończeniu konfiguracji. Możesz też pobrać ją ręcznie w ustawieniach, w sekcji \"Węzły\".",
-			"source": "Dane pochodzą z publicznej mapy map.meshcore.io i obejmują tylko węzły udostępnione przez ich właścicieli. W Twojej okolicy mogą działać również repeatery niewidoczne na mapie."
-		},
-		"presets": {
-			"text": "Gotowe konfiguracje radiowe MeshCore, pobierane automatycznie.",
-			"failed": "Sprawdź połączenie z internetem. Aplikacja ponowi próbę po zakończeniu konfiguracji.",
-			"later": "Kontynuuj bez pobierania",
-			"uses": {
-				"node": {
-					"title": "Ustawienia węzłów",
-					"info": "Sprawdź, z jakiej konfiguracji korzysta węzeł."
-				},
-				"coverage": {
-					"title": "Analiza zasięgu",
-					"info": "Uzupełnij parametry jednym wyborem."
-				}
-			}
-		},
-		"offline": {
-			"needsLocation": "Ustaw lokalizację, aby pobrać mapę okolicy.",
-			"title": "Mapa offline",
-			"text": "Korzystaj z mapy w terenie, również bez dostępu do internetu.",
-			"radius": "{{radius}} km",
-			"note": "Ramka wyznacza obszar pobierania z OpenFreeMap. Przy ograniczonym pakiecie danych użyj Wi-Fi. Kolejne obszary pobierzesz w sekcji \"Mapy offline\".",
-			"download": "Pobierz mapę (ok. {{size}} MB)",
-			"areaName": "Moja okolica",
-			"saved": "Pobrano obszar",
-			"savedInfo": "Dostępny offline po wybraniu OpenFreeMap.",
-			"received": "Zapisano {{size}}"
-		},
-		"consent": {
-			"text": "Czy zezwalasz na wysyłanie anonimowych raportów o awariach przez Bugsnag? Raporty pomagają nam wykrywać i naprawiać błędy.",
-			"note": "Raporty są wysyłane tylko za Twoją zgodą. Decyzję możesz zmienić w ustawieniach.",
-			"sent": {
-				"title": "Przesyłane dane",
-				"info": "Szczegóły błędu, wersja aplikacji i systemu operacyjnego oraz producent i model urządzenia."
-			},
-			"notSent": {
-				"title": "Dane nieprzesyłane w raportach",
-				"info": "Lokalizacja, identyfikatory użytkownika i urządzenia oraz historia aktywności w aplikacji."
-			}
-		},
-		"open": "Otwórz mapę",
-		"facts": {
-			"transfer": "Do pobrania",
-			"stored": "Na urządzeniu",
-			"refresh": "Automatyczne odświeżanie",
-			"refreshEvery": "co {{minutes}} min",
-			"free": "Wolne miejsce",
-			"detail": "Poziom szczegółowości",
-			"area": "Wymiary obszaru",
-			"areaSize": "ok. {{side}} × {{side}} km"
-		},
-		"summary": {
-			"total": "Łączna liczba węzłów",
-			"nearby": "Repeatery do {{radius}} km",
-			"nearest": "Repeater najbliżej Ciebie",
-			"nearestDistance": "Odległość"
-		}
 	},
 	"legend": {
 		"types": "Typy węzłów",

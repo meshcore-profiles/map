@@ -18,7 +18,7 @@ const styles = StyleSheet.create({
 	text: { color: colors.text, fontSize: 9.5, lineHeight: 13 },
 });
 
-// The credits are the website's own strings (locale "map:tilesAttribution"): plain text with <a href> links and the &copy; entity.
+// The credits are the website's own strings (locale "basemap:attribution"): plain text with <a href> links and the &copy; entity.
 const LINK = /<a href="([^"]+)">(.*?)<\/a>/g;
 
 const parse = html => {

@@ -115,7 +115,7 @@ export const OnboardingScreen = () => {
 					<View style={overMap ? styles.dock : styles.page} onLayout={event => setCovered(Math.round(event.nativeEvent.layout.height))}>
 						<OverMapContext.Provider value={overMap}>
 							<BackdropContext.Provider value={overMap ? null : backdropRef}>
-								<Step key={step} position={position} progress={{ index, count: steps.length, onBack: canGoBack ? back : null, onClose: guideOpen ? closeGuide : null }} offerRegion={offerRegion} nextLabel={t(last ? 'mobile:onboarding.open' : 'mobile:onboarding.next')} onNext={next} onPickOnMap={() => setPicking(true)} onPreviewArea={setArea} />
+								<Step key={step} position={position} progress={{ index, count: steps.length, onBack: canGoBack ? back : null, onClose: guideOpen ? closeGuide : null }} offerRegion={offerRegion} nextLabel={t(last ? 'onboarding:open' : 'onboarding:next')} onNext={next} onPickOnMap={() => setPicking(true)} onPreviewArea={setArea} />
 							</BackdropContext.Provider>
 						</OverMapContext.Provider>
 					</View>

@@ -143,10 +143,10 @@ export const initCoverageTool = ({ map, setPicker, getNodes, showToast, getLayer
 			${tiles ? `
 				<div class="coverage-legend-item"><span class="coverage-legend-swatch coverage-legend-gradient"></span>${t('coverage:legendChance')}</div>
 			` : `
-				<div class="coverage-legend-item"><span class="coverage-legend-swatch coverage-legend-optical"></span>${t('coverage:opticalCriterion')}</div>
-				<div class="coverage-legend-item"><span class="coverage-legend-swatch coverage-legend-fresnel"></span>${t('coverage:fresnelCriterion')}</div>
+				<div class="coverage-legend-item"><span class="coverage-legend-swatch coverage-legend-optical"></span>${t('coverage:criterion.optical')}</div>
+				<div class="coverage-legend-item"><span class="coverage-legend-swatch coverage-legend-fresnel"></span>${t('coverage:criterion.fresnel')}</div>
 			`}
-			${showBudget ? `<div class="coverage-legend-item"><span class="coverage-legend-swatch coverage-legend-budget"></span>${t('coverage:linkBudgetCriterion')}</div>` : ''}
+			${showBudget ? `<div class="coverage-legend-item"><span class="coverage-legend-swatch coverage-legend-budget"></span>${t('coverage:criterion.linkBudget')}</div>` : ''}
 		`;
 	};
 
@@ -225,7 +225,7 @@ export const initCoverageTool = ({ map, setPicker, getNodes, showToast, getLayer
 	});
 
 	const updateEstimate = () => {
-		estimateEl.textContent = t('coverage:estimate', { points: planCoverage(readForm()).totalPoints });
+		estimateEl.textContent = t('coverage:estimate', { count: planCoverage(readForm()).totalPoints });
 	};
 
 	[resolutionSelect, freqInput, erpInput, sfInput, bwInput].forEach(el => el.addEventListener('change', updateEstimate));
@@ -286,14 +286,14 @@ export const initCoverageTool = ({ map, setPicker, getNodes, showToast, getLayer
 			weight: 1.5,
 			dashArray: '6 6',
 			fillOpacity: 0.04,
-		}).bindTooltip(t('coverage:opticalCriterion')).addTo(group);
+		}).bindTooltip(t('coverage:criterion.optical')).addTo(group);
 
 		L.polygon(fresnelPoints.map(p => [p.lat, p.lng]), {
 			pane: 'coveragePane',
 			color: COLOR_FRESNEL,
 			weight: 2,
 			fillOpacity: 0.22,
-		}).bindTooltip(t('coverage:fresnelCriterion')).addTo(group);
+		}).bindTooltip(t('coverage:criterion.fresnel')).addTo(group);
 
 		for (const r of rayResults) {
 			const clear = r.opticalRange >= searchCapM - 1;
@@ -306,7 +306,7 @@ export const initCoverageTool = ({ map, setPicker, getNodes, showToast, getLayer
 				weight: 1,
 				fillColor: color,
 				fillOpacity: 0.9,
-			}).bindTooltip(t(clear ? 'coverage:rayTooltipClear' : 'coverage:rayTooltip', {
+			}).bindTooltip(t(clear ? 'coverage:ray.tooltipClear' : 'coverage:ray.tooltip', {
 				bearing: Math.round(r.bearingDeg),
 				optical: formatDistance(r.opticalRange),
 				fresnel: formatDistance(r.fresnelRange),
@@ -367,19 +367,19 @@ export const initCoverageTool = ({ map, setPicker, getNodes, showToast, getLayer
 				<div class="coverage-result-group-title coverage-result-group-title-${kind}">${label}</div>
 				<div class="terrain-result-summary">
 					<div class="terrain-result-chip">
-						<span class="terrain-result-chip-label">${t('coverage:maxRangeLabel')}</span>
+						<span class="terrain-result-chip-label">${t('coverage:result.maxRange')}</span>
 						<span class="terrain-result-chip-value">${formatDistance(max)}</span>
 					</div>
 					<div class="terrain-result-chip">
-						<span class="terrain-result-chip-label">${t('coverage:avgRangeLabel')}</span>
+						<span class="terrain-result-chip-label">${t('coverage:result.avgRange')}</span>
 						<span class="terrain-result-chip-value">${formatDistance(avg)}</span>
 					</div>
 					<div class="terrain-result-chip">
-						<span class="terrain-result-chip-label">${t('coverage:minRangeLabel')}</span>
+						<span class="terrain-result-chip-label">${t('coverage:result.minRange')}</span>
 						<span class="terrain-result-chip-value">${formatDistance(min)}</span>
 					</div>
 					<div class="terrain-result-chip">
-						<span class="terrain-result-chip-label">${t('coverage:clearDirectionsLabel')}</span>
+						<span class="terrain-result-chip-label">${t('coverage:result.clearDirections')}</span>
 						<span class="terrain-result-chip-value">${clear}/${count}</span>
 					</div>
 				</div>
@@ -389,8 +389,8 @@ export const initCoverageTool = ({ map, setPicker, getNodes, showToast, getLayer
 		resultEl.innerHTML = `
 			<p class="setting-desc tool-modal-desc">${t('coverage:linkBudgetRange', { range: formatDistance(linkBudgetRangeM) })}</p>
 			<div class="coverage-result-summary">
-				${group(t('coverage:opticalCriterion'), 'optical', summarizeRanges(opticalRanges, searchCapM))}
-				${group(t('coverage:fresnelCriterion'), 'fresnel', summarizeRanges(fresnelRanges, searchCapM))}
+				${group(t('coverage:criterion.optical'), 'optical', summarizeRanges(opticalRanges, searchCapM))}
+				${group(t('coverage:criterion.fresnel'), 'fresnel', summarizeRanges(fresnelRanges, searchCapM))}
 			</div>
 		`;
 		resultEl.hidden = false;
@@ -398,7 +398,7 @@ export const initCoverageTool = ({ map, setPicker, getNodes, showToast, getLayer
 
 	computeBtn.addEventListener('click', async () => {
 		if (!origin) {
-			showToast(t('coverage:selectPoint'), { status: 'warning' });
+			showToast(t('coverage:errors.selectPoint'), { status: 'warning' });
 			return;
 		}
 
@@ -407,7 +407,7 @@ export const initCoverageTool = ({ map, setPicker, getNodes, showToast, getLayer
 		const form = readForm();
 		const { freqMHz, txHeight, rxHeight, margin } = parseCoverageForm(form);
 		if (!freqMHz || freqMHz <= 0) {
-			showToast(t('coverage:invalidFrequency'), { status: 'warning' });
+			showToast(t('coverage:errors.invalidFrequency'), { status: 'warning' });
 			return;
 		}
 
@@ -416,12 +416,12 @@ export const initCoverageTool = ({ map, setPicker, getNodes, showToast, getLayer
 		// The form can change while the elevations load; the result belongs to what was asked for.
 		const point = origin;
 		computeBtn.disabled = true;
-		const loadingToast = showToast(t('common:fetchingElevation'), { duration: 0, status: 'loading' });
+		const loadingToast = showToast(t('common:elevation.loading'), { duration: 0, status: 'loading' });
 
 		try {
 			const allPoints = [point, ...buildRayPoints(point, bearings, samplesPerRay, searchRangeM)];
 			const elevations = await fetchElevationsChunked(allPoints, (current, total) => {
-				if (total > 1) updateToast(loadingToast, t('coverage:fetchingElevationProgress', { current, total }), { duration: 0, status: 'loading' });
+				if (total > 1) updateToast(loadingToast, t('coverage:elevationProgress', { current, total }), { duration: 0, status: 'loading' });
 			});
 
 			if (point !== origin) {
@@ -441,7 +441,7 @@ export const initCoverageTool = ({ map, setPicker, getNodes, showToast, getLayer
 		} catch (err) {
 			console.error('Failed to compute coverage:', err);
 			loadingToast.remove();
-			showToast(t('common:fetchElevationFailed'), { status: 'error' });
+			showToast(t('common:elevation.failed'), { status: 'error' });
 		} finally {
 			computeBtn.disabled = false;
 		}

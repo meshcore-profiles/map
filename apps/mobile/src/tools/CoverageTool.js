@@ -119,12 +119,12 @@ export const CoverageTool = ({ ctx }) => {
 	const compute = () => {
 		const previous = origin.point;
 		const point = origin.resolve();
-		if (!point) return task.setError(t('coverage:selectPoint'));
+		if (!point) return task.setError(t('coverage:errors.selectPoint'));
 
 		// A node typed just now brings its radio settings, which the state does not hold yet.
 		const values = point === previous ? form : withRadio(form, point.radio);
 		const { freqMHz, txHeight, rxHeight, margin } = parseCoverageForm(values);
-		if (!freqMHz || freqMHz <= 0) return task.setError(t('coverage:invalidFrequency'));
+		if (!freqMHz || freqMHz <= 0) return task.setError(t('coverage:errors.invalidFrequency'));
 
 		const { linkBudgetRangeM, searchRangeM, bearings, samplesPerRay } = planCoverage(values);
 		setProgress(null);
@@ -150,7 +150,7 @@ export const CoverageTool = ({ ctx }) => {
 				optical: summarizeRanges(rays.map(ray => ray.opticalRange), searchRangeM),
 				fresnel: summarizeRanges(rays.map(ray => ray.fresnelRange), searchRangeM),
 			});
-		}, t('common:fetchElevationFailed'));
+		}, t('common:elevation.failed'));
 	};
 
 	const reset = () => {
@@ -187,9 +187,9 @@ export const CoverageTool = ({ ctx }) => {
 					{!origin.point && <Hint>{t('mobile:tools.tapCoverage')}</Hint>}
 					<PointField
 						value={origin.text}
-						placeholder={t('common:nodeNamePlaceholder')}
+						placeholder={t('common:point.placeholder')}
 						picking={picking}
-						pickLabel={t('common:pickOnMap')}
+						pickLabel={t('common:point.pickOnMap')}
 						onChangeText={origin.setText}
 						onEndEditing={origin.resolve}
 						onTogglePick={() => setPicking(current => !current)}
@@ -205,12 +205,12 @@ export const CoverageTool = ({ ctx }) => {
 					)}
 					{presets.length > 0 && (
 						<>
-							<Heading>{t('coverage:preset')}</Heading>
+							<Heading>{t('coverage:preset.label')}</Heading>
 							<Dropdown
 								options={presets.map(preset => ({ value: preset.name, label: preset.name }))}
 								value={findPreset(presets, { freq: Number(form.freq), sf: Number(form.sf), bw: Number(form.bw) })?.name ?? null}
-								placeholder={t('coverage:presetCustom')}
-								accessibilityLabel={t('coverage:preset')}
+								placeholder={t('coverage:preset.custom')}
+								accessibilityLabel={t('coverage:preset.label')}
 								onChange={name => setForm(current => withRadio(current, presets.find(preset => preset.name === name)?.params))}
 							/>
 						</>
@@ -223,14 +223,14 @@ export const CoverageTool = ({ ctx }) => {
 						<View style={styles.grid}>
 							{numberField('freq', t('coverage:frequency'))}
 							{numberField('sf', t('coverage:spreadingFactor'))}
-							{numberField('erp', t('coverage:erp'))}
-							{numberField('margin', t('coverage:terrainMargin'))}
+							{numberField('erp', t('coverage:erp.label'))}
+							{numberField('margin', t('coverage:terrainMargin.label'))}
 						</View>
 						<Heading>{t('coverage:bandwidth')}</Heading>
 						<ChipRow>
 							{BANDWIDTHS.map(bw => <Chip key={bw} label={String(bw)} selected={Number(form.bw) === bw} onPress={() => setField('bw')(String(bw))} />)}
 						</ChipRow>
-						<Heading>{t('coverage:resolution')}</Heading>
+						<Heading>{t('coverage:resolution.label')}</Heading>
 						<SegmentedControl value={form.resolution} onChange={setField('resolution')} options={Object.keys(RESOLUTION_LABEL_KEYS).map(key => ({ value: key, label: t(`mobile:tools.resolution.${key}`) }))} />
 						<Hint>{t('mobile:tools.resolutionInfo', { bearings: plan.bearings, points: plan.totalPoints })}</Hint>
 						{plan.linkBudgetRangeM < MAX_RANGE_M && <Hint>{t('coverage:linkBudgetRange', { range: formatDistance(plan.linkBudgetRangeM) })}</Hint>}

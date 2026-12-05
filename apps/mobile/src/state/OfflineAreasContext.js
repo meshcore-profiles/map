@@ -91,7 +91,7 @@ export const OfflineAreasProvider = ({ children }) => {
 			if (status.state === 'complete') {
 				stopped = true;
 				haptics.success();
-				showToast(t('mobile:offlineAreas.done'), { group: 'offline-areas' });
+				showToast(t('offlineAreas:done'), { group: 'offline-areas' });
 				// Refresh the area list before clearing the active download so the UI can show the completed area immediately.
 				await reload().catch(err => console.warn('Saved areas not read:', err.message));
 				await finish();
@@ -102,7 +102,7 @@ export const OfflineAreasProvider = ({ children }) => {
 					stopped = false;
 					throw err;
 				});
-				report(t('mobile:offlineAreas.tooLargeStopped'));
+				report(t('offlineAreas:tooLargeStopped'));
 				await finish();
 			} else {
 				setDownload(current => {
@@ -145,7 +145,7 @@ export const OfflineAreasProvider = ({ children }) => {
 			await reload();
 			if (AppState.currentState === 'background') suspend(id);
 		} catch (err) {
-			report(t('mobile:offlineAreas.failed'), err);
+			report(t('offlineAreas:failed'), err);
 			await finish().catch(error => console.error('Failed to clean up after the download:', error));
 		}
 	}, [reload, finish, report, suspend, t]);
@@ -187,7 +187,7 @@ export const OfflineAreasProvider = ({ children }) => {
 			await pauseArea(activeId);
 			await finish();
 		} catch (err) {
-			report(t('mobile:offlineAreas.pauseFailed'), err);
+			report(t('offlineAreas:pauseFailed'), err);
 		}
 	}, [activeId, finish, report, t]);
 
@@ -196,7 +196,7 @@ export const OfflineAreasProvider = ({ children }) => {
 			await deleteArea(id);
 			await (id === activeId ? finish() : dropUnusedPin());
 		} catch (err) {
-			report(t('mobile:offlineAreas.deleteFailed'), err);
+			report(t('offlineAreas:deleteFailed'), err);
 		}
 	}, [activeId, finish, dropUnusedPin, report, t]);
 

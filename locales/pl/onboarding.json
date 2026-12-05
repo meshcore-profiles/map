@@ -1,0 +1,124 @@
+{
+	"next": "Dalej",
+	"back": "Wstecz",
+	"skip": "Pomiń",
+	"step": "Krok {{step}} z {{count}}",
+	"welcome": {
+		"title": "Witaj w MeshCore Map",
+		"text": "Skonfiguruj aplikację i wybierz dane, które chcesz mieć dostępne również offline.",
+		"start": "Rozpocznij",
+		"nodes": {
+			"title": "Węzły sieci MeshCore",
+			"info": "Znajduj repeatery, companiony, room serwery i czujniki."
+		},
+		"offline": {
+			"title": "Dostęp offline",
+			"info": "Przeglądaj pobraną listę węzłów bez dostępu do internetu."
+		},
+		"tools": {
+			"title": "Narzędzia terenowe",
+			"info": "Analizuj ukształtowanie terenu i zasięg radiowy, wyznaczaj trasy między węzłami oraz mierz odległości."
+		}
+	},
+	"location": {
+		"title": "Twoja lokalizacja",
+		"text": "Ustaw lokalizację, aby zobaczyć swoją pozycję na mapie i znaleźć pobliskie repeatery. Możesz to zrobić później.",
+		"allow": "Użyj lokalizacji urządzenia",
+		"set": {
+			"gps": "Ustalono lokalizację",
+			"manual": "Lokalizacja ustawiona ręcznie",
+			"rough": "Ustalono przybliżoną lokalizację"
+		},
+		"roughHint": "Lokalizacja zostanie zaktualizowana po uzyskaniu dokładniejszego odczytu.",
+		"uses": {
+			"map": {
+				"title": "Twoja pozycja na mapie",
+				"info": "Jeśli użyjesz lokalizacji urządzenia, Twoja pozycja będzie odświeżana, gdy aplikacja jest otwarta."
+			},
+			"offline": {
+				"title": "Mapa okolicy offline",
+				"info": "Pobierz mapę swojej okolicy i korzystaj z niej bez internetu."
+			},
+			"nodes": {
+				"title": "Repeatery w pobliżu",
+				"info": "Sprawdź odległość do najbliższego repeatera na mapie."
+			}
+		}
+	},
+	"region": {
+		"text": "Wybierz region, dla którego chcesz pobrać listę węzłów MeshCore.",
+		"pl": {
+			"title": "Tylko Polska",
+			"info": "Pobierzesz mniej danych, a mapa może działać płynniej na starszych urządzeniach."
+		},
+		"all": {
+			"title": "Cały świat",
+			"info": "Pełna lista węzłów MeshCore dostępnych na publicznej mapie."
+		},
+		"note": "Jeśli jesteś w pobliżu polskiej granicy, wybierz opcję \"Cały świat\", aby uwzględnić węzły w sąsiednich krajach. Region możesz później zmienić w ustawieniach, w sekcji \"Węzły\"."
+	},
+	"nodes": {
+		"title": "Lista węzłów",
+		"text": "Pobrana lista węzłów jest dostępna offline i automatycznie aktualizowana, gdy aplikacja jest otwarta i ma dostęp do internetu.",
+		"download": "Pobierz listę węzłów",
+		"later": "Kontynuuj bez pobierania",
+		"laterHint": "Aplikacja ponowi próbę pobrania listy po zakończeniu konfiguracji. Możesz też pobrać ją ręcznie w ustawieniach, w sekcji \"Węzły\".",
+		"source": "Dane pochodzą z publicznej mapy map.meshcore.io i obejmują tylko węzły udostępnione przez ich właścicieli. W Twojej okolicy mogą działać również repeatery niewidoczne na mapie."
+	},
+	"presets": {
+		"text": "Gotowe konfiguracje radiowe MeshCore, pobierane automatycznie.",
+		"failed": "Sprawdź połączenie z internetem. Aplikacja ponowi próbę po zakończeniu konfiguracji.",
+		"later": "Kontynuuj bez pobierania",
+		"uses": {
+			"node": {
+				"title": "Ustawienia węzłów",
+				"info": "Sprawdź, z jakiej konfiguracji korzysta węzeł."
+			},
+			"coverage": {
+				"title": "Analiza zasięgu",
+				"info": "Uzupełnij parametry jednym wyborem."
+			}
+		}
+	},
+	"offline": {
+		"needsLocation": "Ustaw lokalizację, aby pobrać mapę okolicy.",
+		"title": "Mapa offline",
+		"text": "Korzystaj z mapy w terenie, również bez dostępu do internetu.",
+		"radius": "{{radius}} km",
+		"note": "Ramka wyznacza obszar pobierania z OpenFreeMap. Przy ograniczonym pakiecie danych użyj Wi-Fi. Kolejne obszary pobierzesz w sekcji \"Mapy offline\".",
+		"download": "Pobierz mapę (ok. {{size}} MB)",
+		"areaName": "Moja okolica",
+		"saved": "Pobrano obszar",
+		"savedInfo": "Dostępny offline po wybraniu OpenFreeMap.",
+		"received": "Zapisano {{size}}"
+	},
+	"consent": {
+		"text": "Czy zezwalasz na wysyłanie anonimowych raportów o awariach przez Bugsnag? Raporty pomagają nam wykrywać i naprawiać błędy.",
+		"note": "Raporty są wysyłane tylko za Twoją zgodą. Decyzję możesz zmienić w ustawieniach.",
+		"sent": {
+			"title": "Przesyłane dane",
+			"info": "Szczegóły błędu, wersja aplikacji i systemu operacyjnego oraz producent i model urządzenia."
+		},
+		"notSent": {
+			"title": "Dane nieprzesyłane w raportach",
+			"info": "Lokalizacja, identyfikatory użytkownika i urządzenia oraz historia aktywności w aplikacji."
+		}
+	},
+	"open": "Otwórz mapę",
+	"facts": {
+		"transfer": "Do pobrania",
+		"stored": "Na urządzeniu",
+		"refresh": "Automatyczne odświeżanie",
+		"refreshEvery": "co {{minutes}} min",
+		"free": "Wolne miejsce",
+		"detail": "Poziom szczegółowości",
+		"area": "Wymiary obszaru",
+		"areaSize": "ok. {{side}} × {{side}} km"
+	},
+	"summary": {
+		"total": "Łączna liczba węzłów",
+		"nearby": "Repeatery do {{radius}} km",
+		"nearest": "Repeater najbliżej Ciebie",
+		"nearestDistance": "Odległość"
+	}
+}

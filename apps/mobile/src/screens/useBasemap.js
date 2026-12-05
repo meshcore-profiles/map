@@ -6,6 +6,7 @@ import { isRefusal, loadWithSavedCopy } from '@meshcore-map/core/saved-fallback'
 import { SITES } from '@meshcore-map/core/sites';
 import { ESRI_POWERED_BY, esriSourceCredits, tidyEsriStyle, toUnstoredStyle } from '@meshcore-map/core/vector-styles';
 import { createBasemaps, GLYPHS_URL } from '../data/basemaps';
+import { mapPrefetches } from '../data/mapPrefetch';
 import { fetchMapDocument } from '../data/basemapStyle';
 import { useI18n } from '../i18n';
 import { useOfflineAreas } from '../state/OfflineAreasContext';
@@ -71,10 +72,10 @@ export const useBasemap = ({ config, settings, update, enabled = true }) => {
 	const { t, tRaw } = useI18n();
 	const showToast = useToast();
 
-	const attributions = useMemo(() => tRaw('map:tilesAttribution') ?? {}, [tRaw]);
+	const attributions = useMemo(() => tRaw('basemap:attribution') ?? {}, [tRaw]);
 	// The app's own keys from the server, replaced by the ones the user entered.
 	const language = settings.mapLanguage ?? SITES[settings.region].mapLanguage;
-	const basemaps = useMemo(() => createBasemaps(mergeApiKeys(config?.basemaps, settings.apiKeys), settings.region, language, attributions), [config, settings.apiKeys, settings.region, language, attributions]);
+	const basemaps = useMemo(() => createBasemaps(mergeApiKeys(config?.basemaps, settings.apiKeys), settings.region, language, attributions, mapPrefetches), [config, settings.apiKeys, settings.region, language, attributions]);
 	// Addresses that failed to load in this session. The wanted map is replaced only for the session: saving the fallback would keep the app on it for good, even after the keys are fixed or the network is back.
 	const [failureLog, setFailureLog] = useState({});
 	// The native side can report one failing style several times, so a failure is recognized against the latest value, not the one of the last render.
@@ -134,7 +135,7 @@ export const useBasemap = ({ config, settings, update, enabled = true }) => {
 		announced.current.add(name);
 		const reason = failureText(name, status);
 		const { active: fallback } = resolveBasemap({ catalog: basemaps, selected, failures: failuresByName(basemaps, next) });
-		const message = fallback === name ? t('map:basemapAllFailed', { reason }) : t('map:basemapFallback', { failed: name, reason, fallback });
+		const message = fallback === name ? t('basemap:allFailed', { reason }) : t('basemap:fallback', { failed: name, reason, fallback });
 		showToast(message, { status: 'error', group: 'basemap' });
 	}, [basemaps, selected, saveFailureLog, failureText, showToast, t]);
 
@@ -264,7 +265,7 @@ export const useBasemap = ({ config, settings, update, enabled = true }) => {
 	// A saved map whose key is gone is dropped (with a note), instead of failing on every launch.
 	useEffect(() => {
 		if (config && !config.isFallback && basemaps.isMissingKey(settings.basemap)) {
-			showToast(t('map:basemapMissingApiKey', { name: settings.basemap }), { status: 'error', group: 'basemap' });
+			showToast(t('basemap:missingApiKey', { name: settings.basemap }), { status: 'error', group: 'basemap' });
 			update({ basemap: null });
 		}
 	}, [config, basemaps, settings.basemap, showToast, t, update]);

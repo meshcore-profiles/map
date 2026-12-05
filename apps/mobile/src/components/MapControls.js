@@ -20,10 +20,10 @@ const styles = StyleSheet.create({
 });
 
 const TOOL_FABS = [
-	{ id: 'terrain', icon: 'terrain', title: 'terrain:toggleTitle' },
-	{ id: 'coverage', icon: 'coverage', title: 'coverage:toggleTitle' },
-	{ id: 'route', icon: 'route', title: 'route:toggleTitle' },
-	{ id: 'measure', icon: 'ruler', title: 'measure:toggleTitle' },
+	{ id: 'terrain', icon: 'terrain', title: 'terrain:toggleTooltip' },
+	{ id: 'coverage', icon: 'coverage', title: 'coverage:toggleTooltip' },
+	{ id: 'route', icon: 'route', title: 'route:toggleTooltip' },
+	{ id: 'measure', icon: 'ruler', title: 'measure:toggleTooltip' },
 ];
 
 // The tools slide out of the button that opens them. compact: two columns, for a window too low for one.
@@ -57,11 +57,11 @@ export const MapControls = ({ region, features, showAddButton, toolsOpen, onTogg
 	return (
 		<View style={[styles.fabStack, { bottom }]}>
 			{toolsOpen && <Tools tools={tools} compact={compact} onOpenTool={onOpenTool} />}
-			<Fab icon={toolsOpen ? 'close' : 'wrench'} label={t('settings:tabTools')} onPress={onToggleTools} />
-			<Fab icon="info" label={t('legend:toggleTitle')} onPress={onOpenLegend} />
-			<Fab icon="layers" label={t('map:changeMapLabel')} onPress={onOpenBasemap} />
-			<Fab icon="locate" label={t('mobile:location.title')} onPress={onShowLocation} />
-			{showAddButton && <Fab primary icon="plus" label={t('map:addNodeTitle')} onPress={() => openLink(SITES[region].addNodeUrl)} />}
+			<Fab icon={toolsOpen ? 'close' : 'wrench'} label={t('settings:tabs.tools.label')} onPress={onToggleTools} />
+			<Fab icon="info" label={t('legend:toggleTooltip')} onPress={onOpenLegend} />
+			<Fab icon="layers" label={t('basemap:change')} onPress={onOpenBasemap} />
+			<Fab icon="locate" label={t('location:title')} onPress={onShowLocation} />
+			{showAddButton && <Fab primary icon="plus" label={t('map:addNodeTooltip')} onPress={() => openLink(SITES[region].addNodeUrl)} />}
 		</View>
 	);
 };

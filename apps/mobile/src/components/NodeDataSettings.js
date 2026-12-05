@@ -90,7 +90,7 @@ export const NodeDataSettings = () => {
 			{REGIONS.map(region => (
 				<Option key={region} label={t(`mobile:nodeData.${region}`)} info={describe(region)} selected={settings.region === region} onPress={() => switchRegion(region)} />
 			))}
-			{failed && <Hint style={styles.warning}>{t(status.switching ? 'mobile:loading.switchFailed' : nodes.length ? 'mobile:offline.usingCache' : 'mobile:loading.failed')}</Hint>}
+			{failed && <Hint style={styles.warning}>{t(status.switching ? 'mobile:loading.switchFailed' : nodes.length ? 'mobile:loading.usingCache' : 'mobile:loading.failed')}</Hint>}
 			{status.phase === 'downloading'
 				? <Button variant="ghost" label={t(status.update ? 'mobile:nodeData.cancelUpdate' : 'mobile:nodeData.cancel')} onPress={sync.cancel} />
 				: <Button variant="secondary" label={t('mobile:nodeData.refresh')} disabled={syncing} onPress={refreshAll} />}

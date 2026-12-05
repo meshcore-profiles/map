@@ -87,9 +87,9 @@ export const StepLayout = ({ progress: { index, count, onBack, onClose }, icon, 
 		<View style={[overMap ? [styles.panel, panelSize] : [styles.page, { paddingTop: insets.top }], { paddingBottom: insets.bottom + spacing.lg }]}>
 			<View style={styles.header}>
 				<View style={styles.side}>
-					{onBack && <Touchable style={styles.side} onPress={onBack} accessibilityLabel={t('mobile:onboarding.back')}><Icon name="chevron-left" color={colors.text} /></Touchable>}
+					{onBack && <Touchable style={styles.side} onPress={onBack} accessibilityLabel={t('onboarding:back')}><Icon name="chevron-left" color={colors.text} /></Touchable>}
 				</View>
-				<View style={styles.segments} accessible accessibilityLabel={t('mobile:onboarding.step', { step: index + 1, count })}>
+				<View style={styles.segments} accessible accessibilityLabel={t('onboarding:step', { step: index + 1, count })}>
 					{Array.from({ length: count }, (_, step) => <View key={step} style={[styles.segment, step <= index && { backgroundColor: accentBright }]} />)}
 				</View>
 				<View style={styles.side}>

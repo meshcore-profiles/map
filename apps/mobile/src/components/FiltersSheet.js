@@ -30,7 +30,6 @@ const styles = StyleSheet.create({
 	zoomLabel: { ...typography.label, flex: 1 },
 });
 
-const RADIO_LABEL_KEYS = { freq: 'frequency', sf: 'sf', cr: 'cr', bw: 'bw' };
 const DAY_PRESETS = [0, 1, 7, 30, 90];
 
 const toDateString = days => (days ? new Date(Date.now() - days * MS_PER_DAY).toISOString().slice(0, 10) : '');
@@ -52,7 +51,7 @@ const DateFilter = ({ label, value, onChange }) => {
 				{DAY_PRESETS.map(days => (
 					<Chip
 						key={days}
-						label={days === 0 ? t('mobile:filters.anyTime') : days === 1 ? t('mobile:filters.lastDay') : t('mobile:filters.lastDays', { count: days })}
+						label={days === 0 ? t('mobile:filters.anyTime') : t('mobile:filters.lastDays', { count: days })}
 						selected={value === toDateString(days)}
 						onPress={() => onChange(toDateString(days))}
 					/>
@@ -67,23 +66,23 @@ const RadioGroup = ({ title, values, shown, selection, search, hint, onToggle, o
 	const { t } = useI18n();
 	const { accentBright } = useTheme();
 	const selected = values.filter(value => isRadioValueSelected(selection, value)).length;
-	const summary = selected === values.length ? t('filters:selectAll') : selected === 0 ? t('filters:selectNone') : `${selected}/${values.length}`;
+	const summary = selected === values.length ? t('filters:radio.selectAll') : selected === 0 ? t('filters:radio.selectNone') : `${selected}/${values.length}`;
 
 	return (
 		<Collapsible title={title} summary={summary}>
 			<View style={styles.bulk}>
 				<Pressable onPress={onSelectAll} disabled={selected === values.length} hitSlop={6} accessibilityRole="button">
-					<Text style={[styles.bulkText, { color: accentBright, opacity: selected === values.length ? 0.4 : 1 }]}>{t('filters:selectAll')}</Text>
+					<Text style={[styles.bulkText, { color: accentBright, opacity: selected === values.length ? 0.4 : 1 }]}>{t('filters:radio.selectAll')}</Text>
 				</Pressable>
 				<Pressable onPress={onSelectNone} disabled={selected === 0} hitSlop={6} accessibilityRole="button">
-					<Text style={[styles.bulkText, { color: accentBright, opacity: selected === 0 ? 0.4 : 1 }]}>{t('filters:selectNone')}</Text>
+					<Text style={[styles.bulkText, { color: accentBright, opacity: selected === 0 ? 0.4 : 1 }]}>{t('filters:radio.selectNone')}</Text>
 				</Pressable>
 			</View>
 			{search}
-			{shown.length === 0 && values.length > 0 ? <Hint>{t('filters:noFrequencies')}</Hint> : (
+			{shown.length === 0 && values.length > 0 ? <Hint>{t('filters:radio.noFrequencies')}</Hint> : (
 				<ChipRow>
 					{shown.map(value => (
-						<Chip key={value} label={value === 'unknown' ? t('filters:unknownFreq') : value} selected={isRadioValueSelected(selection, value)} onPress={() => onToggle(value)} />
+						<Chip key={value} label={value === 'unknown' ? t('filters:radio.unknown') : value} selected={isRadioValueSelected(selection, value)} onPress={() => onToggle(value)} />
 					))}
 				</ChipRow>
 			)}
@@ -117,7 +116,7 @@ export const FiltersSheet = ({ visible, filters, byType, radioOptions, total, on
 
 	const setRadio = (key, selection) => setDraft(current => ({ ...current, radioFilters: { ...current.radioFilters, [key]: selection } }));
 
-	const copyLink = () => share(buildFilterParams({ ...draft, region: settings.region }, { includeRegion: true }), t('filters:linkCopied'));
+	const copyLink = () => share(buildFilterParams({ ...draft, region: settings.region }, { includeRegion: true }), t('filters:share.copied'));
 
 	const searchFrequencies = values => {
 		const query = freqQuery.trim();
@@ -131,31 +130,31 @@ export const FiltersSheet = ({ visible, filters, byType, radioOptions, total, on
 			onClose={onClose}
 			footer={(
 				<ActionRow>
-					<Button grow variant="ghost" label={t('filters:clearFilters')} onPress={() => setDraft({ ...createDefaultFilters(), clusteringZoom: draft.clusteringZoom })} />
+					<Button grow variant="ghost" label={t('filters:reset')} onPress={() => setDraft({ ...createDefaultFilters(), clusteringZoom: draft.clusteringZoom })} />
 					<Button grow label={t('filters:apply')} onPress={() => onApply(draft)} />
 				</ActionRow>
 			)}
 		>
 			<View style={styles.top}>
-				<Text style={styles.summary}>{t('filters:summary', { matching: formatNumber(matching), total: formatNumber(total) })}</Text>
-				<Pressable style={styles.link} onPress={copyLink} hitSlop={8} accessibilityRole="button" accessibilityLabel={t('filters:shareTitle')}>
+				<Text style={styles.summary}>{t('filters:summary', { count: total, matching: formatNumber(matching), total: formatNumber(total) })}</Text>
+				<Pressable style={styles.link} onPress={copyLink} hitSlop={8} accessibilityRole="button" accessibilityLabel={t('filters:share.tooltip')}>
 					<Icon name="share" size={16} color={accentBright} />
 					<Text style={[styles.linkText, { color: accentBright }]}>{t('common:share')}</Text>
 				</Pressable>
 			</View>
 
 			<View style={styles.section}>
-				<Heading>{t('filters:nodeTypesLegend')}</Heading>
+				<Heading>{t('filters:nodeTypes.title')}</Heading>
 				<ChipRow>
 					{NODE_TYPES.map(type => (
-						<Chip key={type} icon={NODE_TYPE_ICONS[type]} label={t(`map:nodeTypes.${NODE_TYPE_KEYS[type]}`)} color={NODE_TYPE_COLORS[type]} selected={draft.nodeFilter.includes(type)} onPress={() => toggleType(type)} />
+						<Chip key={type} icon={NODE_TYPE_ICONS[type]} label={t(`node:types.${NODE_TYPE_KEYS[type]}`)} color={NODE_TYPE_COLORS[type]} selected={draft.nodeFilter.includes(type)} onPress={() => toggleType(type)} />
 					))}
 				</ChipRow>
 			</View>
 
 			<Divider />
 			<View style={styles.section}>
-				<Heading>{t('filters:radioTitle')}</Heading>
+				<Heading>{t('filters:radio.title')}</Heading>
 				{RADIO_FILTER_KEYS.map(key => {
 					const values = [...radioOptions[key] ?? []].sort(compareRadioValues);
 					const isFreq = key === 'freq';
@@ -163,12 +162,12 @@ export const FiltersSheet = ({ visible, filters, byType, radioOptions, total, on
 					return (
 						<RadioGroup
 							key={key}
-							title={t(`filters:${RADIO_LABEL_KEYS[key]}`)}
+							title={t(`filters:radio.${key}`)}
 							values={values}
 							shown={isFreq ? searchFrequencies(values) : values}
 							selection={draft.radioFilters[key]}
-							search={isFreq ? <Field value={freqQuery} onChangeText={setFreqQuery} placeholder={t('filters:searchFrequency')} keyboardType="numeric" accessibilityLabel={t('filters:searchFrequency')} /> : null}
-							hint={isFreq ? <Hint>{t('filters:unknownHint')}</Hint> : null}
+							search={isFreq ? <Field value={freqQuery} onChangeText={setFreqQuery} placeholder={t('filters:radio.searchFrequency')} keyboardType="numeric" accessibilityLabel={t('filters:radio.searchFrequency')} /> : null}
+							hint={isFreq ? <Hint>{t('filters:radio.unknownHint')}</Hint> : null}
 							onToggle={value => toggleRadio(key, value)}
 							onSelectAll={() => setRadio(key, null)}
 							onSelectNone={() => setRadio(key, [])}
@@ -179,15 +178,15 @@ export const FiltersSheet = ({ visible, filters, byType, radioOptions, total, on
 
 			<Divider />
 			<View style={styles.section}>
-				<Heading>{t('filters:datesTitle')}</Heading>
-				<DateFilter label={t('filters:lastUpdate')} value={draft.fromDate} onChange={fromDate => setDraft(current => ({ ...current, fromDate }))} />
-				<DateFilter label={t('filters:added')} value={draft.fromInsertDate} onChange={fromInsertDate => setDraft(current => ({ ...current, fromInsertDate }))} />
+				<Heading>{t('filters:dates.title')}</Heading>
+				<DateFilter label={t('filters:dates.updatedAfter')} value={draft.fromDate} onChange={fromDate => setDraft(current => ({ ...current, fromDate }))} />
+				<DateFilter label={t('filters:dates.addedAfter')} value={draft.fromInsertDate} onChange={fromInsertDate => setDraft(current => ({ ...current, fromInsertDate }))} />
 			</View>
 
 			<Divider />
 			<View style={styles.zoomRow}>
-				<Text style={styles.zoomLabel}>{t('filters:clusteringZoom')}</Text>
-				<Stepper label={t('filters:clusteringZoom')} min={CLUSTERING_ZOOM.min} max={CLUSTERING_ZOOM.max} value={draft.clusteringZoom} onChange={clusteringZoom => setDraft(current => ({ ...current, clusteringZoom }))} />
+				<Text style={styles.zoomLabel}>{t('filters:map.clusteringZoom')}</Text>
+				<Stepper label={t('filters:map.clusteringZoom')} min={CLUSTERING_ZOOM.min} max={CLUSTERING_ZOOM.max} value={draft.clusteringZoom} onChange={clusteringZoom => setDraft(current => ({ ...current, clusteringZoom }))} />
 			</View>
 		</Sheet>
 	);

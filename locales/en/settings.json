@@ -1,51 +1,83 @@
 {
 	"title": "Settings",
-	"closeAria": "Close settings",
-	"closeFiltersLabel": "Close the filter panel after applying",
-	"closeFiltersDesc": "Automatically closes the panel when you select \"Apply filters\".",
-	"coverageStyleLabel": "Coverage layer style",
-	"coverageStyleTiles": "Tiles",
-	"coverageStyleLines": "Range lines",
-	"coverageStyleDesc": "Tiles: the darker the tile, the higher the chance of reception. Lines show the optical range and Fresnel zone boundaries.",
-	"apiKeysLabel": "Your map API keys",
-	"apiKeysDesc": "You can enter your own API keys for the maps listed below. They replace the built-in keys, whose quotas are shared across users. Your keys are saved on this device and sent only to the relevant map provider. Follow the provider's terms when using your keys.",
-	"apiKeysPlaceholder": "Leave blank to use the built-in key",
-	"apiKeysGet": "get a key",
-	"apiKeysActive": "Your own key is in use.",
-	"apiKeysInvalid": "An API key must be 8-512 characters long. Allowed characters: A-Z, a-z, digits and - _ . ~",
-	"apiKeysSave": "Save keys",
-	"apiKeysSaved": "Keys saved.",
-	"tabsAria": "Settings sections",
-	"tabGeneral": "General",
-	"tabTools": "Tools",
-	"tabMaps": "Maps",
-	"generalDesc": "How the map and its panels behave.",
-	"toolsDesc": "Appearance of the terrain and coverage tools.",
-	"mapsDesc": "Base maps and the API keys they use.",
-	"tabData": "Data",
-	"dataDesc": "What this browser stores for the map and how to reset it.",
-	"rememberViewLabel": "Remember the last map view",
-	"rememberViewDesc": "Restores your last map view when you return. A position specified in a link takes precedence.",
-	"showScaleLabel": "Show the map scale",
-	"showScaleDesc": "A metric scale bar in the bottom-left corner of the map.",
-	"showAddButtonLabel": "Show the add node button",
-	"showAddButtonDesc": "The plus button in the bottom-right corner of the map that leads to the add node instructions.",
-	"hapticsLabel": "Haptic feedback",
-	"hapticsDesc": "A short vibration when you tap buttons, on devices that support it.",
-	"mapAppearanceGroup": "Appearance",
-	"mapLanguageLabel": "Map label language",
-	"mapLanguageDesc": "Language of place names on the vector maps (OpenFreeMap, MapTiler, Esri). The page reloads after a change.",
-	"mapLanguageAuto": "Site default",
-	"mapLanguageLocal": "Local place names",
-	"resetLabel": "Factory settings",
-	"resetDesc": "Restores default settings and the default base map, and removes your API keys and last map view. Keeps filters and saved tool data.",
-	"resetButton": "Reset settings",
-	"clearLabel": "Delete all saved data",
-	"clearDesc": "Removes everything this site stores in your browser: settings, filters, measurements and routes.",
-	"clearButton": "Delete data",
+	"closeAriaLabel": "Close settings",
+	"tabs": {
+		"ariaLabel": "Settings sections",
+		"general": {
+			"label": "General",
+			"desc": "How the map and its panels behave."
+		},
+		"tools": {
+			"label": "Tools",
+			"desc": "Appearance of the terrain and coverage tools."
+		},
+		"maps": {
+			"label": "Maps",
+			"desc": "Base maps and the API keys they use."
+		},
+		"data": {
+			"label": "Data",
+			"desc": "What this browser stores for the map and how to reset it."
+		}
+	},
+	"closeFilters": {
+		"label": "Close the filter panel after applying",
+		"desc": "Automatically closes the panel when you select \"Apply filters\"."
+	},
+	"rememberView": {
+		"label": "Remember the last map view",
+		"desc": "Restores your last map view when you return. A position specified in a link takes precedence."
+	},
+	"showScale": {
+		"label": "Show the map scale",
+		"desc": "A metric scale bar in the bottom-left corner of the map."
+	},
+	"showAddButton": {
+		"label": "Show the add node button",
+		"desc": "The plus button in the bottom-right corner of the map that leads to the add node instructions."
+	},
+	"haptics": {
+		"label": "Haptic feedback",
+		"desc": "A short vibration when you tap buttons, on devices that support it."
+	},
+	"coverageStyle": {
+		"label": "Coverage layer style",
+		"desc": "Tiles: the darker the tile, the higher the chance of reception. Lines show the optical range and Fresnel zone boundaries.",
+		"tiles": "Tiles",
+		"lines": "Range lines"
+	},
+	"mapAppearance": "Appearance",
+	"mapLanguage": {
+		"label": "Map label language",
+		"desc": "Language of place names on the vector maps (OpenFreeMap, MapTiler, Esri). The page reloads after a change.",
+		"auto": "Site default",
+		"local": "Local place names"
+	},
+	"apiKeys": {
+		"label": "Your map API keys",
+		"desc": "You can enter your own API keys for the maps listed below. They replace the built-in keys, whose quotas are shared across users. Your keys are saved on this device and sent only to the relevant map provider. Follow the provider's terms when using your keys. Generate an Esri key in ArcGIS Location Platform - Esri does not allow keys from ArcGIS Online accounts here.",
+		"placeholder": "Leave blank to use the built-in key",
+		"get": "get a key",
+		"active": "Your own key is in use.",
+		"invalid": "An API key must be 8-512 characters long. Allowed characters: A-Z, a-z, digits and - _ . ~",
+		"save": "Save keys",
+		"saved": "Keys saved."
+	},
+	"reset": {
+		"label": "Factory settings",
+		"desc": "Restores default settings and the default base map, and removes your API keys and last map view. Keeps filters and saved tool data.",
+		"button": "Reset settings"
+	},
+	"clearData": {
+		"label": "Delete all saved data",
+		"desc": "Removes everything this site stores in your browser: settings, filters, measurements and routes.",
+		"button": "Delete data"
+	},
 	"confirmAgain": "Are you sure?",
 	"storageUsage": "Stored in this browser: {{size}}",
-	"version": "MeshCore Map v{{version}}",
-	"released": "Released {{date}}",
-	"openChangelog": "Show the changelog"
+	"release": {
+		"version": "MeshCore Map v{{version}}",
+		"date": "Released {{date}}",
+		"openChangelog": "Show the changelog"
+	}
 }

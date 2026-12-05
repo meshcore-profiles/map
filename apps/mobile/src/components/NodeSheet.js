@@ -54,12 +54,12 @@ const Meta = ({ node }) => {
 		<View style={styles.meta}>
 			<View style={styles.metaItem}>
 				<Icon name={NODE_TYPE_ICONS[node.type]} size={16} color={NODE_TYPE_COLORS[node.type]} />
-				<Text style={styles.metaText}>{t(`map:nodeTypes.${NODE_TYPE_KEYS[node.type]}`)}</Text>
+				<Text style={styles.metaText}>{t(`node:types.${NODE_TYPE_KEYS[node.type]}`)}</Text>
 			</View>
 			<Text style={styles.separator}>/</Text>
 			<View style={styles.metaItem}>
 				<View style={[styles.dot, { backgroundColor: STATUS_COLORS[node.status] }]} />
-				<Text style={styles.metaText}>{t(`map:updateStatus.${node.status}`)}</Text>
+				<Text style={styles.metaText}>{t(`node:status.${node.status}`)}</Text>
 			</View>
 		</View>
 	);
@@ -74,13 +74,13 @@ const InfoRow = ({ label, value, sub }) => (
 );
 
 const Info = ({ node }) => {
-	const { formatDateTime, t, tRaw, plural } = useI18n();
-	const timeAgo = date => formatTimeAgo(date.getTime(), { t, tRaw, plural });
+	const { formatDateTime, t } = useI18n();
+	const timeAgo = date => formatTimeAgo(date.getTime(), t);
 
 	return (
 		<View style={styles.info}>
-			<InfoRow label={t('map:columns.insertedDate')} value={timeAgo(node.insertDate)} sub={formatDateTime(node.insertDate)} />
-			{node.updatedDate && <InfoRow label={t('map:columns.updatedDate')} value={timeAgo(node.updatedDate)} sub={formatDateTime(node.updatedDate)} />}
+			<InfoRow label={t('node:fields.added')} value={timeAgo(node.insertDate)} sub={formatDateTime(node.insertDate)} />
+			{node.updatedDate && <InfoRow label={t('node:fields.updated')} value={timeAgo(node.updatedDate)} sub={formatDateTime(node.updatedDate)} />}
 		</View>
 	);
 };
@@ -90,7 +90,7 @@ const Preset = ({ node }) => {
 	const presets = useRadioPresets();
 
 	// Without the list nothing can be told: every setting would pass for a custom one.
-	return presets?.length ? <InfoRow label={t('map:columns.preset')} value={radioPresetName(presets, node.params, t)} /> : null;
+	return presets?.length ? <InfoRow label={t('node:fields.preset')} value={radioPresetName(presets, node.params, t)} /> : null;
 };
 
 const NodePanel = ({ node, visible, onClose, onExited }) => {
@@ -126,7 +126,7 @@ const NodePanel = ({ node, visible, onClose, onExited }) => {
 		try {
 			await Linking.openURL(buildContactUrl(node));
 		} catch {
-			dialog.notify({ title: t('map:addContactErrorTitle'), message: t('map:addContactErrorText') });
+			dialog.notify({ title: t('node:contact.error.title'), message: t('node:contact.error.message') });
 		}
 	};
 
@@ -140,13 +140,13 @@ const NodePanel = ({ node, visible, onClose, onExited }) => {
 				footer={(
 					<ActionRow>
 						<Button grow variant="secondary" icon="share" label={t('common:share')} onPress={share} />
-						{CONTACT_ADDABLE_TYPES.includes(node.type) && <Button grow icon="user-plus" label={t('map:addContact')} onPress={addContact} />}
+						{CONTACT_ADDABLE_TYPES.includes(node.type) && <Button grow icon="user-plus" label={t('node:contact.add')} onPress={addContact} />}
 					</ActionRow>
 				)}
 			>
 				<Meta node={node} />
 				<View style={styles.header}>
-					<View style={styles.qr} accessible accessibilityLabel={t('map:addContact')}>
+					<View style={styles.qr} accessible accessibilityLabel={t('node:contact.add')}>
 						<QrCode value={buildContactUrl(node)} size={QR_SIZE} />
 					</View>
 					<Info node={node} />
@@ -155,20 +155,20 @@ const NodePanel = ({ node, visible, onClose, onExited }) => {
 				{radio.length > 0 && (
 					<View style={styles.radio}>
 						{radio.map(key => (
-							<Tooltip key={key} text={t(`map:radioParams.${key}`)} style={styles.radioChip} accessibilityLabel={`${t(`map:radioParams.${key}`)}: ${node.params[key]}`}>
+							<Tooltip key={key} text={t(`node:radioParams.${key}`)} style={styles.radioChip} accessibilityLabel={`${t(`node:radioParams.${key}`)}: ${node.params[key]}`}>
 								<Text style={styles.radioText}>{formatRadioValue(key, node.params[key])}</Text>
 							</Tooltip>
 						))}
 					</View>
 				)}
-				<Tooltip text={t('map:copyPublicKey')} style={styles.key} onPress={copyKey} accessibilityRole="button" accessibilityLabel={t('map:copyPublicKey')}>
+				<Tooltip text={t('node:actions.copyPublicKey')} style={styles.key} onPress={copyKey} accessibilityRole="button" accessibilityLabel={t('node:actions.copyPublicKey')}>
 					<Text style={styles.keyText} numberOfLines={1}>{truncateKey(node.public_key, 12)}</Text>
 					<View style={styles.copy}>
 						<Icon name={copied ? 'check' : 'copy'} size={18} color={copied ? colors.green : accentBright} />
 					</View>
 				</Tooltip>
-				<Pressable style={styles.report} onPress={() => setDeleting(true)} accessibilityRole="button" accessibilityHint={t('map:reportDeletionTitle')}>
-					<Text style={styles.reportText}>{t('map:reportDeletion')}</Text>
+				<Pressable style={styles.report} onPress={() => setDeleting(true)} accessibilityRole="button" accessibilityHint={t('deletion:actionTooltip')}>
+					<Text style={styles.reportText}>{t('deletion:action')}</Text>
 				</Pressable>
 			</DockedSheet>
 			<NodeDeletionDialog node={node} visible={deleting} onClose={() => setDeleting(false)} />

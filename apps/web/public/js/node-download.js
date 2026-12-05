@@ -23,11 +23,11 @@ export const initNodeDownload = ({ loading }) => {
 		try {
 			loading.setLoading(true);
 
-			loading.setStatus(t('map:connecting'));
+			loading.setStatus(t('map:loading.connecting'));
 			const nodesReq = await fetch(apiUrl(region), { signal: abortController.signal });
 
 			if (!nodesReq.ok) {
-				let message = t('map:serverError', { status: nodesReq.status });
+				let message = t('map:loading.serverError', { status: nodesReq.status });
 				try {
 					const body = await nodesReq.json();
 					if (body?.message) message = body.message;
@@ -43,7 +43,7 @@ export const initNodeDownload = ({ loading }) => {
 			const totalBytes = Number(nodesReq.headers.get('X-Data-Length')) || 0;
 			loading.setProgress('connect');
 
-			loading.setStatus(t('map:downloading'));
+			loading.setStatus(t('map:loading.downloading'));
 			const reader = nodesReq.body.getReader();
 			const chunks = [];
 			let receivedBytes = 0;
@@ -60,7 +60,7 @@ export const initNodeDownload = ({ loading }) => {
 			}
 
 			loading.setProgress('download');
-			loading.showDownloadDone(receivedBytes, totalBytes, t('map:downloadComplete'));
+			loading.showDownloadDone(receivedBytes, totalBytes, t('map:loading.downloadComplete'));
 
 			const nodesBuffer = new Uint8Array(receivedBytes);
 			let writeOffset = 0;
@@ -69,7 +69,7 @@ export const initNodeDownload = ({ loading }) => {
 				writeOffset += chunk.length;
 			}
 
-			loading.setStatus(t('map:unpacking'));
+			loading.setStatus(t('map:loading.unpacking'));
 			const nodes = unpack(nodesBuffer);
 			loading.setProgress('unpack');
 
@@ -80,14 +80,14 @@ export const initNodeDownload = ({ loading }) => {
 			};
 			const showProcessed = (end, total) => {
 				throwIfCanceled();
-				loading.setStatus(t('map:processingNodes', { end, total }));
+				loading.setStatus(t('map:loading.processingNodes', { end, total }));
 				loading.setProgress('process', end / total);
 			};
 
 			const index = await prepareNodesAsync(nodes, { onProgress: showProcessed });
 			showProcessed(nodes.length, nodes.length);
 
-			loading.setStatus(t('map:fetchingPresets'));
+			loading.setStatus(t('map:loading.fetchingPresets'));
 			loading.setProgress('presets', 0);
 			try {
 				await presetsPromise;
@@ -97,13 +97,13 @@ export const initNodeDownload = ({ loading }) => {
 			}
 			loading.setProgress('presets');
 
-			loading.setStatus(t('map:ready'));
+			loading.setStatus(t('map:loading.ready'));
 
 			cache[region] = { nodes: index.nodes, byType: index.byType, radioOptions: index.radioOptions, dataUpdatedAt };
 			return cache[region];
 		} catch (err) {
 			if (err.name !== 'AbortError') {
-				const message = err.isApiError ? err.message : t('map:unexpectedLoadError');
+				const message = err.isApiError ? err.message : t('map:loading.unexpectedError');
 				showToast(message, { status: 'error' });
 				console.error(err);
 			}

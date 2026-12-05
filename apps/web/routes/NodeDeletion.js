@@ -13,16 +13,16 @@ router.use('/node-deletion', (req, res, next) => {
 
 router.post('/node-deletion', limiter.nodeDeletionAttempts, limiter.nodeDeletion, express.json({ limit: '4kb' }), async (req, res) => {
 	if (!process.env.TURNSTILE_SITEKEY || !process.env.TURNSTILE_SECRET) {
-		return res.status(503).json({ success: false, status: 503, message: req.t('map:deletion.errors.unavailable') });
+		return res.status(503).json({ success: false, status: 503, message: req.t('deletion:errors.unavailable') });
 	}
 
 	const { publicKey, ownerConfirmed, token, language } = req.body || {};
 	if (ownerConfirmed !== true || typeof publicKey !== 'string' || !(/^[a-f0-9]{64}$/i).test(publicKey)) {
-		return res.status(400).json({ success: false, status: 400, message: req.t('map:deletion.errors.invalidRequest') });
+		return res.status(400).json({ success: false, status: 400, message: req.t('deletion:errors.invalidRequest') });
 	}
 
 	if (!(await verifyTurnstile(token, req.ip, req.hostname, { action: 'node-deletion', cdata: publicKey }))) {
-		return res.status(400).json({ success: false, status: 400, message: req.t('map:deletion.errors.captcha') });
+		return res.status(400).json({ success: false, status: 400, message: req.t('deletion:errors.captcha') });
 	}
 
 	const t = key => req.t(key, { lng: SUPPORTED.includes(language) ? language : req.language });
@@ -36,7 +36,7 @@ router.use('/node-deletion', (err, req, res, _next) => {
 	res.status(status).json({
 		success: false,
 		status,
-		message: req.t(status === 500 ? 'error:internalServerError' : 'map:deletion.errors.invalidRequest'),
+		message: req.t(status === 500 ? 'error:internalServerError' : 'deletion:errors.invalidRequest'),
 	});
 });
 

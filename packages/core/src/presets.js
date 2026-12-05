@@ -6,9 +6,9 @@ export const findPreset = (presets, { freq, sf, bw }) => presets.find(p => p.par
 // What a node's radio settings are called: the matching preset, "custom", or "no data" when the node does not report them.
 export const radioPresetName = (presets, params, t) => {
 	// The coding rate is left out, as in findPreset.
-	if (['freq', 'sf', 'bw'].some(key => radioValue(params, key) === 'unknown')) return t('map:noRadioData');
+	if (['freq', 'sf', 'bw'].some(key => radioValue(params, key) === 'unknown')) return t('node:preset.noData');
 
-	return findPreset(presets, params)?.name || t('map:customPreset');
+	return findPreset(presets, params)?.name || t('node:preset.custom');
 };
 
 // Radio presets from /api/v1/radio-presets -> { name, desc, params }.

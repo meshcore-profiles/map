@@ -15,7 +15,7 @@ const styles = StyleSheet.create({
 
 const SITE_HOST = new URL(API_BASE).host;
 
-const STEP_TEXT = { question: 'map:deletion.ownerQuestion', ready: 'map:deletion.ready', ownerOnly: 'map:deletion.ownerOnly' };
+const STEP_TEXT = { question: 'deletion:ownerQuestion', ready: 'deletion:ready', ownerOnly: 'deletion:ownerOnly' };
 
 // The website's deletion dialog without the captcha (which only guards the server call): ask about ownership, then hand over the prepared e-mail.
 // Steps: question -> ready | ownerOnly.
@@ -42,13 +42,13 @@ export const NodeDeletionDialog = ({ node, visible, onClose }) => {
 
 	const close = { label: t('common:close'), onPress: onClose };
 	const actions = {
-		question: [{ label: t('map:deletion.no'), onPress: () => setStep('ownerOnly') }, { label: t('mobile:deletion.yes'), variant: 'danger', onPress: () => setStep('ready') }],
-		ready: [close, { label: t('map:deletion.openEmail'), variant: 'danger', onPress: openMail }],
+		question: [{ label: t('deletion:no'), onPress: () => setStep('ownerOnly') }, { label: t('deletion:confirm'), variant: 'danger', onPress: () => setStep('ready') }],
+		ready: [close, { label: t('deletion:openEmail'), variant: 'danger', onPress: openMail }],
 		ownerOnly: [close],
 	}[step];
 
 	return (
-		<Dialog visible={visible && Boolean(node)} title={t('map:reportDeletion')} onClose={onClose} actions={actions}>
+		<Dialog visible={visible && Boolean(node)} title={t('deletion:action')} onClose={onClose} actions={actions}>
 			{node && (
 				<View style={styles.identity}>
 					<Text style={styles.name} numberOfLines={2}>{node.adv_name}</Text>
@@ -56,7 +56,7 @@ export const NodeDeletionDialog = ({ node, visible, onClose }) => {
 				</View>
 			)}
 			<DialogText>{t(STEP_TEXT[step])}</DialogText>
-			{failed && <ErrorText>{t('map:deletion.errors.request')}</ErrorText>}
+			{failed && <ErrorText>{t('deletion:errors.request')}</ErrorText>}
 		</Dialog>
 	);
 };

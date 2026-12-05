@@ -7,7 +7,7 @@ import { pack, unpack, unpackMultiple } from 'msgpackr';
 import { createDefaultFilters, collectFilteredNodes, formatCoords, parseDay, decodeNodesAsync, prepareNodes, prepareNodesAsync, searchNodes, timeAgoParts } from '../src/nodes.js';
 import { getColourForName } from '../src/node-utils.js';
 import { findPreset } from '../src/presets.js';
-import { createI18n } from '../src/i18n.js';
+import { createI18n, pluralCategory } from '../src/i18n.js';
 import { regionForLocale } from '../src/sites.js';
 import { parseMapLink } from '../src/links.js';
 import { sampleLine, analyzeLineOfSight } from '../src/los.js';
@@ -284,10 +284,12 @@ test('timeAgoParts i createI18n', () => {
 	assert.deepEqual(timeAgoParts(0, 90 * 1000), { count: 1, unit: 'minute' });
 	assert.equal(timeAgoParts(1000, 1500), null);
 
-	const bundle = { common: { timeUnits: { day: ['dzien', 'dni', 'dni'] }, hello: 'Czesc {{name}}' }, map: { a: { b: 'x' } } };
-	const { t, plural } = createI18n({ getBundle: () => bundle, getLanguage: () => 'pl' });
+	const bundle = { common: { days_one: '{{count}} dzien', days_few: '{{count}} dni (few)', days_many: '{{count}} dni', days_other: '{{count}} dnia', hello: 'Czesc {{name}}', plain: 'Razem: {{count}}' }, map: { a: { b: 'x' } } };
+	const { t } = createI18n({ getBundle: () => bundle, getLanguage: () => 'pl' });
 	assert.equal(t('hello', { name: 'Ala' }), 'Czesc Ala');
 	assert.equal(t('map:a.b'), 'x');
 	assert.equal(t('map:missing'), 'map:missing');
-	assert.deepEqual([1, 2, 5, 12, 22].map(n => plural(n, ['a', 'b', 'c'])), ['a', 'b', 'c', 'c', 'b']);
+	assert.deepEqual([1, 2, 5, 12, 22, 1.5].map(count => t('days', { count })), ['1 dzien', '2 dni (few)', '5 dni', '12 dni', '22 dni (few)', '1.5 dnia']);
+	assert.equal(t('plain', { count: 3 }), 'Razem: 3');
+	assert.deepEqual([0, 1, 2].map(count => pluralCategory('en', count)), ['other', 'one', 'other']);
 });

@@ -1,14 +1,14 @@
 import { t } from './i18n.js';
 import { RADIO_FILTER_KEYS, compareRadioValues, formatRadioValue, isRadioValueSelected, updateRadioSelection } from '/core/radio-filter-utils.js';
 
-const valueLabel = (key, value) => value === 'unknown' ? t('filters:unknownFreq') : formatRadioValue(key, value);
+const valueLabel = (key, value) => value === 'unknown' ? t('filters:radio.unknown') : formatRadioValue(key, value);
 
 const createChip = (key, value, checked) => {
 	const label = document.createElement('label');
 	label.className = 'filter-chip';
 	if (value === 'unknown') {
 		label.dataset.empty = '';
-		label.title = t('filters:unknownHint');
+		label.title = t('filters:radio.unknownHint');
 	}
 
 	const input = document.createElement('input');

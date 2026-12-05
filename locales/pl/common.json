@@ -3,25 +3,51 @@
 	"cancel": "Anuluj",
 	"clear": "Wyczyść",
 	"share": "Udostępnij",
-	"copiedToClipboard": "Skopiowano do schowka",
-	"copyFailed": "Nie udało się skopiować do schowka",
-	"langLabel": "Język",
-	"mapWord": "mapa",
-	"nodeNamePlaceholder": "Nazwa węzła lub współrzędne (lat, lon)",
-	"pickOnMap": "Wskaż na mapie",
-	"fetchingElevation": "Pobieranie danych wysokościowych...",
-	"fetchElevationFailed": "Nie udało się pobrać danych wysokościowych. Spróbuj ponownie.",
-	"pointFallback": "Punkt {{n}}",
-	"githubRepoTitle": "Przejdź do repozytorium GitHub",
-	"timeUnits": {
-		"year": ["rok", "lata", "lat"],
-		"month": ["miesiąc", "miesiące", "miesięcy"],
-		"day": ["dzień", "dni", "dni"],
-		"hour": ["godzinę", "godziny", "godzin"],
-		"minute": ["minutę", "minuty", "minut"],
-		"second": ["sekundę", "sekundy", "sekund"]
+	"retry": "Spróbuj ponownie",
+	"notNow": "Nie teraz",
+	"clipboard": {
+		"copied": "Skopiowano do schowka",
+		"failed": "Nie udało się skopiować do schowka"
 	},
-	"timeAgo": "{{count}} {{unit}} temu",
-	"justNow": "przed chwilą",
+	"language": "Język",
+	"point": {
+		"placeholder": "Nazwa węzła lub współrzędne (lat, lon)",
+		"pickOnMap": "Wskaż na mapie",
+		"fallback": "Punkt {{n}}"
+	},
+	"elevation": {
+		"loading": "Pobieranie danych wysokościowych...",
+		"failed": "Nie udało się pobrać danych wysokościowych. Spróbuj ponownie."
+	},
+	"githubTooltip": "Przejdź do repozytorium GitHub",
+	"time": {
+		"justNow": "przed chwilą",
+		"ago": {
+			"year_one": "{{count}} rok temu",
+			"year_few": "{{count}} lata temu",
+			"year_many": "{{count}} lat temu",
+			"year_other": "{{count}} roku temu",
+			"month_one": "{{count}} miesiąc temu",
+			"month_few": "{{count}} miesiące temu",
+			"month_many": "{{count}} miesięcy temu",
+			"month_other": "{{count}} miesiąca temu",
+			"day_one": "{{count}} dzień temu",
+			"day_few": "{{count}} dni temu",
+			"day_many": "{{count}} dni temu",
+			"day_other": "{{count}} dnia temu",
+			"hour_one": "{{count}} godzinę temu",
+			"hour_few": "{{count}} godziny temu",
+			"hour_many": "{{count}} godzin temu",
+			"hour_other": "{{count}} godziny temu",
+			"minute_one": "{{count}} minutę temu",
+			"minute_few": "{{count}} minuty temu",
+			"minute_many": "{{count}} minut temu",
+			"minute_other": "{{count}} minuty temu",
+			"second_one": "{{count}} sekundę temu",
+			"second_few": "{{count}} sekundy temu",
+			"second_many": "{{count}} sekund temu",
+			"second_other": "{{count}} sekundy temu"
+		}
+	},
 	"toolUnavailable": "To narzędzie jest tymczasowo niedostępne. Przepraszamy!"
 }

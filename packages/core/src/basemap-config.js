@@ -4,6 +4,7 @@
 // "permanentCache": the map data a client has shown may stay on the device for good. A client that keeps tiles (the app) never deletes them, so without this
 //                   flag it shows the map without storing it (online only).
 // "offline": the app may advertise use without a connection when the provider's terms explicitly permit it.
+// "forbidsPrefetch": no tiles may be fetched ahead of the view, so a client that cannot stop doing that leaves the provider out.
 // "terms": where the flags come from, last checked in December 2026. Check there again before changing a flag.
 export const MAP_PROVIDERS = {
 	// The product terms (E300, November 2026) grant no right to keep basemap data, so the app does not store it.
@@ -16,9 +17,10 @@ export const MAP_PROVIDERS = {
 	// Section 9.c: map content may stay on a device for 30 days at most, so the app does not store it at all.
 	carto: { permanentCache: false, offline: false, hosts: ['cartocdn.com'], terms: 'https://carto.com/legal/basemap-terms/', apiKey: { id: 'cartoApiKey', name: 'CARTO', url: 'https://carto.com/basemaps/apikey' } },
 	// Viewed tiles must be cached as their headers say, but "offline use is not permitted".
-	osm: { permanentCache: true, offline: false, hosts: ['openstreetmap.org'], terms: 'https://operations.osmfoundation.org/policies/tiles/' },
+	osm: { permanentCache: true, offline: false, forbidsPrefetch: true, hosts: ['openstreetmap.org'], terms: 'https://operations.osmfoundation.org/policies/tiles/' },
 	// Free, non-profit apps with their own User-Agent; nothing about offline use.
-	osmFrance: { permanentCache: true, offline: false, hosts: ['openstreetmap.fr'], terms: 'https://www.openstreetmap.fr/usage/' },
+	// CyclOSM states a fair use policy that points to the one of OpenStreetMap.
+	osmFrance: { permanentCache: true, offline: false, forbidsPrefetch: true, hosts: ['openstreetmap.fr'], terms: 'https://www.openstreetmap.fr/usage/' },
 	// Apps are fine without bulk downloading; nothing about offline use.
 	openTopoMap: { permanentCache: true, offline: false, hosts: ['opentopomap.org'], terms: 'https://opentopomap.org/about' },
 	// Allows even deliberate offline downloads: started by the user, each within "offlineDownload", with a User-Agent identifying the app. Larger areas are

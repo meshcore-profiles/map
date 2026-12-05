@@ -107,7 +107,7 @@ export const TerrainTool = ({ ctx }) => {
 		const resolved = [points.a.resolve(), points.b.resolve()];
 		if (resolved.every(Boolean)) return resolved;
 
-		task.setError(t('terrain:selectBothPoints'));
+		task.setError(t('terrain:errors.selectBothPoints'));
 		return null;
 	};
 
@@ -116,7 +116,7 @@ export const TerrainTool = ({ ctx }) => {
 		if (!resolved) return undefined;
 
 		const [from, to] = resolved;
-		if (haversineDistance(from, to) < LOS_MIN_DISTANCE_M) return task.setError(t('terrain:pointsTooClose'));
+		if (haversineDistance(from, to) < LOS_MIN_DISTANCE_M) return task.setError(t('terrain:errors.pointsTooClose'));
 
 		return task.run(async signal => {
 			const samplePoints = sampleLine(from, to, LOS_SAMPLE_COUNT);
@@ -124,7 +124,7 @@ export const TerrainTool = ({ ctx }) => {
 
 			setResult({ ...analyzeLineOfSight({ pointA: from, samplePoints, elevations, heightA: Number(heights.a) || 0, heightB: Number(heights.b) || 0 }), elevations });
 			fitTo(boundsOf(resolved));
-		}, t('common:fetchElevationFailed'));
+		}, t('common:elevation.failed'));
 	};
 
 	const sharePoints = () => {
@@ -145,9 +145,9 @@ export const TerrainTool = ({ ctx }) => {
 		<PointField
 			label={key.toUpperCase()}
 			value={points[key].text}
-			placeholder={t('common:nodeNamePlaceholder')}
+			placeholder={t('common:point.placeholder')}
 			picking={picking === key}
-			pickLabel={t('common:pickOnMap')}
+			pickLabel={t('common:point.pickOnMap')}
 			onChangeText={points[key].setText}
 			onEndEditing={points[key].resolve}
 			onTogglePick={() => setPicking(picking === key ? null : key)}
@@ -156,7 +156,7 @@ export const TerrainTool = ({ ctx }) => {
 
 	const heightField = key => (
 		<View style={styles.heightField}>
-			<Field label={t(`terrain:antennaHeight${key.toUpperCase()}`)} value={heights[key]} onChangeText={text => setHeights(current => ({ ...current, [key]: text }))} keyboardType="numeric" />
+			<Field label={t(`terrain:antennaHeight.${key}`)} value={heights[key]} onChangeText={text => setHeights(current => ({ ...current, [key]: text }))} keyboardType="numeric" />
 		</View>
 	);
 
@@ -181,9 +181,9 @@ export const TerrainTool = ({ ctx }) => {
 					{result && (
 						<>
 							<View style={styles.stats}>
-								<Stat label={t('terrain:distance')} value={formatDistance(result.total)} />
-								<Stat label={t('terrain:opticalVisibility')} value={result.obstructed ? t('terrain:blocked') : t('terrain:lineOfSightClear')} tone={result.obstructed ? 'bad' : 'good'} />
-								<Stat label={t('terrain:smallestClearance')} value={`${Math.round(result.worstClearance)} m`} />
+								<Stat label={t('terrain:result.distance')} value={formatDistance(result.total)} />
+								<Stat label={t('terrain:result.lineOfSight')} value={result.obstructed ? t('terrain:result.blocked') : t('terrain:result.clear')} tone={result.obstructed ? 'bad' : 'good'} />
+								<Stat label={t('terrain:result.smallestClearance')} value={`${Math.round(result.worstClearance)} m`} />
 							</View>
 							<ElevationProfile result={result} />
 							<View style={styles.legend}>

@@ -1,0 +1,46 @@
+{
+	"gnss": {
+		"fixStatus": "Pozycja",
+		"fixAvailable": "Ustalona",
+		"fixPending": "Ustalanie...",
+		"precisePermissionRequired": "Wymaga dostępu do dokładnej lokalizacji",
+		"count": "Satelity",
+		"countValue": "{{used}} z {{visible}}",
+		"signal": "Sygnał",
+		"note": "Pozycję udostępnia system Android, który może korzystać również z danych sieciowych."
+	},
+	"fromDevice": "Z urządzenia",
+	"onMap": "Na mapie",
+	"searchingShort": "Ustalanie...",
+	"about": "Prywatność i dokładność",
+	"title": "Moja lokalizacja",
+	"useDevice": "Użyj lokalizacji urządzenia",
+	"locating": "Ustalanie lokalizacji...",
+	"pickOnMap": "Wskaż na mapie",
+	"remove": "Usuń lokalizację",
+	"openSettings": "Otwórz ustawienia aplikacji",
+	"pickTitle": "Wskaż swoją lokalizację",
+	"pickHint": "Przesuń mapę tak, aby czubek znacznika wskazywał Twoją pozycję. Przybliż mapę, aby zwiększyć dokładność.",
+	"confirm": "Ustaw lokalizację",
+	"privacy": "Współrzędne Twojej lokalizacji pozostają na urządzeniu. Dostawca mapy otrzymuje jedynie zapytania o wczytywane lub pobierane fragmenty mapy.",
+	"state": {
+		"none": "Nie ustawiono lokalizacji."
+	},
+	"problem": {
+		"denied": "Brak dostępu do lokalizacji urządzenia. Zezwól na dostęp lub wskaż swoją pozycję na mapie.",
+		"blocked": "Zezwól na dostęp do lokalizacji w ustawieniach aplikacji lub wskaż swoją pozycję na mapie.",
+		"servicesOff": "Włącz usługi lokalizacyjne urządzenia i spróbuj ponownie lub wskaż swoją pozycję na mapie.",
+		"unavailable": "Nie udało się ustalić lokalizacji. Spróbuj ponownie na otwartej przestrzeni lub wskaż swoją pozycję na mapie.",
+		"approximateOnly": "Aplikacja ma dostęp tylko do przybliżonej lokalizacji. Zezwól na dokładną lokalizację w ustawieniach aplikacji."
+	},
+	"searching": "Ustalanie lokalizacji. Na otwartej przestrzeni zwykle trwa to krócej.",
+	"refining": "Szacowana dokładność: ±{{accuracy}}. Oczekiwanie na dokładniejszy odczyt.",
+	"badge": {
+		"manual": "Ustawiona ręcznie",
+		"precise": "Dokładność ±{{accuracy}}",
+		"rough": "Przybliżona ±{{accuracy}}",
+		"live": "Z urządzenia",
+		"saved": "Ostatnia znana",
+		"savedAccuracy": "Ostatnia znana ±{{accuracy}}"
+	}
+}

@@ -73,7 +73,7 @@ const NodeTypes = () => {
 					<View key={type} style={styles.type} accessible>
 						<View style={[styles.typeIcon, tint(NODE_TYPE_COLORS[type])]}><Icon name={NODE_TYPE_ICONS[type]} size={22} color={NODE_TYPE_COLORS[type]} /></View>
 						<View style={styles.text}>
-							<Text style={styles.title} numberOfLines={1}>{t(`map:nodeTypes.${NODE_TYPE_KEYS[type]}`)}</Text>
+							<Text style={styles.title} numberOfLines={1}>{t(`node:types.${NODE_TYPE_KEYS[type]}`)}</Text>
 							<Text style={styles.info}>{formatNumber(byType[type]?.length ?? 0)}</Text>
 						</View>
 					</View>
@@ -91,8 +91,8 @@ const Markers = () => {
 		<>
 			<Group title={t('mobile:legend.updates')}>
 				<Hint key="note">{t('mobile:legend.updatesNote')}</Hint>
-				{NODE_STATUSES.map(status => <Row key={status} symbol={<Marker name={`repeater-${status}`} />} title={t(`map:updateStatus.${status}`)} info={t(`mobile:legend.age.${status}`, AGES[status])} />)}
-				<Row key="client" symbol={<Marker name="client-glyph" />} title={t('map:nodeTypes.client')} info={t('mobile:legend.clientColor')} />
+				{NODE_STATUSES.map(status => <Row key={status} symbol={<Marker name={`repeater-${status}`} />} title={t(`node:status.${status}`)} info={t(`mobile:legend.age.${status}`, AGES[status])} />)}
+				<Row key="client" symbol={<Marker name="client-glyph" />} title={t('node:types.client')} info={t('mobile:legend.clientColor')} />
 			</Group>
 			<Group title={t('mobile:legend.onMap')}>
 				<Row
@@ -122,7 +122,7 @@ export const LegendSheet = ({ visible, onClose }) => {
 	return (
 		<Sheet
 			visible={visible}
-			title={changelog ? t('legend:changelogButton') : t('legend:toggleTitle')}
+			title={changelog ? t('legend:changelog') : t('legend:toggleTooltip')}
 			onClose={close}
 			onBack={changelog ? back : undefined}
 			scrollKey={changelog ? 'changelog' : 'legend'}
@@ -136,7 +136,7 @@ export const LegendSheet = ({ visible, onClose }) => {
 						<ValueRow key="data" label={t('mobile:legend.dataUpdate')} value={fetchedAt ? formatDateTime(new Date(fetchedAt)) : '-'} />
 						<ValueRow key="version" label={t('mobile:legend.appVersion')} value={APP_VERSION} />
 					</Group>
-					<Button variant="secondary" label={t('legend:changelogButton')} onPress={() => setChangelog(true)} />
+					<Button variant="secondary" label={t('legend:changelog')} onPress={() => setChangelog(true)} />
 				</>
 			)}
 		</Sheet>

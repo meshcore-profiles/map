@@ -3,7 +3,7 @@ import * as ntools from './node-utils.js';
 import { CLUSTERING_ZOOM, collectFilteredNodes as collectFilteredNodesCore, countByType, createDefaultFilters } from '/core/nodes.js';
 import { parseCoverage, parseMeasure, parsePreviewNodes, parseTerrain } from '/core/links.js';
 import { readStored, readStoredJson, writeStored } from './storage.js';
-import { t, tRaw, plural } from './i18n.js';
+import { t } from './i18n.js';
 import { initApiKeySettings } from './api-keys.js';
 import { initModal } from './modal.js';
 import { initMeshCoreMapBanner, initTelemavixBanner } from './app-banner.js';
@@ -164,7 +164,7 @@ fromInsertDateInput.value = state.fromInsertDate;
 clusteringZoomInput.value = state.clusteringZoom;
 updateClusteringSlider();
 
-const clusterLabel = count => `${count} ${plural(count, tRaw('map:nodeUnit'))}`;
+const clusterLabel = count => t('map:nodes.cluster', { count });
 
 // A shown set of nodes replaces the whole map (the rest is hidden); clearing it brings the filtered nodes back.
 let focusedNodes = null;
@@ -182,7 +182,7 @@ const showNodesHighlight = (nodes, message, onClose = clearHighlight) => {
 
 	if (!nodes.length) {
 		clearHighlight();
-		showToast(t('map:noNodesInPeriod'), { status: 'info' });
+		showToast(t('map:nodes.noneInPeriod'), { status: 'info' });
 		return;
 	}
 
@@ -190,7 +190,7 @@ const showNodesHighlight = (nodes, message, onClose = clearHighlight) => {
 	refreshMap();
 	map.fitBounds(L.latLngBounds(nodes.map(node => [node.lat, node.lon])), { padding: [60, 60], maxZoom: 15 });
 
-	message ??= t('map:highlightedNodes', { count: nodes.length, unit: plural(nodes.length, tRaw('map:newNodeUnit')) });
+	message ??= t('map:nodes.highlighted', { count: nodes.length });
 	highlightToast = showActionToast(message, { status: 'info', onClose });
 };
 
@@ -310,10 +310,10 @@ const updateRegionToggleUI = () => {
 
 	const showingAll = state.region === 'all';
 	regionToggle.classList.toggle('active', showingAll);
-	const regionToggleTitle = showingAll ? t('map:showPolandOnly') : t('map:showAllWorld');
+	const regionToggleTitle = showingAll ? t('map:region.showPolandOnly') : t('map:region.showAll');
 	regionToggle.title = regionToggleTitle;
 	regionToggle.setAttribute('aria-label', regionToggleTitle);
-	regionToggleLabel.textContent = showingAll ? t('map:allNodesLabel') : t('map:polandOnlyLabel');
+	regionToggleLabel.textContent = showingAll ? t('map:region.allNodes') : t('map:region.polandOnly');
 };
 
 const updateFiltersActiveUI = () => {
@@ -332,10 +332,10 @@ const renderStats = () => {
 	const { clients, repeaters, roomServers } = countByType(nodes);
 
 	statsCounts.innerHTML = `
-		<span class="pointer-help" title="${t('map:totalCountTooltip')}"><span class="stats-total-label">${t('map:totalLabel')}</span><b>${nodes.length}</b></span>&nbsp;|
-		<svg class="icon icon-filled pointer-help"><title>${t('map:clientsCountTooltip')}</title><use href="/icons/node-types.svg#client-plain"></use></svg><b>${clients}</b>&nbsp;|
-		<svg class="icon icon-filled pointer-help"><title>${t('map:repeatersCountTooltip')}</title><use href="/icons/node-types.svg#repeater-plain"></use></svg><b>${repeaters}</b>&nbsp;|
-		<svg class="icon icon-filled pointer-help"><title>${t('map:roomServersCountTooltip')}</title><use href="/icons/node-types.svg#room-server-plain"></use></svg><b>${roomServers}</b>`;
+		<span class="pointer-help" title="${t('map:counts.totalTooltip')}"><span class="stats-total-label">${t('map:counts.totalLabel')} </span><b>${nodes.length}</b></span>&nbsp;|
+		<svg class="icon icon-filled pointer-help"><title>${t('map:counts.clientsTooltip')}</title><use href="/icons/node-types.svg#client-plain"></use></svg><b>${clients}</b>&nbsp;|
+		<svg class="icon icon-filled pointer-help"><title>${t('map:counts.repeatersTooltip')}</title><use href="/icons/node-types.svg#repeater-plain"></use></svg><b>${repeaters}</b>&nbsp;|
+		<svg class="icon icon-filled pointer-help"><title>${t('map:counts.roomServersTooltip')}</title><use href="/icons/node-types.svg#room-server-plain"></use></svg><b>${roomServers}</b>`;
 
 	statsModal.render();
 };
@@ -360,7 +360,7 @@ const renderFilterSummary = matching => {
 
 	updateFilterButtons();
 	filtersSummary.hidden = total === 0;
-	filtersSummary.textContent = t('filters:summary', { matching: numberFormat.format(matching), total: numberFormat.format(total) });
+	filtersSummary.textContent = t('filters:summary', { count: total, matching: numberFormat.format(matching), total: numberFormat.format(total) });
 };
 
 const scheduleFilterSummary = () => {
@@ -390,16 +390,16 @@ const applyFilters = ({ silent = false } = {}) => {
 	}
 
 	filterToast = filterToast?.isConnected
-		? updateToast(filterToast, t('filters:updating'), { duration: 0, status: 'loading' })
-		: showToast(t('filters:updating'), { duration: 0, status: 'loading' });
+		? updateToast(filterToast, t('filters:update.pending'), { duration: 0, status: 'loading' })
+		: showToast(t('filters:update.pending'), { duration: 0, status: 'loading' });
 
 	requestAnimationFrame(() => requestAnimationFrame(() => {
 		try {
 			runFilterPass();
-			updateToast(filterToast, t('filters:updated'), { status: 'success' });
+			updateToast(filterToast, t('filters:update.done'), { status: 'success' });
 		} catch (err) {
 			console.error('Failed to update data:', err);
-			updateToast(filterToast, t('filters:updateFailed'), { status: 'error' });
+			updateToast(filterToast, t('filters:update.failed'), { status: 'error' });
 		}
 	}));
 };
@@ -502,7 +502,7 @@ fromInsertDateInput.addEventListener('change', () => {
 });
 
 filtersShareBtn.addEventListener('click', () => {
-	void copyText(`${location.origin}${location.pathname}?${buildViewQuery({ withFilters: true })}`, showToast, t('filters:linkCopied'));
+	void copyText(`${location.origin}${location.pathname}?${buildViewQuery({ withFilters: true })}`, showToast, t('filters:share.copied'));
 });
 
 clusteringZoomInput.addEventListener('input', () => {
@@ -625,12 +625,12 @@ updateRegionToggleUI();
 loadRegion(state.region).then(loaded => {
 	applyFilters({ silent: true });
 
-	if (sharedFilters) showToast(t('filters:sharedApplied'), { status: 'info' });
+	if (sharedFilters) showToast(t('filters:share.applied'), { status: 'info' });
 
 	if (urlParams.node) {
 		const node = state.nodes.find(n => n.public_key === urlParams.node);
 		if (node) showNode(node);
-		else if (loaded) showToast(t(state.region === 'all' ? 'map:linkedNodeRemoved' : 'map:linkedNodeNotInPoland'), { status: 'warning' });
+		else if (loaded) showToast(t(state.region === 'all' ? 'map:nodes.linkedRemoved' : 'map:nodes.linkedNotInPoland'), { status: 'warning' });
 	}
 
 	const preview = parsePreviewNodes(urlParams.nodes, urlParams.profile);
@@ -641,8 +641,8 @@ loadRegion(state.region).then(loaded => {
 		const nodes = state.filteredNodes;
 		if (nodes.length) {
 			const message = preview.owner
-				? t('map:previewProfileNodes', { owner: escapeHtml(preview.owner), count: nodes.length })
-				: t('map:previewNodes', { count: nodes.length });
+				? t('map:nodes.previewProfile', { owner: escapeHtml(preview.owner), count: nodes.length })
+				: t('map:nodes.preview', { count: nodes.length });
 			showNodesHighlight(nodes, message, () => {
 				previewKeys = null;
 				clearHighlight();

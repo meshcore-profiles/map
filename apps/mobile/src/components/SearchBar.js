@@ -43,12 +43,12 @@ export const SearchBar = ({ nodes, onSelect, leading, children }) => {
 					style={styles.input}
 					value={query}
 					onChangeText={setQuery}
-					placeholder={t('map:searchPlaceholder')}
+					placeholder={t('map:search.placeholder')}
 					placeholderTextColor={colors.textMuted}
 					autoCorrect={false}
 					autoCapitalize="none"
 					returnKeyType="search"
-					accessibilityLabel={t('map:searchPlaceholder')}
+					accessibilityLabel={t('map:search.placeholder')}
 				/>
 				{query.length > 0 && (
 					<Pressable onPress={() => setQuery('')} hitSlop={8} style={styles.clear} accessibilityRole="button" accessibilityLabel={t('common:clear')}>

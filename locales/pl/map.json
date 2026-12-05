@@ -1,232 +1,68 @@
 {
-	"nodeTypes": {
-		"client": "Companion",
-		"repeater": "Repeater",
-		"roomServer": "Room serwer",
-		"sensor": "Czujnik"
+	"loading": {
+		"ariaLabel": "Ładowanie węzłów",
+		"connecting": "Łączenie z serwerem...",
+		"downloading": "Pobieranie danych...",
+		"unpacking": "Rozpakowywanie danych...",
+		"processingNodes": "Przetwarzanie węzłów... ({{end}} / {{total}})",
+		"fetchingPresets": "Pobieranie presetów radiowych...",
+		"ready": "Gotowe.",
+		"downloadComplete": "Ukończono",
+		"serverError": "Serwer zwrócił błąd {{status}}",
+		"unexpectedError": "Wystąpił nieoczekiwany błąd podczas wczytywania danych. Spróbuj odświeżyć stronę."
 	},
-	"updateStatus": {
-		"none": "Dodano ręcznie",
-		"recent": "Zaktualizowano niedawno",
-		"stale": "Zaktualizowano jakiś czas temu",
-		"old": "Dawno nie aktualizowano",
-		"extinct": "Wkrótce zostanie usunięty"
+	"search": {
+		"placeholder": "Szukaj węzłów...",
+		"shiftHint": "Wskazówka: wciśnij Shift, aby przejść od razu do wyszukiwania"
 	},
-	"radioParams": {
-		"bw": "Szerokość pasma",
-		"freq": "Częstotliwość",
-		"sf": "Współczynnik rozproszenia",
-		"cr": "Współczynnik kodowania"
+	"addNodeTooltip": "Dodaj węzeł do mapy",
+	"nodes": {
+		"noneInPeriod": "Brak węzłów w wybranym okresie.",
+		"previewProfile": "Węzły użytkownika {{owner}}: {{count}} (pozostałe są ukryte)",
+		"preview": "Węzły: {{count}} (pozostałe są ukryte)",
+		"linkedRemoved": "Ten węzeł już nie istnieje. Został usunięty z mapy.",
+		"linkedNotInPoland": "Nie znaleziono węzła. Mógł zostać usunięty z mapy lub znajduje się poza Polską.",
+		"cluster_one": "{{count}} węzeł",
+		"cluster_few": "{{count}} węzły",
+		"cluster_many": "{{count}} węzłów",
+		"cluster_other": "{{count}} węzła",
+		"highlighted_one": "Wyświetlamy {{count}} nowy węzeł",
+		"highlighted_few": "Wyświetlamy {{count}} nowe węzły",
+		"highlighted_many": "Wyświetlamy {{count}} nowych węzłów",
+		"highlighted_other": "Wyświetlamy {{count}} nowego węzła"
 	},
-	"columns": {
-		"coords": "Współrzędne",
-		"insertedDate": "Dodano",
-		"updatedDate": "Zaktualizowano",
-		"publicKey": "Klucz publiczny",
-		"preset": "Preset radiowy",
-		"params": "Parametry radiowe",
-		"link": "Link MeshCore"
+	"counts": {
+		"totalLabel": "razem:",
+		"totalTooltip": "Łączna liczba węzłów pasujących do filtrów",
+		"clientsTooltip": "Liczba companionów pasujących do filtrów",
+		"repeatersTooltip": "Liczba repeaterów pasujących do filtrów",
+		"roomServersTooltip": "Liczba room serwerów pasujących do filtrów"
 	},
-	"customPreset": "Niestandardowy",
-	"copyCoords": "Kopiuj współrzędne",
-	"copyPublicKey": "Kopiuj klucz publiczny",
-	"copyLinkButton": "Skopiuj do schowka",
-	"copyName": "Kopiuj nazwę",
-	"copyInfo": "Skopiuj",
-	"shareTitle": "Skopiuj do schowka link do tego węzła",
-	"copyInfoTitle": "Skopiuj informacje o urządzeniu do schowka",
-	"reportDeletionTitle": "Zgłoś usunięcie swojego węzła z mapy",
-	"deletion": {
-		"ownerQuestion": "Czy jesteś właścicielem tego węzła?",
-		"yes": "Tak, jestem właścicielem",
-		"no": "Nie",
-		"ownerOnly": "Wniosek o usunięcie węzła z mapy może złożyć tylko jego właściciel.",
-		"captchaPrompt": "Szybka weryfikacja, aby potwierdzić, że nie jesteś botem.",
-		"ready": "Otwórz przygotowaną wiadomość e-mail, sprawdź poprawność jej treści, a następnie ją wyślij. Każdy wniosek jest rozpatrywany indywidualnie. Warto również podać powód usunięcia.",
-		"openEmail": "Otwórz wiadomość e-mail",
-		"retry": "Spróbuj ponownie",
-		"mail": {
-			"ownershipConfirmation": "I CONFIRM THAT I OWN ALL NODES LISTED ABOVE AND REQUEST THEIR REMOVAL FROM THE MESHCORE MAP DATABASE. I HAVE CHECKED THE PUBLIC KEYS OR MESHCORE LINKS AND CONFIRM THAT THIS REQUEST COVERS ONLY THE NODES I INTEND TO REMOVE.\nPOTWIERDZAM, ŻE JESTEM WŁAŚCICIELEM WSZYSTKICH WĘZŁÓW WYMIENIONYCH POWYŻEJ I PROSZĘ O ICH USUNIĘCIE Z BAZY MESHCORE MAP. SPRAWDZIŁEM PODANE KLUCZE PUBLICZNE LUB LINKI MESHCORE I POTWIERDZAM, ŻE ZGŁOSZENIE OBEJMUJE WYŁĄCZNIE WĘZŁY, KTÓRE CHCĘ USUNĄĆ.",
-			"instructionsTitle": "INSTRUKCJE PRZED WYSŁANIEM",
-			"instructions": "Sprawdź, czy powyższy klucz publiczny należy do węzła, który chcesz usunąć. Zgłaszaj wyłącznie własne węzły. Jeśli chcesz usunąć kilka swoich węzłów, dopisz ich klucze publiczne lub linki do kontaktów MeshCore (meshcore://contact/add?...), każdy w osobnym wierszu. Wyślij jedno wspólne zgłoszenie. Wystarczą pełne klucze publiczne; nazwy i zrzuty ekranu nie są potrzebne. Możesz dopisać krótki powód usunięcia po angielsku. Pozostaw temat, prośbę o usunięcie i potwierdzenie własności po angielsku, aby odbiorca mógł rozpatrzyć zgłoszenie. Samo otwarcie wiadomości nie wysyła zgłoszenia ani nie usuwa węzła z mapy."
-		},
-		"errors": {
-			"unavailable": "Zgłaszanie usunięcia jest chwilowo niedostępne. Spróbuj ponownie później.",
-			"captcha": "Weryfikacja Cloudflare Turnstile nie powiodła się. Spróbuj ponownie.",
-			"expired": "Weryfikacja wygasła. Spróbuj ponownie.",
-			"load": "Nie udało się wczytać Cloudflare Turnstile. Sprawdź połączenie i ustawienia blokowania treści, a następnie spróbuj ponownie.",
-			"request": "Nie udało się zweryfikować zgłoszenia. Spróbuj ponownie.",
-			"invalidRequest": "Nieprawidłowe dane zgłoszenia. Zamknij okno i wybierz węzeł ponownie.",
-			"rateLimited": "Zbyt wiele prób. Spróbuj ponownie później."
+	"region": {
+		"showPolandOnly": "Pokaż tylko polskie węzły",
+		"showAll": "Pokaż wszystkie węzły na świecie",
+		"allNodes": "Wszystkie węzły",
+		"polandOnly": "Tylko Polska",
+		"warning": {
+			"title": "Pobrać dane z całego świata?",
+			"message": "Dane węzłów z całego świata zajmują {{size}}, czyli znacznie więcej niż dane samych węzłów z Polski. Na starszych urządzeniach mapa może działać wolniej.",
+			"confirm": "Pobierz mimo to"
 		}
 	},
-	"addContact": "Dodaj kontakt",
-	"addContactTitle": "Ta funkcja wymaga oficjalnej aplikacji MeshCore w wersji 1.47.0 lub nowszej",
-	"addContactLaunching": "Uruchamianie aplikacji MeshCore...",
-	"addContactErrorTitle": "Nie udało się dodać kontaktu",
-	"addContactErrorText": "Nie udało się otworzyć aplikacji MeshCore. Upewnij się, że masz zainstalowaną oficjalną aplikację MeshCore w wersji co najmniej 1.47.0 - wcześniejsze wersje nie obsługują protokołu meshcore://.",
-	"reportDeletion": "Zgłoś usunięcie",
-	"infoStatus": "Aktualność",
-	"loadingAriaLabel": "Ładowanie węzłów",
-	"searchPlaceholder": "Szukaj węzłów...",
-	"changeMapLabel": "Zmień mapę",
-	"addNodeTitle": "Dodaj węzeł do mapy",
-	"nodeDetailsAria": "Szczegóły węzła",
-	"connecting": "Łączenie z serwerem...",
-	"downloading": "Pobieranie danych...",
-	"unpacking": "Rozpakowywanie danych...",
-	"processingNodes": "Przetwarzanie węzłów... ({{end}} / {{total}})",
-	"fetchingPresets": "Pobieranie presetów radiowych...",
-	"ready": "Gotowe.",
-	"downloadComplete": "Ukończono",
-	"unexpectedLoadError": "Wystąpił nieoczekiwany błąd podczas wczytywania danych. Spróbuj odświeżyć stronę.",
-	"serverError": "Serwer zwrócił błąd {{status}}",
-	"aboutSize": "około {{size}}",
-	"unknownSize": "nieznany rozmiar",
-	"noRadioData": "Brak danych",
-	"shiftSearchHint": "Wskazówka: wciśnij Shift, aby przejść od razu do wyszukiwania",
-	"highlightedNodes": "Wyświetlamy {{count}} {{unit}}",
-	"previewProfileNodes": "Węzły użytkownika {{owner}}: {{count}} (pozostałe są ukryte)",
-	"previewNodes": "Węzły: {{count}} (pozostałe są ukryte)",
-	"spotlight": {
-		"title": "Ten węzeł ma własną stronę w MeshCore Profiles",
-		"text": "Łatwy kontakt z operatorem, szczegóły instalacji, pełna specyfikacja i galeria zdjęć w jednym miejscu.",
-		"open": "Otwórz stronę węzła"
+	"size": {
+		"about": "około {{size}}",
+		"unknown": "nieznany rozmiar"
 	},
-	"ownerCard": {
-		"aria": "Karta właściciela tego węzła",
-		"operatorOf": "Właściciel tego węzła",
-		"viewProfile": "Zobacz profil",
-		"memberSince": "W sieci od {{date}}",
-		"model": "Urządzenie",
-		"mountedAt": "wys. {{height}} m",
-		"antenna": "Antena",
-		"antennaTypes": {
-			"omni": "Dookólna",
-			"dir": "Kierunkowa"
+	"banners": {
+		"app": {
+			"title": "Otworzyć w aplikacji MeshCore Map?",
+			"text": "Otwórz link w aplikacji z natywną mapą i dostępem do zapisanych danych offline.",
+			"open": "Otwórz w aplikacji"
 		},
-		"txPower": "Moc nadawania",
-		"pathHash": "Hash ścieżki",
-		"pathHashSizes": {
-			"1": "1 bajt",
-			"2": "2 bajty",
-			"3": "3 bajty"
-		},
-		"openPhoto": "Otwórz zdjęcie {{n}} z {{total}}",
-		"prevPhoto": "Poprzednie zdjęcie",
-		"nextPhoto": "Następne zdjęcie",
-		"gallery": "Galeria zdjęć",
-		"hints": {
-			"gain": "Zysk anteny",
-			"antennaType": "Typ anteny",
-			"height": "Wysokość montażu nad ziemią",
-			"solarPanel": "Moc panelu słonecznego",
-			"battery": "Pojemność akumulatora"
-		},
-		"powerSource": "Zasilanie",
-		"power": {
-			"grid": "Sieć",
-			"solar": "Słoneczne",
-			"battery": "Bateria",
-			"poe": "PoE",
-			"other": "Inne"
-		},
-		"units": {
-			"repeater": ["repeater", "repeatery", "repeaterów"],
-			"roomServer": ["room serwer", "room serwery", "room serwerów"],
-			"companion": ["companion", "companiony", "companionów"]
+		"telemavix": {
+			"title": "Zamknięte testy Telemavix GPS",
+			"text": "Zapisz trasę GPS i dane z czujników telefonu, a potem dodaj mapę i prędkościomierz do filmu w Telemavix Studio. Masz zgodną kamerę DJI Osmo Action? Telemavix GPS na Androidzie może też służyć jako pilot GPS przez Bluetooth.",
+			"join": "Zapisz się do testów"
 		}
-	},
-	"nodeUnit": [
-		"węzeł",
-		"węzły",
-		"węzłów"
-	],
-	"newNodeUnit": [
-		"nowy węzeł",
-		"nowe węzły",
-		"nowych węzłów"
-	],
-	"noNodesInPeriod": "Brak węzłów w wybranym okresie.",
-	"linkedNodeRemoved": "Ten węzeł już nie istnieje. Został usunięty z mapy.",
-	"linkedNodeNotInPoland": "Nie znaleziono węzła. Mógł zostać usunięty z mapy lub znajduje się poza Polską.",
-	"showPolandOnly": "Pokaż tylko polskie węzły",
-	"showAllWorld": "Pokaż wszystkie węzły na świecie",
-	"allNodesLabel": "Wszystkie węzły",
-	"polandOnlyLabel": "Tylko Polska",
-	"totalCountTooltip": "Łączna liczba węzłów pasujących do filtrów",
-	"totalLabel": "razem: ",
-	"clientsCountTooltip": "Liczba companionów pasujących do filtrów",
-	"repeatersCountTooltip": "Liczba repeaterów pasujących do filtrów",
-	"roomServersCountTooltip": "Liczba room serwerów pasujących do filtrów",
-	"loadingBasemap": "Wczytywanie mapy...",
-	"basemapLoaded": "Mapa wczytana",
-	"basemapFallback": "Mapa \"{{failed}}\" jest niedostępna: {{reason}}. Wyświetlamy \"{{fallback}}\".",
-	"basemapFailure": {
-		"denied": "odmowa dostępu (HTTP {{status}}), możliwe przyczyny to osiągnięty limit lub nieprawidłowy klucz API",
-		"limit": "zbyt wiele zapytań (HTTP 429), prawdopodobnie osiągnięto limit",
-		"server": "błąd serwera (HTTP {{status}})",
-		"network": "brak połączenia z serwerem",
-		"unknown": "brak poprawnej odpowiedzi (możliwy limit lub problem z połączeniem)",
-		"keyRejected": "klucz API został prawdopodobnie odrzucony lub osiągnięto przypisany do niego limit"
-	},
-	"basemapMissingApiKey": "Mapa \"{{name}}\" jest niedostępna (brak klucza API). Wybrano domyślną mapę.",
-	"appBanner": {
-		"title": "Otworzyć w aplikacji MeshCore Map?",
-		"text": "Otwórz link w aplikacji z natywną mapą i dostępem do zapisanych danych offline.",
-		"open": "Otwórz w aplikacji",
-		"dismiss": "Nie teraz"
-	},
-	"telemavixBanner": {
-		"title": "Zamknięte testy Telemavix GPS",
-		"text": "Zapisz trasę GPS i dane z czujników telefonu, a potem dodaj mapę i prędkościomierz do filmu w Telemavix Studio. Masz zgodną kamerę DJI Osmo Action? Telemavix GPS na Androidzie może też służyć jako pilot GPS przez Bluetooth.",
-		"join": "Zapisz się do testów",
-		"dismiss": "Nie teraz"
-	},
-	"basemapCategories": {
-		"maps": "Mapy",
-		"satellite": "Satelitarne"
-	},
-	"basemapUnavailable": "niedostępna",
-	"basemapUsing": "Mapa \"{{failed}}\" jest niedostępna: {{reason}}. Wyświetlamy \"{{active}}\".",
-	"basemapAllFailed": "Nie udało się wczytać żadnej mapy: {{reason}}.",
-	"defaultBasemap": "Domyślna",
-	"basemapTypes": {
-		"tiles": "raster",
-		"vector": "wektor"
-	},
-	"basemapTypeInfo": {
-		"tiles": "Kafelki rastrowe: gotowe obrazy, które mniej obciążają urządzenie.",
-		"vector": "Mapa wektorowa: rysowana na urządzeniu za pomocą WebGL. Pozostaje ostra przy powiększaniu, ale może bardziej obciążać urządzenie."
-	},
-	"basemapNeedsKey": "Ta mapa wymaga klucza API. Dodaj własny w ustawieniach.",
-	"basemapNeedsKeyShort": "wymaga klucza API",
-	"regionWarningTitle": "Pobrać dane z całego świata?",
-	"regionWarningText": "Dane węzłów z całego świata zajmują {{size}}, czyli znacznie więcej niż dane samych węzłów z Polski. Na starszych urządzeniach mapa może działać wolniej.",
-	"downloadAnyway": "Pobierz mimo to",
-	"attributionSources": "Źródła",
-	"tilesAttribution": {
-		"CartoDB Dark": "Kafelki: &copy; <a href=\"https://carto.com/attribution\">CARTO</a> Dane: &copy; <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>",
-		"CartoDB Positron": "Kafelki: &copy; <a href=\"https://carto.com/attribution\">CARTO</a> Dane: &copy; <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>",
-		"OpenStreetMap": "Kafelki: &copy; <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>",
-		"Esri Hybrid": "Powered by <a href=\"https://www.esri.com/\">Esri</a> | Sources: Esri, Vantor, Earthstar Geographics, TomTom, Garmin, FAO, NOAA, USGS, &copy; OpenStreetMap contributors, and the GIS User Community",
-		"OpenTopoMap": "Kafelki: &copy; <a href=\"https://opentopomap.org\">OpenTopoMap</a> (<a href=\"https://creativecommons.org/licenses/by-sa/3.0/\">CC-BY-SA</a>) Dane: &copy; <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>, SRTM",
-		"MapTiler Outdoor": "Kafelki: &copy; <a href=\"https://www.maptiler.com/copyright\">MapTiler</a> &copy; <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>",
-		"MapTiler Hybrid": "Kafelki: &copy; <a href=\"https://www.maptiler.com/copyright\">MapTiler</a> &copy; <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>",
-		"CyclOSM": "Kafelki: &copy; <a href=\"https://www.cyclosm.org\">CyclOSM</a> &copy; <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>",
-		"Humanitarian OSM": "Kafelki: &copy; <a href=\"https://www.hotosm.org\">HOT</a> &copy; <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>",
-		"OpenFreeMap": "Kafelki: &copy; <a href=\"https://openfreemap.org\">OpenFreeMap</a> &copy; <a href=\"https://www.openmaptiles.org\">OpenMapTiles</a> Dane: &copy; <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
-	},
-	"baseMapInfo": {
-		"CartoDB Dark": "Ciemna mapa uliczna CARTO. Wymaga klucza API. Darmowy plan pozwala na użytek niekomercyjny z limitem 5 mln żądań kafelków miesięcznie. Limit jest wspólny dla wszystkich kluczy danego klienta.",
-		"CartoDB Positron": "Jasna, minimalistyczna mapa uliczna CARTO. Wymaga klucza API. Darmowy plan pozwala na użytek niekomercyjny z limitem 5 mln żądań kafelków miesięcznie. Limit jest wspólny dla wszystkich kluczy danego klienta.",
-		"OpenStreetMap": "Standardowa mapa OpenStreetMap z oficjalnego serwera kafelków. Służy do interaktywnego przeglądania, bez gwarancji dostępności. Masowe pobieranie i pobieranie na zapas są niedozwolone, a intensywne korzystanie z usługi może skutkować blokadą.",
-		"Esri Hybrid": "Zdjęcia satelitarne Esri z nałożonymi granicami i nazwami miejsc. Wymaga klucza API ArcGIS (darmowy miesięczny limit). Regulamin Esri nie pozwala przechowywać jej danych mapowych, dlatego mapa jest przeznaczona do użytku online.",
-		"OpenTopoMap": "Mapa topograficzna udostępniana przez serwer społecznościowy o ograniczonej przepustowości. Należy unikać generowania dużego ruchu.",
-		"MapTiler Outdoor": "Mapa terenowa MapTiler z drogami, szlakami i informacjami topograficznymi. Wymaga klucza API. Darmowy plan jest przeznaczony do użytku niekomercyjnego, ma miesięczny limit i pozwala jedynie na tymczasowe przechowywanie danych w pamięci podręcznej.",
-		"MapTiler Hybrid": "Zdjęcia satelitarne MapTiler z nałożonymi granicami i lokalnymi nazwami miejsc. Wymaga klucza API. Darmowy plan jest przeznaczony do użytku niekomercyjnego, ma miesięczny limit i pozwala jedynie na tymczasowe przechowywanie danych w pamięci podręcznej.",
-		"CyclOSM": "Mapa rowerowa oparta na danych OpenStreetMap. Korzysta z serwera społecznościowego openstreetmap.fr, dlatego należy zachować umiarkowany poziom ruchu.",
-		"Humanitarian OSM": "Styl mapy OpenStreetMap opracowany przez HOT na potrzeby działań humanitarnych. Korzysta z serwera społecznościowego openstreetmap.fr, dlatego należy unikać generowania dużego ruchu.",
-		"OpenFreeMap": "Wektorowa mapa uliczna wyświetlana przez MapLibre. Bezpłatna, bez klucza API i bez deklarowanego limitu zapytań. Wymaga obsługi WebGL i może bardziej obciążać urządzenie."
 	}
 }

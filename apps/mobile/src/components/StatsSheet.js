@@ -27,7 +27,7 @@ const styles = StyleSheet.create({
 });
 
 export const StatsSheet = ({ visible, onClose, nodes, repeaters, onSelectNode, onShowOnMap }) => {
-	const { formatNumber, t, tRaw, plural } = useI18n();
+	const { formatNumber, t } = useI18n();
 	const { accentBright } = useTheme();
 	const [period, setPeriod] = useState('24h');
 	const [range, setRange] = useState({ from: '', to: '' });
@@ -43,7 +43,7 @@ export const StatsSheet = ({ visible, onClose, nodes, repeaters, onSelectNode, o
 	// A new period or range starts the list from the top again.
 	useEffect(() => setShown(LIST_CHUNK), [period, range, visible]);
 
-	const ago = date => formatTimeAgo(date.getTime(), { t, tRaw, plural });
+	const ago = date => formatTimeAgo(date.getTime(), t);
 
 	return (
 		<Sheet visible={visible} title={t('stats:title')} onClose={onClose} footer={<Button variant="secondary" label={t('stats:showOnMap')} disabled={!recent.length} onPress={() => onShowOnMap(recent)} />}>
@@ -62,12 +62,12 @@ export const StatsSheet = ({ visible, onClose, nodes, repeaters, onSelectNode, o
 				))}
 			</View>
 			<ChipRow>
-				<Chip label={t('stats:range')} selected={period === 'custom'} onPress={() => setPeriod(period === 'custom' ? '24h' : 'custom')} />
+				<Chip label={t('stats:range.custom')} selected={period === 'custom'} onPress={() => setPeriod(period === 'custom' ? '24h' : 'custom')} />
 			</ChipRow>
 			{period === 'custom' && (
 				<View style={styles.range}>
-					<View style={styles.rangeField}><Field value={range.from} onChangeText={from => setRange(current => ({ ...current, from }))} placeholder="YYYY-MM-DD" maxLength={10} accessibilityLabel={t('stats:fromDateAria')} /></View>
-					<View style={styles.rangeField}><Field value={range.to} onChangeText={to => setRange(current => ({ ...current, to }))} placeholder="YYYY-MM-DD" maxLength={10} accessibilityLabel={t('stats:toDateAria')} /></View>
+					<View style={styles.rangeField}><Field value={range.from} onChangeText={from => setRange(current => ({ ...current, from }))} placeholder="YYYY-MM-DD" maxLength={10} accessibilityLabel={t('stats:range.fromAriaLabel')} /></View>
+					<View style={styles.rangeField}><Field value={range.to} onChangeText={to => setRange(current => ({ ...current, to }))} placeholder="YYYY-MM-DD" maxLength={10} accessibilityLabel={t('stats:range.toAriaLabel')} /></View>
 				</View>
 			)}
 			{recent.length === 0 && <Text style={styles.empty}>{t('stats:noRepeatersInPeriod')}</Text>}

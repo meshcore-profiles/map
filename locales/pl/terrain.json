@@ -1,18 +1,24 @@
 {
-	"toggleTitle": "Analiza terenu i zasięgu",
-	"closeAria": "Zamknij analizę terenu",
+	"toggleTooltip": "Analiza terenu i zasięgu",
+	"closeAriaLabel": "Zamknij analizę terenu",
 	"title": "Analiza terenu i zasięgu",
 	"titleWithSource": "Analiza terenu i zasięgu (źródło: {{source}})",
 	"desc": "Wskaż punkty A i B na mapie albo podaj ich współrzędne lub nazwy węzłów. Zobaczysz profil terenu i ocenę widoczności optycznej między tymi punktami. Dane wysokościowe: model GEDTM30 (OpenLandMap, CC BY 4.0).",
-	"antennaHeightA": "Wysokość anteny A (m)",
-	"antennaHeightB": "Wysokość anteny B (m)",
+	"antennaHeight": {
+		"a": "Wysokość anteny A (m)",
+		"b": "Wysokość anteny B (m)"
+	},
 	"analyze": "Analizuj",
-	"selectBothPoints": "Wybierz oba punkty: A i B",
-	"pointsTooClose": "Punkty A i B są zbyt blisko siebie.",
-	"distance": "Odległość",
-	"opticalVisibility": "Widoczność optyczna",
-	"blocked": "Zasłonięta",
-	"lineOfSightClear": "Bez przeszkód",
-	"smallestClearance": "Najmniejszy prześwit",
+	"errors": {
+		"selectBothPoints": "Wybierz oba punkty: A i B",
+		"pointsTooClose": "Punkty A i B są zbyt blisko siebie."
+	},
+	"result": {
+		"distance": "Odległość",
+		"lineOfSight": "Widoczność optyczna",
+		"blocked": "Zasłonięta",
+		"clear": "Bez przeszkód",
+		"smallestClearance": "Najmniejszy prześwit"
+	},
 	"chartAriaLabel": "Profil terenu między punktami A i B"
 }

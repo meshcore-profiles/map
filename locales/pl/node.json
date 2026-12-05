@@ -1,0 +1,113 @@
+{
+	"types": {
+		"client": "Companion",
+		"repeater": "Repeater",
+		"roomServer": "Room serwer",
+		"sensor": "Czujnik"
+	},
+	"status": {
+		"none": "Dodano ręcznie",
+		"recent": "Zaktualizowano niedawno",
+		"stale": "Zaktualizowano jakiś czas temu",
+		"old": "Dawno nie aktualizowano",
+		"extinct": "Wkrótce zostanie usunięty"
+	},
+	"radioParams": {
+		"bw": "Szerokość pasma",
+		"freq": "Częstotliwość",
+		"sf": "Współczynnik rozproszenia",
+		"cr": "Współczynnik kodowania"
+	},
+	"fields": {
+		"coords": "Współrzędne",
+		"added": "Dodano",
+		"updated": "Zaktualizowano",
+		"publicKey": "Klucz publiczny",
+		"preset": "Preset radiowy",
+		"radioParams": "Parametry radiowe",
+		"link": "Link MeshCore",
+		"status": "Aktualność"
+	},
+	"mapLink": "mapa",
+	"preset": {
+		"custom": "Niestandardowy",
+		"noData": "Brak danych"
+	},
+	"actions": {
+		"copyCoords": "Kopiuj współrzędne",
+		"copyPublicKey": "Kopiuj klucz publiczny",
+		"copyName": "Kopiuj nazwę",
+		"copyLink": "Skopiuj do schowka",
+		"shareTooltip": "Skopiuj do schowka link do tego węzła",
+		"copyInfo": "Skopiuj",
+		"copyInfoTooltip": "Skopiuj informacje o urządzeniu do schowka"
+	},
+	"contact": {
+		"add": "Dodaj kontakt",
+		"addTooltip": "Ta funkcja wymaga oficjalnej aplikacji MeshCore w wersji 1.47.0 lub nowszej",
+		"launching": "Uruchamianie aplikacji MeshCore...",
+		"error": {
+			"title": "Nie udało się dodać kontaktu",
+			"message": "Nie udało się otworzyć aplikacji MeshCore. Upewnij się, że masz zainstalowaną oficjalną aplikację MeshCore w wersji co najmniej 1.47.0 - wcześniejsze wersje nie obsługują protokołu meshcore://."
+		}
+	},
+	"detailsAriaLabel": "Szczegóły węzła",
+	"spotlight": {
+		"title": "Ten węzeł ma własną stronę w MeshCore Profiles",
+		"text": "Łatwy kontakt z operatorem, szczegóły instalacji, pełna specyfikacja i galeria zdjęć w jednym miejscu.",
+		"open": "Otwórz stronę węzła"
+	},
+	"ownerCard": {
+		"ariaLabel": "Karta właściciela tego węzła",
+		"operatorOf": "Właściciel tego węzła",
+		"viewProfile": "Zobacz profil",
+		"memberSince": "W sieci od {{date}}",
+		"model": "Urządzenie",
+		"mountedAt": "wys. {{height}} m",
+		"antenna": "Antena",
+		"antennaTypes": {
+			"omni": "Dookólna",
+			"dir": "Kierunkowa"
+		},
+		"txPower": "Moc nadawania",
+		"pathHash": "Hash ścieżki",
+		"pathHashSizes": {
+			"1": "1 bajt",
+			"2": "2 bajty",
+			"3": "3 bajty"
+		},
+		"openPhoto": "Otwórz zdjęcie {{n}} z {{total}}",
+		"prevPhoto": "Poprzednie zdjęcie",
+		"nextPhoto": "Następne zdjęcie",
+		"gallery": "Galeria zdjęć",
+		"hints": {
+			"gain": "Zysk anteny",
+			"antennaType": "Typ anteny",
+			"height": "Wysokość montażu nad ziemią",
+			"solarPanel": "Moc panelu słonecznego",
+			"battery": "Pojemność akumulatora"
+		},
+		"powerSource": "Zasilanie",
+		"power": {
+			"grid": "Sieć",
+			"solar": "Słoneczne",
+			"battery": "Bateria",
+			"poe": "PoE",
+			"other": "Inne"
+		}
+	},
+	"units": {
+		"repeater_one": "repeater",
+		"repeater_few": "repeatery",
+		"repeater_many": "repeaterów",
+		"repeater_other": "repeatera",
+		"roomServer_one": "room serwer",
+		"roomServer_few": "room serwery",
+		"roomServer_many": "room serwerów",
+		"roomServer_other": "room serwera",
+		"companion_one": "companion",
+		"companion_few": "companiony",
+		"companion_many": "companionów",
+		"companion_other": "companiona"
+	}
+}

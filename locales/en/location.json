@@ -1,0 +1,46 @@
+{
+	"gnss": {
+		"fixStatus": "Position",
+		"fixAvailable": "Acquired",
+		"fixPending": "Acquiring...",
+		"precisePermissionRequired": "Requires precise location access",
+		"count": "Satellites",
+		"countValue": "{{used}} of {{visible}}",
+		"signal": "Signal",
+		"note": "Location is provided by Android, which may also use network-based location data."
+	},
+	"fromDevice": "From device",
+	"onMap": "On map",
+	"searchingShort": "Locating...",
+	"about": "Privacy and accuracy",
+	"title": "My location",
+	"useDevice": "Use device location",
+	"locating": "Finding your location...",
+	"pickOnMap": "Select on map",
+	"remove": "Remove location",
+	"openSettings": "Open app settings",
+	"pickTitle": "Select your location",
+	"pickHint": "Move the map until the tip of the pin marks your location. Zoom in for greater precision.",
+	"confirm": "Set location",
+	"privacy": "Your coordinates stay on your device. The map provider receives requests for the map tiles the app loads or downloads.",
+	"state": {
+		"none": "No location set."
+	},
+	"problem": {
+		"denied": "Location access has not been granted. Allow access or select your location on the map.",
+		"blocked": "Allow location access in the app settings or select your location on the map.",
+		"servicesOff": "Turn on location services and try again, or select your location on the map.",
+		"unavailable": "Could not determine your location. Try again outdoors or select your location on the map.",
+		"approximateOnly": "The app only has access to your approximate location. Enable precise location in the app settings."
+	},
+	"searching": "Finding your location. This usually takes less time outdoors.",
+	"refining": "Estimated accuracy: ±{{accuracy}}. Waiting for a more accurate reading.",
+	"badge": {
+		"manual": "Set manually",
+		"precise": "Accuracy ±{{accuracy}}",
+		"rough": "Approximate ±{{accuracy}}",
+		"live": "From device",
+		"saved": "Last known",
+		"savedAccuracy": "Last known ±{{accuracy}}"
+	}
+}

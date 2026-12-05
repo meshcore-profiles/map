@@ -35,12 +35,12 @@ export const QuickChips = memo(({ nodes, onStats }) => {
 
 	return (
 		<ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.row} keyboardShouldPersistTaps="handled">
-			<Chip icon="globe" accent label={pl ? t('map:polandOnlyLabel') : t('map:allNodesLabel')} accessibilityLabel={t(pl ? 'map:showAllWorld' : 'map:showPolandOnly')} onPress={() => switchRegion(pl ? 'all' : 'pl')} />
+			<Chip icon="globe" accent label={pl ? t('map:region.polandOnly') : t('map:region.allNodes')} accessibilityLabel={t(pl ? 'map:region.showAll' : 'map:region.showPolandOnly')} onPress={() => switchRegion(pl ? 'all' : 'pl')} />
 			{nodes.length > 0 && (
 				<>
-					<Chip icon={NODE_TYPE_ICONS[2]} label={formatNumber(counts.repeaters)} accessibilityLabel={t('map:repeatersCountTooltip')} onPress={onStats} />
-					<Chip icon={NODE_TYPE_ICONS[1]} label={formatNumber(counts.clients)} accessibilityLabel={t('map:clientsCountTooltip')} onPress={onStats} />
-					<Chip icon={NODE_TYPE_ICONS[3]} label={formatNumber(counts.roomServers)} accessibilityLabel={t('map:roomServersCountTooltip')} onPress={onStats} />
+					<Chip icon={NODE_TYPE_ICONS[2]} label={formatNumber(counts.repeaters)} accessibilityLabel={t('map:counts.repeatersTooltip')} onPress={onStats} />
+					<Chip icon={NODE_TYPE_ICONS[1]} label={formatNumber(counts.clients)} accessibilityLabel={t('map:counts.clientsTooltip')} onPress={onStats} />
+					<Chip icon={NODE_TYPE_ICONS[3]} label={formatNumber(counts.roomServers)} accessibilityLabel={t('map:counts.roomServersTooltip')} onPress={onStats} />
 				</>
 			)}
 		</ScrollView>

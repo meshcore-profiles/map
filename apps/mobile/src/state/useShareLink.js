@@ -10,7 +10,7 @@ export const useShareLink = () => {
 	const { t } = useI18n();
 	const showToast = useToast();
 
-	return useCallback(async (query, message = t('common:copiedToClipboard')) => {
+	return useCallback(async (query, message = t('common:clipboard.copied')) => {
 		await Clipboard.setStringAsync(`${API_BASE}/?${query}`);
 		haptics.success();
 		showToast(message);

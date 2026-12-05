@@ -7,9 +7,9 @@ import { PALETTE } from '/core/colors.js';
 export { formatDistance } from '/core/geo.js';
 export { escapeHtml } from '/core/node-utils.js';
 
-export const copyText = (text, showToast, message = t('common:copiedToClipboard')) => navigator.clipboard.writeText(text).then(
+export const copyText = (text, showToast, message = t('common:clipboard.copied')) => navigator.clipboard.writeText(text).then(
 	() => showToast(message),
-	() => showToast(t('common:copyFailed'), { status: 'error' })
+	() => showToast(t('common:clipboard.failed'), { status: 'error' })
 );
 
 // Picking a point on the map for a tool in a modal: the modal steps aside until the map or a node is clicked.
@@ -81,7 +81,7 @@ export const createPathLayer = ({ map, color = PALETTE.blue }) => {
 				weight: 3,
 				fillColor: color,
 				fillOpacity: 0.85,
-			}).bindTooltip(pt.label ? escapeHtml(pt.label) : t('common:pointFallback', { n: i + 1 })).addTo(group);
+			}).bindTooltip(pt.label ? escapeHtml(pt.label) : t('common:point.fallback', { n: i + 1 })).addTo(group);
 		});
 
 		if (points.length < 2) return;

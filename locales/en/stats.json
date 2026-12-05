@@ -1,12 +1,14 @@
 {
-	"toggleTitle": "New nodes and repeaters",
-	"closeAria": "Close statistics",
+	"toggleTooltip": "New nodes and repeaters",
+	"closeAriaLabel": "Close statistics",
 	"title": "New nodes",
-	"timeRangeAria": "Time range",
-	"range": "Range",
-	"fromDateAria": "From date",
-	"toDateAria": "To date",
-	"backToRangesAria": "Back to ranges",
+	"range": {
+		"groupAriaLabel": "Time range",
+		"custom": "Range",
+		"fromAriaLabel": "From date",
+		"toAriaLabel": "To date",
+		"backAriaLabel": "Back to ranges"
+	},
 	"noRepeatersInPeriod": "No new repeaters in this period.",
 	"showOnMap": "Show on map",
 	"showMore": "Show {{count}} more"

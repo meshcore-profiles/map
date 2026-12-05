@@ -1,4 +1,4 @@
-import { t, tRaw, plural } from './i18n.js';
+import { t } from './i18n.js';
 import { escapeHtml } from './pathtools.js';
 import { openLightbox } from './lightbox.js';
 
@@ -83,7 +83,7 @@ const assetUrl = (base, path) => (typeof path === 'string' && (/^\/(?!\/)/).test
 
 const initial = name => escapeHtml([...String(name).trim()][0]?.toUpperCase() || '?');
 
-const countChip = (count, unitKey) => (count ? `<span class="owner-chip"><b>${count}</b> ${escapeHtml(plural(count, tRaw(`map:ownerCard.units.${unitKey}`)))}</span>` : '');
+const countChip = (count, unitKey) => (count ? `<span class="owner-chip"><b>${count}</b> ${escapeHtml(t(`node:units.${unitKey}`, { count }))}</span>` : '');
 
 const detailRow = (label, value, tags = []) => {
 	const chips = tags.filter(Boolean);
@@ -100,28 +100,28 @@ const thousands = value => Number(value).toLocaleString(window.MAP_CONFIG.langua
 
 const joinParts = parts => parts.filter(Boolean).join(' · ');
 
-const hint = (text, key) => ({ text, title: t(`map:ownerCard.hints.${key}`) });
+const hint = (text, key) => ({ text, title: t(`node:ownerCard.hints.${key}`) });
 
 const has = value => value != null && value !== '';
 
 const buildDetails = node => {
 	const antennaTags = [
 		has(node.gain) ? hint(`${node.gain} dBi`, 'gain') : null,
-		ANTENNA_TYPES.includes(node.antennaType) ? hint(joinParts([t(`map:ownerCard.antennaTypes.${node.antennaType}`), has(node.heading) ? `${node.heading}°` : null]), 'antennaType') : null,
+		ANTENNA_TYPES.includes(node.antennaType) ? hint(joinParts([t(`node:ownerCard.antennaTypes.${node.antennaType}`), has(node.heading) ? `${node.heading}°` : null]), 'antennaType') : null,
 	];
 	const deviceTags = [
-		has(node.height) ? hint(t('map:ownerCard.mountedAt', { height: node.height }), 'height') : null,
-		PATH_HASH_SIZES.includes(node.pathHash) ? { text: t(`map:ownerCard.pathHashSizes.${node.pathHash}`), title: t('map:ownerCard.pathHash') } : null,
+		has(node.height) ? hint(t('node:ownerCard.mountedAt', { height: node.height }), 'height') : null,
+		PATH_HASH_SIZES.includes(node.pathHash) ? { text: t(`node:ownerCard.pathHashSizes.${node.pathHash}`), title: t('node:ownerCard.pathHash') } : null,
 	];
-	const powerSource = POWER_KEYS.includes(node.powerSource) ? t(`map:ownerCard.power.${node.powerSource}`) : node.power;
+	const powerSource = POWER_KEYS.includes(node.powerSource) ? t(`node:ownerCard.power.${node.powerSource}`) : node.power;
 	const powerTags = [has(node.solarPanel) ? hint(`${node.solarPanel} W`, 'solarPanel') : null, has(node.battery) ? hint(`${thousands(node.battery)} mAh`, 'battery') : null];
 
 	return {
-		device: detailRow(t('map:ownerCard.model'), node.model, deviceTags),
+		device: detailRow(t('node:ownerCard.model'), node.model, deviceTags),
 		power: [
-			detailRow(t('map:ownerCard.antenna'), node.antenna, antennaTags),
-			detailRow(t('map:ownerCard.txPower'), has(node.txPower) ? `${node.txPower} dBm` : null),
-			detailRow(t('map:ownerCard.powerSource'), powerSource, powerTags),
+			detailRow(t('node:ownerCard.antenna'), node.antenna, antennaTags),
+			detailRow(t('node:ownerCard.txPower'), has(node.txPower) ? `${node.txPower} dBm` : null),
+			detailRow(t('node:ownerCard.powerSource'), powerSource, powerTags),
 		].join(''),
 	};
 };
@@ -130,7 +130,7 @@ const buildBoard = (boardImage, name) => `<span class="owner-board"><img src="${
 
 const buildGallery = (photos, name) => (photos.length ? `
 	<div class="owner-gallery">
-		${photos.map((src, i) => `<button type="button" data-photo="${i}" aria-label="${escapeHtml(t('map:ownerCard.openPhoto', { n: i + 1, total: photos.length }))}"><img src="${escapeHtml(src)}" alt="${escapeHtml(name)}" loading="lazy" decoding="async"></button>`).join('')}
+		${photos.map((src, i) => `<button type="button" data-photo="${i}" aria-label="${escapeHtml(t('node:ownerCard.openPhoto', { n: i + 1, total: photos.length }))}"><img src="${escapeHtml(src)}" alt="${escapeHtml(name)}" loading="lazy" decoding="async"></button>`).join('')}
 	</div>` : '');
 
 const buildSpotlight = ({ node, owner, profileUrl }) => {
@@ -138,9 +138,9 @@ const buildSpotlight = ({ node, owner, profileUrl }) => {
 
 	return `
 		<a class="node-spotlight" href="${escapeHtml(href)}" target="_blank" rel="noopener">
-			<span class="node-spotlight__title">${t('map:spotlight.title')}</span>
-			<span class="node-spotlight__text">${t('map:spotlight.text')}</span>
-			<span class="node-spotlight__cta">${t('map:spotlight.open')}<svg class="icon" aria-hidden="true"><use href="/icons/icons.svg#chevron-right"></use></svg></span>
+			<span class="node-spotlight__title">${t('node:spotlight.title')}</span>
+			<span class="node-spotlight__text">${t('node:spotlight.text')}</span>
+			<span class="node-spotlight__cta">${t('node:spotlight.open')}<svg class="icon" aria-hidden="true"><use href="/icons/icons.svg#chevron-right"></use></svg></span>
 		</a>`;
 };
 
@@ -165,8 +165,8 @@ const buildCard = ({ owner, node, profileUrl }) => {
 
 	return {
 		html: `
-		<div class="owner-card__eyebrow">${t('map:ownerCard.operatorOf')}</div>
-		<a class="owner-card__main" href="${escapeHtml(profileHref)}" target="_blank" rel="noopener" title="${t('map:ownerCard.viewProfile')}">
+		<div class="owner-card__eyebrow">${t('node:ownerCard.operatorOf')}</div>
+		<a class="owner-card__main" href="${escapeHtml(profileHref)}" target="_blank" rel="noopener" title="${t('node:ownerCard.viewProfile')}">
 			<span class="owner-avatar">${avatar ? `<img src="${escapeHtml(avatar)}" alt="" width="72" height="72" loading="lazy" decoding="async">` : initial(owner.nick)}</span>
 			<span class="owner-id">
 				<span class="owner-name">
@@ -174,7 +174,7 @@ const buildCard = ({ owner, node, profileUrl }) => {
 					${chips ? `<span class="owner-chips">${chips}</span>` : ''}
 				</span>
 				${place ? `<span class="owner-sub">${escapeHtml(place)}</span>` : ''}
-				${since ? `<span class="owner-since">${escapeHtml(t('map:ownerCard.memberSince', { date: since }))}</span>` : ''}
+				${since ? `<span class="owner-since">${escapeHtml(t('node:ownerCard.memberSince', { date: since }))}</span>` : ''}
 			</span>
 		</a>
 		${websites ? `<div class="owner-sites">${websites}</div>` : ''}
@@ -205,9 +205,9 @@ const applyAccent = (root, data) => {
 export const ownerCardPlaceholder = publicKey => {
 	const key = escapeHtml(publicKey);
 	const data = peekOwner(publicKey);
-	if (!data) return `<section class="owner-card" data-owner-key="${key}" aria-label="${t('map:ownerCard.aria')}" hidden></section>`;
+	if (!data) return `<section class="owner-card" data-owner-key="${key}" aria-label="${t('node:ownerCard.ariaLabel')}" hidden></section>`;
 
-	return `<section class="owner-card" data-owner-key="${key}" data-ready aria-label="${t('map:ownerCard.aria')}"${accentAttr(data)}>${buildCard(data).html}</section>`;
+	return `<section class="owner-card" data-owner-key="${key}" data-ready aria-label="${t('node:ownerCard.ariaLabel')}"${accentAttr(data)}>${buildCard(data).html}</section>`;
 };
 
 export const spotlightPlaceholder = publicKey => {

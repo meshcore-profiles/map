@@ -135,7 +135,7 @@ export const MapScreen = () => {
 			},
 			moveTo: flyToView,
 			refreshNodes: refreshForLink,
-			reportMissingNode: () => showToast(t(region === 'all' ? 'map:linkedNodeRemoved' : 'map:linkedNodeNotInPoland'), { status: 'warning' }),
+			reportMissingNode: () => showToast(t(region === 'all' ? 'map:nodes.linkedRemoved' : 'map:nodes.linkedNotInPoland'), { status: 'warning' }),
 		},
 	});
 
@@ -219,7 +219,7 @@ export const MapScreen = () => {
 		if (basemapView.own === OPENFREEMAP_NAME) return;
 
 		selectBasemap(OPENFREEMAP_NAME);
-		showToast(t('mobile:offlineAreas.switched'), { status: 'info', group: 'basemap' });
+		showToast(t('offlineAreas:switched'), { status: 'info', group: 'basemap' });
 	}, [basemapView.own, selectBasemap, showToast, t]);
 	const showArea = useCallback(bounds => {
 		switchToOfflineMap();
@@ -269,7 +269,7 @@ export const MapScreen = () => {
 					<StatusBanner />
 					<OfflineDownloadNotice onOpen={openOfflineSheet} />
 					{focused && <FocusBanner count={focused.length} onClose={clearFocus} />}
-					{linkFilters && <Notice message={t('mobile:link.filtersApplied')} action={{ label: t('filters:restore'), onPress: () => setLinkFilters(null) }} />}
+					{linkFilters && <Notice message={t('mobile:filters.linkApplied')} action={{ label: t('filters:restore.label'), onPress: () => setLinkFilters(null) }} />}
 				</ToastViewport>
 			)}
 

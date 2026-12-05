@@ -37,8 +37,8 @@ const tileBaseMaps = Object.fromEntries(catalog.basemaps
 const maplibreBaseMaps = {};
 const maplibreBaseMapPromises = {};
 
-const baseMapAttributions = tRaw('map:tilesAttribution');
-const baseMapInfo = tRaw('map:baseMapInfo');
+const baseMapAttributions = tRaw('basemap:attribution');
+const baseMapInfo = tRaw('basemap:info');
 
 let maplibreLoadPromise = null;
 const loadMaplibreGL = () => {
@@ -94,7 +94,7 @@ const getMaplibreBaseMapLayer = async name => {
 				options.style = await loadEsriStyle(options.style);
 				const sources = esriSourceCredits(options.style);
 				options.esriAttribution = `${ESRI_POWERED_BY} | ` +
-					`<details class="map-attribution-details"><summary>${escapeHtml(t('map:attributionSources'))}</summary>` +
+					`<details class="map-attribution-details"><summary>${escapeHtml(t('basemap:sources'))}</summary>` +
 					`<div class="map-attribution-sources">${sources.map(escapeHtml).join('<br>')}</div></details>`;
 			} else if (mapLanguage !== 'local') {
 				options.style = localizeMapStyle(await fetchStyleJson(options.style), mapLanguage);

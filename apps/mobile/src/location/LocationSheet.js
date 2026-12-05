@@ -6,7 +6,7 @@ export const LocationSheet = ({ visible, position, onClose, onPickOnMap, onLocat
 	const { t } = useI18n();
 
 	return (
-		<Sheet visible={visible} title={t('mobile:location.title')} onClose={onClose}>
+		<Sheet visible={visible} title={t('location:title')} onClose={onClose}>
 			<LocationSettings position={position} onPickOnMap={onPickOnMap} onLocated={onLocated} />
 		</Sheet>
 	);

@@ -1,10 +1,11 @@
 {
-	"toggleTitle": "Measure distance",
-	"closeAria": "Close measuring tool",
+	"toggleTooltip": "Measure distance",
+	"closeAriaLabel": "Close measuring tool",
 	"title": "Distance measurement",
 	"hint": "Select points on the map or nodes to measure the distance between them.",
+	"noPoints": "No points selected yet.",
 	"selectSecondPoint": "First point selected. Select the next point.",
-	"noPointsSelected": "No points selected yet.",
+	"labelsTitle": "Point labels",
 	"labelModes": {
 		"name": "Names",
 		"bytes1": "1 byte",
@@ -12,6 +13,5 @@
 		"bytes3": "3 bytes",
 		"mid": "Shortened key"
 	},
-	"undo": "Undo",
-	"labelsHeading": "Point labels"
+	"undo": "Undo"
 }

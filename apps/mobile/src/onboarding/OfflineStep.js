@@ -45,7 +45,7 @@ export const OfflineStep = ({ progress, nextLabel, onNext, onPickOnMap, onPrevie
 		return () => onPreviewArea(null);
 	}, [framed, onPreviewArea]);
 
-	const startDownload = () => void start({ name: t('mobile:onboarding.offline.areaName'), bounds: plan.bounds, maxZoom: plan.maxZoom });
+	const startDownload = () => void start({ name: t('onboarding:offline.areaName'), bounds: plan.bounds, maxZoom: plan.maxZoom });
 
 	const renderFooter = () => {
 		if (download) {
@@ -62,9 +62,9 @@ export const OfflineStep = ({ progress, nextLabel, onNext, onPickOnMap, onPrevie
 		if (unfinished) {
 			return (
 				<>
-					{!overLimit && <Button label={t('mobile:offlineAreas.resume')} onPress={() => resume(unfinished)} />}
-					<Button variant="secondary" label={t('mobile:offlineAreas.delete')} onPress={() => remove(unfinished.id)} />
-					<Button variant="ghost" label={t('mobile:onboarding.skip')} onPress={onNext} />
+					{!overLimit && <Button label={t('offlineAreas:resume')} onPress={() => resume(unfinished)} />}
+					<Button variant="secondary" label={t('offlineAreas:delete')} onPress={() => remove(unfinished.id)} />
+					<Button variant="ghost" label={t('onboarding:skip')} onPress={onNext} />
 				</>
 			);
 		}
@@ -72,20 +72,20 @@ export const OfflineStep = ({ progress, nextLabel, onNext, onPickOnMap, onPrevie
 		if (needsLocation) {
 			return (
 				<>
-					<Button icon="locate" label={t(busy ? 'mobile:location.locating' : 'mobile:onboarding.location.allow')} disabled={busy} onPress={request} />
-					<Button variant="secondary" icon="map-pin" label={t('mobile:location.pickOnMap')} onPress={() => {
+					<Button icon="locate" label={t(busy ? 'location:locating' : 'onboarding:location.allow')} disabled={busy} onPress={request} />
+					<Button variant="secondary" icon="map-pin" label={t('location:pickOnMap')} onPress={() => {
 						cancel();
 						onPickOnMap();
 					}} />
-					<Button variant="ghost" label={t('mobile:onboarding.skip')} onPress={onNext} />
+					<Button variant="ghost" label={t('onboarding:skip')} onPress={onNext} />
 				</>
 			);
 		}
 
 		return (
 			<>
-				{plan && <Button label={t('mobile:onboarding.offline.download', { size: toMegabytes(plan.bytes) })} onPress={startDownload} />}
-				<Button variant="ghost" label={t('mobile:onboarding.skip')} onPress={onNext} />
+				{plan && <Button label={t('onboarding:offline.download', { size: toMegabytes(plan.bytes) })} onPress={startDownload} />}
+				<Button variant="ghost" label={t('onboarding:skip')} onPress={onNext} />
 			</>
 		);
 	};
@@ -94,10 +94,10 @@ export const OfflineStep = ({ progress, nextLabel, onNext, onPickOnMap, onPrevie
 		if (download) {
 			return (
 				<InfoCard>
-					<InfoRow icon="download" title={download.id ? download.name : t('mobile:offlineAreas.preparing')} info={`${Math.floor(download.percent)}% · ${t('mobile:onboarding.offline.received', { size: formatBytes(download.bytes) })}`} />
+					<InfoRow icon="download" title={download.id ? download.name : t('offlineAreas:preparing')} info={`${Math.floor(download.percent)}% · ${t('onboarding:offline.received', { size: formatBytes(download.bytes) })}`} />
 					<ProgressBar percent={download.percent} />
-					{download.stalled && <Hint style={{ color: colors.amber }}>{t('mobile:offlineAreas.waiting')}</Hint>}
-					<Hint>{t('mobile:offlineAreas.keepOpen')}</Hint>
+					{download.stalled && <Hint style={{ color: colors.amber }}>{t('offlineAreas:waiting')}</Hint>}
+					<Hint>{t('offlineAreas:keepOpen')}</Hint>
 				</InfoCard>
 			);
 		}
@@ -105,7 +105,7 @@ export const OfflineStep = ({ progress, nextLabel, onNext, onPickOnMap, onPrevie
 		if (saved) {
 			return (
 				<InfoCard>
-					<InfoRow icon="check" title={t('mobile:onboarding.offline.saved')} info={t('mobile:onboarding.offline.savedInfo')} />
+					<InfoRow icon="check" title={t('onboarding:offline.saved')} info={t('onboarding:offline.savedInfo')} />
 				</InfoCard>
 			);
 		}
@@ -113,8 +113,8 @@ export const OfflineStep = ({ progress, nextLabel, onNext, onPickOnMap, onPrevie
 		if (unfinished) {
 			return (
 				<InfoCard>
-					<InfoRow icon="warning" title={unfinished.name} info={t('mobile:offlineAreas.incomplete', { percent: Math.floor(unfinished.percent) })} />
-					{overLimit && <ErrorText>{t('mobile:offlineAreas.overLimit', { limit: toMegabytes(OFFLINE_DOWNLOAD.maxBytes) })}</ErrorText>}
+					<InfoRow icon="warning" title={unfinished.name} info={t('offlineAreas:incomplete', { percent: Math.floor(unfinished.percent) })} />
+					{overLimit && <ErrorText>{t('offlineAreas:overLimit', { limit: toMegabytes(OFFLINE_DOWNLOAD.maxBytes) })}</ErrorText>}
 				</InfoCard>
 			);
 		}
@@ -123,7 +123,7 @@ export const OfflineStep = ({ progress, nextLabel, onNext, onPickOnMap, onPrevie
 			return (
 				<>
 					<InfoCard>
-						<InfoRow icon="map-pin" title={t('mobile:location.state.none')} info={t('mobile:onboarding.offline.needsLocation')} />
+						<InfoRow icon="map-pin" title={t('location:state.none')} info={t('onboarding:offline.needsLocation')} />
 					</InfoCard>
 					<LocationFeedback busy={busy} fix={fix} problem={problem} />
 				</>
@@ -137,22 +137,22 @@ export const OfflineStep = ({ progress, nextLabel, onNext, onPickOnMap, onPrevie
 						<SegmentedControl
 							value={plan.radiusKm}
 							onChange={setRadius}
-							options={plans.map(item => ({ value: item.radiusKm, label: t('mobile:onboarding.offline.radius', { radius: item.radiusKm }) }))}
+							options={plans.map(item => ({ value: item.radiusKm, label: t('onboarding:offline.radius', { radius: item.radiusKm }) }))}
 						/>
 						<Facts rows={[
-							[t('mobile:onboarding.facts.detail'), t(`mobile:offlineAreas.detail.${detailLevel(plan.maxZoom)}`)],
-							[t('mobile:onboarding.facts.area'), t('mobile:onboarding.facts.areaSize', { side: plan.radiusKm * 2 })],
-							[t('mobile:onboarding.facts.free'), free],
+							[t('onboarding:facts.detail'), t(`offlineAreas:detail.${detailLevel(plan.maxZoom)}`)],
+							[t('onboarding:facts.area'), t('onboarding:facts.areaSize', { side: plan.radiusKm * 2 })],
+							[t('onboarding:facts.free'), free],
 						]} />
 					</>
 				)}
-				<Hint>{t('mobile:onboarding.offline.note')}</Hint>
+				<Hint>{t('onboarding:offline.note')}</Hint>
 			</>
 		);
 	};
 
 	return (
-		<StepLayout progress={progress} title={t('mobile:onboarding.offline.title')} text={t('mobile:onboarding.offline.text')} footer={renderFooter()}>
+		<StepLayout progress={progress} title={t('onboarding:offline.title')} text={t('onboarding:offline.text')} footer={renderFooter()}>
 			{renderContent()}
 		</StepLayout>
 	);

@@ -1,12 +1,14 @@
 {
-	"toggleTitle": "Nowe węzły i repeatery",
-	"closeAria": "Zamknij statystyki",
+	"toggleTooltip": "Nowe węzły i repeatery",
+	"closeAriaLabel": "Zamknij statystyki",
 	"title": "Nowe węzły",
-	"timeRangeAria": "Zakres czasu",
-	"range": "Zakres",
-	"fromDateAria": "Od daty",
-	"toDateAria": "Do daty",
-	"backToRangesAria": "Wróć do zakresów",
+	"range": {
+		"groupAriaLabel": "Zakres czasu",
+		"custom": "Zakres",
+		"fromAriaLabel": "Od daty",
+		"toAriaLabel": "Do daty",
+		"backAriaLabel": "Wróć do zakresów"
+	},
 	"noRepeatersInPeriod": "Brak nowych repeaterów w tym okresie.",
 	"showOnMap": "Pokaż na mapie",
 	"showMore": "Pokaż więcej ({{count}})"

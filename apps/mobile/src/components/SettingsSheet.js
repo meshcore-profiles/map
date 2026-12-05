@@ -32,36 +32,36 @@ export const SettingsSheet = ({ visible, position, onClose, onPickLocation }) =>
 	return (
 		<Sheet visible={visible} title={t('settings:title')} onClose={onClose}>
 			<Group title={t('mobile:settings.app')}>
-				<Setting key="language" label={t('common:langLabel')}>
+				<Setting key="language" label={t('common:language')}>
 					<Dropdown
 						options={languageOptions(t('mobile:settings.languageAuto'))}
 						value={settings.language}
 						onChange={language => update({ language })}
-						accessibilityLabel={t('common:langLabel')}
+						accessibilityLabel={t('common:language')}
 					/>
 				</Setting>
 				{toggle('haptics', t('mobile:settings.haptics'), t('mobile:settings.hapticsDesc'))}
 			</Group>
 
 			<Group title={t('mobile:settings.map')}>
-				<Setting key="mapLanguage" label={t('settings:mapLanguageLabel')}>
+				<Setting key="mapLanguage" label={t('settings:mapLanguage.label')}>
 					<Dropdown
 						options={[
 							{ value: 'auto', label: t('mobile:settings.mapLanguageAuto') },
-							...MAP_LANGUAGES.map(language => ({ value: language, label: LANGUAGE_NAMES[language] ?? t('settings:mapLanguageLocal') })),
+							...MAP_LANGUAGES.map(language => ({ value: language, label: LANGUAGE_NAMES[language] ?? t('settings:mapLanguage.local') })),
 						]}
 						value={settings.mapLanguage ?? 'auto'}
 						onChange={value => update({ mapLanguage: value === 'auto' ? null : value })}
-						accessibilityLabel={t('settings:mapLanguageLabel')}
+						accessibilityLabel={t('settings:mapLanguage.label')}
 					/>
 					<Hint>{t('mobile:settings.mapLanguageDesc')}</Hint>
 				</Setting>
 				{toggle('rotateTilt', t('mobile:settings.rotateTilt'), t('mobile:settings.rotateTiltDesc'))}
-				{toggle('showAddButton', t('settings:showAddButtonLabel'), t('mobile:settings.showAddButtonDesc'))}
+				{toggle('showAddButton', t('settings:showAddButton.label'), t('mobile:settings.showAddButtonDesc'))}
 				{toggle('showLocationBadge', t('mobile:settings.locationBadge'), t('mobile:settings.locationBadgeDesc'))}
 			</Group>
 
-			<Group title={t('mobile:location.title')}>
+			<Group title={t('location:title')}>
 				<LocationSettings key="location" position={position} onPickOnMap={onPickLocation} />
 			</Group>
 
@@ -70,19 +70,19 @@ export const SettingsSheet = ({ visible, position, onClose, onPickLocation }) =>
 			</Group>
 
 			<Group title={t('mobile:settings.filtersTools')}>
-				{toggle('closeFiltersOnApply', t('settings:closeFiltersLabel'), t('mobile:settings.closeFiltersDesc'))}
-				<Setting key="coverage" label={t('settings:coverageStyleLabel')}>
+				{toggle('closeFiltersOnApply', t('settings:closeFilters.label'), t('mobile:settings.closeFiltersDesc'))}
+				<Setting key="coverage" label={t('settings:coverageStyle.label')}>
 					<SegmentedControl
 						value={settings.coverageStyle}
 						onChange={coverageStyle => update({ coverageStyle })}
-						options={[{ value: 'tiles', label: t('settings:coverageStyleTiles') }, { value: 'lines', label: t('settings:coverageStyleLines') }]}
+						options={[{ value: 'tiles', label: t('settings:coverageStyle.tiles') }, { value: 'lines', label: t('settings:coverageStyle.lines') }]}
 					/>
 					<Hint>{t('mobile:settings.coverageStyleDesc')}</Hint>
 				</Setting>
 			</Group>
 
 			<Group title={t('mobile:settings.advanced')}>
-				<Collapsible key="keys" title={t('settings:apiKeysLabel')} summary={ownKeys ? t('mobile:settings.ownKeys', { count: ownKeys }) : t('mobile:settings.builtInKeys')}>
+				<Collapsible key="keys" title={t('settings:apiKeys.label')} summary={ownKeys ? t('mobile:settings.ownKeys', { count: ownKeys }) : t('mobile:settings.builtInKeys')}>
 					<ApiKeysSection />
 				</Collapsible>
 				{config?.bugsnagApiKey ? toggle('errorReportingConsent', t('mobile:settings.errorReporting'), t('mobile:settings.errorReportingDesc')) : null}
@@ -92,7 +92,7 @@ export const SettingsSheet = ({ visible, position, onClose, onPickLocation }) =>
 
 			<View style={styles.actions}>
 				<Button variant="secondary" icon="book" label={t('mobile:settings.replayGuide')} onPress={() => setGuideOpen(true)} />
-				<Button variant="ghost" icon="github" label={t('common:githubRepoTitle')} onPress={() => openLink(GITHUB_URL)} />
+				<Button variant="ghost" icon="github" label={t('common:githubTooltip')} onPress={() => openLink(GITHUB_URL)} />
 			</View>
 		</Sheet>
 	);

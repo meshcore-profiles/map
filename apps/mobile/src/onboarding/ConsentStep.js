@@ -23,12 +23,12 @@ export const ConsentStep = ({ progress, onNext }) => {
 	);
 
 	return (
-		<StepLayout progress={progress} icon="warning" title={t('mobile:errorConsent.title')} text={t('mobile:onboarding.consent.text')} footer={footer}>
+		<StepLayout progress={progress} icon="warning" title={t('mobile:errorConsent.title')} text={t('onboarding:consent.text')} footer={footer}>
 			<InfoCard>
-				<InfoRow icon="check" title={t('mobile:onboarding.consent.sent.title')} info={t('mobile:onboarding.consent.sent.info')} />
-				<InfoRow icon="close" title={t('mobile:onboarding.consent.notSent.title')} info={t('mobile:onboarding.consent.notSent.info')} />
+				<InfoRow icon="check" title={t('onboarding:consent.sent.title')} info={t('onboarding:consent.sent.info')} />
+				<InfoRow icon="close" title={t('onboarding:consent.notSent.title')} info={t('onboarding:consent.notSent.info')} />
 			</InfoCard>
-			<Hint>{t('mobile:onboarding.consent.note')}</Hint>
+			<Hint>{t('onboarding:consent.note')}</Hint>
 		</StepLayout>
 	);
 };

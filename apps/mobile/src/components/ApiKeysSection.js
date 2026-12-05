@@ -52,18 +52,18 @@ export const ApiKeysSection = () => {
 
 		update({ apiKeys: next });
 		haptics.success();
-		showToast(t('settings:apiKeysSaved'), { status: 'success' });
+		showToast(t('settings:apiKeys.saved'), { status: 'success' });
 	};
 
 	return (
 		<View style={styles.root}>
-			<Hint>{t('settings:apiKeysDesc')}</Hint>
+			<Hint>{t('settings:apiKeys.desc')}</Hint>
 			{API_KEY_PROVIDERS.map(({ id, name, url }) => (
 				<Setting key={id} label={name}>
 					<Field
 						value={drafts[id]}
 						onChangeText={value => setDrafts(current => ({ ...current, [id]: value }))}
-						placeholder={t('mobile:settings.keyPlaceholder')}
+						placeholder={t('settings:apiKeys.placeholder')}
 						accessibilityLabel={name}
 						maxLength={512}
 						spellCheck={false}
@@ -71,12 +71,12 @@ export const ApiKeysSection = () => {
 						importantForAutofill="no"
 					/>
 					{invalid[id]
-						? <ErrorText>{t('settings:apiKeysInvalid')}</ErrorText>
-						: settings.apiKeys[id] && drafts[id].trim() === settings.apiKeys[id] ? <Hint>{t('settings:apiKeysActive')}</Hint> : null}
-					<Text style={styles.getKey} onPress={() => openLink(url)} accessibilityRole="link">{t('settings:apiKeysGet')}</Text>
+						? <ErrorText>{t('settings:apiKeys.invalid')}</ErrorText>
+						: settings.apiKeys[id] && drafts[id].trim() === settings.apiKeys[id] ? <Hint>{t('settings:apiKeys.active')}</Hint> : null}
+					<Text style={styles.getKey} onPress={() => openLink(url)} accessibilityRole="link">{t('settings:apiKeys.get')}</Text>
 				</Setting>
 			))}
-			<Button variant="secondary" label={t('settings:apiKeysSave')} disabled={!changed} onPress={save} />
+			<Button variant="secondary" label={t('settings:apiKeys.save')} disabled={!changed} onPress={save} />
 		</View>
 	);
 };

@@ -1,18 +1,24 @@
 {
-	"toggleTitle": "Terrain and range analysis",
-	"closeAria": "Close terrain analysis",
+	"toggleTooltip": "Terrain and range analysis",
+	"closeAriaLabel": "Close terrain analysis",
 	"title": "Terrain and range analysis",
 	"titleWithSource": "Terrain and range analysis (source: {{source}})",
 	"desc": "Select points A and B on the map, or enter node names or coordinates. The tool shows the terrain profile and estimates whether there is a clear line of sight between the points. Elevation data: GEDTM30 model (OpenLandMap, CC BY 4.0).",
-	"antennaHeightA": "Antenna A height (m)",
-	"antennaHeightB": "Antenna B height (m)",
+	"antennaHeight": {
+		"a": "Antenna A height (m)",
+		"b": "Antenna B height (m)"
+	},
 	"analyze": "Analyze",
-	"selectBothPoints": "Select both points: A and B",
-	"pointsTooClose": "Points A and B are too close to each other.",
-	"distance": "Distance",
-	"opticalVisibility": "Line of sight",
-	"blocked": "Blocked",
-	"lineOfSightClear": "Clear",
-	"smallestClearance": "Smallest clearance",
+	"errors": {
+		"selectBothPoints": "Select both points: A and B",
+		"pointsTooClose": "Points A and B are too close to each other."
+	},
+	"result": {
+		"distance": "Distance",
+		"lineOfSight": "Line of sight",
+		"blocked": "Blocked",
+		"clear": "Clear",
+		"smallestClearance": "Smallest clearance"
+	},
 	"chartAriaLabel": "Terrain profile between points A and B"
 }

@@ -94,8 +94,8 @@ test('radio preset names', () => {
 	const t = key => key;
 	const presets = [{ name: 'EU', params: { freq: 869.618, sf: 8, bw: 62.5 } }];
 	assert.equal(radioPresetName(presets, { freq: 869.618, sf: 8, bw: 62.5 }, t), 'EU');
-	assert.equal(radioPresetName(presets, { freq: 915, sf: 8, bw: 62.5 }, t), 'map:customPreset');
-	assert.equal(radioPresetName(presets, {}, t), 'map:noRadioData');
+	assert.equal(radioPresetName(presets, { freq: 915, sf: 8, bw: 62.5 }, t), 'node:preset.custom');
+	assert.equal(radioPresetName(presets, {}, t), 'node:preset.noData');
 });
 
 test('map labels are localized in a copy of the style', () => {

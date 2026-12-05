@@ -19,11 +19,11 @@ export const RegionPicker = ({ region, disabled, onChange }) => {
 	return (
 		<InfoCard>
 			<View style={disabled && styles.disabled} pointerEvents={disabled ? 'none' : 'auto'}>
-				<SegmentedControl value={region} onChange={onChange} options={REGIONS.map(scope => ({ value: scope, label: t(`mobile:onboarding.region.${scope}.title`) }))} />
+				<SegmentedControl value={region} onChange={onChange} options={REGIONS.map(scope => ({ value: scope, label: t(`onboarding:region.${scope}.title`) }))} />
 			</View>
 			<View style={styles.text}>
-				<Text style={styles.info}>{t(`mobile:onboarding.region.${region}.info`)}</Text>
-				<Text style={styles.note}>{t('mobile:onboarding.region.note')}</Text>
+				<Text style={styles.info}>{t(`onboarding:region.${region}.info`)}</Text>
+				<Text style={styles.note}>{t('onboarding:region.note')}</Text>
 			</View>
 		</InfoCard>
 	);

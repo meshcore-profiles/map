@@ -23,16 +23,16 @@ export const useRegionSwitch = () => {
 	const { confirm } = useDialog();
 
 	const askToDownload = useCallback(async region => {
-		let size = t('map:unknownSize');
+		let size = t('map:size.unknown');
 		try {
 			const { bytes } = await fetchRegionInfo(API_BASE, region, { timeoutMs: SIZE_TIMEOUT_MS });
-			if (bytes) size = t('map:aboutSize', { size: formatBytes(bytes) });
+			if (bytes) size = t('map:size.about', { size: formatBytes(bytes) });
 		} catch { /* offline or too slow - show the unknown size */ }
 
 		return confirm({
-			title: t('map:regionWarningTitle'),
-			message: t('map:regionWarningText', { size }),
-			confirmLabel: t('map:downloadAnyway'),
+			title: t('map:region.warning.title'),
+			message: t('map:region.warning.message', { size }),
+			confirmLabel: t('map:region.warning.confirm'),
 		});
 	}, [confirm, t]);
 

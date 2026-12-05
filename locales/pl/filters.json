@@ -1,37 +1,53 @@
 {
-	"toggleTitle": "Przełącz filtry",
+	"toggleTooltip": "Przełącz filtry",
 	"title": "Dostosuj filtry",
-	"nodeTypesLegend": "Typy węzłów",
-	"clients": "Companiony",
-	"repeaters": "Repeatery",
-	"roomServers": "Room serwery",
-	"sensors": "Czujniki",
-	"lastUpdate": "Zaktualizowano po",
-	"added": "Dodano po",
-	"summary": "{{matching}} z {{total}} węzłów",
-	"shareTitle": "Skopiuj link z tymi filtrami",
-	"linkCopied": "Skopiowano link do filtrów",
-	"linkCopyFailed": "Nie udało się skopiować linku",
-	"sharedApplied": "Zastosowano filtry z linku. Nie zostaną zapisane w tej przeglądarce.",
-	"datesTitle": "Daty",
-	"mapTitle": "Mapa",
-	"clusteringZoom": "Grupuj poniżej poziomu przybliżenia",
-	"radioTitle": "Parametry radiowe",
-	"frequency": "Częstotliwość",
-	"sf": "SF · Spreading factor",
-	"cr": "CR · Coding rate",
-	"bw": "BW · Szerokość pasma",
-	"unknownFreq": "Brak danych",
-	"unknownHint": "Węzły bez ustawionej wartości tego parametru lub takie, które nie przesłały jej do mapy",
-	"selectAll": "Wszystkie",
-	"selectNone": "Żadne",
-	"searchFrequency": "Szukaj częstotliwości, np. 868",
-	"noFrequencies": "Brak pasujących częstotliwości.",
+	"nodeTypes": {
+		"title": "Typy węzłów",
+		"client": "Companiony",
+		"repeater": "Repeatery",
+		"roomServer": "Room serwery",
+		"sensor": "Czujniki"
+	},
+	"radio": {
+		"title": "Parametry radiowe",
+		"freq": "Częstotliwość",
+		"sf": "SF · Spreading factor",
+		"cr": "CR · Coding rate",
+		"bw": "BW · Szerokość pasma",
+		"unknown": "Brak danych",
+		"unknownHint": "Węzły bez ustawionej wartości tego parametru lub takie, które nie przesłały jej do mapy",
+		"searchFrequency": "Szukaj częstotliwości, np. 868",
+		"noFrequencies": "Brak pasujących częstotliwości.",
+		"selectAll": "Wszystkie",
+		"selectNone": "Żadne"
+	},
+	"dates": {
+		"title": "Daty",
+		"updatedAfter": "Zaktualizowano po",
+		"addedAfter": "Dodano po"
+	},
+	"map": {
+		"title": "Mapa",
+		"clusteringZoom": "Grupuj poniżej poziomu przybliżenia"
+	},
+	"share": {
+		"tooltip": "Skopiuj link z tymi filtrami",
+		"copied": "Skopiowano link do filtrów",
+		"applied": "Zastosowano filtry z linku. Nie zostaną zapisane w tej przeglądarce."
+	},
 	"apply": "Zastosuj filtry",
-	"restore": "Przywróć moje",
-	"restoreTitle": "Przywróć moje zapisane filtry",
-	"clearFilters": "Resetuj",
-	"updating": "Aktualizowanie danych...",
-	"updated": "Dane zaktualizowane",
-	"updateFailed": "Nie udało się zaktualizować danych"
+	"restore": {
+		"label": "Przywróć moje",
+		"tooltip": "Przywróć moje zapisane filtry"
+	},
+	"reset": "Resetuj",
+	"update": {
+		"pending": "Aktualizowanie danych...",
+		"done": "Dane zaktualizowane",
+		"failed": "Nie udało się zaktualizować danych"
+	},
+	"summary_one": "{{matching}} z {{total}} węzła",
+	"summary_few": "{{matching}} z {{total}} węzłów",
+	"summary_many": "{{matching}} z {{total}} węzłów",
+	"summary_other": "{{matching}} z {{total}} węzła"
 }

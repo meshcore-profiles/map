@@ -1,0 +1,124 @@
+{
+	"next": "Next",
+	"back": "Back",
+	"skip": "Skip",
+	"step": "Step {{step}} of {{count}}",
+	"welcome": {
+		"title": "Welcome to MeshCore Map",
+		"text": "Set up the app and choose what to download for offline use.",
+		"start": "Get started",
+		"nodes": {
+			"title": "MeshCore network nodes",
+			"info": "Discover repeaters, companions, room servers, and sensors."
+		},
+		"offline": {
+			"title": "Offline access",
+			"info": "View saved node data without an internet connection."
+		},
+		"tools": {
+			"title": "Field tools",
+			"info": "Analyze terrain and radio coverage, plan routes between nodes, and measure distances."
+		}
+	},
+	"location": {
+		"title": "Your location",
+		"text": "Set your location to see your position on the map and find nearby repeaters. You can do this later.",
+		"allow": "Use device location",
+		"set": {
+			"gps": "Location found",
+			"manual": "Location set manually",
+			"rough": "Approximate location"
+		},
+		"roughHint": "The app will update your position if your device provides a more accurate reading.",
+		"uses": {
+			"map": {
+				"title": "Your position on the map",
+				"info": "When you use device location, your position updates while the app is open."
+			},
+			"offline": {
+				"title": "Offline map of your area",
+				"info": "Download a map of your area to use without an internet connection."
+			},
+			"nodes": {
+				"title": "Nearby repeaters",
+				"info": "Check the distance to the nearest repeater on the map."
+			}
+		}
+	},
+	"region": {
+		"text": "Choose a region for downloading MeshCore node data.",
+		"pl": {
+			"title": "Poland only",
+			"info": "Download less data. The map may run more smoothly on older devices."
+		},
+		"all": {
+			"title": "Worldwide",
+			"info": "All MeshCore nodes shown on the public map."
+		},
+		"note": "If you're near the Polish border, choose Worldwide to include nodes in neighboring countries. You can change the region later under Nodes in settings."
+	},
+	"nodes": {
+		"title": "Node list",
+		"text": "The downloaded node list is available offline. It refreshes automatically while the app is open and online.",
+		"download": "Download node list",
+		"later": "Continue without downloading",
+		"laterHint": "The app will try downloading the list again after setup. You can also start the download under Nodes in settings.",
+		"source": "Node data comes from the public map at map.meshcore.io and includes only nodes that their owners have chosen to share publicly. Additional repeaters may be operating in your area."
+	},
+	"presets": {
+		"text": "Predefined MeshCore radio configurations, downloaded automatically.",
+		"failed": "Check your internet connection. The app will retry after setup.",
+		"later": "Continue without downloading",
+		"uses": {
+			"node": {
+				"title": "Node settings",
+				"info": "See which configuration a node is using."
+			},
+			"coverage": {
+				"title": "Coverage analysis",
+				"info": "Fill in parameters with a single selection."
+			}
+		}
+	},
+	"offline": {
+		"needsLocation": "Set your location to download a map of your area.",
+		"title": "Offline map",
+		"text": "Use the map in the field, even without an internet connection.",
+		"radius": "{{radius}} km",
+		"note": "The outlined area will be downloaded from OpenFreeMap. Use Wi-Fi if you have a limited data plan. Download additional areas in the \"Offline maps\" section.",
+		"download": "Download map (approx. {{size}} MB)",
+		"areaName": "My local area",
+		"saved": "Area downloaded",
+		"savedInfo": "Available offline when using OpenFreeMap.",
+		"received": "Saved {{size}}"
+	},
+	"consent": {
+		"text": "Allow the app to send anonymous crash reports via Bugsnag? These reports help us identify and fix bugs.",
+		"note": "The app sends crash reports only with your permission. You can change your choice in settings.",
+		"sent": {
+			"title": "Included in reports",
+			"info": "Error details, app and operating system versions, and the device manufacturer and model."
+		},
+		"notSent": {
+			"title": "Excluded from reports",
+			"info": "Location, user and device identifiers, and in-app activity history."
+		}
+	},
+	"open": "Open map",
+	"facts": {
+		"transfer": "To download",
+		"stored": "On device",
+		"refresh": "Automatic refresh",
+		"refreshEvery": "every {{minutes}} min",
+		"free": "Free space",
+		"detail": "Level of detail",
+		"area": "Area dimensions",
+		"areaSize": "Approx. {{side}} × {{side}} km"
+	},
+	"summary": {
+		"total": "Total nodes",
+		"nearby": "Repeaters within {{radius}} km",
+		"nearest": "Repeater closest to you",
+		"nearestDistance": "Distance"
+	}
+}

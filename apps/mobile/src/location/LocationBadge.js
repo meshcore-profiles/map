@@ -37,7 +37,7 @@ const useBadge = position => {
 	const { t } = useI18n();
 	const { key, tone, icon } = describe(position);
 
-	return { label: t(`mobile:location.badge.${key}`, { accuracy: position.accuracy ? formatDistance(position.accuracy) : '' }), color: TONES[tone], icon };
+	return { label: t(`location:badge.${key}`, { accuracy: position.accuracy ? formatDistance(position.accuracy) : '' }), color: TONES[tone], icon };
 };
 
 const Content = ({ label, color, icon }) => (

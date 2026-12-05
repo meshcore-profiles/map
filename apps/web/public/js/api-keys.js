@@ -23,18 +23,18 @@ export const initApiKeySettings = ({ container, saveButton }) => {
 		link.href = url;
 		link.target = '_blank';
 		link.rel = 'noopener noreferrer';
-		link.textContent = t('settings:apiKeysGet');
+		link.textContent = t('settings:apiKeys.get');
 		label.append(' - ', link);
 
 		const input = document.createElement('input');
 		Object.assign(input, { type: 'text', id: `setting-key-${id}`, className: 'date-input', value: saved[id] || '', autocomplete: 'off', spellcheck: false, maxLength: 512 });
 		input.setAttribute('aria-describedby', `setting-key-${id}-status`);
-		input.placeholder = t('settings:apiKeysPlaceholder');
+		input.placeholder = t('settings:apiKeys.placeholder');
 
 		const status = document.createElement('p');
 		status.id = `setting-key-${id}-status`;
 		status.className = 'setting-desc setting-key-status';
-		status.textContent = saved[id] ? t('settings:apiKeysActive') : '';
+		status.textContent = saved[id] ? t('settings:apiKeys.active') : '';
 
 		row.append(label, input, status);
 		container.append(row);
@@ -52,7 +52,7 @@ export const initApiKeySettings = ({ container, saveButton }) => {
 
 			input.setAttribute('aria-invalid', String(invalid));
 			if (invalid) {
-				status.textContent = t('settings:apiKeysInvalid');
+				status.textContent = t('settings:apiKeys.invalid');
 				valid = false;
 			}
 			if (key) next[id] = key;

@@ -1,0 +1,60 @@
+{
+	"change": "Zmień mapę",
+	"default": "Domyślna",
+	"loading": "Wczytywanie mapy...",
+	"loaded": "Mapa wczytana",
+	"unavailable": "niedostępna",
+	"fallback": "Mapa \"{{failed}}\" jest niedostępna: {{reason}}. Wyświetlamy \"{{fallback}}\".",
+	"using": "Mapa \"{{failed}}\" jest niedostępna: {{reason}}. Wyświetlamy \"{{active}}\".",
+	"allFailed": "Nie udało się wczytać żadnej mapy: {{reason}}.",
+	"failure": {
+		"denied": "odmowa dostępu (HTTP {{status}}), możliwe przyczyny to osiągnięty limit lub nieprawidłowy klucz API",
+		"limit": "zbyt wiele zapytań (HTTP 429), prawdopodobnie osiągnięto limit",
+		"server": "błąd serwera (HTTP {{status}})",
+		"network": "brak połączenia z serwerem",
+		"unknown": "brak poprawnej odpowiedzi (możliwy limit lub problem z połączeniem)",
+		"keyRejected": "klucz API został prawdopodobnie odrzucony lub osiągnięto przypisany do niego limit"
+	},
+	"missingApiKey": "Mapa \"{{name}}\" jest niedostępna (brak klucza API). Wybrano domyślną mapę.",
+	"needsKey": {
+		"message": "Ta mapa wymaga klucza API. Dodaj własny w ustawieniach.",
+		"badge": "wymaga klucza API"
+	},
+	"categories": {
+		"maps": "Mapy",
+		"satellite": "Satelitarne"
+	},
+	"types": {
+		"tiles": "raster",
+		"vector": "wektor"
+	},
+	"typeInfo": {
+		"tiles": "Kafelki rastrowe: gotowe obrazy, które mniej obciążają urządzenie.",
+		"vector": "Mapa wektorowa: rysowana na urządzeniu za pomocą WebGL. Pozostaje ostra przy powiększaniu, ale może bardziej obciążać urządzenie."
+	},
+	"info": {
+		"CartoDB Dark": "Ciemna mapa uliczna CARTO. Wymaga klucza API. Darmowy plan obejmuje miesięcznie 5 mln żądań kafelków przy użytku niekomercyjnym i 1 mln przy komercyjnym. Limit jest wspólny dla wszystkich kluczy danego klienta.",
+		"CartoDB Positron": "Jasna, minimalistyczna mapa uliczna CARTO. Wymaga klucza API. Darmowy plan obejmuje miesięcznie 5 mln żądań kafelków przy użytku niekomercyjnym i 1 mln przy komercyjnym. Limit jest wspólny dla wszystkich kluczy danego klienta.",
+		"OpenStreetMap": "Standardowa mapa OpenStreetMap z oficjalnego serwera kafelków. Służy do interaktywnego przeglądania, bez gwarancji dostępności. Masowe pobieranie i pobieranie na zapas są niedozwolone, a intensywne korzystanie z usługi może skutkować blokadą.",
+		"Esri Hybrid": "Zdjęcia satelitarne Esri z nałożonymi granicami i nazwami miejsc. Wymaga klucza API ArcGIS (darmowy miesięczny limit). Regulamin Esri nie pozwala przechowywać jej danych mapowych, dlatego mapa jest przeznaczona do użytku online. Korzystając z niej, musisz przestrzegać umowy ArcGIS Location Platform.",
+		"OpenTopoMap": "Mapa topograficzna udostępniana przez serwer społecznościowy o ograniczonej przepustowości. Należy unikać generowania dużego ruchu.",
+		"MapTiler Outdoor": "Mapa terenowa MapTiler z drogami, szlakami i informacjami topograficznymi. Wymaga klucza API. Darmowy plan jest przeznaczony do użytku niekomercyjnego, ma miesięczny limit i pozwala jedynie na tymczasowe przechowywanie danych w pamięci podręcznej.",
+		"MapTiler Hybrid": "Zdjęcia satelitarne MapTiler z nałożonymi granicami i lokalnymi nazwami miejsc. Wymaga klucza API. Darmowy plan jest przeznaczony do użytku niekomercyjnego, ma miesięczny limit i pozwala jedynie na tymczasowe przechowywanie danych w pamięci podręcznej.",
+		"CyclOSM": "Mapa rowerowa oparta na danych OpenStreetMap. Korzysta z serwera społecznościowego openstreetmap.fr, dlatego należy zachować umiarkowany poziom ruchu.",
+		"Humanitarian OSM": "Styl mapy OpenStreetMap opracowany przez HOT na potrzeby działań humanitarnych. Korzysta z serwera społecznościowego openstreetmap.fr, dlatego należy unikać generowania dużego ruchu.",
+		"OpenFreeMap": "Wektorowa mapa uliczna wyświetlana przez MapLibre. Bezpłatna, bez klucza API i bez deklarowanego limitu zapytań. Wymaga obsługi WebGL i może bardziej obciążać urządzenie."
+	},
+	"sources": "Źródła",
+	"attribution": {
+		"CartoDB Dark": "&copy; <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>, &copy; <a href=\"https://carto.com/attribution\">CARTO</a>",
+		"CartoDB Positron": "&copy; <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>, &copy; <a href=\"https://carto.com/attribution\">CARTO</a>",
+		"OpenStreetMap": "Kafelki: &copy; <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>",
+		"Esri Hybrid": "Powered by <a href=\"https://www.esri.com/\">Esri</a> | Sources: Esri, Vantor, Earthstar Geographics, TomTom, Garmin, FAO, NOAA, USGS, &copy; OpenStreetMap contributors, and the GIS User Community",
+		"OpenTopoMap": "Kafelki: &copy; <a href=\"https://opentopomap.org\">OpenTopoMap</a> (<a href=\"https://creativecommons.org/licenses/by-sa/3.0/\">CC-BY-SA</a>) Dane: &copy; <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>, SRTM",
+		"MapTiler Outdoor": "Kafelki: &copy; <a href=\"https://www.maptiler.com/copyright\">MapTiler</a> &copy; <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>",
+		"MapTiler Hybrid": "Kafelki: &copy; <a href=\"https://www.maptiler.com/copyright\">MapTiler</a> &copy; <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>",
+		"CyclOSM": "Kafelki: &copy; <a href=\"https://www.cyclosm.org\">CyclOSM</a> &copy; <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>",
+		"Humanitarian OSM": "Kafelki: &copy; <a href=\"https://www.hotosm.org\">HOT</a> &copy; <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>",
+		"OpenFreeMap": "Kafelki: &copy; <a href=\"https://openfreemap.org\">OpenFreeMap</a> &copy; <a href=\"https://www.openmaptiles.org\">OpenMapTiles</a> Dane: &copy; <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+	}
+}

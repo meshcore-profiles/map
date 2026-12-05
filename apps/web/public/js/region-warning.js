@@ -43,7 +43,7 @@ export const initRegionWarning = ({ apiUrl }) => {
 	return {
 		async confirm(region) {
 			const size = await fetchSize(region);
-			sizeEl.textContent = size ? t('map:aboutSize', { size: ntools.formatBytes(size) }) : t('map:unknownSize');
+			sizeEl.textContent = size ? t('map:size.about', { size: ntools.formatBytes(size) }) : t('map:size.unknown');
 
 			return ask();
 		},

@@ -29,7 +29,7 @@ const seo = buildSeo(locals); %>
 </head>
 <body>
 <main id="map"></main>
-<div id="loading-overlay" role="status" aria-live="polite" aria-label="<%= t('map:loadingAriaLabel') %>" hidden>
+<div id="loading-overlay" role="status" aria-live="polite" aria-label="<%= t('map:loading.ariaLabel') %>" hidden>
 	<div id="loading-card">
 		<div id="spinner"></div>
 		<div id="loading-status"></div>
@@ -46,15 +46,15 @@ const seo = buildSeo(locals); %>
 	</a>
 	<span id="stats-divider"></span>
 	<span id="stats-counts"></span>
-	<button type="button" class="region-toggle-btn" id="stats-toggle" title="<%= t('stats:toggleTitle') %>" aria-label="<%= t('stats:toggleTitle') %>">
+	<button type="button" class="region-toggle-btn" id="stats-toggle" title="<%= t('stats:toggleTooltip') %>" aria-label="<%= t('stats:toggleTooltip') %>">
 		<svg class="icon" aria-hidden="true"><use href="/icons/icons.svg#chart"></use></svg>
 	</button>
 
 	<span class="spacer" id="spacer-1"></span>
 	<form id="search-form">
 		<svg class="icon" id="search-icon" aria-hidden="true"><use href="/icons/icons.svg#search"></use></svg>
-		<input type="text" class="text-input" id="search-input" placeholder="<%= t('map:searchPlaceholder') %>" autocomplete="off">
-		<button type="button" id="filter-toggle" title="<%= t('filters:toggleTitle') %>" aria-label="<%= t('filters:toggleTitle') %>" aria-expanded="false" aria-controls="node-filter">
+		<input type="text" class="text-input" id="search-input" placeholder="<%= t('map:search.placeholder') %>" autocomplete="off">
+		<button type="button" id="filter-toggle" title="<%= t('filters:toggleTooltip') %>" aria-label="<%= t('filters:toggleTooltip') %>" aria-expanded="false" aria-controls="node-filter">
 			<svg class="icon" aria-hidden="true"><use href="/icons/icons.svg#filter"></use></svg>
 			<span id="filter-active-dot" hidden></span>
 		</button>
@@ -62,21 +62,21 @@ const seo = buildSeo(locals); %>
 
 	<span class="spacer" id="spacer-2"></span>
 	<% if (site.showRegionToggle) { %>
-		<button type="button" class="region-toggle-btn" id="region-toggle" title="<%= t('map:showAllWorld') %>" aria-label="<%= t('map:showAllWorld') %>">
+		<button type="button" class="region-toggle-btn" id="region-toggle" title="<%= t('map:region.showAll') %>" aria-label="<%= t('map:region.showAll') %>">
 			<svg class="icon" aria-hidden="true"><use href="/icons/icons.svg#globe"></use></svg>
-			<span id="region-toggle-label"><%= t('map:polandOnlyLabel') %></span>
+			<span id="region-toggle-label"><%= t('map:region.polandOnly') %></span>
 		</button>
 	<% } %>
-	<button type="button" class="region-toggle-btn" id="basemap-toggle" title="<%= t('map:changeMapLabel') %>" aria-label="<%= t('map:changeMapLabel') %>">
+	<button type="button" class="region-toggle-btn" id="basemap-toggle" title="<%= t('basemap:change') %>" aria-label="<%= t('basemap:change') %>">
 		<svg class="icon" aria-hidden="true"><use href="/icons/icons.svg#layers"></use></svg>
-		<span id="basemap-toggle-label"><%= t('map:changeMapLabel') %></span>
+		<span id="basemap-toggle-label"><%= t('basemap:change') %></span>
 	</button>
 	<% if (site.languageSwitcher === 'dropdown') { %>
-		<button type="button" id="lang-toggle" class="region-toggle-btn lang-toggle" aria-label="<%= t('common:langLabel') %>" aria-expanded="false" aria-controls="lang-menu">
+		<button type="button" id="lang-toggle" class="region-toggle-btn lang-toggle" aria-label="<%= t('common:language') %>" aria-expanded="false" aria-controls="lang-menu">
 			<%= _curMeta.name %>
 		</button>
 	<% } %>
-	<a href="<%= site.githubUrl %>" id="github-link" title="<%= t('common:githubRepoTitle') %>" aria-label="<%= t('common:githubRepoTitle') %>" target="_blank" rel="noopener">
+	<a href="<%= site.githubUrl %>" id="github-link" title="<%= t('common:githubTooltip') %>" aria-label="<%= t('common:githubTooltip') %>" target="_blank" rel="noopener">
 		<svg class="icon" aria-hidden="true"><use href="/icons/icons.svg#github"></use></svg>
 	</a>
 </header>
@@ -88,7 +88,7 @@ const seo = buildSeo(locals); %>
 			<p class="filters-summary" id="filters-summary" aria-live="polite" hidden></p>
 		</div>
 		<div class="filters-header-actions">
-			<button type="button" class="filters-icon-btn" id="filters-share" title="<%= t('filters:shareTitle') %>" aria-label="<%= t('filters:shareTitle') %>">
+			<button type="button" class="filters-icon-btn" id="filters-share" title="<%= t('filters:share.tooltip') %>" aria-label="<%= t('filters:share.tooltip') %>">
 				<svg class="icon" aria-hidden="true"><use href="/icons/icons.svg#link"></use></svg>
 			</button>
 			<button type="button" class="filters-icon-btn" id="filters-close" title="<%= t('common:close') %>" aria-label="<%= t('common:close') %>">
@@ -98,57 +98,57 @@ const seo = buildSeo(locals); %>
 	</div>
 	<div class="filters-body">
 		<fieldset id="node-type-group" class="filter-section">
-			<legend><%= t('filters:nodeTypesLegend') %></legend>
+			<legend><%= t('filters:nodeTypes.title') %></legend>
 			<div class="filter-type-grid">
-				<% [['1', 'clients'], ['2', 'repeaters'], ['3', 'roomServers'], ['4', 'sensors']].forEach(([value, key]) => { %>
-					<label class="filter-chip"><input type="checkbox" class="node-type-checkbox" value="<%= value %>" checked><span><%= t(`filters:${key}`) %></span></label>
+				<% [['1', 'client'], ['2', 'repeater'], ['3', 'roomServer'], ['4', 'sensor']].forEach(([value, key]) => { %>
+					<label class="filter-chip"><input type="checkbox" class="node-type-checkbox" value="<%= value %>" checked><span><%= t(`filters:nodeTypes.${key}`) %></span></label>
 				<% }); %>
 			</div>
 		</fieldset>
 		<div class="filter-section">
-			<h3><%= t('filters:radioTitle') %></h3>
+			<h3><%= t('filters:radio.title') %></h3>
 			<% ['freq', 'sf', 'cr', 'bw'].forEach(key => { %>
 				<fieldset class="radio-filter-group" id="<%= key %>-filter-group" data-radio-filter="<%= key %>">
 					<legend>
 					<span class="radio-filter-heading">
 						<span class="radio-filter-title">
-							<%= t(`filters:${key === 'freq' ? 'frequency' : key}`) %>
+							<%= t(`filters:radio.${key}`) %>
 							<span class="radio-filter-count" data-count></span>
 						</span>
 						<span class="filter-bulk-actions">
-							<button type="button" data-select="all"><%= t('filters:selectAll') %></button>
-							<button type="button" data-select="none"><%= t('filters:selectNone') %></button>
+							<button type="button" data-select="all"><%= t('filters:radio.selectAll') %></button>
+							<button type="button" data-select="none"><%= t('filters:radio.selectNone') %></button>
 						</span>
 					</span>
 					</legend>
 					<% if (key === 'freq') { %>
-						<input type="search" id="freq-filter-search" class="date-input" aria-label="<%= t('filters:searchFrequency') %>" placeholder="<%= t('filters:searchFrequency') %>" autocomplete="off">
+						<input type="search" id="freq-filter-search" class="date-input" aria-label="<%= t('filters:radio.searchFrequency') %>" placeholder="<%= t('filters:radio.searchFrequency') %>" autocomplete="off">
 					<% } %>
 					<div class="filter-chip-grid" id="<%= key %>-filter-list"></div>
 					<% if (key === 'freq') { %>
-						<p class="filter-help" id="freq-filter-empty" hidden><%= t('filters:noFrequencies') %></p>
+						<p class="filter-help" id="freq-filter-empty" hidden><%= t('filters:radio.noFrequencies') %></p>
 					<% } %>
 				</fieldset>
 			<% }); %>
 		</div>
 		<div class="filter-section">
-			<h3><%= t('filters:datesTitle') %></h3>
+			<h3><%= t('filters:dates.title') %></h3>
 			<div class="filter-date-grid">
 				<div class="field-group">
-					<label for="from-insert-date"><%= t('filters:added') %></label>
+					<label for="from-insert-date"><%= t('filters:dates.addedAfter') %></label>
 					<input type="date" class="date-input" id="from-insert-date">
 				</div>
 				<div class="field-group">
-					<label for="from-date"><%= t('filters:lastUpdate') %></label>
+					<label for="from-date"><%= t('filters:dates.updatedAfter') %></label>
 					<input type="date" class="date-input" id="from-date">
 				</div>
 			</div>
 		</div>
 		<div class="filter-section">
-			<h3><%= t('filters:mapTitle') %></h3>
+			<h3><%= t('filters:map.title') %></h3>
 			<div class="field-group">
 				<div class="field-head">
-					<label for="clustering-zoom"><%= t('filters:clusteringZoom') %></label>
+					<label for="clustering-zoom"><%= t('filters:map.clusteringZoom') %></label>
 					<output id="clustering-zoom-value" for="clustering-zoom">11</output>
 				</div>
 				<input type="range" id="clustering-zoom" min="10" max="17" value="11">
@@ -157,8 +157,8 @@ const seo = buildSeo(locals); %>
 	</div>
 	<div class="filters-footer">
 		<div class="filters-actions">
-			<button type="button" class="restore-filters-btn" id="restore-filters-btn" title="<%= t('filters:restoreTitle') %>" hidden><%= t('filters:restore') %></button>
-			<button type="button" class="clear-filters-btn" id="clear-filters-btn"><%= t('filters:clearFilters') %></button>
+			<button type="button" class="restore-filters-btn" id="restore-filters-btn" title="<%= t('filters:restore.tooltip') %>" hidden><%= t('filters:restore.label') %></button>
+			<button type="button" class="clear-filters-btn" id="clear-filters-btn"><%= t('filters:reset') %></button>
 			<button type="button" class="apply-filters-btn" id="apply-filters-btn"><%= t('filters:apply') %></button>
 		</div>
 	</div>
@@ -168,31 +168,31 @@ const seo = buildSeo(locals); %>
 
 <ul id="basemap-menu" class="dropdown-menu" hidden></ul>
 <% if (site.languageSwitcher === 'dropdown') { %>
-	<ul id="lang-menu" class="dropdown-menu" aria-label="<%= t('common:langLabel') %>" hidden>
+	<ul id="lang-menu" class="dropdown-menu" aria-label="<%= t('common:language') %>" hidden>
 		<% languages.forEach(l => { %><li><a href="<%= site.crossLinks?.[l.code] || langPath(l.code, '/') %>" lang="<%= l.code %>" <%- site.crossLinks?.[l.code] ? '' : `data-setlang="${l.code}" ` %><%- l.code === languageCode ? 'class="active" aria-current="true"' : '' %>><%= l.name %></a></li><% }); %>
 	</ul>
 <% } %>
 
 <div id="fab-stack">
-	<button type="button" class="fab fab-secondary" id="terrain-toggle" title="<%= t('terrain:toggleTitle') %>" aria-label="<%= t('terrain:toggleTitle') %>">
+	<button type="button" class="fab fab-secondary" id="terrain-toggle" title="<%= t('terrain:toggleTooltip') %>" aria-label="<%= t('terrain:toggleTooltip') %>">
 		<svg class="icon" aria-hidden="true"><use href="/icons/icons.svg#terrain"></use></svg>
 	</button>
-	<button type="button" class="fab fab-secondary" id="coverage-toggle" title="<%= t('coverage:toggleTitle') %>" aria-label="<%= t('coverage:toggleTitle') %>">
+	<button type="button" class="fab fab-secondary" id="coverage-toggle" title="<%= t('coverage:toggleTooltip') %>" aria-label="<%= t('coverage:toggleTooltip') %>">
 		<svg class="icon" aria-hidden="true"><use href="/icons/icons.svg#coverage"></use></svg>
 	</button>
-	<button type="button" class="fab fab-secondary" id="route-toggle" title="<%= t('route:toggleTitle') %>" aria-label="<%= t('route:toggleTitle') %>">
+	<button type="button" class="fab fab-secondary" id="route-toggle" title="<%= t('route:toggleTooltip') %>" aria-label="<%= t('route:toggleTooltip') %>">
 		<svg class="icon" aria-hidden="true"><use href="/icons/icons.svg#route"></use></svg>
 	</button>
-	<button type="button" class="fab fab-secondary" id="measure-toggle" title="<%= t('measure:toggleTitle') %>" aria-label="<%= t('measure:toggleTitle') %>">
+	<button type="button" class="fab fab-secondary" id="measure-toggle" title="<%= t('measure:toggleTooltip') %>" aria-label="<%= t('measure:toggleTooltip') %>">
 		<svg class="icon" aria-hidden="true"><use href="/icons/icons.svg#ruler"></use></svg>
 	</button>
 	<button type="button" class="fab fab-secondary" id="settings-toggle" title="<%= t('settings:title') %>" aria-label="<%= t('settings:title') %>">
 		<svg class="icon" aria-hidden="true"><use href="/icons/icons.svg#settings"></use></svg>
 	</button>
-	<button type="button" class="fab fab-secondary" id="legend-toggle" title="<%= t('legend:toggleTitle') %>" aria-label="<%= t('legend:toggleTitle') %>">
+	<button type="button" class="fab fab-secondary" id="legend-toggle" title="<%= t('legend:toggleTooltip') %>" aria-label="<%= t('legend:toggleTooltip') %>">
 		<svg class="icon" aria-hidden="true"><use href="/icons/icons.svg#info"></use></svg>
 	</button>
-	<a class="fab" id="fab-primary" title="<%= t('map:addNodeTitle') %>" aria-label="<%= t('map:addNodeTitle') %>" target="_blank" rel="noopener" href="<%= site.addNodeUrl %>">
+	<a class="fab" id="fab-primary" title="<%= t('map:addNodeTooltip') %>" aria-label="<%= t('map:addNodeTooltip') %>" target="_blank" rel="noopener" href="<%= site.addNodeUrl %>">
 		<svg class="icon" aria-hidden="true"><use href="/icons/icons.svg#plus"></use></svg>
 	</a>
 </div>
@@ -201,14 +201,14 @@ const seo = buildSeo(locals); %>
 	<div class="settings-panel" id="region-warning-panel" role="dialog" aria-modal="true" aria-labelledby="region-warning-title">
 		<div class="modal-warning-header">
 			<span class="modal-warning-icon"><svg class="icon" aria-hidden="true"><use href="/icons/icons.svg#warning"></use></svg></span>
-			<div class="modal-title" id="region-warning-title"><%= t('map:regionWarningTitle') %></div>
+			<div class="modal-title" id="region-warning-title"><%= t('map:region.warning.title') %></div>
 		</div>
 		<p id="region-warning-text">
-			<%- t('map:regionWarningText', { size: `<span id="region-warning-size">${t('map:unknownSize')}</span>` }) %>
+			<%- t('map:region.warning.message', { size: `<span id="region-warning-size">${t('map:size.unknown')}</span>` }) %>
 		</p>
 		<div id="region-warning-actions">
 			<button type="button" class="region-warning-btn" id="region-warning-cancel"><%= t('common:cancel') %></button>
-			<button type="button" class="region-warning-btn" id="region-warning-confirm"><%= t('map:downloadAnyway') %></button>
+			<button type="button" class="region-warning-btn" id="region-warning-confirm"><%= t('map:region.warning.confirm') %></button>
 		</div>
 	</div>
 </div>
@@ -220,7 +220,7 @@ const seo = buildSeo(locals); %>
 		</button>
 		<div class="modal-warning-header">
 			<span class="modal-warning-icon"><svg class="icon" aria-hidden="true"><use href="/icons/icons.svg#warning"></use></svg></span>
-			<div class="modal-title" id="contact-error-title"><%= t('map:addContactErrorTitle') %></div>
+			<div class="modal-title" id="contact-error-title"><%= t('node:contact.error.title') %></div>
 		</div>
 		<p id="contact-error-text"></p>
 	</div>
@@ -231,7 +231,7 @@ const seo = buildSeo(locals); %>
 		<button type="button" class="modal-close-btn" id="node-deletion-close" aria-label="<%= t('common:close') %>">
 			<svg class="icon" aria-hidden="true"><use href="/icons/icons.svg#close"></use></svg>
 		</button>
-		<div class="modal-title" id="node-deletion-title"><%= t('map:reportDeletion') %></div>
+		<div class="modal-title" id="node-deletion-title"><%= t('deletion:action') %></div>
 		<p id="node-deletion-text"></p>
 		<div id="node-deletion-identity">
 			<div id="node-deletion-name"></div>
@@ -241,147 +241,147 @@ const seo = buildSeo(locals); %>
 		<p id="node-deletion-status" role="status" aria-live="polite" hidden></p>
 		<div id="node-deletion-actions">
 			<button type="button" class="region-warning-btn" id="node-deletion-done" hidden><%= t('common:close') %></button>
-			<button type="button" class="region-warning-btn" id="node-deletion-no"><%= t('map:deletion.no') %></button>
-			<button type="button" class="region-warning-btn" id="node-deletion-yes"><%= t('map:deletion.yes') %></button>
-			<button type="button" class="region-warning-btn" id="node-deletion-retry" hidden><%= t('map:deletion.retry') %></button>
-			<a class="region-warning-btn" id="node-deletion-email" hidden><%= t('map:deletion.openEmail') %></a>
+			<button type="button" class="region-warning-btn" id="node-deletion-no"><%= t('deletion:no') %></button>
+			<button type="button" class="region-warning-btn" id="node-deletion-yes"><%= t('deletion:confirmOwner') %></button>
+			<button type="button" class="region-warning-btn" id="node-deletion-retry" hidden><%= t('common:retry') %></button>
+			<a class="region-warning-btn" id="node-deletion-email" hidden><%= t('deletion:openEmail') %></a>
 		</div>
 	</div>
 </div>
 
 <% if (site.telemavixPromo) { %>
-<aside id="telemavix-banner" aria-label="<%= t('map:telemavixBanner.title') %>" hidden>
+<aside id="telemavix-banner" aria-label="<%= t('map:banners.telemavix.title') %>" hidden>
 	<div class="app-banner-text">
-		<strong><%= t('map:telemavixBanner.title') %></strong>
-		<span><%= t('map:telemavixBanner.text') %></span>
+		<strong><%= t('map:banners.telemavix.title') %></strong>
+		<span><%= t('map:banners.telemavix.text') %></span>
 	</div>
 	<div class="app-banner-actions">
-		<button type="button" class="app-banner-dismiss"><%= t('map:telemavixBanner.dismiss') %></button>
-		<a class="app-banner-open" href="https://sefinek.net<%= languageCode === 'pl' ? '/pl' : '' %>/projects/telemavix/closed-alpha-testing" target="_blank" rel="noopener"><%= t('map:telemavixBanner.join') %></a>
+		<button type="button" class="app-banner-dismiss"><%= t('common:notNow') %></button>
+		<a class="app-banner-open" href="https://sefinek.net<%= languageCode === 'pl' ? '/pl' : '' %>/projects/telemavix/closed-alpha-testing" target="_blank" rel="noopener"><%= t('map:banners.telemavix.join') %></a>
 	</div>
 </aside>
 <% } %>
 
 <div class="modal-overlay" id="settings-overlay" hidden>
 	<div class="settings-panel" id="settings-panel" role="dialog" aria-modal="true" aria-labelledby="settings-title">
-		<button type="button" class="modal-close-btn" id="settings-close-btn" aria-label="<%= t('settings:closeAria') %>">
+		<button type="button" class="modal-close-btn" id="settings-close-btn" aria-label="<%= t('settings:closeAriaLabel') %>">
 			<svg class="icon" aria-hidden="true"><use href="/icons/icons.svg#close"></use></svg>
 		</button>
 
 		<aside class="settings-sidebar">
 			<div class="modal-title" id="settings-title"><%= t('settings:title') %></div>
-			<div class="settings-tabs" id="settings-tabs" role="tablist" aria-orientation="vertical" aria-label="<%= t('settings:tabsAria') %>">
-				<% [{ id: 'general', icon: 'settings', key: 'tabGeneral' }, { id: 'tools', icon: 'wrench', key: 'tabTools' }, { id: 'maps', icon: 'layers', key: 'tabMaps' }, { id: 'data', icon: 'info', key: 'tabData' }].forEach((tab, i) => { %>
+			<div class="settings-tabs" id="settings-tabs" role="tablist" aria-orientation="vertical" aria-label="<%= t('settings:tabs.ariaLabel') %>">
+				<% [{ id: 'general', icon: 'settings', }, { id: 'tools', icon: 'wrench', }, { id: 'maps', icon: 'layers', }, { id: 'data', icon: 'info', }].forEach((tab, i) => { %>
 				<button type="button" class="settings-tab" role="tab" id="settings-tab-<%= tab.id %>" aria-controls="settings-pane-<%= tab.id %>" aria-selected="<%= i === 0 %>" tabindex="<%= i === 0 ? 0 : -1 %>">
 					<svg class="icon" aria-hidden="true"><use href="/icons/icons.svg#<%= tab.icon %>"></use></svg>
-					<span><%= t('settings:' + tab.key) %></span>
+					<span><%= t(`settings:tabs.${tab.id}.label`) %></span>
 				</button>
 				<% }); %>
 			</div>
-			<button type="button" class="settings-version" id="settings-version" title="<%= t('settings:openChangelog') %>">
-				<span><%= t('settings:version', { version: v }) %></span>
-				<% if (releaseDate) { %><time datetime="<%= releaseDate %>"><%= t('settings:released', { date: languageCode === 'pl' ? releaseDate.split('-').reverse().join('.') : releaseDate }) %></time><% } %>
+			<button type="button" class="settings-version" id="settings-version" title="<%= t('settings:release.openChangelog') %>">
+				<span><%= t('settings:release.version', { version: v }) %></span>
+				<% if (releaseDate) { %><time datetime="<%= releaseDate %>"><%= t('settings:release.date', { date: languageCode === 'pl' ? releaseDate.split('-').reverse().join('.') : releaseDate }) %></time><% } %>
 			</button>
 		</aside>
 
 		<div class="settings-content">
 			<section class="settings-pane" role="tabpanel" id="settings-pane-general" aria-labelledby="settings-tab-general">
-				<h2 class="settings-pane-title"><%= t('settings:tabGeneral') %></h2>
-				<p class="settings-pane-desc"><%= t('settings:generalDesc') %></p>
+				<h2 class="settings-pane-title"><%= t('settings:tabs.general.label') %></h2>
+				<p class="settings-pane-desc"><%= t('settings:tabs.general.desc') %></p>
 				<div class="settings-card">
 					<div class="settings-row">
 						<div class="settings-row-text">
-							<label class="checkbox-label"><input type="checkbox" id="setting-close-filters-on-apply" checked aria-describedby="setting-close-filters-desc"> <%= t('settings:closeFiltersLabel') %></label>
-							<p class="setting-desc" id="setting-close-filters-desc"><%= t('settings:closeFiltersDesc') %></p>
+							<label class="checkbox-label"><input type="checkbox" id="setting-close-filters-on-apply" checked aria-describedby="setting-close-filters-desc"> <%= t('settings:closeFilters.label') %></label>
+							<p class="setting-desc" id="setting-close-filters-desc"><%= t('settings:closeFilters.desc') %></p>
 						</div>
 					</div>
 					<div class="settings-row">
 						<div class="settings-row-text">
-							<label class="checkbox-label"><input type="checkbox" id="setting-remember-view" aria-describedby="setting-remember-view-desc"> <%= t('settings:rememberViewLabel') %></label>
-							<p class="setting-desc" id="setting-remember-view-desc"><%= t('settings:rememberViewDesc') %></p>
+							<label class="checkbox-label"><input type="checkbox" id="setting-remember-view" aria-describedby="setting-remember-view-desc"> <%= t('settings:rememberView.label') %></label>
+							<p class="setting-desc" id="setting-remember-view-desc"><%= t('settings:rememberView.desc') %></p>
 						</div>
 					</div>
 					<div class="settings-row">
 						<div class="settings-row-text">
-							<label class="checkbox-label"><input type="checkbox" id="setting-show-scale" aria-describedby="setting-show-scale-desc"> <%= t('settings:showScaleLabel') %></label>
-							<p class="setting-desc" id="setting-show-scale-desc"><%= t('settings:showScaleDesc') %></p>
+							<label class="checkbox-label"><input type="checkbox" id="setting-show-scale" aria-describedby="setting-show-scale-desc"> <%= t('settings:showScale.label') %></label>
+							<p class="setting-desc" id="setting-show-scale-desc"><%= t('settings:showScale.desc') %></p>
 						</div>
 					</div>
 					<div class="settings-row">
 						<div class="settings-row-text">
-							<label class="checkbox-label"><input type="checkbox" id="setting-show-add-button" aria-describedby="setting-show-add-button-desc"> <%= t('settings:showAddButtonLabel') %></label>
-							<p class="setting-desc" id="setting-show-add-button-desc"><%= t('settings:showAddButtonDesc') %></p>
+							<label class="checkbox-label"><input type="checkbox" id="setting-show-add-button" aria-describedby="setting-show-add-button-desc"> <%= t('settings:showAddButton.label') %></label>
+							<p class="setting-desc" id="setting-show-add-button-desc"><%= t('settings:showAddButton.desc') %></p>
 						</div>
 					</div>
 					<div class="settings-row" id="setting-haptics-row">
 						<div class="settings-row-text">
-							<label class="checkbox-label"><input type="checkbox" id="setting-haptics" aria-describedby="setting-haptics-desc"> <%= t('settings:hapticsLabel') %></label>
-							<p class="setting-desc" id="setting-haptics-desc"><%= t('settings:hapticsDesc') %></p>
+							<label class="checkbox-label"><input type="checkbox" id="setting-haptics" aria-describedby="setting-haptics-desc"> <%= t('settings:haptics.label') %></label>
+							<p class="setting-desc" id="setting-haptics-desc"><%= t('settings:haptics.desc') %></p>
 						</div>
 					</div>
 				</div>
 			</section>
 
 			<section class="settings-pane" role="tabpanel" id="settings-pane-tools" aria-labelledby="settings-tab-tools" hidden>
-				<h2 class="settings-pane-title"><%= t('settings:tabTools') %></h2>
-				<p class="settings-pane-desc"><%= t('settings:toolsDesc') %></p>
+				<h2 class="settings-pane-title"><%= t('settings:tabs.tools.label') %></h2>
+				<p class="settings-pane-desc"><%= t('settings:tabs.tools.desc') %></p>
 				<div class="settings-card">
 					<div class="settings-row settings-row-stack">
-						<label for="setting-coverage-style" class="settings-row-label"><%= t('settings:coverageStyleLabel') %></label>
-						<p class="setting-desc" id="setting-coverage-style-desc"><%= t('settings:coverageStyleDesc') %></p>
+						<label for="setting-coverage-style" class="settings-row-label"><%= t('settings:coverageStyle.label') %></label>
+						<p class="setting-desc" id="setting-coverage-style-desc"><%= t('settings:coverageStyle.desc') %></p>
 						<select class="date-input settings-row-control" id="setting-coverage-style" aria-describedby="setting-coverage-style-desc">
-							<option value="tiles" selected><%= t('settings:coverageStyleTiles') %></option>
-							<option value="lines"><%= t('settings:coverageStyleLines') %></option>
+							<option value="tiles" selected><%= t('settings:coverageStyle.tiles') %></option>
+							<option value="lines"><%= t('settings:coverageStyle.lines') %></option>
 						</select>
 					</div>
 				</div>
 			</section>
 
 			<section class="settings-pane" role="tabpanel" id="settings-pane-maps" aria-labelledby="settings-tab-maps" hidden>
-				<h2 class="settings-pane-title"><%= t('settings:tabMaps') %></h2>
-				<p class="settings-pane-desc"><%= t('settings:mapsDesc') %></p>
-				<div class="settings-group-title"><%= t('settings:mapAppearanceGroup') %></div>
+				<h2 class="settings-pane-title"><%= t('settings:tabs.maps.label') %></h2>
+				<p class="settings-pane-desc"><%= t('settings:tabs.maps.desc') %></p>
+				<div class="settings-group-title"><%= t('settings:mapAppearance') %></div>
 				<div class="settings-card">
 					<div class="settings-row settings-row-stack">
-						<label for="setting-map-language" class="settings-row-label"><%= t('settings:mapLanguageLabel') %></label>
-						<p class="setting-desc" id="setting-map-language-desc"><%= t('settings:mapLanguageDesc') %></p>
+						<label for="setting-map-language" class="settings-row-label"><%= t('settings:mapLanguage.label') %></label>
+						<p class="setting-desc" id="setting-map-language-desc"><%= t('settings:mapLanguage.desc') %></p>
 						<select class="date-input settings-row-control" id="setting-map-language" aria-describedby="setting-map-language-desc">
-							<option value="auto"><%= t('settings:mapLanguageAuto') %></option>
-							<option value="local"><%= t('settings:mapLanguageLocal') %></option>
+							<option value="auto"><%= t('settings:mapLanguage.auto') %></option>
+							<option value="local"><%= t('settings:mapLanguage.local') %></option>
 							<option value="pl">Polski</option>
 							<option value="en">English</option>
 						</select>
 					</div>
 				</div>
-				<div class="settings-group-title" id="setting-api-keys-label"><%= t('settings:apiKeysLabel') %></div>
+				<div class="settings-group-title" id="setting-api-keys-label"><%= t('settings:apiKeys.label') %></div>
 				<div class="settings-card">
 					<div class="settings-row settings-row-block">
-						<p class="setting-desc"><%= t('settings:apiKeysDesc') %></p>
+						<p class="setting-desc"><%= t('settings:apiKeys.desc') %></p>
 					</div>
 					<div id="setting-api-keys" role="group" aria-labelledby="setting-api-keys-label"></div>
 					<div class="settings-row settings-row-footer">
-						<button type="button" class="apply-filters-btn settings-save-btn" id="setting-api-keys-save"><%= t('settings:apiKeysSave') %></button>
+						<button type="button" class="apply-filters-btn settings-save-btn" id="setting-api-keys-save"><%= t('settings:apiKeys.save') %></button>
 					</div>
 				</div>
 			</section>
 
 			<section class="settings-pane" role="tabpanel" id="settings-pane-data" aria-labelledby="settings-tab-data" hidden>
-				<h2 class="settings-pane-title"><%= t('settings:tabData') %></h2>
-				<p class="settings-pane-desc"><%= t('settings:dataDesc') %></p>
+				<h2 class="settings-pane-title"><%= t('settings:tabs.data.label') %></h2>
+				<p class="settings-pane-desc"><%= t('settings:tabs.data.desc') %></p>
 				<div class="settings-card">
 					<div class="settings-row">
 						<div class="settings-row-text">
-							<div class="settings-row-label"><%= t('settings:resetLabel') %></div>
-							<p class="setting-desc"><%= t('settings:resetDesc') %></p>
+							<div class="settings-row-label"><%= t('settings:reset.label') %></div>
+							<p class="setting-desc"><%= t('settings:reset.desc') %></p>
 						</div>
-						<button type="button" class="settings-btn" id="setting-reset"><%= t('settings:resetButton') %></button>
+						<button type="button" class="settings-btn" id="setting-reset"><%= t('settings:reset.button') %></button>
 					</div>
 					<div class="settings-row">
 						<div class="settings-row-text">
-							<div class="settings-row-label"><%= t('settings:clearLabel') %></div>
-							<p class="setting-desc"><%= t('settings:clearDesc') %></p>
+							<div class="settings-row-label"><%= t('settings:clearData.label') %></div>
+							<p class="setting-desc"><%= t('settings:clearData.desc') %></p>
 						</div>
-						<button type="button" class="settings-btn settings-btn-danger" id="setting-clear-data"><%= t('settings:clearButton') %></button>
+						<button type="button" class="settings-btn settings-btn-danger" id="setting-clear-data"><%= t('settings:clearData.button') %></button>
 					</div>
 				</div>
 				<p class="settings-footnote" id="setting-storage-usage"></p>
@@ -392,7 +392,7 @@ const seo = buildSeo(locals); %>
 
 <div class="modal-overlay" id="stats-overlay" hidden>
 	<div id="stats-panel" role="dialog" aria-modal="true" aria-labelledby="stats-title">
-		<button type="button" class="modal-close-btn" id="stats-close-btn" aria-label="<%= t('stats:closeAria') %>">
+		<button type="button" class="modal-close-btn" id="stats-close-btn" aria-label="<%= t('stats:closeAriaLabel') %>">
 			<svg class="icon" aria-hidden="true"><use href="/icons/icons.svg#close"></use></svg>
 		</button>
 		<div class="modal-title" id="stats-title"><%= t('stats:title') %></div>
@@ -401,17 +401,17 @@ const seo = buildSeo(locals); %>
 			<div class="stats-chip"><span class="stats-chip-label">7d</span><span class="stats-chip-value" id="stats-chip-7d">0</span></div>
 			<div class="stats-chip"><span class="stats-chip-label">30d</span><span class="stats-chip-value" id="stats-chip-30d">0</span></div>
 		</div>
-		<div id="stats-period-group" role="group" aria-label="<%= t('stats:timeRangeAria') %>">
+		<div id="stats-period-group" role="group" aria-label="<%= t('stats:range.groupAriaLabel') %>">
 			<button type="button" class="stats-period-btn active" data-period="24h">24h</button>
 			<button type="button" class="stats-period-btn" data-period="7d">7d</button>
 			<button type="button" class="stats-period-btn" data-period="30d">30d</button>
-			<button type="button" class="stats-period-btn" data-period="custom"><%= t('stats:range') %></button>
+			<button type="button" class="stats-period-btn" data-period="custom"><%= t('stats:range.custom') %></button>
 		</div>
 		<div id="stats-range-inputs" hidden>
-			<input type="date" class="date-input" id="stats-range-from" aria-label="<%= t('stats:fromDateAria') %>">
+			<input type="date" class="date-input" id="stats-range-from" aria-label="<%= t('stats:range.fromAriaLabel') %>">
 			<span id="stats-range-sep">–</span>
-			<input type="date" class="date-input" id="stats-range-to" aria-label="<%= t('stats:toDateAria') %>">
-			<button type="button" id="stats-range-back-btn" aria-label="<%= t('stats:backToRangesAria') %>">
+			<input type="date" class="date-input" id="stats-range-to" aria-label="<%= t('stats:range.toAriaLabel') %>">
+			<button type="button" id="stats-range-back-btn" aria-label="<%= t('stats:range.backAriaLabel') %>">
 				<svg class="icon" aria-hidden="true"><use href="/icons/icons.svg#close"></use></svg>
 			</button>
 		</div>
@@ -422,52 +422,52 @@ const seo = buildSeo(locals); %>
 
 <div class="modal-overlay" id="legend-overlay" hidden>
 	<div class="settings-panel" id="legend-panel" role="dialog" aria-modal="true" aria-labelledby="legend-title">
-		<button type="button" class="modal-close-btn" id="legend-close-btn" aria-label="<%= t('legend:closeAria') %>">
+		<button type="button" class="modal-close-btn" id="legend-close-btn" aria-label="<%= t('legend:closeAriaLabel') %>">
 			<svg class="icon" aria-hidden="true"><use href="/icons/icons.svg#close"></use></svg>
 		</button>
 		<section id="legend-plans" aria-labelledby="legend-plans-title">
-			<h3 class="modal-title" id="legend-plans-title"><%= t('legend:plansTitle') %></h3>
-			<p><%- t('legend:plansIntro') %></p>
+			<h3 class="modal-title" id="legend-plans-title"><%= t('legend:plans.title') %></h3>
+			<p><%- t('legend:plans.intro') %></p>
 			<ul>
-				<li><%= t('legend:plansBullet1') %></li>
-				<li><%= t('legend:plansBullet2') %></li>
-				<li><%= t('legend:plansBullet3') %></li>
+				<li><%= t('legend:plans.profiles') %></li>
+				<li><%= t('legend:plans.onMap') %></li>
+				<li><%= t('legend:plans.photos') %></li>
 			</ul>
-			<p><%- t('legend:plansBeta') %></p>
+			<p><%- t('legend:plans.beta') %></p>
 		</section>
 
 		<div id="legend-columns">
 			<div class="legend-col">
 				<div class="modal-title" id="legend-title"><%= t('legend:typeTitle') %></div>
-				<div class="legend-row"><svg class="legend-icon legend-icon-plain" width="20" height="20"><use href="/icons/node-types.svg#client-plain"></use></svg><span><%= t('map:nodeTypes.client') %></span></div>
-				<div class="legend-row"><svg class="legend-icon legend-icon-plain" width="20" height="20"><use href="/icons/node-types.svg#repeater-plain"></use></svg><span><%= t('map:nodeTypes.repeater') %></span></div>
-				<div class="legend-row"><svg class="legend-icon legend-icon-plain" width="20" height="20"><use href="/icons/node-types.svg#room-server-plain"></use></svg><span><%= t('map:nodeTypes.roomServer') %></span></div>
-				<div class="legend-row"><svg class="legend-icon legend-icon-plain" width="20" height="20"><use href="/icons/node-types.svg#sensor-plain"></use></svg><span><%= t('map:nodeTypes.sensor') %></span></div>
+				<div class="legend-row"><svg class="legend-icon legend-icon-plain" width="20" height="20"><use href="/icons/node-types.svg#client-plain"></use></svg><span><%= t('node:types.client') %></span></div>
+				<div class="legend-row"><svg class="legend-icon legend-icon-plain" width="20" height="20"><use href="/icons/node-types.svg#repeater-plain"></use></svg><span><%= t('node:types.repeater') %></span></div>
+				<div class="legend-row"><svg class="legend-icon legend-icon-plain" width="20" height="20"><use href="/icons/node-types.svg#room-server-plain"></use></svg><span><%= t('node:types.roomServer') %></span></div>
+				<div class="legend-row"><svg class="legend-icon legend-icon-plain" width="20" height="20"><use href="/icons/node-types.svg#sensor-plain"></use></svg><span><%= t('node:types.sensor') %></span></div>
 			</div>
 
 			<div class="legend-col">
-				<div class="modal-title"><%= t('legend:mapTitle') %></div>
-				<div class="legend-row"><span class="legend-dot update-recent"></span><span><%= t('map:updateStatus.recent') %></span></div>
-				<div class="legend-row"><span class="legend-dot update-stale"></span><span><%= t('map:updateStatus.stale') %></span></div>
-				<div class="legend-row"><span class="legend-dot update-old"></span><span><%= t('map:updateStatus.old') %></span></div>
-				<div class="legend-row"><span class="legend-dot update-extinct"></span><span><%= t('map:updateStatus.extinct') %></span></div>
-				<div class="legend-row"><span class="legend-dot"></span><span><%= t('map:updateStatus.none') %></span></div>
+				<div class="modal-title"><%= t('legend:statusTitle') %></div>
+				<div class="legend-row"><span class="legend-dot update-recent"></span><span><%= t('node:status.recent') %></span></div>
+				<div class="legend-row"><span class="legend-dot update-stale"></span><span><%= t('node:status.stale') %></span></div>
+				<div class="legend-row"><span class="legend-dot update-old"></span><span><%= t('node:status.old') %></span></div>
+				<div class="legend-row"><span class="legend-dot update-extinct"></span><span><%= t('node:status.extinct') %></span></div>
+				<div class="legend-row"><span class="legend-dot"></span><span><%= t('node:status.none') %></span></div>
 			</div>
 		</div>
 
 		<div id="legend-footer">
 			<div id="legend-footer-meta">
-				<div><%= t('legend:siteVersion') %><%= v %></div>
-				<div><%= t('legend:dataUpdate') %><span id="legend-updated-at">-</span></div>
+				<div><%= t('legend:siteVersion', { version: v }) %></div>
+				<div><%= t('legend:dataUpdated') %> <span id="legend-updated-at">-</span></div>
 			</div>
-			<button type="button" class="btn btn-outline" id="changelog-toggle"><%= t('legend:changelogButton') %></button>
+			<button type="button" class="btn btn-outline" id="changelog-toggle"><%= t('legend:changelog') %></button>
 		</div>
 	</div>
 </div>
 
 <div class="modal-overlay" id="changelog-overlay" hidden>
-	<div class="settings-panel" id="changelog-panel" role="dialog" aria-modal="true" aria-label="<%= t('legend:changelogButton') %>">
-		<button type="button" class="modal-close-btn" id="changelog-close-btn" aria-label="<%= t('legend:changelogButton') %>">
+	<div class="settings-panel" id="changelog-panel" role="dialog" aria-modal="true" aria-label="<%= t('legend:changelog') %>">
+		<button type="button" class="modal-close-btn" id="changelog-close-btn" aria-label="<%= t('common:close') %>">
 			<svg class="icon" aria-hidden="true"><use href="/icons/icons.svg#close"></use></svg>
 		</button>
 		<ul id="changelog-list"></ul>
@@ -475,8 +475,8 @@ const seo = buildSeo(locals); %>
 </div>
 
 <div class="modal-overlay" id="node-overlay" hidden>
-	<div class="settings-panel" id="node-panel" role="dialog" aria-modal="true" aria-label="<%= t('map:nodeDetailsAria') %>">
-		<button type="button" class="modal-close-btn" id="node-modal-close" aria-label="<%= t('map:nodeDetailsAria') %>">
+	<div class="settings-panel" id="node-panel" role="dialog" aria-modal="true" aria-label="<%= t('node:detailsAriaLabel') %>">
+		<button type="button" class="modal-close-btn" id="node-modal-close" aria-label="<%= t('common:close') %>">
 			<svg class="icon" aria-hidden="true"><use href="/icons/icons.svg#close"></use></svg>
 		</button>
 		<div id="node-panel-content"></div>
@@ -487,7 +487,7 @@ const seo = buildSeo(locals); %>
 	<div id="tool-panel-header">
 		<span class="modal-title"><%= t('measure:title') %></span>
 		<span class="tool-panel-total" id="measure-total">0 m</span>
-		<button type="button" class="modal-close-btn" id="measure-close-btn" aria-label="<%= t('measure:closeAria') %>">
+		<button type="button" class="modal-close-btn" id="measure-close-btn" aria-label="<%= t('measure:closeAriaLabel') %>">
 			<svg class="icon" aria-hidden="true"><use href="/icons/icons.svg#close"></use></svg>
 		</button>
 	</div>
@@ -503,7 +503,7 @@ const seo = buildSeo(locals); %>
 
 <div class="modal-overlay" id="route-overlay" hidden>
 	<div class="settings-panel" id="route-panel" role="dialog" aria-modal="true" aria-labelledby="route-title">
-		<button type="button" class="modal-close-btn" id="route-close-btn" aria-label="<%= t('route:closeAria') %>">
+		<button type="button" class="modal-close-btn" id="route-close-btn" aria-label="<%= t('route:closeAriaLabel') %>">
 			<svg class="icon" aria-hidden="true"><use href="/icons/icons.svg#close"></use></svg>
 		</button>
 		<div class="modal-title" id="route-title"><%= t('route:title') %></div>
@@ -520,7 +520,7 @@ const seo = buildSeo(locals); %>
 
 <div class="modal-overlay" id="terrain-overlay" hidden>
 	<div class="settings-panel" id="terrain-panel" role="dialog" aria-modal="true" aria-labelledby="terrain-title">
-		<button type="button" class="modal-close-btn" id="terrain-close-btn" aria-label="<%= t('terrain:closeAria') %>">
+		<button type="button" class="modal-close-btn" id="terrain-close-btn" aria-label="<%= t('terrain:closeAriaLabel') %>">
 			<svg class="icon" aria-hidden="true"><use href="/icons/icons.svg#close"></use></svg>
 		</button>
 		<div class="modal-title" id="terrain-title"><%= t('terrain:title') %></div>
@@ -529,23 +529,23 @@ const seo = buildSeo(locals); %>
 		<div id="terrain-point-row">
 			<div class="terrain-point" data-point="a">
 				<span class="terrain-point-label" id="terrain-point-label-a">A</span>
-				<input type="text" class="text-input terrain-point-input" id="terrain-point-a-input" placeholder="<%= t('common:nodeNamePlaceholder') %>" autocomplete="off">
-				<button type="button" class="btn btn-outline terrain-pick-btn" id="terrain-pick-a-btn" data-point="a"><%= t('common:pickOnMap') %></button>
+				<input type="text" class="text-input terrain-point-input" id="terrain-point-a-input" placeholder="<%= t('common:point.placeholder') %>" autocomplete="off">
+				<button type="button" class="btn btn-outline terrain-pick-btn" id="terrain-pick-a-btn" data-point="a"><%= t('common:point.pickOnMap') %></button>
 			</div>
 			<div class="terrain-point" data-point="b">
 				<span class="terrain-point-label" id="terrain-point-label-b">B</span>
-				<input type="text" class="text-input terrain-point-input" id="terrain-point-b-input" placeholder="<%= t('common:nodeNamePlaceholder') %>" autocomplete="off">
-				<button type="button" class="btn btn-outline terrain-pick-btn" id="terrain-pick-b-btn" data-point="b"><%= t('common:pickOnMap') %></button>
+				<input type="text" class="text-input terrain-point-input" id="terrain-point-b-input" placeholder="<%= t('common:point.placeholder') %>" autocomplete="off">
+				<button type="button" class="btn btn-outline terrain-pick-btn" id="terrain-pick-b-btn" data-point="b"><%= t('common:point.pickOnMap') %></button>
 			</div>
 		</div>
 
 		<div id="terrain-height-row">
 			<label class="field-group terrain-height-field">
-				<span><%= t('terrain:antennaHeightA') %></span>
+				<span><%= t('terrain:antennaHeight.a') %></span>
 				<input type="number" class="text-input" id="terrain-height-a" value="<%= toolForms.DEFAULT_ANTENNA_HEIGHTS.a %>" min="0" max="200" step="0.5">
 			</label>
 			<label class="field-group terrain-height-field">
-				<span><%= t('terrain:antennaHeightB') %></span>
+				<span><%= t('terrain:antennaHeight.b') %></span>
 				<input type="number" class="text-input" id="terrain-height-b" value="<%= toolForms.DEFAULT_ANTENNA_HEIGHTS.b %>" min="0" max="200" step="0.5">
 			</label>
 		</div>
@@ -562,7 +562,7 @@ const seo = buildSeo(locals); %>
 
 <div class="modal-overlay" id="coverage-overlay" hidden>
 	<div class="settings-panel" id="coverage-panel" role="dialog" aria-modal="true" aria-labelledby="coverage-title">
-		<button type="button" class="modal-close-btn" id="coverage-close-btn" aria-label="<%= t('coverage:closeAria') %>">
+		<button type="button" class="modal-close-btn" id="coverage-close-btn" aria-label="<%= t('coverage:closeAriaLabel') %>">
 			<svg class="icon" aria-hidden="true"><use href="/icons/icons.svg#close"></use></svg>
 		</button>
 		<div class="modal-title" id="coverage-title"><%= t('coverage:title') %></div>
@@ -573,8 +573,8 @@ const seo = buildSeo(locals); %>
 				<span class="terrain-point-label coverage-point-icon" id="coverage-point-icon" hidden>
 					<svg class="coverage-point-icon-svg" aria-hidden="true"><use id="coverage-point-icon-use" href=""></use></svg>
 				</span>
-				<input type="text" class="text-input terrain-point-input" id="coverage-point-input" placeholder="<%= t('common:nodeNamePlaceholder') %>" autocomplete="off">
-				<button type="button" class="btn btn-outline terrain-pick-btn" id="coverage-pick-btn"><%= t('common:pickOnMap') %></button>
+				<input type="text" class="text-input terrain-point-input" id="coverage-point-input" placeholder="<%= t('common:point.placeholder') %>" autocomplete="off">
+				<button type="button" class="btn btn-outline terrain-pick-btn" id="coverage-pick-btn"><%= t('common:point.pickOnMap') %></button>
 			</div>
 		</div>
 
@@ -587,32 +587,32 @@ const seo = buildSeo(locals); %>
 				<span><%= t('coverage:rxHeight') %></span>
 				<input type="number" class="date-input" id="coverage-rx-height" value="<%= toolForms.COVERAGE_DEFAULTS.rxHeight %>" min="0" max="200" step="0.5">
 			</label>
-			<label class="field-group" title="<%= t('coverage:erpDesc') %>">
-				<span><%= t('coverage:erp') %></span>
+			<label class="field-group" title="<%= t('coverage:erp.desc') %>">
+				<span><%= t('coverage:erp.label') %></span>
 				<input type="number" class="date-input" id="coverage-erp" value="<%= toolForms.COVERAGE_DEFAULTS.erp %>" min="-10" max="40" step="1">
 			</label>
 		</div>
 
 		<div class="coverage-field-row">
 			<label class="field-group">
-				<span><%= t('coverage:resolution') %></span>
+				<span><%= t('coverage:resolution.label') %></span>
 				<select class="date-input" id="coverage-resolution">
 					<% Object.entries(toolForms.RESOLUTION_LABEL_KEYS).forEach(([value, labelKey]) => { %>
 						<option value="<%= value %>"<%= value === toolForms.COVERAGE_DEFAULTS.resolution ? ' selected' : '' %>><%= t(labelKey) %></option>
 					<% }); %>
 				</select>
 			</label>
-			<label class="field-group" title="<%= t('coverage:terrainMarginDesc') %>">
-				<span><%= t('coverage:terrainMargin') %></span>
+			<label class="field-group" title="<%= t('coverage:terrainMargin.desc') %>">
+				<span><%= t('coverage:terrainMargin.label') %></span>
 				<input type="number" class="date-input" id="coverage-terrain-margin" value="<%= toolForms.COVERAGE_DEFAULTS.margin %>" min="0" max="20" step="0.5">
 			</label>
 		</div>
 
 		<div class="coverage-field-row">
 			<label class="field-group">
-				<span><%= t('coverage:preset') %></span>
+				<span><%= t('coverage:preset.label') %></span>
 				<select class="date-input" id="coverage-preset">
-					<option value=""><%= t('coverage:presetCustom') %></option>
+					<option value=""><%= t('coverage:preset.custom') %></option>
 				</select>
 			</label>
 		</div>

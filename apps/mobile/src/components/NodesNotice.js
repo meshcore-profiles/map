@@ -42,7 +42,7 @@ export const NodesNotice = () => {
 		} else if (status.phase === 'failed' && !status.canceled) {
 			if (status.manual) haptics.error();
 			// Said once per streak of failures. A refresh the user asked for and a change of region have their own messages.
-			if (hasNodes && !status.switching && !status.manual && !status.repeated) show(t('mobile:offline.usingCache'), { status: 'error', group: 'nodes' });
+			if (hasNodes && !status.switching && !status.manual && !status.repeated) show(t('mobile:loading.usingCache'), { status: 'error', group: 'nodes' });
 		}
 	}, [status, region, hasNodes, show, update, dismiss, t]);
 

@@ -3,25 +3,39 @@
 	"cancel": "Cancel",
 	"clear": "Clear",
 	"share": "Share",
-	"copyFailed": "Could not copy to the clipboard",
-	"copiedToClipboard": "Copied to clipboard",
-	"langLabel": "Language",
-	"mapWord": "Map",
-	"nodeNamePlaceholder": "Node name or coordinates (lat, lon)",
-	"pickOnMap": "Pick on the map",
-	"fetchingElevation": "Fetching elevation data...",
-	"fetchElevationFailed": "Failed to fetch elevation data. Please try again.",
-	"pointFallback": "Point {{n}}",
-	"githubRepoTitle": "Go to the GitHub repository",
-	"timeUnits": {
-		"year": ["year", "years"],
-		"month": ["month", "months"],
-		"day": ["day", "days"],
-		"hour": ["hour", "hours"],
-		"minute": ["minute", "minutes"],
-		"second": ["second", "seconds"]
+	"retry": "Try again",
+	"notNow": "Not now",
+	"clipboard": {
+		"copied": "Copied to clipboard",
+		"failed": "Could not copy to the clipboard"
 	},
-	"timeAgo": "{{count}} {{unit}} ago",
-	"justNow": "just now",
+	"language": "Language",
+	"point": {
+		"placeholder": "Node name or coordinates (lat, lon)",
+		"pickOnMap": "Pick on the map",
+		"fallback": "Point {{n}}"
+	},
+	"elevation": {
+		"loading": "Fetching elevation data...",
+		"failed": "Failed to fetch elevation data. Please try again."
+	},
+	"githubTooltip": "Go to the GitHub repository",
+	"time": {
+		"justNow": "just now",
+		"ago": {
+			"year_one": "{{count}} year ago",
+			"year_other": "{{count}} years ago",
+			"month_one": "{{count}} month ago",
+			"month_other": "{{count}} months ago",
+			"day_one": "{{count}} day ago",
+			"day_other": "{{count}} days ago",
+			"hour_one": "{{count}} hour ago",
+			"hour_other": "{{count}} hours ago",
+			"minute_one": "{{count}} minute ago",
+			"minute_other": "{{count}} minutes ago",
+			"second_one": "{{count}} second ago",
+			"second_other": "{{count}} seconds ago"
+		}
+	},
 	"toolUnavailable": "This tool is temporarily unavailable. Sorry!"
 }

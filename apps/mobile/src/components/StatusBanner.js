@@ -15,7 +15,7 @@ export const StatusBanner = () => {
 
 	if (status.phase !== 'failed') return null;
 
-	const retry = { label: t('mobile:loading.retry'), onPress: () => status.switching ? switchRegion(status.region, { confirmed: true }) : refresh() };
+	const retry = { label: t('common:retry'), onPress: () => status.switching ? switchRegion(status.region, { confirmed: true }) : refresh() };
 	if (nodes.length === 0) return <Notice status="error" message={t(status.canceled ? 'mobile:loading.canceled' : 'mobile:loading.failed')} action={retry} />;
 
 	// With the current nodes on the map a failed refresh is only worth a passing note (NodesNotice); a failed change of region can be retried.

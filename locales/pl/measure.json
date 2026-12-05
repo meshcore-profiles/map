@@ -1,10 +1,11 @@
 {
-	"toggleTitle": "Mierz odległość",
-	"closeAria": "Zamknij narzędzie pomiaru",
+	"toggleTooltip": "Mierz odległość",
+	"closeAriaLabel": "Zamknij narzędzie pomiaru",
 	"title": "Mierzenie odległości",
 	"hint": "Klikaj punkty na mapie lub węzły, aby mierzyć odległość między nimi.",
+	"noPoints": "Nie wybrano jeszcze żadnych punktów.",
 	"selectSecondPoint": "Wybrano pierwszy punkt. Wybierz kolejny.",
-	"noPointsSelected": "Nie wybrano jeszcze żadnych punktów.",
+	"labelsTitle": "Etykiety punktów",
 	"labelModes": {
 		"name": "Nazwy",
 		"bytes1": "1 bajt",
@@ -12,6 +13,5 @@
 		"bytes3": "3 bajty",
 		"mid": "Skrócony klucz"
 	},
-	"undo": "Cofnij",
-	"labelsHeading": "Etykiety punktów"
+	"undo": "Cofnij"
 }

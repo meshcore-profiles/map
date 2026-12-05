@@ -53,8 +53,8 @@ export const NodesStep = ({ progress, offerRegion, nextLabel, onNext }) => {
 
 		return (
 			<>
-				<Button label={t(failed ? 'mobile:loading.retry' : 'mobile:onboarding.nodes.download')} onPress={download} />
-				{failed && <Button variant="ghost" label={t('mobile:onboarding.nodes.later')} onPress={onNext} />}
+				<Button label={t(failed ? 'common:retry' : 'onboarding:nodes.download')} onPress={download} />
+				{failed && <Button variant="ghost" label={t('onboarding:nodes.later')} onPress={onNext} />}
 			</>
 		);
 	};
@@ -66,7 +66,7 @@ export const NodesStep = ({ progress, offerRegion, nextLabel, onNext }) => {
 	};
 
 	return (
-		<StepLayout progress={progress} icon="list" iconBeside title={t('mobile:onboarding.nodes.title')} text={t(offerRegion ? 'mobile:onboarding.region.text' : 'mobile:onboarding.nodes.text')} footer={renderFooter()}>
+		<StepLayout progress={progress} icon="list" iconBeside title={t('onboarding:nodes.title')} text={t(offerRegion ? 'onboarding:region.text' : 'onboarding:nodes.text')} footer={renderFooter()}>
 			{offerRegion && <RegionPicker region={region} disabled={busy} onChange={scope => update({ region: scope })} />}
 			{busy && (
 				<InfoCard>
@@ -75,16 +75,16 @@ export const NodesStep = ({ progress, offerRegion, nextLabel, onNext }) => {
 				</InfoCard>
 			)}
 			{failed && <ErrorText>{t(status.canceled ? 'mobile:loading.canceled' : 'mobile:loading.failed')}</ErrorText>}
-			{failed && <Hint>{t('mobile:onboarding.nodes.laterHint')}</Hint>}
+			{failed && <Hint>{t('onboarding:nodes.laterHint')}</Hint>}
 			{ready ? <NodeSummary byType={byType} location={settings.location} /> : (
 				<Facts rows={[
-					[t('mobile:onboarding.facts.transfer'), sizes[region].transfer],
-					[t('mobile:onboarding.facts.stored'), sizes[region].stored],
-					[t('mobile:onboarding.facts.refresh'), t('mobile:onboarding.facts.refreshEvery', { minutes: NODES_MAX_AGE_MS[region] / MINUTE_MS })],
-					[t('mobile:onboarding.facts.free'), free],
+					[t('onboarding:facts.transfer'), sizes[region].transfer],
+					[t('onboarding:facts.stored'), sizes[region].stored],
+					[t('onboarding:facts.refresh'), t('onboarding:facts.refreshEvery', { minutes: NODES_MAX_AGE_MS[region] / MINUTE_MS })],
+					[t('onboarding:facts.free'), free],
 				]} />
 			)}
-			<Hint style={styles.source}>{t('mobile:onboarding.nodes.source')}</Hint>
+			<Hint style={styles.source}>{t('onboarding:nodes.source')}</Hint>
 		</StepLayout>
 	);
 };

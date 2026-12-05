@@ -270,12 +270,11 @@ export const timeAgoParts = (msec, now = Date.now()) => {
 	return null;
 };
 
-// "3 hours ago"; i18n is { t, tRaw, plural } from the caller (the website and the app each have their own).
-export const formatTimeAgo = (msec, { t, tRaw, plural }) => {
+// "3 hours ago"; t comes from the caller (the website and the app each have their own).
+export const formatTimeAgo = (msec, t) => {
 	const ago = timeAgoParts(msec);
-	if (!ago) return t('common:justNow');
 
-	return t('common:timeAgo', { count: ago.count, unit: plural(ago.count, tRaw(`common:timeUnits.${ago.unit}`)) });
+	return ago ? t(`common:time.ago.${ago.unit}`, { count: ago.count }) : t('common:time.justNow');
 };
 
 // Periods of the "new nodes" statistics (24h, 7d, 30d), in days.

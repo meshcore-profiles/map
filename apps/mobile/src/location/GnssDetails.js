@@ -33,22 +33,22 @@ export const GnssDetails = ({ active }) => {
 
 	if (!active || !gnssAvailable) return null;
 
-	const fixStatus = hasPrecisePermission ? t(status?.gpsFix ? 'mobile:location.gnss.fixAvailable' : 'mobile:location.gnss.fixPending') : UNKNOWN;
-	const count = status ? t('mobile:location.gnss.countValue', { used: status.used, visible: status.visible }) : UNKNOWN;
+	const fixStatus = hasPrecisePermission ? t(status?.gpsFix ? 'location:gnss.fixAvailable' : 'location:gnss.fixPending') : UNKNOWN;
+	const count = status ? t('location:gnss.countValue', { used: status.used, visible: status.visible }) : UNKNOWN;
 	const signal = status?.signal != null ? `${formatNumber(Math.round(status.signal))} dB-Hz` : UNKNOWN;
 	const systems = Object.entries(status?.systems ?? {}).map(([name, total]) => `${name} ${total}`);
 
 	return (
 		<View style={styles.root}>
 			<View style={styles.tiles}>
-				<Tile label={t('mobile:location.gnss.fixStatus')} value={fixStatus} good={status?.gpsFix} />
-				<Tile label={t('mobile:location.gnss.count')} value={count} />
-				<Tile label={t('mobile:location.gnss.signal')} value={signal} />
+				<Tile label={t('location:gnss.fixStatus')} value={fixStatus} good={status?.gpsFix} />
+				<Tile label={t('location:gnss.count')} value={count} />
+				<Tile label={t('location:gnss.signal')} value={signal} />
 			</View>
 			<View style={styles.systems}>
 				{(systems.length ? systems : [UNKNOWN]).map(system => <View key={system} style={styles.system}><Text style={styles.systemText}>{system}</Text></View>)}
 			</View>
-			{hasPrecisePermission === false && <ErrorText>{t('mobile:location.gnss.precisePermissionRequired')}</ErrorText>}
+			{hasPrecisePermission === false && <ErrorText>{t('location:gnss.precisePermissionRequired')}</ErrorText>}
 		</View>
 	);
 };

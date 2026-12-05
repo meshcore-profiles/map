@@ -3,17 +3,17 @@ import { CONTACT_ADDABLE_TYPES, NODE_TYPE_KEYS, formatCoords, formatTimeAgo } fr
 import { buildContactUrl } from '/core/contact.js';
 import { formatRadioValue, RADIO_DISPLAY_ORDER, RADIO_UNITS, radioValue } from '/core/radio-filter-utils.js';
 import { readStored } from './storage.js';
-import { t, tRaw, plural } from './i18n.js';
+import { t } from './i18n.js';
 import { escapeHtml } from './pathtools.js';
 import { getPresetLabel } from './radio-presets.js';
 import { ownerCardPlaceholder, spotlightPlaceholder } from './owner-card.js';
 
 // The HTML of a node's popup (and the mobile node panel): header with QR code, info table, actions. Copy buttons carry data-copy-value and are handled by map.js.
 
-const typeName = type => t(`map:nodeTypes.${NODE_TYPE_KEYS[type]}`);
-const statusDesc = status => t(`map:updateStatus.${status}`);
+const typeName = type => t(`node:types.${NODE_TYPE_KEYS[type]}`);
+const statusDesc = status => t(`node:status.${status}`);
 
-const radioParamLabel = key => t(`map:radioParams.${key}`);
+const radioParamLabel = key => t(`node:radioParams.${key}`);
 
 const statusBadgeClass = {
 	'none': 'badge-status-none',
@@ -25,7 +25,7 @@ const statusBadgeClass = {
 
 const columnOrder = ['public_key', 'link', 'inserted_date', 'updated_date', 'coords', 'preset', 'params'];
 
-export const timeAgo = msec => formatTimeAgo(msec, { t, tRaw, plural });
+export const timeAgo = msec => formatTimeAgo(msec, t);
 const getRadioParamKeys = params => RADIO_DISPLAY_ORDER.filter(key => radioValue(params, key) !== 'unknown');
 
 const withCopyButton = (displayHtml, copyValue, btnTitle, textTitle = '') => `
@@ -38,51 +38,51 @@ const withCopyButton = (displayHtml, copyValue, btnTitle, textTitle = '') => `
 
 const columns = {
 	coords: {
-		label: t('map:columns.coords'),
+		label: t('node:fields.coords'),
 		value: val => withCopyButton(
 			`<a href="https://google.com/maps/place/${val.replace(' ', '')}" class="coords-link" target="_blank" rel="noopener nofollow">${val}</a>`,
 			val,
-			t('map:copyCoords')
+			t('node:actions.copyCoords')
 		),
 	},
 	inserted_date: {
-		label: t('map:columns.insertedDate'),
+		label: t('node:fields.added'),
 		value: val => {
 			const dt = new Date(val);
 			return `<time datetime="${val}" title="${ntools.formatDateTime(dt)}">${timeAgo(dt.getTime())}</time>`;
 		},
 	},
 	updated_date: {
-		label: t('map:columns.updatedDate'),
+		label: t('node:fields.updated'),
 		value: val => {
 			const dt = new Date(val);
 			return `<time datetime="${val}" title="${ntools.formatDateTime(dt)}">${timeAgo(dt.getTime())}</time>`;
 		},
 	},
 	public_key: {
-		label: t('map:columns.publicKey'),
+		label: t('node:fields.publicKey'),
 		value: val => withCopyButton(
 			escapeHtml(ntools.truncateKey(val)),
 			val,
-			t('map:copyPublicKey'),
+			t('node:actions.copyPublicKey'),
 			escapeHtml(val)
 		),
 	},
 	preset: {
-		label: t('map:columns.preset'),
+		label: t('node:fields.preset'),
 		value: getPresetLabel,
 	},
 	params: {
-		label: t('map:columns.params'),
+		label: t('node:fields.radioParams'),
 		value: val => {
 			const keys = getRadioParamKeys(val);
-			if (!keys.length) return t('map:noRadioData');
+			if (!keys.length) return t('node:preset.noData');
 			return `<span class="param-chips">${keys.map(key => `<span class="param-chip" title="${radioParamLabel(key)}">${escapeHtml(formatRadioValue(key, val[key]))}</span>`).join('')}</span>`;
 		},
 	},
 	link: {
-		label: t('map:columns.link'),
-		value: publicKey => `<button type="button" class="copy-link-btn" data-copy-node-link="${escapeHtml(publicKey)}">${t('map:copyLinkButton')}</button>`,
+		label: t('node:fields.link'),
+		value: publicKey => `<button type="button" class="copy-link-btn" data-copy-node-link="${escapeHtml(publicKey)}">${t('node:actions.copyLink')}</button>`,
 	},
 };
 
@@ -103,20 +103,20 @@ export const getShareUrl = node => `${location.origin}${location.pathname}?node=
 const getNodeInfoText = node => {
 	const lines = [`# [${node.adv_name}](${getShareUrl(node)}) (${typeName(node.type)})`, ''];
 
-	lines.push(`- **${t('map:columns.publicKey')}:** \`${node.public_key}\``);
-	if (node.status) lines.push(`- **${t('map:infoStatus')}:** ${statusDesc(node.status)}`);
-	lines.push(`- **${t('map:columns.insertedDate')}:** ${ntools.formatDateTime(node.insertDate)} (${discordTimestamp(node.insertDate)})`);
-	if (node.updatedDate) lines.push(`- **${t('map:columns.updatedDate')}:** ${ntools.formatDateTime(node.updatedDate)} (${discordTimestamp(node.updatedDate)})`);
+	lines.push(`- **${t('node:fields.publicKey')}:** \`${node.public_key}\``);
+	if (node.status) lines.push(`- **${t('node:fields.status')}:** ${statusDesc(node.status)}`);
+	lines.push(`- **${t('node:fields.added')}:** ${ntools.formatDateTime(node.insertDate)} (${discordTimestamp(node.insertDate)})`);
+	if (node.updatedDate) lines.push(`- **${t('node:fields.updated')}:** ${ntools.formatDateTime(node.updatedDate)} (${discordTimestamp(node.updatedDate)})`);
 	const coords = formatCoords(node);
-	lines.push(`- **${t('map:columns.coords')}:** \`${coords}\` ([${t('common:mapWord')}](https://google.com/maps/place/${coords.replace(' ', '')}))`);
+	lines.push(`- **${t('node:fields.coords')}:** \`${coords}\` ([${t('node:mapLink')}](https://google.com/maps/place/${coords.replace(' ', '')}))`);
 
-	lines.push(`- **${t('map:columns.preset')}:** ${getPresetLabel(node.params)}`);
+	lines.push(`- **${t('node:fields.preset')}:** ${getPresetLabel(node.params)}`);
 	const radioKeys = getRadioParamKeys(node.params);
 	if (radioKeys.length) {
-		lines.push(`- **${t('map:columns.params')}:**`);
+		lines.push(`- **${t('node:fields.radioParams')}:**`);
 		for (const key of radioKeys) lines.push(`  - ${radioParamLabel(key)}: ${node.params[key]}${RADIO_UNITS[key]}`);
 	} else {
-		lines.push(`- **${t('map:columns.params')}:** ${t('map:noRadioData')}`);
+		lines.push(`- **${t('node:fields.radioParams')}:** ${t('node:preset.noData')}`);
 	}
 
 	return lines.join('\n');
@@ -139,7 +139,7 @@ export const getNodePopupHTML = node => {
 			<div class="node-header-info">
 				<div class="node-title">
 					<span class="node-title-text">${escapeHtml(node.adv_name)}</span>
-					<button type="button" class="copy-icon-btn" title="${t('map:copyName')}" aria-label="${t('map:copyName')}" data-copy-value="${escapeHtml(node.adv_name)}">
+					<button type="button" class="copy-icon-btn" title="${t('node:actions.copyName')}" aria-label="${t('node:actions.copyName')}" data-copy-value="${escapeHtml(node.adv_name)}">
 						<svg class="icon" aria-hidden="true"><use href="/icons/icons.svg#copy"></use></svg>
 					</button>
 				</div>
@@ -153,12 +153,12 @@ export const getNodePopupHTML = node => {
 		${spotlightPlaceholder(node.public_key)}
 		<div class="user-actions">
 			<div class="user-actions-left">
-				<button type="button" class="copy-link-btn" data-copy-value="${escapeHtml(shareUrl)}" title="${t('map:shareTitle')}">${t('common:share')}</button>
-				<button type="button" class="copy-link-btn" data-copy-value="${escapeHtml(getNodeInfoText(node))}" title="${t('map:copyInfoTitle')}">${t('map:copyInfo')}</button>
-				${canAddContact ? `<a class="action-link-btn" href="${escapeHtml(qrValue)}" title="${t('map:addContactTitle')}" data-meshcore-link>${t('map:addContact')}</a>` : ''}
+				<button type="button" class="copy-link-btn" data-copy-value="${escapeHtml(shareUrl)}" title="${t('node:actions.shareTooltip')}">${t('common:share')}</button>
+				<button type="button" class="copy-link-btn" data-copy-value="${escapeHtml(getNodeInfoText(node))}" title="${t('node:actions.copyInfoTooltip')}">${t('node:actions.copyInfo')}</button>
+				${canAddContact ? `<a class="action-link-btn" href="${escapeHtml(qrValue)}" title="${t('node:contact.addTooltip')}" data-meshcore-link>${t('node:contact.add')}</a>` : ''}
 			</div>
 			<div class="user-actions-right">
-				<button type="button" class="node-deletion-btn" data-delete-node="${escapeHtml(node.public_key)}" data-node-name="${escapeHtml(node.adv_name)}" title="${t('map:reportDeletionTitle')}">${t('map:reportDeletion')}</button>
+				<button type="button" class="node-deletion-btn" data-delete-node="${escapeHtml(node.public_key)}" data-node-name="${escapeHtml(node.adv_name)}" title="${t('deletion:actionTooltip')}">${t('deletion:action')}</button>
 				${userActionAnchor}
 			</div>
 		</div>

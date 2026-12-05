@@ -20,24 +20,24 @@ export const PresetsStep = ({ progress, nextLabel, onNext }) => {
 
 	const footer = count ? <Button label={nextLabel} onPress={onNext} /> : (
 		<>
-			<Button label={t(pending ? 'mobile:presets.downloading' : 'mobile:loading.retry')} disabled={pending} onPress={() => void refreshRadioPresets()} />
-			<Button variant="ghost" label={t('mobile:onboarding.presets.later')} onPress={onNext} />
+			<Button label={t(pending ? 'mobile:presets.downloading' : 'common:retry')} disabled={pending} onPress={() => void refreshRadioPresets()} />
+			<Button variant="ghost" label={t('onboarding:presets.later')} onPress={onNext} />
 		</>
 	);
 
 	const status = {
 		ready: { icon: 'preset', title: t('mobile:presets.count', { count: formatNumber(count) }), info: t('mobile:presets.offline') },
 		pending: { icon: 'info', title: t('mobile:presets.downloading') },
-		failed: { icon: 'warning', title: t('mobile:presets.missing'), info: t('mobile:onboarding.presets.failed') },
+		failed: { icon: 'warning', title: t('mobile:presets.missing'), info: t('onboarding:presets.failed') },
 	}[state];
 
 	return (
-		<StepLayout progress={progress} icon="preset" title={t('mobile:presets.title')} text={t('mobile:onboarding.presets.text')} footer={footer}>
+		<StepLayout progress={progress} icon="preset" title={t('mobile:presets.title')} text={t('onboarding:presets.text')} footer={footer}>
 			<InfoCard>
 				<InfoRow {...status} />
 			</InfoCard>
 			<InfoCard>
-				{USES.map(({ id, icon }) => <InfoRow key={id} icon={icon} title={t(`mobile:onboarding.presets.uses.${id}.title`)} info={t(`mobile:onboarding.presets.uses.${id}.info`)} />)}
+				{USES.map(({ id, icon }) => <InfoRow key={id} icon={icon} title={t(`onboarding:presets.uses.${id}.title`)} info={t(`onboarding:presets.uses.${id}.info`)} />)}
 			</InfoCard>
 		</StepLayout>
 	);

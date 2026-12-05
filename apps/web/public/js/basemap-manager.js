@@ -131,8 +131,8 @@ export const initBasemapManager = ({ map, toggle, menu, onOpenKeys }) => {
 
 		const { active } = state();
 		const message = active === name
-			? t('map:basemapAllFailed', { reason: failureReason(name, status) })
-			: t('map:basemapFallback', { failed: name, reason: failureReason(name, status), fallback: active });
+			? t('basemap:allFailed', { reason: failureReason(name, status) })
+			: t('basemap:fallback', { failed: name, reason: failureReason(name, status), fallback: active });
 
 		if (toast) updateToast(toast, message, { status: 'error' });
 		else showToast(message, { status: 'error' });
@@ -151,7 +151,7 @@ export const initBasemapManager = ({ map, toggle, menu, onOpenKeys }) => {
 			try {
 				if (!await showLayer(active, id)) return null;
 
-				if (toast && !failed) updateToast(toast, t('map:basemapLoaded'), { status: 'success' });
+				if (toast && !failed) updateToast(toast, t('basemap:loaded'), { status: 'success' });
 				return active;
 			} catch (err) {
 				if (id !== requestId) return null;
@@ -178,13 +178,13 @@ export const initBasemapManager = ({ map, toggle, menu, onOpenKeys }) => {
 		failures = Object.fromEntries(Object.entries(failures).filter(([failed]) => failed !== target));
 		if (name === null) saveSelection(null);
 
-		const toast = maplibreBaseMapOptions[target] && !maplibreBaseMaps[target] ? showToast(t('map:loadingBasemap'), { duration: 0, status: 'loading' }) : null;
+		const toast = maplibreBaseMapOptions[target] && !maplibreBaseMaps[target] ? showToast(t('basemap:loading'), { duration: 0, status: 'loading' }) : null;
 		const shown = await apply({ toast });
 		if (name !== null && shown === name) saveSelection(name);
 	};
 
 	// Raster tiles are ready-made images, a vector map is drawn by the device: the difference shows in sharpness, weight and WebGL support.
-	const typeBadge = group => `<small class="basemap-badge basemap-badge-type" title="${escapeHtml(t(`map:basemapTypeInfo.${group}`))}">${escapeHtml(t(`map:basemapTypes.${group}`))}</small>`;
+	const typeBadge = group => `<small class="basemap-badge basemap-badge-type" title="${escapeHtml(t(`basemap:typeInfo.${group}`))}">${escapeHtml(t(`basemap:types.${group}`))}</small>`;
 
 	// The first entry: no choice of one's own, so whichever map is the default now (it can change, e.g. once a key works).
 	const defaultEntryHtml = () => {
@@ -193,18 +193,18 @@ export const initBasemapManager = ({ map, toggle, menu, onOpenKeys }) => {
 		const { active: name } = resolveBasemap({ catalog, selected: null, failures });
 		const selectedNow = followsDefault;
 
-		return `<li role="option" data-action="default" class="${['basemap-option', selectedNow ? 'active' : ''].join(' ').trim()}" aria-selected="${selectedNow}" title="${escapeHtml(baseMapInfo[name] ?? '')}"><span>${escapeHtml(t('map:defaultBasemap'))} <span class="basemap-default-name">(${escapeHtml(name)})</span></span><span class="basemap-badges">${typeBadge(catalog.listed.find(item => item.name === name).group)}</span></li>`;
+		return `<li role="option" data-action="default" class="${['basemap-option', selectedNow ? 'active' : ''].join(' ').trim()}" aria-selected="${selectedNow}" title="${escapeHtml(baseMapInfo[name] ?? '')}"><span>${escapeHtml(t('basemap:default'))} <span class="basemap-default-name">(${escapeHtml(name)})</span></span><span class="basemap-badges">${typeBadge(catalog.listed.find(item => item.name === name).group)}</span></li>`;
 	};
 
 	const itemHtml = ({ name, disabled, group }) => {
 		const label = escapeHtml(name);
 		if (disabled) {
-			return `<li class="locked" role="option" aria-disabled="true" data-action="keys" title="${escapeHtml(t('map:basemapNeedsKey'))}"><span>${label}</span><span class="basemap-badges"><small class="basemap-badge">${escapeHtml(t('map:basemapNeedsKeyShort'))}</small>${typeBadge(group)}</span></li>`;
+			return `<li class="locked" role="option" aria-disabled="true" data-action="keys" title="${escapeHtml(t('basemap:needsKey.message'))}"><span>${label}</span><span class="basemap-badges"><small class="basemap-badge">${escapeHtml(t('basemap:needsKey.badge'))}</small>${typeBadge(group)}</span></li>`;
 		}
 
 		// The highlight is the visitor's selection (the default has its own entry above); a replacement shown because the selection failed only gets a marked frame.
 		const { current, failed, shownInstead } = basemapItemState(name, state(), failures);
-		const badges = `${failed ? `<small class="basemap-badge basemap-badge-warn">${escapeHtml(t('map:basemapUnavailable'))}</small>` : ''}${typeBadge(group)}`;
+		const badges = `${failed ? `<small class="basemap-badge basemap-badge-warn">${escapeHtml(t('basemap:unavailable'))}</small>` : ''}${typeBadge(group)}`;
 
 		return `<li role="option" data-basemap="${label}" class="${['basemap-option', current && 'active', shownInstead && 'shown', failed && 'unavailable'].filter(Boolean).join(' ')}" aria-selected="${current}" title="${escapeHtml(baseMapInfo[name] ?? '')}"><span>${label}</span><span class="basemap-badges">${badges}</span></li>`;
 	};
@@ -213,18 +213,18 @@ export const initBasemapManager = ({ map, toggle, menu, onOpenKeys }) => {
 		const { wanted, active, usingFallback } = state();
 
 		const status = usingFallback
-			? `<li class="basemap-status" role="status">${escapeHtml(t('map:basemapUsing', { active, failed: wanted, reason: failureReason(wanted, failures[wanted]?.status) }))}</li>`
+			? `<li class="basemap-status" role="status">${escapeHtml(t('basemap:using', { active, failed: wanted, reason: failureReason(wanted, failures[wanted]?.status) }))}</li>`
 			: '';
 
 		const groups = BASEMAP_CATEGORIES.map(category => {
 			const items = catalog.listed.filter(item => item.category === category);
-			return items.length ? `<li class="basemap-category" role="presentation">${escapeHtml(t(`map:basemapCategories.${category}`))}</li>${items.map(itemHtml).join('')}` : '';
+			return items.length ? `<li class="basemap-category" role="presentation">${escapeHtml(t(`basemap:categories.${category}`))}</li>${items.map(itemHtml).join('')}` : '';
 		});
 
 		menu.setAttribute('role', 'listbox');
 		menu.innerHTML = status + defaultEntryHtml() + groups.join('');
 		toggle.classList.toggle('warn', usingFallback);
-		toggle.title = usingFallback ? t('map:basemapUsing', { active, failed: wanted, reason: failureReason(wanted, failures[wanted]?.status) }) : t('map:changeMapLabel');
+		toggle.title = usingFallback ? t('basemap:using', { active, failed: wanted, reason: failureReason(wanted, failures[wanted]?.status) }) : t('basemap:change');
 	}
 
 	menu.addEventListener('click', event => {
@@ -238,7 +238,7 @@ export const initBasemapManager = ({ map, toggle, menu, onOpenKeys }) => {
 
 	// A saved map whose key is gone is dropped (with a note), instead of failing on every visit.
 	if (selected && catalog.isMissingKey(selected)) {
-		showToast(t('map:basemapMissingApiKey', { name: selected }), { status: 'info' });
+		showToast(t('basemap:missingApiKey', { name: selected }), { status: 'info' });
 		saveSelection(null);
 		selected = null;
 	}

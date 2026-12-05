@@ -1,0 +1,60 @@
+{
+	"change": "Change map",
+	"default": "Default",
+	"loading": "Loading map...",
+	"loaded": "Map loaded",
+	"unavailable": "unavailable",
+	"fallback": "Map \"{{failed}}\" is unavailable: {{reason}}. Using \"{{fallback}}\".",
+	"using": "Map \"{{failed}}\" is unavailable: {{reason}}. Showing \"{{active}}\".",
+	"allFailed": "No map could be loaded: {{reason}}.",
+	"failure": {
+		"denied": "access denied (HTTP {{status}}), possibly due to an exhausted quota or an invalid API key",
+		"limit": "too many requests (HTTP 429), the limit has probably been reached",
+		"server": "server error (HTTP {{status}})",
+		"network": "no connection to the server",
+		"unknown": "no valid response (possibly due to a request limit or a connection problem)",
+		"keyRejected": "the API key may have been rejected or its quota exhausted"
+	},
+	"missingApiKey": "The \"{{name}}\" map is unavailable (missing API key). Switched to the default map.",
+	"needsKey": {
+		"message": "This map needs an API key. Add your own in the settings.",
+		"badge": "needs an API key"
+	},
+	"categories": {
+		"maps": "Maps",
+		"satellite": "Satellite"
+	},
+	"types": {
+		"tiles": "raster",
+		"vector": "vector"
+	},
+	"typeInfo": {
+		"tiles": "Raster tiles: ready-made images that use fewer device resources.",
+		"vector": "Vector map: rendered on your device using WebGL. Stays sharp when zooming in, but may use more device resources."
+	},
+	"info": {
+		"CartoDB Dark": "Dark street map from CARTO. Needs an API key; the free tier covers 5 million tile requests a month for non-commercial use and 1 million for commercial use, shared by all of a customer's keys.",
+		"CartoDB Positron": "Light, minimalist street map from CARTO. Needs an API key; the free tier covers 5 million tile requests a month for non-commercial use and 1 million for commercial use, shared by all of a customer's keys.",
+		"OpenStreetMap": "Standard OpenStreetMap map from the official tile server. A best-effort service for interactive viewing: no bulk downloads or prefetching, and heavy use may be blocked.",
+		"Esri Hybrid": "Esri satellite imagery with boundaries and place labels overlaid. Needs an ArcGIS API key (free monthly tier). Esri's terms do not allow storing its map data, so it is meant for online use. Using it, you have to follow the ArcGIS Location Platform agreement.",
+		"OpenTopoMap": "Topographic map served by a community server with limited bandwidth. Avoid generating heavy traffic.",
+		"MapTiler Outdoor": "MapTiler outdoor map with roads, trails and topographic information. Requires an API key. The free plan is for non-commercial use, has a monthly quota and allows only temporary caching.",
+		"MapTiler Hybrid": "MapTiler satellite imagery with boundaries and local place labels overlaid. Requires an API key. The free plan is for non-commercial use, has a monthly quota and allows only temporary caching.",
+		"CyclOSM": "Cycling map based on OpenStreetMap data. Uses the openstreetmap.fr community server, so keep traffic moderate.",
+		"Humanitarian OSM": "OpenStreetMap style developed by HOT for humanitarian work. Uses the openstreetmap.fr community server, so keep traffic moderate.",
+		"OpenFreeMap": "Vector street map rendered by MapLibre. Free, requires no API key and has no stated request limit. Requires WebGL support and may use more device resources."
+	},
+	"sources": "Sources",
+	"attribution": {
+		"CartoDB Dark": "&copy; <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>, &copy; <a href=\"https://carto.com/attribution\">CARTO</a>",
+		"CartoDB Positron": "&copy; <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>, &copy; <a href=\"https://carto.com/attribution\">CARTO</a>",
+		"OpenStreetMap": "Tiles: &copy; <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>",
+		"Esri Hybrid": "Powered by <a href=\"https://www.esri.com/\">Esri</a> | Sources: Esri, Vantor, Earthstar Geographics, TomTom, Garmin, FAO, NOAA, USGS, &copy; OpenStreetMap contributors, and the GIS User Community",
+		"OpenTopoMap": "Tiles: &copy; <a href=\"https://opentopomap.org\">OpenTopoMap</a> (<a href=\"https://creativecommons.org/licenses/by-sa/3.0/\">CC-BY-SA</a>) Data: &copy; <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>, SRTM",
+		"MapTiler Outdoor": "Tiles: &copy; <a href=\"https://www.maptiler.com/copyright\">MapTiler</a> &copy; <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>",
+		"MapTiler Hybrid": "Tiles: &copy; <a href=\"https://www.maptiler.com/copyright\">MapTiler</a> &copy; <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>",
+		"CyclOSM": "Tiles: &copy; <a href=\"https://www.cyclosm.org\">CyclOSM</a> &copy; <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>",
+		"Humanitarian OSM": "Tiles: &copy; <a href=\"https://www.hotosm.org\">HOT</a> &copy; <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>",
+		"OpenFreeMap": "Tiles: &copy; <a href=\"https://openfreemap.org\">OpenFreeMap</a> &copy; <a href=\"https://www.openmaptiles.org\">OpenMapTiles</a> Data: &copy; <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+	}
+}

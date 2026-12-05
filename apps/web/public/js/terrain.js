@@ -205,7 +205,7 @@ export const initTerrainTool = ({ map, setPicker, getNodes, showToast }) => {
 
 	analyzeBtn.addEventListener('click', async () => {
 		if (!points.a || !points.b) {
-			showToast(t('terrain:selectBothPoints'), { status: 'warning' });
+			showToast(t('terrain:errors.selectBothPoints'), { status: 'warning' });
 			return;
 		}
 
@@ -217,12 +217,12 @@ export const initTerrainTool = ({ map, setPicker, getNodes, showToast }) => {
 		const { a, b } = points;
 		const total = haversineDistance(a, b);
 		if (total < LOS_MIN_DISTANCE_M) {
-			showToast(t('terrain:pointsTooClose'), { status: 'warning' });
+			showToast(t('terrain:errors.pointsTooClose'), { status: 'warning' });
 			return;
 		}
 
 		analyzeBtn.disabled = true;
-		const loadingToast = showToast(t('common:fetchingElevation'), { duration: 0, status: 'loading' });
+		const loadingToast = showToast(t('common:elevation.loading'), { duration: 0, status: 'loading' });
 
 		try {
 			const samplePoints = sampleLine(a, b, LOS_SAMPLE_COUNT);
@@ -239,15 +239,15 @@ export const initTerrainTool = ({ map, setPicker, getNodes, showToast }) => {
 			resultEl.innerHTML = `
 				<div class="terrain-result-summary">
 					<div class="terrain-result-chip">
-						<span class="terrain-result-chip-label">${t('terrain:distance')}</span>
+						<span class="terrain-result-chip-label">${t('terrain:result.distance')}</span>
 						<span class="terrain-result-chip-value">${formatDistance(total)}</span>
 					</div>
 					<div class="terrain-result-chip">
-						<span class="terrain-result-chip-label">${t('terrain:opticalVisibility')}</span>
-						<span class="terrain-result-chip-value ${obstructed ? 'status-blocked' : 'status-ok'}">${obstructed ? t('terrain:blocked') : t('terrain:lineOfSightClear')}</span>
+						<span class="terrain-result-chip-label">${t('terrain:result.lineOfSight')}</span>
+						<span class="terrain-result-chip-value ${obstructed ? 'status-blocked' : 'status-ok'}">${obstructed ? t('terrain:result.blocked') : t('terrain:result.clear')}</span>
 					</div>
 					<div class="terrain-result-chip">
-						<span class="terrain-result-chip-label">${t('terrain:smallestClearance')}</span>
+						<span class="terrain-result-chip-label">${t('terrain:result.smallestClearance')}</span>
 						<span class="terrain-result-chip-value">${Math.round(worstClearance)} m</span>
 					</div>
 				</div>
@@ -259,7 +259,7 @@ export const initTerrainTool = ({ map, setPicker, getNodes, showToast }) => {
 		} catch (err) {
 			console.error('Failed to run terrain analysis:', err);
 			loadingToast.remove();
-			showToast(t('common:fetchElevationFailed'), { status: 'error' });
+			showToast(t('common:elevation.failed'), { status: 'error' });
 		} finally {
 			analyzeBtn.disabled = false;
 		}

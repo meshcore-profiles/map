@@ -1,6 +1,6 @@
 {
-	"toggleTitle": "Route by names or keys",
-	"closeAria": "Close route window",
+	"toggleTooltip": "Route by names or keys",
+	"closeAriaLabel": "Close route window",
 	"title": "Route by names or keys",
 	"desc": "Enter node names, public key prefixes (e.g. the first 2, 4 or 6 characters), or full keys in route order. Separate them with commas, \">\" or new lines.",
 	"inputPlaceholder": "e.g. RPT_Warsaw > 3dae > bf83e1",

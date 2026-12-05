@@ -77,7 +77,7 @@ export const OfflineAreaTool = ({ ctx }) => {
 	}, [frame, viewVersion, getBoundsWithin]);
 
 	const plan = planOfflineArea(bounds);
-	const defaultName = t('mobile:offlineAreas.defaultName', { number: areas.length + 1 });
+	const defaultName = t('offlineAreas:defaultName', { number: areas.length + 1 });
 	// A failed OpenFreeMap leaves another map under the frame, and its download would fail as well.
 	const mapFailed = Boolean(basemap.failures[OPENFREEMAP_NAME]);
 	const mapLoading = !mapFailed && (basemap.active !== OPENFREEMAP_NAME || basemap.loading);
@@ -88,40 +88,40 @@ export const OfflineAreaTool = ({ ctx }) => {
 	};
 
 	const renderSize = () => {
-		if (bounds === undefined) return <Hint>{t('mobile:offlineAreas.measuring')}</Hint>;
-		if (!plan) return <Hint style={styles.warning}>{t('mobile:offlineAreas.tooLarge')}</Hint>;
+		if (bounds === undefined) return <Hint>{t('offlineAreas:measuring')}</Hint>;
+		if (!plan) return <Hint style={styles.warning}>{t('offlineAreas:tooLarge')}</Hint>;
 
 		return (
 			<>
-				<ValueRow label={t('mobile:offlineAreas.sizeLabel')} value={t('mobile:offlineAreas.estimate', { size: toMegabytes(plan.bytes), limit: toMegabytes(OFFLINE_DOWNLOAD.maxBytes) })} />
+				<ValueRow label={t('offlineAreas:sizeLabel')} value={t('offlineAreas:estimate', { size: toMegabytes(plan.bytes), limit: toMegabytes(OFFLINE_DOWNLOAD.maxBytes) })} />
 				<ProgressBar percent={plan.bytes / OFFLINE_DOWNLOAD.maxBytes * 100} />
-				<ValueRow label={t('mobile:offlineAreas.detailLabel')} value={t(`mobile:offlineAreas.detail.${detailLevel(plan.maxZoom)}`)} />
-				{plan.maxZoom < MAX_DETAIL_ZOOM && <Hint>{t('mobile:offlineAreas.zoomForDetail')}</Hint>}
+				<ValueRow label={t('offlineAreas:detailLabel')} value={t(`offlineAreas:detail.${detailLevel(plan.maxZoom)}`)} />
+				{plan.maxZoom < MAX_DETAIL_ZOOM && <Hint>{t('offlineAreas:zoomForDetail')}</Hint>}
 			</>
 		);
 	};
 
 	const footer = (
 		<>
-			{mapFailed && <ErrorText>{t('mobile:offlineAreas.mapFailed')}</ErrorText>}
-			{download && <Hint>{t('mobile:offlineAreas.busy')}</Hint>}
+			{mapFailed && <ErrorText>{t('offlineAreas:mapFailed')}</ErrorText>}
+			{download && <Hint>{t('offlineAreas:busy')}</Hint>}
 			{mapFailed
-				? <Button label={t('mobile:offlineAreas.retry')} onPress={() => previewBasemap(OPENFREEMAP_NAME)} />
-				: <Button label={t('mobile:offlineAreas.download')} disabled={!plan || Boolean(download)} onPress={startDownload} />}
+				? <Button label={t('common:retry')} onPress={() => previewBasemap(OPENFREEMAP_NAME)} />
+				: <Button label={t('offlineAreas:download')} disabled={!plan || Boolean(download)} onPress={startDownload} />}
 		</>
 	);
 
 	return (
 		<>
 			<View pointerEvents="none" style={[styles.frame, { left: frame.left, top: frame.top, width: frame.right - frame.left, height: frame.bottom - frame.top, borderColor: accentBright }]} />
-			<ToolPanel icon="download" title={t('mobile:offlineAreas.pickTitle')} onClose={onClose} footer={footer}>
-				<Hint>{t('mobile:offlineAreas.pickHint')}</Hint>
+			<ToolPanel icon="download" title={t('offlineAreas:pickTitle')} onClose={onClose} footer={footer}>
+				<Hint>{t('offlineAreas:pickHint')}</Hint>
 				<View style={styles.card}>{renderSize()}</View>
-				<Hint>{basemap.own === OPENFREEMAP_NAME ? t('mobile:offlineAreas.mapNote') : t('mobile:offlineAreas.mapNoteReturns', { map: basemap.own })}</Hint>
-				{mapLoading && <Hint>{t('mobile:offlineAreas.mapLoading')}</Hint>}
-				<Field label={t('mobile:offlineAreas.name')} value={name} placeholder={defaultName} onChangeText={setName} maxLength={60} autoCapitalize="sentences" />
-				{areas.length > 0 && <Hint>{t('mobile:offlineAreas.savedFrames')}</Hint>}
-				<Hint>{t('mobile:offlineAreas.keepOpen')}</Hint>
+				<Hint>{basemap.own === OPENFREEMAP_NAME ? t('offlineAreas:mapNote') : t('offlineAreas:mapNoteReturns', { map: basemap.own })}</Hint>
+				{mapLoading && <Hint>{t('offlineAreas:mapLoading')}</Hint>}
+				<Field label={t('offlineAreas:name')} value={name} placeholder={defaultName} onChangeText={setName} maxLength={60} autoCapitalize="sentences" />
+				{areas.length > 0 && <Hint>{t('offlineAreas:savedFrames')}</Hint>}
+				<Hint>{t('offlineAreas:keepOpen')}</Hint>
 			</ToolPanel>
 		</>
 	);

@@ -32,9 +32,9 @@ export const BasemapSheet = ({ visible, onClose, basemaps, view, onSelect, onOpe
 	const offlineBadge = item => item.offline ? <Badge label={t('mobile:basemap.offline')} /> : <Badge tone="neutral" label={t('mobile:basemap.online')} />;
 
 	const problemBadge = (item, failed) => {
-		if (needsKey(item)) return <Badge tone="warn" label={t('map:basemapNeedsKeyShort')} />;
+		if (needsKey(item)) return <Badge tone="warn" label={t('basemap:needsKey.badge')} />;
 
-		return failed ? <Badge tone="warn" label={t('map:basemapUnavailable')} /> : null;
+		return failed ? <Badge tone="warn" label={t('basemap:unavailable')} /> : null;
 	};
 
 	// Picking the default map goes back to following the default.
@@ -69,7 +69,7 @@ export const BasemapSheet = ({ visible, onClose, basemaps, view, onSelect, onOpe
 		<Touchable style={styles.offline} onPress={onOpenOffline}>
 			<Icon name="download" size={20} color={colors.textMuted} />
 			<View style={styles.offlineText}>
-				<Text style={styles.offlineTitle}>{t('mobile:offlineAreas.title')}</Text>
+				<Text style={styles.offlineTitle}>{t('offlineAreas:title')}</Text>
 				<Hint>{areas.length ? t('mobile:basemap.areasSummary', { count: areas.length, size: toMegabytes(areaBytes) }) : t('mobile:basemap.areasNone')}</Hint>
 			</View>
 			<Icon name="chevron-right" size={20} color={colors.textMuted} />
@@ -77,16 +77,16 @@ export const BasemapSheet = ({ visible, onClose, basemaps, view, onSelect, onOpe
 	);
 
 	return (
-		<Sheet visible={visible} title={t('map:changeMapLabel')} onClose={onClose} footer={footer}>
+		<Sheet visible={visible} title={t('basemap:change')} onClose={onClose} footer={footer}>
 			<Hint>{t('mobile:basemap.legend')}</Hint>
-			{view.usingFallback && <Hint>{t('map:basemapUsing', { active: view.active, failed: view.wanted, reason: view.describeFailure(view.wanted) })}</Hint>}
+			{view.usingFallback && <Hint>{t('basemap:using', { active: view.active, failed: view.wanted, reason: view.describeFailure(view.wanted) })}</Hint>}
 			{BASEMAP_CATEGORIES.map(category => {
 				const items = basemaps.listed.filter(item => item.category === category);
 				if (!items.length) return null;
 
 				return (
 					<View key={category} style={styles.group} accessibilityRole="radiogroup">
-						<Heading>{t(`map:basemapCategories.${category}`)}</Heading>
+						<Heading>{t(`basemap:categories.${category}`)}</Heading>
 						{items.map(option)}
 					</View>
 				);

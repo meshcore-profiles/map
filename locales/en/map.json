@@ -1,230 +1,64 @@
 {
-	"nodeTypes": {
-		"client": "Companion",
-		"repeater": "Repeater",
-		"roomServer": "Room server",
-		"sensor": "Sensor"
+	"loading": {
+		"ariaLabel": "Loading nodes",
+		"connecting": "Connecting to server...",
+		"downloading": "Downloading data...",
+		"unpacking": "Unpacking data...",
+		"processingNodes": "Processing nodes... ({{end}} / {{total}})",
+		"fetchingPresets": "Fetching radio presets...",
+		"ready": "Done.",
+		"downloadComplete": "Done",
+		"serverError": "Server returned error {{status}}",
+		"unexpectedError": "An unexpected error occurred while loading data. Try refreshing the page."
 	},
-	"updateStatus": {
-		"none": "Added manually",
-		"recent": "Updated recently",
-		"stale": "Updated a while ago",
-		"old": "Not updated recently",
-		"extinct": "Will be removed soon"
+	"search": {
+		"placeholder": "Search nodes...",
+		"shiftHint": "Tip: press Shift to jump straight to search"
 	},
-	"radioParams": {
-		"bw": "Bandwidth",
-		"freq": "Frequency",
-		"sf": "Spreading factor",
-		"cr": "Coding rate"
+	"addNodeTooltip": "Add a node to the map",
+	"nodes": {
+		"noneInPeriod": "No nodes in the selected period.",
+		"previewProfile": "Nodes owned by {{owner}}: {{count}} (others are hidden)",
+		"preview": "Nodes: {{count}} (others are hidden)",
+		"linkedRemoved": "This node no longer exists. It has been removed from the map.",
+		"linkedNotInPoland": "Node not found. It may have been removed from the map or be located outside Poland.",
+		"cluster_one": "{{count}} node",
+		"cluster_other": "{{count}} nodes",
+		"highlighted_one": "Showing {{count}} new node",
+		"highlighted_other": "Showing {{count}} new nodes"
 	},
-	"columns": {
-		"coords": "Coordinates",
-		"insertedDate": "Added",
-		"updatedDate": "Updated",
-		"publicKey": "Public key",
-		"preset": "Radio preset",
-		"params": "Radio parameters",
-		"link": "MeshCore link"
+	"counts": {
+		"totalLabel": "total:",
+		"totalTooltip": "Total number of nodes matching the filters",
+		"clientsTooltip": "Number of companions matching the filters",
+		"repeatersTooltip": "Number of repeaters matching the filters",
+		"roomServersTooltip": "Number of room servers matching the filters"
 	},
-	"customPreset": "Custom",
-	"copyCoords": "Copy coordinates",
-	"copyPublicKey": "Copy public key",
-	"copyLinkButton": "Copy to clipboard",
-	"copyName": "Copy name",
-	"copyInfo": "Copy info",
-	"shareTitle": "Copy a link to this device to the clipboard",
-	"copyInfoTitle": "Copy the device info to the clipboard",
-	"reportDeletionTitle": "Request removal of your node from the map",
-	"deletion": {
-		"ownerQuestion": "Are you the owner of this node?",
-		"yes": "Yes, I am the owner",
-		"no": "No",
-		"ownerOnly": "Only the node's owner can request its removal from the map.",
-		"captchaPrompt": "A quick check to confirm you're not a bot.",
-		"ready": "Open the prepared email, check that its contents are correct, then send it. Each request is reviewed individually. It is also helpful to include the reason for removal.",
-		"openEmail": "Open email message",
-		"retry": "Try again",
-		"mail": {
-			"ownershipConfirmation": "I CONFIRM THAT I OWN ALL NODES LISTED ABOVE AND REQUEST THEIR REMOVAL FROM THE MESHCORE MAP DATABASE. I HAVE CHECKED THE PUBLIC KEYS OR MESHCORE LINKS AND CONFIRM THAT THIS REQUEST COVERS ONLY THE NODES I INTEND TO REMOVE.",
-			"instructionsTitle": "INSTRUCTIONS BEFORE SENDING",
-			"instructions": "Check that the public key above belongs to the node you want to remove. Only request removal of nodes you own. To remove several of your nodes, add their public keys or MeshCore contact links (meshcore://contact/add?...), one per line, and send a single request. Full public keys are sufficient; names and screenshots are not needed. You may add a brief reason for removal in English. Keep the subject, removal request and ownership confirmation in English so the recipient can review your request. Opening the email does not submit the request or remove the node from the map."
-		},
-		"errors": {
-			"unavailable": "Removal requests are temporarily unavailable. Please try again later.",
-			"captcha": "Cloudflare Turnstile verification failed. Please try again.",
-			"expired": "Verification expired. Please try again.",
-			"load": "Could not load Cloudflare Turnstile. Check your connection and content blocking settings, then try again.",
-			"request": "Could not verify the request. Please try again.",
-			"invalidRequest": "Invalid request details. Close this dialog and select the node again.",
-			"rateLimited": "You are making too many attempts. Please try again later."
+	"region": {
+		"showPolandOnly": "Show only Polish nodes",
+		"showAll": "Show all nodes worldwide",
+		"allNodes": "All nodes",
+		"polandOnly": "Poland only",
+		"warning": {
+			"title": "Download worldwide data?",
+			"message": "Worldwide node data takes up {{size}}, considerably more than data for Poland alone. The map may also run more slowly on older devices.",
+			"confirm": "Download anyway"
 		}
 	},
-	"addContact": "Add contact",
-	"addContactTitle": "The official MeshCore app, version 1.47.0 or newer, is required to use this feature",
-	"addContactLaunching": "Launching the MeshCore app...",
-	"addContactErrorTitle": "Failed to add contact",
-	"addContactErrorText": "Could not open the MeshCore app. Make sure you have the official MeshCore app installed, version 1.47.0 or newer - earlier versions don't support the meshcore:// protocol.",
-	"reportDeletion": "Request node removal",
-	"infoStatus": "Status",
-	"loadingAriaLabel": "Loading nodes",
-	"searchPlaceholder": "Search nodes...",
-	"changeMapLabel": "Change map",
-	"addNodeTitle": "Add a node to the map",
-	"nodeDetailsAria": "Node details",
-	"connecting": "Connecting to server...",
-	"downloading": "Downloading data...",
-	"unpacking": "Unpacking data...",
-	"processingNodes": "Processing nodes... ({{end}} / {{total}})",
-	"fetchingPresets": "Fetching radio presets...",
-	"ready": "Done.",
-	"downloadComplete": "Done",
-	"unexpectedLoadError": "An unexpected error occurred while loading data. Try refreshing the page.",
-	"serverError": "Server returned error {{status}}",
-	"aboutSize": "about {{size}}",
-	"unknownSize": "unknown size",
-	"noRadioData": "No data",
-	"shiftSearchHint": "Tip: press Shift to jump straight to search",
-	"highlightedNodes": "Showing {{count}} {{unit}}",
-	"previewProfileNodes": "Nodes owned by {{owner}}: {{count}} (others are hidden)",
-	"previewNodes": "Nodes: {{count}} (others are hidden)",
-	"spotlight": {
-		"title": "This node has its own page on MeshCore Profiles",
-		"text": "Easy contact with the operator, installation details, full specs and a photo gallery in one place.",
-		"open": "Open node page"
+	"size": {
+		"about": "about {{size}}",
+		"unknown": "unknown size"
 	},
-	"ownerCard": {
-		"aria": "Owner card of this node",
-		"operatorOf": "Owner of this node",
-		"viewProfile": "View profile",
-		"memberSince": "In the network since {{date}}",
-		"model": "Device",
-		"mountedAt": "{{height}} m high",
-		"antenna": "Antenna",
-		"antennaTypes": {
-			"omni": "Omnidirectional",
-			"dir": "Directional"
+	"banners": {
+		"app": {
+			"title": "Open in the MeshCore Map app?",
+			"text": "Open this link in the app for a native map and offline access to saved data.",
+			"open": "Open in app"
 		},
-		"txPower": "TX power",
-		"pathHash": "Path hash",
-		"pathHashSizes": {
-			"1": "1 byte",
-			"2": "2 bytes",
-			"3": "3 bytes"
-		},
-		"openPhoto": "Open photo {{n}} of {{total}}",
-		"prevPhoto": "Previous photo",
-		"nextPhoto": "Next photo",
-		"gallery": "Photo gallery",
-		"hints": {
-			"gain": "Antenna gain",
-			"antennaType": "Antenna type",
-			"height": "Mounting height above ground",
-			"solarPanel": "Solar panel power",
-			"battery": "Battery capacity"
-		},
-		"powerSource": "Power",
-		"power": {
-			"grid": "Mains",
-			"solar": "Solar",
-			"battery": "Battery",
-			"poe": "PoE",
-			"other": "Other"
-		},
-		"units": {
-			"repeater": ["repeater", "repeaters"],
-			"roomServer": ["room server", "room servers"],
-			"companion": ["companion", "companions"]
+		"telemavix": {
+			"title": "Telemavix GPS closed alpha",
+			"text": "Record your GPS track and phone sensor data, then add a map and speedometer to your video in Telemavix Studio. Have a compatible DJI Osmo Action camera? Telemavix GPS for Android can also act as a Bluetooth GPS remote.",
+			"join": "Sign up for testing"
 		}
-	},
-	"nodeUnit": [
-		"node",
-		"nodes"
-	],
-	"newNodeUnit": [
-		"new node",
-		"new nodes"
-	],
-	"noNodesInPeriod": "No nodes in the selected period.",
-	"linkedNodeRemoved": "This node no longer exists. It has been removed from the map.",
-	"linkedNodeNotInPoland": "Node not found. It may have been removed from the map or be located outside Poland.",
-	"showPolandOnly": "Show only Polish nodes",
-	"showAllWorld": "Show all nodes worldwide",
-	"allNodesLabel": "All nodes",
-	"polandOnlyLabel": "Poland only",
-	"totalCountTooltip": "Total number of nodes matching the filters",
-	"totalLabel": "total: ",
-	"clientsCountTooltip": "Number of companions matching the filters",
-	"repeatersCountTooltip": "Number of repeaters matching the filters",
-	"roomServersCountTooltip": "Number of room servers matching the filters",
-	"loadingBasemap": "Loading map...",
-	"basemapLoaded": "Map loaded",
-	"basemapFallback": "Map \"{{failed}}\" is unavailable: {{reason}}. Using \"{{fallback}}\".",
-	"basemapFailure": {
-		"denied": "access denied (HTTP {{status}}), possibly due to an exhausted quota or an invalid API key",
-		"limit": "too many requests (HTTP 429), the limit has probably been reached",
-		"server": "server error (HTTP {{status}})",
-		"network": "no connection to the server",
-		"unknown": "no valid response (possibly due to a request limit or a connection problem)",
-		"keyRejected": "the API key may have been rejected or its quota exhausted"
-	},
-	"basemapMissingApiKey": "The \"{{name}}\" map is unavailable (missing API key). Switched to the default map.",
-	"appBanner": {
-		"title": "Open in the MeshCore Map app?",
-		"text": "Open this link in the app for a native map and offline access to saved data.",
-		"open": "Open in app",
-		"dismiss": "Not now"
-	},
-	"telemavixBanner": {
-		"title": "Telemavix GPS closed alpha",
-		"text": "Record your GPS track and phone sensor data, then add a map and speedometer to your video in Telemavix Studio. Have a compatible DJI Osmo Action camera? Telemavix GPS for Android can also act as a Bluetooth GPS remote.",
-		"join": "Sign up for testing",
-		"dismiss": "Not now"
-	},
-	"basemapCategories": {
-		"maps": "Maps",
-		"satellite": "Satellite"
-	},
-	"basemapUnavailable": "unavailable",
-	"basemapUsing": "Map \"{{failed}}\" is unavailable: {{reason}}. Showing \"{{active}}\".",
-	"basemapAllFailed": "No map could be loaded: {{reason}}.",
-	"defaultBasemap": "Default",
-	"basemapTypes": {
-		"tiles": "raster",
-		"vector": "vector"
-	},
-	"basemapTypeInfo": {
-		"tiles": "Raster tiles: ready-made images that use fewer device resources.",
-		"vector": "Vector map: rendered on your device using WebGL. Stays sharp when zooming in, but may use more device resources."
-	},
-	"basemapNeedsKey": "This map needs an API key. Add your own in the settings.",
-	"basemapNeedsKeyShort": "needs an API key",
-	"regionWarningTitle": "Download worldwide data?",
-	"regionWarningText": "Worldwide node data takes up {{size}}, considerably more than data for Poland alone. The map may also run more slowly on older devices.",
-	"downloadAnyway": "Download anyway",
-	"attributionSources": "Sources",
-	"tilesAttribution": {
-		"CartoDB Dark": "Tiles: &copy; <a href=\"https://carto.com/attribution\">CARTO</a> Data: &copy; <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>",
-		"CartoDB Positron": "Tiles: &copy; <a href=\"https://carto.com/attribution\">CARTO</a> Data: &copy; <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>",
-		"OpenStreetMap": "Tiles: &copy; <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>",
-		"Esri Hybrid": "Powered by <a href=\"https://www.esri.com/\">Esri</a> | Sources: Esri, Vantor, Earthstar Geographics, TomTom, Garmin, FAO, NOAA, USGS, &copy; OpenStreetMap contributors, and the GIS User Community",
-		"OpenTopoMap": "Tiles: &copy; <a href=\"https://opentopomap.org\">OpenTopoMap</a> (<a href=\"https://creativecommons.org/licenses/by-sa/3.0/\">CC-BY-SA</a>) Data: &copy; <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>, SRTM",
-		"MapTiler Outdoor": "Tiles: &copy; <a href=\"https://www.maptiler.com/copyright\">MapTiler</a> &copy; <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>",
-		"MapTiler Hybrid": "Tiles: &copy; <a href=\"https://www.maptiler.com/copyright\">MapTiler</a> &copy; <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>",
-		"CyclOSM": "Tiles: &copy; <a href=\"https://www.cyclosm.org\">CyclOSM</a> &copy; <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>",
-		"Humanitarian OSM": "Tiles: &copy; <a href=\"https://www.hotosm.org\">HOT</a> &copy; <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>",
-		"OpenFreeMap": "Tiles: &copy; <a href=\"https://openfreemap.org\">OpenFreeMap</a> &copy; <a href=\"https://www.openmaptiles.org\">OpenMapTiles</a> Data: &copy; <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
-	},
-	"baseMapInfo": {
-		"CartoDB Dark": "Dark street map from CARTO. Needs an API key; the free tier covers non-commercial use up to 5 million tile requests a month, shared by all of a customer's keys.",
-		"CartoDB Positron": "Light, minimalist street map from CARTO. Needs an API key; the free tier covers non-commercial use up to 5 million tile requests a month, shared by all of a customer's keys.",
-		"OpenStreetMap": "Standard OpenStreetMap map from the official tile server. A best-effort service for interactive viewing: no bulk downloads or prefetching, and heavy use may be blocked.",
-		"Esri Hybrid": "Esri satellite imagery with boundaries and place labels overlaid. Needs an ArcGIS API key (free monthly tier). Esri's terms do not allow storing its map data, so it is meant for online use.",
-		"OpenTopoMap": "Topographic map served by a community server with limited bandwidth. Avoid generating heavy traffic.",
-		"MapTiler Outdoor": "MapTiler outdoor map with roads, trails and topographic information. Requires an API key. The free plan is for non-commercial use, has a monthly quota and allows only temporary caching.",
-		"MapTiler Hybrid": "MapTiler satellite imagery with boundaries and local place labels overlaid. Requires an API key. The free plan is for non-commercial use, has a monthly quota and allows only temporary caching.",
-		"CyclOSM": "Cycling map based on OpenStreetMap data. Uses the openstreetmap.fr community server, so keep traffic moderate.",
-		"Humanitarian OSM": "OpenStreetMap style developed by HOT for humanitarian work. Uses the openstreetmap.fr community server, so keep traffic moderate.",
-		"OpenFreeMap": "Vector street map rendered by MapLibre. Free, requires no API key and has no stated request limit. Requires WebGL support and may use more device resources."
 	}
 }

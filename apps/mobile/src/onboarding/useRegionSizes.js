@@ -23,7 +23,7 @@ export const useRegionSizes = () => {
 		};
 	}, []);
 
-	const text = bytes => bytes ? t('map:aboutSize', { size: formatBytes(bytes) }) : t('map:unknownSize');
+	const text = bytes => bytes ? t('map:size.about', { size: formatBytes(bytes) }) : t('map:size.unknown');
 
 	return Object.fromEntries(REGIONS.map(region => [region, { transfer: text(sizes[region]?.bytes), stored: text(sizes[region]?.dataBytes) }]));
 };

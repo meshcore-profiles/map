@@ -1,8 +1,8 @@
 import { resources } from '../../../global/services/i18n.js';
 
 // The translations a page carries in its HTML. The app's own files stay on the server, and the embedded map needs only a few of the rest.
-const APP_ONLY = new Set(['mobile', 'appChangelog']);
-const PAGE_NAMESPACES = { embed: ['common', 'map', 'embed'] };
+const APP_ONLY = new Set(['mobile', 'onboarding', 'location', 'offlineAreas', 'appChangelog']);
+const PAGE_NAMESPACES = { embed: ['common', 'basemap', 'node', 'embed'] };
 
 const bundles = new Map();
 

@@ -31,16 +31,16 @@ export const initNodeActions = () => {
 		const { copyValue, copyNodeLink: publicKey } = button.dataset;
 		const copying = publicKey ? copyNodeLink(publicKey) : navigator.clipboard.writeText(copyValue);
 		copying.then(() => {
-			showToast(t('common:copiedToClipboard'));
+			showToast(t('common:clipboard.copied'));
 			markCopied(button);
 		}).catch(err => {
 			console.error('Failed to copy:', err);
-			showToast(t('common:copyFailed'), { status: 'error' });
+			showToast(t('common:clipboard.failed'), { status: 'error' });
 		});
 	});
 
 	const showContactError = detail => {
-		errorText.textContent = detail ? `${t('map:addContactErrorText')} (${detail})` : t('map:addContactErrorText');
+		errorText.textContent = detail ? `${t('node:contact.error.message')} (${detail})` : t('node:contact.error.message');
 		errorModal.open();
 	};
 
@@ -57,7 +57,7 @@ export const initNodeActions = () => {
 			return;
 		}
 
-		const launchingToast = showToast(t('map:addContactLaunching'), { duration: 0, status: 'loading' });
+		const launchingToast = showToast(t('node:contact.launching'), { duration: 0, status: 'loading' });
 
 		let left = false;
 		const timer = setTimeout(() => {

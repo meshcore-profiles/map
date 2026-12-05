@@ -10,10 +10,10 @@ export const buildDeletionMailUrl = (publicKey, t, domain) => {
 MeshCore link(s) or public key(s):
 ${publicKey}
 
-${t('map:deletion.mail.ownershipConfirmation')}
+${t('deletion:mail.ownershipConfirmation')}
 
-*** ${t('map:deletion.mail.instructionsTitle')} ***
-${t('map:deletion.mail.instructions')}
+*** ${t('deletion:mail.instructionsTitle')} ***
+${t('deletion:mail.instructions')}
 
 // This request was prepared via https://${domain}`;
 

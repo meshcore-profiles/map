@@ -38,7 +38,7 @@ export const TopBar = memo(({ nodes, filters, onSelectNode, onOpenSheet }) => {
 	return (
 		<View style={[styles.root, { top: insets.top + spacing.sm }]}>
 			<SearchBar nodes={nodes} onSelect={onSelectNode} leading={<BrandLogo />}>
-				<Tooltip text={t('filters:toggleTitle')} style={styles.button} onPress={openFilters} accessibilityRole="button" accessibilityLabel={t('filters:toggleTitle')}>
+				<Tooltip text={t('filters:toggleTooltip')} style={styles.button} onPress={openFilters} accessibilityRole="button" accessibilityLabel={t('filters:toggleTooltip')}>
 					<Icon name="filter" size={22} color={filtersOn ? accentBright : colors.text} />
 					{filtersOn && <View style={[styles.activeDot, { backgroundColor: accentBright }]} />}
 				</Tooltip>

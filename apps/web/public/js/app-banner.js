@@ -20,25 +20,25 @@ export const initMeshCoreMapBanner = () => {
 	const banner = document.createElement('aside');
 	banner.id = 'app-banner';
 	banner.setAttribute('role', 'region');
-	banner.setAttribute('aria-label', t('map:appBanner.title'));
+	banner.setAttribute('aria-label', t('map:banners.app.title'));
 
 	const text = document.createElement('div');
 	text.className = 'app-banner-text';
 	const title = document.createElement('strong');
-	title.textContent = t('map:appBanner.title');
+	title.textContent = t('map:banners.app.title');
 	const desc = document.createElement('span');
-	desc.textContent = t('map:appBanner.text');
+	desc.textContent = t('map:banners.app.text');
 	text.append(title, desc);
 
 	const open = document.createElement('a');
 	open.className = 'app-banner-open';
-	open.textContent = t('map:appBanner.open');
+	open.textContent = t('map:banners.app.open');
 	open.href = buildAndroidIntentUrl({ host: location.host, pathname: location.pathname, search: location.search, fallbackUrl: `${GITHUB_URL}/releases/latest` });
 
 	const dismiss = document.createElement('button');
 	dismiss.type = 'button';
 	dismiss.className = 'app-banner-dismiss';
-	dismiss.textContent = t('map:appBanner.dismiss');
+	dismiss.textContent = t('common:notNow');
 	dismiss.addEventListener('click', () => {
 		saveDismissedAt(MCMAP_DISMISSED_KEY);
 		banner.remove();

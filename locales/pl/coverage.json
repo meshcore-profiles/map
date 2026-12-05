@@ -1,39 +1,58 @@
 {
-	"toggleTitle": "Warstwa zasięgu",
-	"closeAria": "Zamknij warstwę zasięgu",
+	"toggleTooltip": "Warstwa zasięgu",
+	"closeAriaLabel": "Zamknij warstwę zasięgu",
 	"title": "Warstwa zasięgu (beta)",
 	"titleWithSource": "Warstwa zasięgu (beta, źródło: {{source}})",
 	"desc": "Wskaż punkt na mapie albo podaj nazwę węzła lub współrzędne. Narzędzie szacuje zasięg radiowy we wszystkich kierunkach na podstawie ukształtowania terenu i uproszczonego bilansu łącza (moc ERP, tłumienie w wolnej przestrzeni, czułość odbiornika). Model nie uwzględnia dyfrakcji ani tłumienia sygnału przez lasy i zabudowę. Dane wysokościowe: model GEDTM30 (OpenLandMap, CC BY 4.0).",
-	"preset": "Preset ustawień radiowych",
-	"presetCustom": "Własne ustawienia...",
+	"preset": {
+		"label": "Preset ustawień radiowych",
+		"custom": "Własne ustawienia..."
+	},
 	"txHeight": "Wysokość anteny nadawczej (m)",
 	"rxHeight": "Wysokość anteny odbiorczej (m)",
 	"frequency": "Częstotliwość (MHz)",
-	"terrainMargin": "Tolerancja szumu terenu (m)",
-	"terrainMarginDesc": "Przeszkoda blokuje widoczność optyczną dopiero wtedy, gdy przekracza linię widzenia o więcej niż podana wartość. Tolerancja ogranicza wpływ szumu modelu wysokościowego (siatka 30 m), który przy nisko umieszczonych antenach mógłby błędnie wskazywać brak zasięgu.",
-	"erp": "Moc nadawania ERP (dBm)",
-	"erpDesc": "Efektywna moc promieniowana nadajnika (z uwzględnieniem zysku anteny). Ogranicza zasięg niezależnie od terenu - poprzez tłumienie w wolnej przestrzeni i czułość odbiornika, z zapasem 10 dB na zaniki sygnału.",
 	"spreadingFactor": "Spreading Factor (SF)",
 	"bandwidth": "Szerokość pasma (kHz)",
-	"linkBudgetRange": "Zasięg wg bilansu mocy (ERP): {{range}} - niezależny od kierunku",
-	"resolution": "Tryb obliczeń",
-	"resolutionFast": "Szybki (36 kierunków)",
-	"resolutionStandard": "Standardowy (72 kierunki)",
-	"resolutionHigh": "Dokładny (144 kierunki)",
-	"estimate": "Około {{points}} punktów wysokościowych",
+	"erp": {
+		"label": "Moc nadawania ERP (dBm)",
+		"desc": "Efektywna moc promieniowana nadajnika (z uwzględnieniem zysku anteny). Ogranicza zasięg niezależnie od terenu - poprzez tłumienie w wolnej przestrzeni i czułość odbiornika, z zapasem 10 dB na zaniki sygnału."
+	},
+	"terrainMargin": {
+		"label": "Tolerancja szumu terenu (m)",
+		"desc": "Przeszkoda blokuje widoczność optyczną dopiero wtedy, gdy przekracza linię widzenia o więcej niż podana wartość. Tolerancja ogranicza wpływ szumu modelu wysokościowego (siatka 30 m), który przy nisko umieszczonych antenach mógłby błędnie wskazywać brak zasięgu."
+	},
+	"resolution": {
+		"label": "Tryb obliczeń",
+		"fast": "Szybki (36 kierunków)",
+		"standard": "Standardowy (72 kierunki)",
+		"high": "Dokładny (144 kierunki)"
+	},
 	"compute": "Oblicz zasięg",
-	"selectPoint": "Wybierz punkt startowy",
-	"invalidFrequency": "Podaj poprawną częstotliwość (MHz)",
-	"fetchingElevationProgress": "Pobieranie danych wysokościowych... ({{current}}/{{total}})",
-	"opticalCriterion": "Widoczność optyczna (maksymalny zasięg teoretyczny)",
-	"fresnelCriterion": "Strefa Fresnela 60% (realistyczny zasięg radiowy)",
-	"maxRangeLabel": "Zasięg maks.",
-	"avgRangeLabel": "Zasięg śr.",
-	"minRangeLabel": "Zasięg min.",
-	"clearDirectionsLabel": "Kierunki bez przeszkód",
+	"errors": {
+		"selectPoint": "Wybierz punkt startowy",
+		"invalidFrequency": "Podaj poprawną częstotliwość (MHz)"
+	},
+	"elevationProgress": "Pobieranie danych wysokościowych... ({{current}}/{{total}})",
 	"originFallback": "Punkt startowy",
-	"linkBudgetCriterion": "Zasięg wg mocy (ERP)",
-	"rayTooltip": "{{bearing}}° - LOS: {{optical}} / Fresnel: {{fresnel}}",
-	"rayTooltipClear": "{{bearing}}° - LOS: {{optical}} / Fresnel: {{fresnel}} (bez przeszkód w zasięgu wyszukiwania)",
-	"legendChance": "Szansa odbioru: niska → wysoka"
+	"criterion": {
+		"optical": "Widoczność optyczna (maksymalny zasięg teoretyczny)",
+		"fresnel": "Strefa Fresnela 60% (realistyczny zasięg radiowy)",
+		"linkBudget": "Zasięg wg mocy (ERP)"
+	},
+	"linkBudgetRange": "Zasięg wg bilansu mocy (ERP): {{range}} - niezależny od kierunku",
+	"result": {
+		"maxRange": "Zasięg maks.",
+		"avgRange": "Zasięg śr.",
+		"minRange": "Zasięg min.",
+		"clearDirections": "Kierunki bez przeszkód"
+	},
+	"ray": {
+		"tooltip": "{{bearing}}° - LOS: {{optical}} / Fresnel: {{fresnel}}",
+		"tooltipClear": "{{bearing}}° - LOS: {{optical}} / Fresnel: {{fresnel}} (bez przeszkód w zasięgu wyszukiwania)"
+	},
+	"legendChance": "Szansa odbioru: niska → wysoka",
+	"estimate_one": "Około {{count}} punktu wysokościowego",
+	"estimate_few": "Około {{count}} punktów wysokościowych",
+	"estimate_many": "Około {{count}} punktów wysokościowych",
+	"estimate_other": "Około {{count}} punktu wysokościowego"
 }

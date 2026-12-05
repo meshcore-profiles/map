@@ -27,12 +27,12 @@ export const WelcomeStep = ({ progress, onNext }) => {
 		<StepLayout
 			progress={progress}
 			media={<Image source={APP_ICON} style={styles.icon} accessibilityIgnoresInvertColors />}
-			title={t('mobile:onboarding.welcome.title')}
-			text={t('mobile:onboarding.welcome.text')}
-			footer={<Button label={t('mobile:onboarding.welcome.start')} onPress={onNext} />}
+			title={t('onboarding:welcome.title')}
+			text={t('onboarding:welcome.text')}
+			footer={<Button label={t('onboarding:welcome.start')} onPress={onNext} />}
 		>
 			<InfoCard>
-				{FEATURES.map(({ id, icon }) => <InfoRow key={id} icon={icon} title={t(`mobile:onboarding.welcome.${id}.title`)} info={t(`mobile:onboarding.welcome.${id}.info`)} />)}
+				{FEATURES.map(({ id, icon }) => <InfoRow key={id} icon={icon} title={t(`onboarding:welcome.${id}.title`)} info={t(`onboarding:welcome.${id}.info`)} />)}
 			</InfoCard>
 			<Surface>
 				<SegmentedControl

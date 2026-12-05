@@ -34,42 +34,42 @@ export const LocationStep = ({ progress, position, nextLabel, onPickOnMap, onNex
 		onNext();
 	};
 	const deviceLabel = () => {
-		if (busy) return t('mobile:location.locating');
+		if (busy) return t('location:locating');
 
-		return t(problem ? 'mobile:onboarding.location.retry' : 'mobile:onboarding.location.allow');
+		return t(problem ? 'common:retry' : 'onboarding:location.allow');
 	};
 
 	const footer = location ? (
 		<>
 			<Button label={nextLabel} disabled={busy} onPress={onNext} />
-			{location.source === 'manual' && <Button variant="secondary" icon="locate" label={t(busy ? 'mobile:location.locating' : 'mobile:location.useDevice')} disabled={busy} onPress={request} />}
-			<Button variant="ghost" icon="map-pin" label={t('mobile:location.pickOnMap')} onPress={pickOnMap} />
+			{location.source === 'manual' && <Button variant="secondary" icon="locate" label={t(busy ? 'location:locating' : 'location:useDevice')} disabled={busy} onPress={request} />}
+			<Button variant="ghost" icon="map-pin" label={t('location:pickOnMap')} onPress={pickOnMap} />
 		</>
 	) : (
 		<>
 			<Button icon="locate" label={deviceLabel()} disabled={busy} onPress={request} />
-			<Button variant="secondary" icon="map-pin" label={t('mobile:location.pickOnMap')} onPress={pickOnMap} />
-			<Button variant="ghost" label={t('mobile:onboarding.skip')} onPress={skip} />
+			<Button variant="secondary" icon="map-pin" label={t('location:pickOnMap')} onPress={pickOnMap} />
+			<Button variant="ghost" label={t('onboarding:skip')} onPress={skip} />
 		</>
 	);
 
 	return (
-		<StepLayout progress={progress} icon="locate" title={t('mobile:onboarding.location.title')} text={location ? null : t('mobile:onboarding.location.text')} footer={footer}>
+		<StepLayout progress={progress} icon="locate" title={t('onboarding:location.title')} text={location ? null : t('onboarding:location.text')} footer={footer}>
 			{location && (
 				<InfoCard>
-					<InfoRow icon={rough ? 'warning' : 'check'} title={t(`mobile:onboarding.location.set.${rough ? 'rough' : shown.source}`)} info={formatPosition(shown)} />
+					<InfoRow icon={rough ? 'warning' : 'check'} title={t(`onboarding:location.set.${rough ? 'rough' : shown.source}`)} info={formatPosition(shown)} />
 					<LocationBadge position={shown} />
 				</InfoCard>
 			)}
 			{!location && (
 				<InfoCard>
-					{USES.map(({ id, icon }) => <InfoRow key={id} icon={icon} title={t(`mobile:onboarding.location.uses.${id}.title`)} info={t(`mobile:onboarding.location.uses.${id}.info`)} />)}
+					{USES.map(({ id, icon }) => <InfoRow key={id} icon={icon} title={t(`onboarding:location.uses.${id}.title`)} info={t(`onboarding:location.uses.${id}.info`)} />)}
 				</InfoCard>
 			)}
-			{rough && !busy && !problem && <Hint>{t('mobile:onboarding.location.roughHint')}</Hint>}
+			{rough && !busy && !problem && <Hint>{t('onboarding:location.roughHint')}</Hint>}
 			<LocationFeedback busy={busy} fix={fix} problem={problem} />
 			<GnssDetails active={busy || location?.source === 'gps'} />
-			<Hint>{t('mobile:location.privacy')}</Hint>
+			<Hint>{t('location:privacy')}</Hint>
 		</StepLayout>
 	);
 };

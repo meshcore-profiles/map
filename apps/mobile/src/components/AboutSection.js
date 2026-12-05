@@ -67,7 +67,7 @@ export const AboutSection = () => {
 		const lines = [...main, ...details].filter(([, value]) => value).map(([name, value]) => `${name}: ${value}`);
 		await Clipboard.setStringAsync(['MeshCore Map', ...lines].join('\n'));
 		haptics.success();
-		showToast(t('common:copiedToClipboard'));
+		showToast(t('common:clipboard.copied'));
 	};
 
 	return (

@@ -3,9 +3,12 @@ import { createI18n } from '@meshcore-map/core/i18n';
 import { useSettings } from '../state/SettingsContext';
 import { deviceLocale } from './deviceLocale';
 
-// The repo-root locales/ directory is shared with the website (the same files feed the server-side i18next); mobile.json holds the app-only strings.
+// The repo-root locales/ directory is shared with the website (the same files feed the server-side i18next); mobile.json, onboarding.json, location.json and offlineAreas.json hold the app-only strings.
 import plCommon from '../../../../locales/pl/common.json';
 import plMap from '../../../../locales/pl/map.json';
+import plNode from '../../../../locales/pl/node.json';
+import plBasemap from '../../../../locales/pl/basemap.json';
+import plDeletion from '../../../../locales/pl/deletion.json';
 import plFilters from '../../../../locales/pl/filters.json';
 import plMeasure from '../../../../locales/pl/measure.json';
 import plRoute from '../../../../locales/pl/route.json';
@@ -13,11 +16,17 @@ import plTerrain from '../../../../locales/pl/terrain.json';
 import plCoverage from '../../../../locales/pl/coverage.json';
 import plStats from '../../../../locales/pl/stats.json';
 import plSettings from '../../../../locales/pl/settings.json';
-import plMobile from '../../../../locales/pl/mobile.json';
 import plLegend from '../../../../locales/pl/legend.json';
+import plMobile from '../../../../locales/pl/mobile.json';
+import plOnboarding from '../../../../locales/pl/onboarding.json';
+import plLocation from '../../../../locales/pl/location.json';
+import plOfflineAreas from '../../../../locales/pl/offlineAreas.json';
 import plAppChangelog from '../../../../locales/pl/appChangelog.json';
 import enCommon from '../../../../locales/en/common.json';
 import enMap from '../../../../locales/en/map.json';
+import enNode from '../../../../locales/en/node.json';
+import enBasemap from '../../../../locales/en/basemap.json';
+import enDeletion from '../../../../locales/en/deletion.json';
 import enFilters from '../../../../locales/en/filters.json';
 import enMeasure from '../../../../locales/en/measure.json';
 import enRoute from '../../../../locales/en/route.json';
@@ -25,13 +34,16 @@ import enTerrain from '../../../../locales/en/terrain.json';
 import enCoverage from '../../../../locales/en/coverage.json';
 import enStats from '../../../../locales/en/stats.json';
 import enSettings from '../../../../locales/en/settings.json';
-import enMobile from '../../../../locales/en/mobile.json';
 import enLegend from '../../../../locales/en/legend.json';
+import enMobile from '../../../../locales/en/mobile.json';
+import enOnboarding from '../../../../locales/en/onboarding.json';
+import enLocation from '../../../../locales/en/location.json';
+import enOfflineAreas from '../../../../locales/en/offlineAreas.json';
 import enAppChangelog from '../../../../locales/en/appChangelog.json';
 
 const BUNDLES = {
-	pl: { common: plCommon, map: plMap, filters: plFilters, measure: plMeasure, route: plRoute, terrain: plTerrain, coverage: plCoverage, stats: plStats, settings: plSettings, mobile: plMobile, legend: plLegend, appChangelog: plAppChangelog },
-	en: { common: enCommon, map: enMap, filters: enFilters, measure: enMeasure, route: enRoute, terrain: enTerrain, coverage: enCoverage, stats: enStats, settings: enSettings, mobile: enMobile, legend: enLegend, appChangelog: enAppChangelog },
+	pl: { common: plCommon, map: plMap, node: plNode, basemap: plBasemap, deletion: plDeletion, filters: plFilters, measure: plMeasure, route: plRoute, terrain: plTerrain, coverage: plCoverage, stats: plStats, settings: plSettings, legend: plLegend, mobile: plMobile, onboarding: plOnboarding, location: plLocation, offlineAreas: plOfflineAreas, appChangelog: plAppChangelog },
+	en: { common: enCommon, map: enMap, node: enNode, basemap: enBasemap, deletion: enDeletion, filters: enFilters, measure: enMeasure, route: enRoute, terrain: enTerrain, coverage: enCoverage, stats: enStats, settings: enSettings, legend: enLegend, mobile: enMobile, onboarding: enOnboarding, location: enLocation, offlineAreas: enOfflineAreas, appChangelog: enAppChangelog },
 };
 
 const resolveLanguage = preference => {

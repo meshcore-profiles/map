@@ -52,11 +52,11 @@ export const LocationPickOverlay = ({ mapRef, ready = true, onConfirm, onCancel 
 				</View>
 			)}
 			<View style={[styles.panel, { top: insets.top + spacing.sm }]}>
-				<Text style={styles.title} accessibilityRole="header">{t('mobile:location.pickTitle')}</Text>
-				<Text style={styles.hint}>{t('mobile:location.pickHint')}</Text>
+				<Text style={styles.title} accessibilityRole="header">{t('location:pickTitle')}</Text>
+				<Text style={styles.hint}>{t('location:pickHint')}</Text>
 				<ActionRow>
 					<Button grow variant="secondary" label={t('common:cancel')} onPress={onCancel} />
-					<Button grow label={t('mobile:location.confirm')} disabled={!ready} onPress={confirm} />
+					<Button grow label={t('location:confirm')} disabled={!ready} onPress={confirm} />
 				</ActionRow>
 			</View>
 		</View>

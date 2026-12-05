@@ -19,15 +19,15 @@ export const LocationFeedback = ({ busy, fix, problem }) => {
 	const { t } = useI18n();
 
 	if (busy) {
-		return <Hint>{fix?.accuracy ? t('mobile:location.refining', { accuracy: formatDistance(fix.accuracy) }) : t('mobile:location.searching')}</Hint>;
+		return <Hint>{fix?.accuracy ? t('location:refining', { accuracy: formatDistance(fix.accuracy) }) : t('location:searching')}</Hint>;
 	}
 
 	if (!problem) return null;
 
 	return (
 		<View style={styles.root}>
-			<ErrorText>{t(`mobile:location.problem.${problem}`)}</ErrorText>
-			{NEEDS_SETTINGS.includes(problem) && <Button variant="ghost" icon="settings" label={t('mobile:location.openSettings')} onPress={openSystemSettings} />}
+			<ErrorText>{t(`location:problem.${problem}`)}</ErrorText>
+			{NEEDS_SETTINGS.includes(problem) && <Button variant="ghost" icon="settings" label={t('location:openSettings')} onPress={openSystemSettings} />}
 		</View>
 	);
 };

@@ -3,7 +3,7 @@ import HttpError from '../utils/httpError.js';
 
 export const global = createRateLimit({ windowMs: 40 * 1000, limit: 24, prefix: 'mcprof-map:ratelimit:global:', handler: (req, res) => HttpError(res, 429) });
 
-const deletionLimitHandler = (req, res) => res.status(429).json({ success: false, status: 429, message: req.t('map:deletion.errors.rateLimited') });
+const deletionLimitHandler = (req, res) => res.status(429).json({ success: false, status: 429, message: req.t('deletion:errors.rateLimited') });
 
 export const nodeDeletionAttempts = createRateLimit({
 	windowMs: 10 * 60 * 1000,

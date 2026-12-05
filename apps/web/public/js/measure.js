@@ -43,14 +43,14 @@ export const initMeasureTool = ({ map, setPicker, escapeHtml, getNodes, showToas
 		if (segments.length) {
 			listEl.innerHTML = segments.map((s, i) => `
 				<li>
-					<span>${i + 1}. ${escapeHtml(getPointLabel(s.from, t('common:pointFallback', { n: i + 1 })))} → ${escapeHtml(getPointLabel(s.to, t('common:pointFallback', { n: i + 2 })))}</span>
+					<span>${i + 1}. ${escapeHtml(getPointLabel(s.from, t('common:point.fallback', { n: i + 1 })))} → ${escapeHtml(getPointLabel(s.to, t('common:point.fallback', { n: i + 2 })))}</span>
 					<b>${formatDistance(s.distance)}</b>
 				</li>
 			`).join('');
 		} else if (points.length === 1) {
 			listEl.innerHTML = `<li class="tool-panel-empty">${t('measure:selectSecondPoint')}</li>`;
 		} else {
-			listEl.innerHTML = `<li class="tool-panel-empty">${t('measure:noPointsSelected')}</li>`;
+			listEl.innerHTML = `<li class="tool-panel-empty">${t('measure:noPoints')}</li>`;
 		}
 
 		totalEl.textContent = formatDistance(path.getTotalDistance(segments));
