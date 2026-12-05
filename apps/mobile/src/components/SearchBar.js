@@ -1,11 +1,10 @@
 import { useState } from 'react';
 import { FlatList, Keyboard, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
-import { NODE_TYPE_COLORS } from '@meshcore-map/core/colors';
-import { truncateKey } from '@meshcore-map/core/node-utils';
 import { useI18n } from '../i18n';
 import { haptics } from '../ui/haptics';
 import { Icon } from '../ui/Icon';
-import { colors, MIN_TOUCH, NODE_TYPE_ICONS, radius, spacing, surface, typography } from '../theme';
+import { colors, MIN_TOUCH, radius, spacing, surface, typography } from '../theme';
+import { NodeResult } from './NodeResult';
 import { useNodeSearch } from './useNodeSearch';
 
 const styles = StyleSheet.create({
@@ -15,10 +14,6 @@ const styles = StyleSheet.create({
 	clear: { padding: spacing.xs },
 	actions: { flexDirection: 'row', alignItems: 'center' },
 	results: { ...surface, marginTop: spacing.xs, maxHeight: 280, borderRadius: radius.md, padding: spacing.xs },
-	item: { minHeight: MIN_TOUCH, flexDirection: 'row', alignItems: 'center', gap: spacing.md, paddingHorizontal: spacing.md, paddingVertical: spacing.sm, borderRadius: radius.sm },
-	itemText: { flex: 1 },
-	name: typography.body,
-	key: typography.mono,
 	empty: { ...typography.secondary, padding: spacing.lg },
 });
 
@@ -64,15 +59,7 @@ export const SearchBar = ({ nodes, onSelect, leading, children }) => {
 					keyExtractor={node => node.public_key}
 					keyboardShouldPersistTaps="handled"
 					ListEmptyComponent={found.query === wanted ? <Text style={styles.empty}>{t('mobile:search.noResults')}</Text> : null}
-					renderItem={({ item }) => (
-						<Pressable style={styles.item} onPress={() => select(item)} accessibilityRole="button">
-							<Icon name={NODE_TYPE_ICONS[item.type]} size={22} color={NODE_TYPE_COLORS[item.type]} />
-							<View style={styles.itemText}>
-								<Text style={styles.name} numberOfLines={1}>{item.adv_name}</Text>
-								<Text style={styles.key}>{truncateKey(item.public_key)}</Text>
-							</View>
-						</Pressable>
-					)}
+					renderItem={({ item }) => <NodeResult node={item} onPress={select} />}
 				/>
 			)}
 		</View>

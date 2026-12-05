@@ -1,6 +1,7 @@
 /* global L */
 import { t } from './i18n.js';
 import { initModal } from './modal.js';
+import { initNodeSuggestions } from './node-suggest.js';
 import { copyText, createModalPicker, ensurePane, escapeHtml, formatDistance } from './pathtools.js';
 import { readStoredJson, removeStored, writeStored } from './storage.js';
 import { buildCoverageQuery } from '/core/links.js';
@@ -213,6 +214,8 @@ export const initCoverageTool = ({ map, setPicker, getNodes, showToast, getLayer
 		if (origin?.label) pointInput.value = formatPointLabel(origin);
 	});
 
+	initNodeSuggestions({ input: pointInput, getNodes, onSelect: node => setOriginFromPick(pointFromNode(node)) });
+
 	const readForm = () => ({
 		txHeight: txHeightInput.value,
 		rxHeight: rxHeightInput.value,
@@ -365,22 +368,22 @@ export const initCoverageTool = ({ map, setPicker, getNodes, showToast, getLayer
 		const group = (label, kind, { max, avg, min, clear, count }) => `
 			<div class="coverage-result-group">
 				<div class="coverage-result-group-title coverage-result-group-title-${kind}">${label}</div>
-				<div class="terrain-result-summary">
-					<div class="terrain-result-chip">
-						<span class="terrain-result-chip-label">${t('coverage:result.maxRange')}</span>
-						<span class="terrain-result-chip-value">${formatDistance(max)}</span>
+				<div class="tool-stats">
+					<div class="tool-stat">
+						<span class="tool-stat-label">${t('coverage:result.maxRange')}</span>
+						<span class="tool-stat-value">${formatDistance(max)}</span>
 					</div>
-					<div class="terrain-result-chip">
-						<span class="terrain-result-chip-label">${t('coverage:result.avgRange')}</span>
-						<span class="terrain-result-chip-value">${formatDistance(avg)}</span>
+					<div class="tool-stat">
+						<span class="tool-stat-label">${t('coverage:result.avgRange')}</span>
+						<span class="tool-stat-value">${formatDistance(avg)}</span>
 					</div>
-					<div class="terrain-result-chip">
-						<span class="terrain-result-chip-label">${t('coverage:result.minRange')}</span>
-						<span class="terrain-result-chip-value">${formatDistance(min)}</span>
+					<div class="tool-stat">
+						<span class="tool-stat-label">${t('coverage:result.minRange')}</span>
+						<span class="tool-stat-value">${formatDistance(min)}</span>
 					</div>
-					<div class="terrain-result-chip">
-						<span class="terrain-result-chip-label">${t('coverage:result.clearDirections')}</span>
-						<span class="terrain-result-chip-value">${clear}/${count}</span>
+					<div class="tool-stat">
+						<span class="tool-stat-label">${t('coverage:result.clearDirections')}</span>
+						<span class="tool-stat-value">${clear}/${count}</span>
 					</div>
 				</div>
 			</div>

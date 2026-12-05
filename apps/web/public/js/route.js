@@ -1,6 +1,7 @@
 import { t } from './i18n.js';
 import { initModal } from './modal.js';
-import { buildRoute } from '/core/route.js';
+import { initNodeSuggestions } from './node-suggest.js';
+import { buildRoute, lastRouteToken, replaceLastRouteToken, routeTokenForNode } from '/core/route.js';
 import { PALETTE } from '/core/colors.js';
 import { createPathLayer, formatDistance } from './pathtools.js';
 import { readStored, removeStored, writeStored } from './storage.js';
@@ -46,6 +47,17 @@ export const initRouteTool = ({ map, getNodes, escapeHtml }) => {
 		path.setPoints(route.points);
 		renderResults(route);
 	};
+
+	initNodeSuggestions({
+		input: inputEl,
+		getNodes,
+		// Only while typing at the end: a pick replaces the last node of the route.
+		getText: value => inputEl.selectionEnd === value.length ? lastRouteToken(value) : '',
+		onSelect: node => {
+			inputEl.value = replaceLastRouteToken(inputEl.value, routeTokenForNode(node, getNodes()));
+			drawRoute();
+		},
+	});
 
 	drawBtn.addEventListener('click', () => {
 		drawRoute();

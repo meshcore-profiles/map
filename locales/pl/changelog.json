@@ -1,6 +1,18 @@
 {
 	"entries": [
 		{
+			"version": "0.15.4",
+			"date": "05.12.2026",
+			"changes": [
+				"W narzędziach trasy, analizy terenu i zasięgu podczas wpisywania pojawia się od teraz lista pasujących węzłów.",
+				"W analizie terenu nie można już wybrać tego samego miejsca jako punktu A i B.",
+				"Przeprojektowano mierzenie odległości.",
+				"Węzły w narzędziu trasy zapisuje się teraz również po przecinkach.",
+				"Ujednolicono wygląd formularzy narzędzi i poprawiono drobne elementy interfejsu.",
+				"Inne poprawki jakościowe."
+			]
+		},
+		{
 			"version": "0.15.3",
 			"date": "04.12.2026",
 			"changes": [

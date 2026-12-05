@@ -16,6 +16,17 @@ const highlightString = (source, toHighlight) => {
 	return `${escapeHtml(source.slice(0, start))}<b>${escapeHtml(source.slice(start, end))}</b>${escapeHtml(source.slice(end))}`;
 };
 
+// The rows of a list of found nodes, with the typed text highlighted.
+export const nodeResultItems = (nodes, query) => nodes.map((node, index) => `
+	<li data-index="${index}">
+		<svg width="22" height="22"><use href="/icons/node-types.svg#${NODE_TYPE_ICON_NAMES[node.type]}-plain"></use></svg>
+		<div class="search-text">
+			<h6>${highlightString(node.adv_name, query)}</h6>
+			<div class="search-pkey">${highlightString(ntools.truncateKey(node.public_key), query)}</div>
+		</div>
+	</li>
+`).join('');
+
 // The search field of the header. getNodes() gives the nodes to search, onSelect(node) opens the picked one.
 export const initSearch = ({ getNodes, onSelect }) => {
 	const form = document.getElementById('search-form');
@@ -37,15 +48,7 @@ export const initSearch = ({ getNodes, onSelect }) => {
 
 		list.hidden = results.length === 0;
 		if (!list.hidden) positionDropdown(list);
-		list.innerHTML = results.map((node, index) => `
-			<li data-index="${index}">
-				<svg width="22" height="22"><use href="/icons/node-types.svg#${NODE_TYPE_ICON_NAMES[node.type]}-plain"></use></svg>
-				<div class="search-text">
-					<h6>${highlightString(node.adv_name, query)}</h6>
-					<div class="search-pkey">${highlightString(ntools.truncateKey(node.public_key), query)}</div>
-				</div>
-			</li>
-		`).join('');
+		list.innerHTML = nodeResultItems(results, query);
 
 		setActiveIndex(0);
 	};

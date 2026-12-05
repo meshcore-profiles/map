@@ -3,7 +3,6 @@
 	"closeAriaLabel": "Zamknij narzędzie pomiaru",
 	"title": "Mierzenie odległości",
 	"hint": "Klikaj punkty na mapie lub węzły, aby mierzyć odległość między nimi.",
-	"noPoints": "Nie wybrano jeszcze żadnych punktów.",
 	"selectSecondPoint": "Wybrano pierwszy punkt. Wybierz kolejny.",
 	"labelsTitle": "Etykiety punktów",
 	"labelModes": {
@@ -13,5 +12,24 @@
 		"bytes3": "3 bajty",
 		"mid": "Skrócony klucz"
 	},
-	"undo": "Cofnij"
+	"undo": "Cofnij",
+	"total": "Łącznie",
+	"pointCount_one": "{{count}} punkt",
+	"pointCount_few": "{{count}} punkty",
+	"pointCount_many": "{{count}} punktów",
+	"pointCount_other": "{{count}} punktu",
+	"removePoint": "Usuń punkt {{n}}",
+	"path": {
+		"title": "Trasa MeshCore",
+		"desc": "Skopiuj te prefiksy kluczy i wklej je w polu trasy w aplikacji MeshCore.",
+		"hashSize": "Długość skrótu klucza",
+		"copy": "Kopiuj trasę",
+		"copied": "Skopiowano trasę",
+		"empty": "Dodaj do pomiaru węzeł przekazujący pakiety, np. repeater.",
+		"skipped_one": "Pominięto {{count}} punkt, który nie przekazuje pakietów.",
+		"skipped_few": "Pominięto {{count}} punkty, które nie przekazują pakietów.",
+		"skipped_many": "Pominięto {{count}} punktów, które nie przekazują pakietów.",
+		"skipped_other": "Pominięte punkty, które nie przekazują pakietów: {{count}}.",
+		"tooLong": "Trasa przekracza limit {{max}} przeskoków dla wybranej długości skrótu."
+	}
 }

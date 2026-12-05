@@ -11,8 +11,10 @@
 	},
 	"language": "Język",
 	"point": {
-		"placeholder": "Nazwa węzła lub współrzędne (lat, lon)",
+		"placeholder": "Nazwa lub współrzędne (lat, lon)",
+		"noResults": "Brak pasujących węzłów",
 		"pickOnMap": "Wskaż na mapie",
+		"pickOnMapShort": "Wybierz",
 		"fallback": "Punkt {{n}}"
 	},
 	"elevation": {

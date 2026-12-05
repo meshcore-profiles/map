@@ -11,8 +11,10 @@
 	},
 	"language": "Language",
 	"point": {
-		"placeholder": "Node name or coordinates (lat, lon)",
+		"placeholder": "Name or coordinates (lat, lon)",
+		"noResults": "No matching nodes",
 		"pickOnMap": "Pick on the map",
+		"pickOnMapShort": "Select",
 		"fallback": "Point {{n}}"
 	},
 	"elevation": {

@@ -4,10 +4,11 @@ import { readStored, readStoredJson, removeStored, writeStored } from './storage
 import { buildMeasureQuery } from '/core/links.js';
 import { PALETTE } from '/core/colors.js';
 import { pointFromCoords, pointFromLink, pointFromNode } from '/core/points.js';
-import { MEASURE_LABEL_MODES, measureLabelModeKey, measurePointLabel } from '/core/measure.js';
+import { buildMeshCorePath, MEASURE_LABEL_MODES, measureLabelModeKey, measurePointLabel, PATH_HASH_SIZES } from '/core/measure.js';
 
 const STORAGE_KEY = 'measureToolPoints';
 const LABEL_MODE_STORAGE_KEY = 'measureLabelMode';
+const HASH_SIZE_STORAGE_KEY = 'measurePathHashSize';
 const POINT_HIT_RADIUS_PX = 14;
 
 const loadSavedPoints = () => {
@@ -24,40 +25,76 @@ export const initMeasureTool = ({ map, setPicker, escapeHtml, getNodes, showToas
 	const totalEl = document.getElementById('measure-total');
 	const undoBtn = document.getElementById('measure-undo-btn');
 	const clearBtn = document.getElementById('measure-clear-btn');
-	const labelModeBtn = document.getElementById('measure-label-mode-btn');
+	const hintEl = document.getElementById('measure-hint');
+	const hintTextEl = document.getElementById('measure-hint-text');
+	const countEl = document.getElementById('measure-count');
+	const summaryEl = document.getElementById('measure-summary');
+	const detailsEl = document.getElementById('measure-details');
+	const labelModesEl = document.getElementById('measure-label-modes');
+	const hashSizesEl = document.getElementById('measure-hash-sizes');
+	const pathEl = document.getElementById('measure-path');
+	const pathHelpEl = document.getElementById('measure-path-help');
+	const pathNoteEl = document.getElementById('measure-path-note');
+	const copyPathBtn = document.getElementById('measure-copy-path-btn');
 	const shareBtn = document.getElementById('measure-share-btn');
 
 	const path = createPathLayer({ map, color: PALETTE.blue });
 	let active = false;
 	let clearPicker = null;
 	const savedLabelMode = readStored(LABEL_MODE_STORAGE_KEY);
-	let labelMode = savedLabelMode === 'bytes' ? '2' : MEASURE_LABEL_MODES.includes(savedLabelMode) ? savedLabelMode : 'name';
-	let shareUrl = '';
+	const labelMode = savedLabelMode === 'bytes' ? '2' : MEASURE_LABEL_MODES.includes(savedLabelMode) ? savedLabelMode : 'name';
+	const savedHashSize = Number(readStored(HASH_SIZE_STORAGE_KEY));
+	let hashSize = PATH_HASH_SIZES.includes(savedHashSize) ? savedHashSize : PATH_HASH_SIZES[0];
+	let meshPath = '';
 
-	const getPointLabel = (point, fallback) => measurePointLabel({ mode: labelMode, key: point.key, name: point.label, fallback });
+	const getPointLabel = (point, index) => measurePointLabel({
+		mode: labelModesEl.value,
+		key: point.key,
+		name: point.label,
+		fallback: t('common:point.fallback', { n: index + 1 }),
+	});
 
-	const renderList = () => {
+	const renderPath = points => {
+		const { text, skipped, maxHops, tooLong } = buildMeshCorePath(points, hashSize);
+		meshPath = text;
+
+		pathEl.textContent = text || t('measure:path.empty');
+		pathEl.classList.toggle('empty', !text);
+		copyPathBtn.hidden = !text;
+		pathHelpEl.hidden = !text;
+
+		const note = tooLong ? t('measure:path.tooLong', { max: maxHops }) : text && skipped ? t('measure:path.skipped', { count: skipped }) : '';
+		pathNoteEl.textContent = note;
+		pathNoteEl.hidden = !note;
+		pathNoteEl.classList.toggle('warning', tooLong);
+	};
+
+	const renderMeasurement = () => {
 		const segments = path.getSegments();
 		const points = path.getPoints();
 
-		if (segments.length) {
-			listEl.innerHTML = segments.map((s, i) => `
+		listEl.innerHTML = points.map((point, i) => {
+			const label = escapeHtml(getPointLabel(point, i));
+			const remove = escapeHtml(t('measure:removePoint', { n: i + 1 }));
+
+			return `
 				<li>
-					<span>${i + 1}. ${escapeHtml(getPointLabel(s.from, t('common:point.fallback', { n: i + 1 })))} → ${escapeHtml(getPointLabel(s.to, t('common:point.fallback', { n: i + 2 })))}</span>
-					<b>${formatDistance(s.distance)}</b>
+					<span class="measure-number">${i + 1}</span>
+					<span class="measure-name" title="${label}">${label}</span>
+					${i ? `<span class="measure-distance">+${formatDistance(segments[i - 1].distance)}</span>` : ''}
+					<button type="button" class="modal-close-btn measure-remove" data-index="${i}" title="${remove}" aria-label="${remove}"><svg class="icon" aria-hidden="true"><use href="/icons/icons.svg#close"></use></svg></button>
 				</li>
-			`).join('');
-		} else if (points.length === 1) {
-			listEl.innerHTML = `<li class="tool-panel-empty">${t('measure:selectSecondPoint')}</li>`;
-		} else {
-			listEl.innerHTML = `<li class="tool-panel-empty">${t('measure:noPoints')}</li>`;
-		}
+			`;
+		}).join('');
 
+		hintEl.hidden = points.length > 1;
+		hintTextEl.textContent = t(points.length ? 'measure:selectSecondPoint' : 'measure:hint');
+		detailsEl.hidden = points.length === 0;
+		summaryEl.hidden = segments.length === 0;
 		totalEl.textContent = formatDistance(path.getTotalDistance(segments));
-		undoBtn.hidden = points.length === 0;
-		shareBtn.hidden = points.length === 0;
+		countEl.textContent = t('measure:pointCount', { count: points.length });
 
-		shareUrl = points.length ? `${location.origin}${location.pathname}?${buildMeasureQuery(points)}` : '';
+		renderPath(points);
 	};
 
 	const savePoints = () => {
@@ -77,7 +114,7 @@ export const initMeasureTool = ({ map, setPicker, escapeHtml, getNodes, showToas
 		if (existingIndex !== -1) path.setPoints(path.getPoints().filter((_, i) => i !== existingIndex));
 		else path.addPoint(point);
 
-		renderList();
+		renderMeasurement();
 	};
 
 	const setActive = value => {
@@ -105,38 +142,61 @@ export const initMeasureTool = ({ map, setPicker, escapeHtml, getNodes, showToas
 
 	undoBtn.addEventListener('click', () => {
 		path.removeLastPoint();
-		renderList();
+		renderMeasurement();
 	});
 
 	clearBtn.addEventListener('click', () => {
 		path.clear();
-		renderList();
+		renderMeasurement();
 	});
 
-	labelModeBtn.addEventListener('click', () => {
-		labelMode = MEASURE_LABEL_MODES[(MEASURE_LABEL_MODES.indexOf(labelMode) + 1) % MEASURE_LABEL_MODES.length];
-		labelModeBtn.textContent = t(measureLabelModeKey(labelMode));
-		writeStored(LABEL_MODE_STORAGE_KEY, labelMode);
-		renderList();
+	labelModesEl.replaceChildren(...MEASURE_LABEL_MODES.map(mode => new Option(t(measureLabelModeKey(mode)), mode)));
+	labelModesEl.value = labelMode;
+	labelModesEl.addEventListener('change', () => {
+		writeStored(LABEL_MODE_STORAGE_KEY, labelModesEl.value);
+		renderMeasurement();
+	});
+
+	hashSizesEl.innerHTML = PATH_HASH_SIZES.map(size => `
+		<label>
+			<input type="radio" name="measure-hash-size" value="${size}"${size === hashSize ? ' checked' : ''}>
+			<span>${escapeHtml(t(measureLabelModeKey(String(size))))}</span>
+		</label>
+	`).join('');
+	hashSizesEl.addEventListener('change', e => {
+		hashSize = Number(e.target.value);
+		writeStored(HASH_SIZE_STORAGE_KEY, String(hashSize));
+		renderPath(path.getPoints());
+	});
+
+	listEl.addEventListener('click', e => {
+		const index = e.target.closest('[data-index]')?.dataset.index;
+		if (index === undefined) return;
+
+		path.setPoints(path.getPoints().filter((_, i) => i !== Number(index)));
+		renderMeasurement();
+	});
+
+	copyPathBtn.addEventListener('click', () => {
+		if (meshPath) void copyText(meshPath, showToast, t('measure:path.copied'));
 	});
 
 	shareBtn.addEventListener('click', () => {
-		if (shareUrl) void copyText(shareUrl, showToast);
+		const points = path.getPoints();
+		if (points.length) void copyText(`${location.origin}${location.pathname}?${buildMeasureQuery(points)}`, showToast);
 	});
-
-	labelModeBtn.textContent = t(measureLabelModeKey(labelMode));
 
 	const savedPoints = loadSavedPoints();
 	if (savedPoints.length) path.setPoints(savedPoints);
 	path.hide();
 
-	renderList();
+	renderMeasurement();
 
 	const loadFromUrlPoints = coordPairs => {
 		const nodes = getNodes();
 		path.setPoints(coordPairs.map(point => pointFromLink(point, nodes)));
 		setActive(true);
-		renderList();
+		renderMeasurement();
 		path.fitBounds();
 	};
 

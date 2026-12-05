@@ -24,4 +24,7 @@ export const pointFromText = (text, nodes) => {
 	return node ? pointFromNode(node) : null;
 };
 
+// What of a typed point to suggest nodes for: nothing for coordinates, which already say where the point is.
+export const suggestionQuery = text => parseLatLng(text) ? '' : text.trim();
+
 export const describePoint = point => point.label ?? `${point.lat.toFixed(5)}, ${point.lng.toFixed(5)}`;

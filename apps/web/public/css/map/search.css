@@ -1,4 +1,4 @@
-#search-results {
+.node-results {
 	position: fixed;
 	z-index: 1001;
 	overflow-x: hidden;
@@ -21,20 +21,20 @@
 	overscroll-behavior: contain;
 }
 
-#search-results[hidden] {
+.node-results[hidden] {
 	display: none;
 	opacity: 0;
 	transform: translateY(-8px) scale(0.98);
 }
 
 @starting-style {
-	#search-results:not([hidden]) {
+	.node-results:not([hidden]) {
 		opacity: 0;
 		transform: translateY(-8px) scale(0.98);
 	}
 }
 
-#search-results li {
+.node-results li {
 	display: flex;
 	overflow: hidden;
 	align-items: center;
@@ -44,13 +44,26 @@
 	cursor: pointer;
 }
 
-#search-results li svg {
+.node-results li svg {
 	flex-shrink: 0;
 	color: var(--red-bright);
 }
 
-#search-results li:hover, #search-results li.active {
+.node-results li:hover, .node-results li.active {
 	background: var(--bg-panel-hover);
+}
+
+/* Above the modal of a tool. */
+.node-suggestions {
+	z-index: 1060;
+	max-width: none;
+}
+
+.node-results li.node-results-empty, .node-results li.node-results-empty:hover {
+	background: none;
+	color: var(--text-muted);
+	font-size: 14px;
+	cursor: default;
 }
 
 .search-text h6 {

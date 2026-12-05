@@ -110,7 +110,7 @@ const vibrate = (duration = 10) => {
 };
 
 document.addEventListener('click', e => {
-	if (e.target.closest('button, a, input[type="checkbox"], input[type="radio"], input[type="range"], input[type="date"], #search-results li, #basemap-menu li, #stats-repeater-list li, .modal-overlay')) vibrate();
+	if (e.target.closest('button, a, input[type="checkbox"], input[type="radio"], input[type="range"], input[type="date"], .node-results li, #basemap-menu li, #stats-repeater-list li, .modal-overlay')) vibrate();
 }, { passive: true });
 
 const storedRegion = readStored('regionSelected');

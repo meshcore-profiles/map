@@ -20,6 +20,8 @@ export const ICONS = {
 	'chevron-left': {"viewBox":"0 0 24 24","nodes":[["Path",{"d":"M14.5 5.5L8 12l6.5 6.5"}]],"stroke":true,"strokeWidth":1.8},
 	'chevron-right': {"viewBox":"0 0 24 24","nodes":[["Path",{"d":"M9.5 5.5L16 12l-6.5 6.5"}]],"stroke":true,"strokeWidth":1.8},
 	'close': {"viewBox":"0 0 24 24","nodes":[["Path",{"d":"M5 5l14 14M19 5L5 19"}]],"stroke":true,"strokeWidth":1.8},
+	'undo': {"viewBox":"0 0 24 24","nodes":[["Path",{"d":"M9 14L4 9l5-5"}],["Path",{"d":"M4 9h10.5a5.5 5.5 0 0 1 0 11H11"}]],"stroke":true,"strokeWidth":1.8},
+	'trash': {"viewBox":"0 0 24 24","nodes":[["Path",{"d":"M4 7h16M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"}],["Path",{"d":"M6 7l1 12a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1l1-12M10 11v5M14 11v5"}]],"stroke":true,"strokeWidth":1.8},
 	'ruler': {"viewBox":"0 0 24 24","nodes":[["Path",{"d":"M3.5 15.5L15.5 3.5a1 1 0 0 1 1.4 0l3.6 3.6a1 1 0 0 1 0 1.4L8.5 20.5a1 1 0 0 1-1.4 0l-3.6-3.6a1 1 0 0 1 0-1.4z"}],["Path",{"d":"M14 6l2 2M11 9l2 2M8 12l2 2"}]],"stroke":true,"strokeWidth":1.8},
 	'wrench': {"viewBox":"0 0 24 24","nodes":[["Path",{"d":"M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"}]],"stroke":true,"strokeWidth":1.8},
 	'route': {"viewBox":"0 0 24 24","nodes":[["Circle",{"cx":"5","cy":"6","r":"2.3"}],["Circle",{"cx":"19","cy":"18","r":"2.3"}],["Path",{"d":"M7 7.5C10 11 8 13 12 13s2 3 5 5.5","strokeDasharray":"1 3.4"}]],"stroke":true,"strokeWidth":1.8},

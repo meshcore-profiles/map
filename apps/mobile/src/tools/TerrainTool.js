@@ -3,8 +3,8 @@ import { StyleSheet, Text, View } from 'react-native';
 import Svg, { Circle, Line, Polygon } from 'react-native-svg';
 import { formatDistance, haversineDistance } from '@meshcore-map/core/geo';
 import { buildTerrainQuery } from '@meshcore-map/core/links';
-import { analyzeLineOfSight, clearanceAt, DEFAULT_ANTENNA_HEIGHTS, LOS_MIN_DISTANCE_M, LOS_SAMPLE_COUNT, sampleLine } from '@meshcore-map/core/los';
-import { pointFromLink } from '@meshcore-map/core/points';
+import { analyzeLineOfSight, clearanceAt, DEFAULT_ANTENNA_HEIGHTS, LOS_MIN_DISTANCE_M, LOS_SAMPLE_COUNT, sampleLine, tooCloseForSight } from '@meshcore-map/core/los';
+import { pointFromLink, pointFromNode } from '@meshcore-map/core/points';
 import { getElevations } from '../data/appConfig';
 import { useI18n } from '../i18n';
 import { useShareLink } from '../state/useShareLink';
@@ -84,11 +84,19 @@ export const TerrainTool = ({ ctx }) => {
 	const { point: a } = points.a;
 	const { point: b } = points.b;
 
+	const otherPoint = key => points[key === 'a' ? 'b' : 'a'].point;
+	// Typed text and shared links can still bring both points to one spot.
+	const clash = tooCloseForSight(a, b);
+
 	// A tap fills the point being picked, else the first empty one. With both set, only a tap on a node does anything: it replaces B.
 	const slot = picking ?? (!a ? 'a' : !b ? 'b' : null);
 	useMapPicker(setPicker, point => {
-		points[slot ?? 'b'].assign(point);
+		const key = slot ?? 'b';
+		if (tooCloseForSight(point, otherPoint(key))) return task.setError(t('terrain:errors.pointsTooClose'));
+
+		points[key].assign(point);
 		setPicking(null);
+		return undefined;
 	}, { node: true, map: slot !== null });
 
 	useOverlayCleanup(setOverlay);
@@ -129,7 +137,10 @@ export const TerrainTool = ({ ctx }) => {
 
 	const sharePoints = () => {
 		const resolved = resolvePoints();
-		if (resolved) share(buildTerrainQuery(resolved, [heights.a, heights.b]));
+		if (!resolved) return;
+
+		if (tooCloseForSight(...resolved)) task.setError(t('terrain:errors.pointsTooClose'));
+		else share(buildTerrainQuery(resolved, [heights.a, heights.b]));
 	};
 
 	const reset = () => {
@@ -143,13 +154,14 @@ export const TerrainTool = ({ ctx }) => {
 
 	const renderPoint = key => (
 		<PointField
+			input={points[key]}
+			nodes={nodes}
+			exclude={node => tooCloseForSight(pointFromNode(node), otherPoint(key))}
 			label={key.toUpperCase()}
-			value={points[key].text}
 			placeholder={t('common:point.placeholder')}
 			picking={picking === key}
 			pickLabel={t('common:point.pickOnMap')}
-			onChangeText={points[key].setText}
-			onEndEditing={points[key].resolve}
+			onSelect={() => setPicking(null)}
 			onTogglePick={() => setPicking(picking === key ? null : key)}
 		/>
 	);
@@ -162,7 +174,7 @@ export const TerrainTool = ({ ctx }) => {
 
 	const footer = unavailable ? null : (
 		<>
-			{task.error && <ErrorText>{task.error}</ErrorText>}
+			{(clash || task.error) && <ErrorText>{clash ? t('terrain:errors.pointsTooClose') : task.error}</ErrorText>}
 			<ActionRow>
 				<Button grow label={task.busy ? t('mobile:tools.computing') : t('terrain:analyze')} disabled={task.busy} onPress={analyze} />
 				<Button grow variant="secondary" label={t('common:share')} disabled={!points.a.text || !points.b.text} onPress={sharePoints} />

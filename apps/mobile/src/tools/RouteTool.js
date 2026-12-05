@@ -1,14 +1,14 @@
 import { useState } from 'react';
 import { StyleSheet, Text } from 'react-native';
 import { formatDistance } from '@meshcore-map/core/geo';
-import { resolveNodeByQuery } from '@meshcore-map/core/node-utils';
-import { buildRoute, splitRouteTokens } from '@meshcore-map/core/route';
+import { appendRouteToken, buildRoute, lastRouteToken, replaceLastRouteToken, routeTokenForNode } from '@meshcore-map/core/route';
 import { useI18n } from '../i18n';
 import { Button } from '../ui/Button';
 import { Field, Hint } from '../ui/Field';
 import { ActionRow, ValueRow } from '../ui/Layout';
 import { ToolPanel } from '../ui/ToolPanel';
 import { colors, typography } from '../theme';
+import { NodeSuggestions } from './NodeSuggestions';
 import { boundsOf, buildPathFeatures } from './pathFeatures';
 import { ToolHelp } from './ToolHelp';
 import { useMapPicker } from './useMapPicker';
@@ -26,6 +26,7 @@ export const RouteTool = ({ ctx }) => {
 	const { nodes, setOverlay, setPicker, fitTo, onClose } = ctx;
 	const [input, setInput] = useState('');
 	const [route, setRoute] = useState(null);
+	const [suggesting, setSuggesting] = useState(false);
 
 	useOverlayCleanup(setOverlay);
 
@@ -37,13 +38,22 @@ export const RouteTool = ({ ctx }) => {
 		if (fit && result.points.length > 0) fitTo(boundsOf(result.points));
 	};
 
-	// A tapped node is added to the route by its name where that leads back to it, else by the start of its key.
-	useMapPicker(setPicker, point => {
-		const byName = splitRouteTokens(point.label).length === 1 && resolveNodeByQuery(point.label, nodes)?.public_key === point.key;
-		const next = [input.trim(), byName ? point.label : point.key.slice(0, 12)].filter(Boolean).join(' > ');
+	const showRoute = next => {
 		setInput(next);
+		setSuggesting(false);
 		draw(next, { fit: false });
+	};
+
+	useMapPicker(setPicker, point => {
+		const token = routeTokenForNode({ adv_name: point.label, public_key: point.key }, nodes);
+		showRoute(appendRouteToken(input, token));
 	}, { node: true });
+
+	// Suggestions follow the last node of the route only, as a pick replaces it: editing an earlier one offers none.
+	const changeInput = next => {
+		setSuggesting(lastRouteToken(next) !== lastRouteToken(input));
+		setInput(next);
+	};
 
 	const clear = () => {
 		setInput('');
@@ -63,7 +73,8 @@ export const RouteTool = ({ ctx }) => {
 	return (
 		<ToolPanel icon="route" title={t('route:title')} onClose={onClose} footer={footer}>
 			<Hint>{t('mobile:tools.tapRoute')}</Hint>
-			<Field value={input} onChangeText={setInput} placeholder={t('route:inputPlaceholder')} accessibilityLabel={t('route:title')} multiline style={styles.input} />
+			<Field value={input} onChangeText={changeInput} onEndEditing={() => setSuggesting(false)} placeholder={t('route:inputPlaceholder')} accessibilityLabel={t('route:title')} multiline style={styles.input} />
+			<NodeSuggestions nodes={nodes} query={suggesting ? lastRouteToken(input) : ''} onSelect={node => showRoute(replaceLastRouteToken(input, routeTokenForNode(node, nodes)))} />
 			{route && route.segments.length > 0 && <Text style={styles.total}>{t('route:total', { distance: formatDistance(route.total) })}</Text>}
 			{route?.tokens.map((token, i) => {
 				if (!token.node) return <ValueRow key={i} error label={token.raw} value={t('route:notFound')} />;

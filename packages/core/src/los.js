@@ -5,6 +5,9 @@ export const LOS_SAMPLE_COUNT = 48;
 export const LOS_MIN_DISTANCE_M = 10;
 export const DEFAULT_ANTENNA_HEIGHTS = { a: 7, b: 2 };
 
+// Whether two points are too near each other (the same node, above all) for there to be anything to analyze between them; false while one is missing.
+export const tooCloseForSight = (a, b) => Boolean(a && b) && haversineDistance(a, b) < LOS_MIN_DISTANCE_M;
+
 export const sampleLine = (a, b, count) => Array.from({ length: count }, (_, i) => interpolate(a, b, i / (count - 1)));
 
 const sightLineAt = (elevA, elevB, d, total) => elevA + (elevB - elevA) * (d / total);

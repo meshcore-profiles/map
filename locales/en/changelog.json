@@ -1,6 +1,18 @@
 {
 	"entries": [
 		{
+			"version": "0.15.4",
+			"date": "2026-12-05",
+			"changes": [
+				"The route, terrain analysis and coverage tools now suggest matching nodes as you type.",
+				"The terrain analysis no longer lets you pick the same place as both point A and point B.",
+				"Redesigned distance measurement.",
+				"Nodes in the route tool can now also be written separated by commas.",
+				"Made the tool forms consistent and polished small parts of the interface.",
+				"Other quality improvements."
+			]
+		},
+		{
 			"version": "0.15.3",
 			"date": "2026-12-04",
 			"changes": [

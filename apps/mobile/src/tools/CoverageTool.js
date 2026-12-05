@@ -186,12 +186,12 @@ export const CoverageTool = ({ ctx }) => {
 				<>
 					{!origin.point && <Hint>{t('mobile:tools.tapCoverage')}</Hint>}
 					<PointField
-						value={origin.text}
+						input={origin}
+						nodes={nodes}
 						placeholder={t('common:point.placeholder')}
 						picking={picking}
 						pickLabel={t('common:point.pickOnMap')}
-						onChangeText={origin.setText}
-						onEndEditing={origin.resolve}
+						onSelect={() => setPicking(false)}
 						onTogglePick={() => setPicking(current => !current)}
 					/>
 					{summary && (

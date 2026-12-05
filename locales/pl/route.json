@@ -2,8 +2,8 @@
 	"toggleTooltip": "Trasa według nazw lub kluczy",
 	"closeAriaLabel": "Zamknij okno trasy",
 	"title": "Trasa według nazw lub kluczy",
-	"desc": "Wpisz nazwy węzłów, początki ich kluczy publicznych (np. pierwsze 2, 4 lub 6 znaków) albo pełne klucze w kolejności przebiegu trasy. Oddziel je przecinkami, znakiem „>” lub nowymi wierszami.",
-	"inputPlaceholder": "np. Piła_Wodna_Rpt > 3dae > bf83e1",
+	"desc": "Wpisz węzły w kolejności trasy, podając ich nazwy, prefiksy kluczy publicznych (np. pierwsze 2, 4 lub 6 znaków) albo pełne klucze. Oddziel wpisy przecinkami.",
+	"inputPlaceholder": "np. Piła_Wodna_Rpt, 3dae, bf83e1",
 	"draw": "Narysuj trasę",
 	"notFound": "nie znaleziono",
 	"total": "Łącznie: {{distance}}"

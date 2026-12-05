@@ -164,7 +164,7 @@ const seo = buildSeo(locals); %>
 	</div>
 </section>
 
-<ul id="search-results" hidden></ul>
+<ul id="search-results" class="node-results" hidden></ul>
 
 <ul id="basemap-menu" class="dropdown-menu" hidden></ul>
 <% if (site.languageSwitcher === 'dropdown') { %>
@@ -483,33 +483,74 @@ const seo = buildSeo(locals); %>
 	</div>
 </div>
 
-<div id="measure-panel" hidden>
-	<div id="tool-panel-header">
-		<span class="modal-title"><%= t('measure:title') %></span>
-		<span class="tool-panel-total" id="measure-total">0 m</span>
+<section id="measure-panel" aria-labelledby="measure-title" hidden>
+	<header id="measure-header">
+		<span class="measure-badge" aria-hidden="true"><svg class="icon"><use href="/icons/icons.svg#ruler"></use></svg></span>
+		<h2 class="modal-title" id="measure-title"><%= t('measure:title') %></h2>
 		<button type="button" class="modal-close-btn" id="measure-close-btn" aria-label="<%= t('measure:closeAriaLabel') %>">
 			<svg class="icon" aria-hidden="true"><use href="/icons/icons.svg#close"></use></svg>
 		</button>
+	</header>
+	<p id="measure-hint">
+		<svg class="icon" aria-hidden="true"><use href="/icons/icons.svg#map-pin"></use></svg>
+		<span id="measure-hint-text"><%= t('measure:hint') %></span>
+	</p>
+	<div id="measure-summary" hidden>
+		<span class="measure-caption"><%= t('measure:total') %></span>
+		<span class="tool-panel-total" id="measure-total"></span>
+		<span id="measure-count"></span>
 	</div>
-	<p id="tool-panel-hint"><%= t('measure:hint') %></p>
-	<ul class="tool-panel-list" id="measure-list"></ul>
-	<div class="filters-actions">
-		<button type="button" class="btn btn-outline" id="measure-share-btn"><%= t('common:share') %></button>
-		<button type="button" class="btn btn-outline" id="measure-label-mode-btn"><%= t('measure:labelModes.name') %></button>
-		<button type="button" class="btn btn-outline" id="measure-undo-btn"><%= t('measure:undo') %></button>
-		<button type="button" class="clear-filters-btn" id="measure-clear-btn"><%= t('common:clear') %></button>
+	<div id="measure-details" hidden>
+		<section class="measure-card">
+			<div class="measure-card-header">
+				<label class="measure-caption" for="measure-label-modes"><%= t('measure:labelsTitle') %></label>
+				<select class="date-input" id="measure-label-modes"></select>
+			</div>
+			<ol id="measure-list"></ol>
+		</section>
+		<section class="measure-card" aria-labelledby="measure-path-title">
+			<div class="measure-card-header">
+				<h3 class="measure-caption" id="measure-path-title"><%= t('measure:path.title') %></h3>
+				<div class="measure-segmented" id="measure-hash-sizes" role="radiogroup" aria-label="<%= t('measure:path.hashSize') %>"></div>
+			</div>
+			<div class="measure-card-body">
+				<div id="measure-path-row">
+					<div id="measure-path"></div>
+					<button type="button" class="btn" id="measure-copy-path-btn" hidden>
+						<svg class="icon" aria-hidden="true"><use href="/icons/icons.svg#copy"></use></svg>
+						<%= t('measure:path.copy') %>
+					</button>
+				</div>
+				<p class="measure-note" id="measure-path-help" hidden><%= t('measure:path.desc') %></p>
+				<p class="measure-note" id="measure-path-note" hidden></p>
+			</div>
+		</section>
+		<div class="measure-actions">
+			<button type="button" class="btn measure-quiet-btn" id="measure-undo-btn">
+				<svg class="icon" aria-hidden="true"><use href="/icons/icons.svg#undo"></use></svg>
+				<%= t('measure:undo') %>
+			</button>
+			<button type="button" class="btn measure-quiet-btn" id="measure-clear-btn">
+				<svg class="icon" aria-hidden="true"><use href="/icons/icons.svg#trash"></use></svg>
+				<%= t('common:clear') %>
+			</button>
+			<button type="button" class="btn" id="measure-share-btn">
+				<svg class="icon" aria-hidden="true"><use href="/icons/icons.svg#share"></use></svg>
+				<%= t('common:share') %>
+			</button>
+		</div>
 	</div>
-</div>
+</section>
 
 <div class="modal-overlay" id="route-overlay" hidden>
-	<div class="settings-panel" id="route-panel" role="dialog" aria-modal="true" aria-labelledby="route-title">
+	<div class="settings-panel tool-modal" id="route-panel" role="dialog" aria-modal="true" aria-labelledby="route-title">
 		<button type="button" class="modal-close-btn" id="route-close-btn" aria-label="<%= t('route:closeAriaLabel') %>">
 			<svg class="icon" aria-hidden="true"><use href="/icons/icons.svg#close"></use></svg>
 		</button>
 		<div class="modal-title" id="route-title"><%= t('route:title') %></div>
 		<p class="setting-desc tool-modal-desc"><%= t('route:desc') %></p>
-		<textarea id="route-input" rows="3" placeholder="<%= t('route:inputPlaceholder') %>"></textarea>
-		<div class="filters-actions" id="route-actions">
+		<textarea class="date-input" id="route-input" rows="3" placeholder="<%= t('route:inputPlaceholder') %>"></textarea>
+		<div class="filters-actions">
 			<button type="button" class="apply-filters-btn" id="route-draw-btn"><%= t('route:draw') %></button>
 			<button type="button" class="clear-filters-btn" id="route-clear-btn"><%= t('common:clear') %></button>
 		</div>
@@ -519,34 +560,31 @@ const seo = buildSeo(locals); %>
 </div>
 
 <div class="modal-overlay" id="terrain-overlay" hidden>
-	<div class="settings-panel" id="terrain-panel" role="dialog" aria-modal="true" aria-labelledby="terrain-title">
+	<div class="settings-panel tool-modal" id="terrain-panel" role="dialog" aria-modal="true" aria-labelledby="terrain-title">
 		<button type="button" class="modal-close-btn" id="terrain-close-btn" aria-label="<%= t('terrain:closeAriaLabel') %>">
 			<svg class="icon" aria-hidden="true"><use href="/icons/icons.svg#close"></use></svg>
 		</button>
 		<div class="modal-title" id="terrain-title"><%= t('terrain:title') %></div>
 		<p class="setting-desc tool-modal-desc"><%= t('terrain:desc') %></p>
 
-		<div id="terrain-point-row">
-			<div class="terrain-point" data-point="a">
-				<span class="terrain-point-label" id="terrain-point-label-a">A</span>
-				<input type="text" class="text-input terrain-point-input" id="terrain-point-a-input" placeholder="<%= t('common:point.placeholder') %>" autocomplete="off">
-				<button type="button" class="btn btn-outline terrain-pick-btn" id="terrain-pick-a-btn" data-point="a"><%= t('common:point.pickOnMap') %></button>
+		<div class="tool-grid">
+			<div class="tool-point tool-col-3">
+				<input type="text" class="date-input" id="terrain-point-a-input" placeholder="<%= t('common:point.placeholder') %>" autocomplete="off">
+				<span class="tool-point-badge tool-point-a">A</span>
+				<button type="button" class="btn btn-outline tool-pick-btn" id="terrain-pick-a-btn" aria-label="<%= t('common:point.pickOnMap') %>"><%= t('common:point.pickOnMapShort') %></button>
 			</div>
-			<div class="terrain-point" data-point="b">
-				<span class="terrain-point-label" id="terrain-point-label-b">B</span>
-				<input type="text" class="text-input terrain-point-input" id="terrain-point-b-input" placeholder="<%= t('common:point.placeholder') %>" autocomplete="off">
-				<button type="button" class="btn btn-outline terrain-pick-btn" id="terrain-pick-b-btn" data-point="b"><%= t('common:point.pickOnMap') %></button>
+			<div class="tool-point tool-col-3">
+				<input type="text" class="date-input" id="terrain-point-b-input" placeholder="<%= t('common:point.placeholder') %>" autocomplete="off">
+				<span class="tool-point-badge tool-point-b">B</span>
+				<button type="button" class="btn btn-outline tool-pick-btn" id="terrain-pick-b-btn" aria-label="<%= t('common:point.pickOnMap') %>"><%= t('common:point.pickOnMapShort') %></button>
 			</div>
-		</div>
-
-		<div id="terrain-height-row">
-			<label class="field-group terrain-height-field">
+			<label class="field-group tool-col-3">
 				<span><%= t('terrain:antennaHeight.a') %></span>
-				<input type="number" class="text-input" id="terrain-height-a" value="<%= toolForms.DEFAULT_ANTENNA_HEIGHTS.a %>" min="0" max="200" step="0.5">
+				<input type="number" class="date-input" id="terrain-height-a" value="<%= toolForms.DEFAULT_ANTENNA_HEIGHTS.a %>" min="0" max="200" step="0.5">
 			</label>
-			<label class="field-group terrain-height-field">
+			<label class="field-group tool-col-3">
 				<span><%= t('terrain:antennaHeight.b') %></span>
-				<input type="number" class="text-input" id="terrain-height-b" value="<%= toolForms.DEFAULT_ANTENNA_HEIGHTS.b %>" min="0" max="200" step="0.5">
+				<input type="number" class="date-input" id="terrain-height-b" value="<%= toolForms.DEFAULT_ANTENNA_HEIGHTS.b %>" min="0" max="200" step="0.5">
 			</label>
 		</div>
 
@@ -561,68 +599,47 @@ const seo = buildSeo(locals); %>
 </div>
 
 <div class="modal-overlay" id="coverage-overlay" hidden>
-	<div class="settings-panel" id="coverage-panel" role="dialog" aria-modal="true" aria-labelledby="coverage-title">
+	<div class="settings-panel tool-modal" id="coverage-panel" role="dialog" aria-modal="true" aria-labelledby="coverage-title">
 		<button type="button" class="modal-close-btn" id="coverage-close-btn" aria-label="<%= t('coverage:closeAriaLabel') %>">
 			<svg class="icon" aria-hidden="true"><use href="/icons/icons.svg#close"></use></svg>
 		</button>
 		<div class="modal-title" id="coverage-title"><%= t('coverage:title') %></div>
 		<p class="setting-desc tool-modal-desc"><%= t('coverage:desc') %></p>
 
-		<div id="coverage-point-row">
-			<div class="terrain-point" data-point="origin">
-				<span class="terrain-point-label coverage-point-icon" id="coverage-point-icon" hidden>
-					<svg class="coverage-point-icon-svg" aria-hidden="true"><use id="coverage-point-icon-use" href=""></use></svg>
+		<div class="tool-grid">
+			<div class="tool-point tool-col-6">
+				<input type="text" class="date-input" id="coverage-point-input" placeholder="<%= t('common:point.placeholder') %>" autocomplete="off">
+				<span class="tool-point-badge" id="coverage-point-icon" hidden>
+					<svg aria-hidden="true"><use id="coverage-point-icon-use" href=""></use></svg>
 				</span>
-				<input type="text" class="text-input terrain-point-input" id="coverage-point-input" placeholder="<%= t('common:point.placeholder') %>" autocomplete="off">
-				<button type="button" class="btn btn-outline terrain-pick-btn" id="coverage-pick-btn"><%= t('common:point.pickOnMap') %></button>
+				<button type="button" class="btn btn-outline tool-pick-btn" id="coverage-pick-btn" aria-label="<%= t('common:point.pickOnMap') %>">
+					<svg class="icon" aria-hidden="true"><use href="/icons/icons.svg#map-pin"></use></svg>
+					<span><%= t('common:point.pickOnMap') %></span>
+				</button>
 			</div>
-		</div>
-
-		<div class="coverage-field-row">
-			<label class="field-group">
+			<label class="field-group tool-col-2">
 				<span><%= t('coverage:txHeight') %></span>
 				<input type="number" class="date-input" id="coverage-tx-height" value="<%= toolForms.COVERAGE_DEFAULTS.txHeight %>" min="0" max="200" step="0.5">
 			</label>
-			<label class="field-group">
+			<label class="field-group tool-col-2">
 				<span><%= t('coverage:rxHeight') %></span>
 				<input type="number" class="date-input" id="coverage-rx-height" value="<%= toolForms.COVERAGE_DEFAULTS.rxHeight %>" min="0" max="200" step="0.5">
 			</label>
-			<label class="field-group" title="<%= t('coverage:erp.desc') %>">
+			<label class="field-group tool-col-2" title="<%= t('coverage:erp.desc') %>">
 				<span><%= t('coverage:erp.label') %></span>
 				<input type="number" class="date-input" id="coverage-erp" value="<%= toolForms.COVERAGE_DEFAULTS.erp %>" min="-10" max="40" step="1">
 			</label>
-		</div>
-
-		<div class="coverage-field-row">
-			<label class="field-group">
-				<span><%= t('coverage:resolution.label') %></span>
-				<select class="date-input" id="coverage-resolution">
-					<% Object.entries(toolForms.RESOLUTION_LABEL_KEYS).forEach(([value, labelKey]) => { %>
-						<option value="<%= value %>"<%= value === toolForms.COVERAGE_DEFAULTS.resolution ? ' selected' : '' %>><%= t(labelKey) %></option>
-					<% }); %>
-				</select>
-			</label>
-			<label class="field-group" title="<%= t('coverage:terrainMargin.desc') %>">
-				<span><%= t('coverage:terrainMargin.label') %></span>
-				<input type="number" class="date-input" id="coverage-terrain-margin" value="<%= toolForms.COVERAGE_DEFAULTS.margin %>" min="0" max="20" step="0.5">
-			</label>
-		</div>
-
-		<div class="coverage-field-row">
-			<label class="field-group">
+			<label class="field-group tool-col-6">
 				<span><%= t('coverage:preset.label') %></span>
 				<select class="date-input" id="coverage-preset">
 					<option value=""><%= t('coverage:preset.custom') %></option>
 				</select>
 			</label>
-		</div>
-
-		<div class="coverage-field-row">
-			<label class="field-group">
+			<label class="field-group tool-col-2">
 				<span><%= t('coverage:frequency') %></span>
 				<input type="number" class="date-input" id="coverage-freq" min="1" max="10000" step="0.001">
 			</label>
-			<label class="field-group">
+			<label class="field-group tool-col-2">
 				<span><%= t('coverage:bandwidth') %></span>
 				<select class="date-input" id="coverage-bw">
 					<% toolForms.BANDWIDTHS.forEach(bw => { %>
@@ -630,9 +647,21 @@ const seo = buildSeo(locals); %>
 					<% }); %>
 				</select>
 			</label>
-			<label class="field-group">
+			<label class="field-group tool-col-2">
 				<span><%= t('coverage:spreadingFactor') %></span>
 				<input type="number" class="date-input" id="coverage-sf" value="<%= toolForms.COVERAGE_DEFAULTS.sf %>" min="5" max="12" step="1">
+			</label>
+			<label class="field-group tool-col-3">
+				<span><%= t('coverage:resolution.label') %></span>
+				<select class="date-input" id="coverage-resolution">
+					<% Object.entries(toolForms.RESOLUTION_LABEL_KEYS).forEach(([value, labelKey]) => { %>
+						<option value="<%= value %>"<%= value === toolForms.COVERAGE_DEFAULTS.resolution ? ' selected' : '' %>><%= t(labelKey) %></option>
+					<% }); %>
+				</select>
+			</label>
+			<label class="field-group tool-col-3" title="<%= t('coverage:terrainMargin.desc') %>">
+				<span><%= t('coverage:terrainMargin.label') %></span>
+				<input type="number" class="date-input" id="coverage-terrain-margin" value="<%= toolForms.COVERAGE_DEFAULTS.margin %>" min="0" max="20" step="0.5">
 			</label>
 		</div>
 

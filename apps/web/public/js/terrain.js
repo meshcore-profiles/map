@@ -1,12 +1,13 @@
 import { t } from './i18n.js';
 import { initModal } from './modal.js';
+import { initNodeSuggestions } from './node-suggest.js';
 import { copyText, createModalPicker, createPathLayer, formatDistance } from './pathtools.js';
 import { readStoredJson, removeStored, writeStored } from './storage.js';
 import { buildTerrainQuery } from '/core/links.js';
 import { NEUTRALS, PALETTE } from '/core/colors.js';
 import { haversineDistance } from '/core/geo.js';
 import { describePoint, pointFromCoords, pointFromLink, pointFromNode, pointFromText } from '/core/points.js';
-import { analyzeLineOfSight, clearanceAt, LOS_MIN_DISTANCE_M, LOS_SAMPLE_COUNT, sampleLine } from '/core/los.js';
+import { analyzeLineOfSight, clearanceAt, LOS_MIN_DISTANCE_M, LOS_SAMPLE_COUNT, sampleLine, tooCloseForSight } from '/core/los.js';
 import { ELEVATION_PROVIDER, fetchElevations, requireFeature } from './elevation.js';
 
 
@@ -120,16 +121,28 @@ export const initTerrainTool = ({ map, setPicker, getNodes, showToast }) => {
 		shareBtn.hidden = !points.a || !points.b;
 	};
 
+	const otherPoint = key => points[key === 'a' ? 'b' : 'a'];
+
+	const warnTooClose = () => showToast(t('terrain:errors.pointsTooClose'), { status: 'warning' });
+
+	// Refuses a point standing where the other one already is.
 	const setPoint = (key, point) => {
+		if (tooCloseForSight(point, otherPoint(key))) return false;
+
 		points[key] = point;
 		inputs[key].value = describePoint(point);
 		syncPreview();
 		updateShareButton();
+		return true;
+	};
+
+	const choosePoint = (key, point) => {
+		if (!setPoint(key, point)) warnTooClose();
 	};
 
 	const startPicking = key => picker.toggle(pickBtns[key], {
-		onMap: latlng => setPoint(key, pointFromCoords(latlng)),
-		onNode: node => setPoint(key, pointFromNode(node)),
+		onMap: latlng => choosePoint(key, pointFromCoords(latlng)),
+		onNode: node => choosePoint(key, pointFromNode(node)),
 	});
 
 	pickBtnA.addEventListener('click', () => startPicking('a'));
@@ -139,7 +152,11 @@ export const initTerrainTool = ({ map, setPicker, getNodes, showToast }) => {
 		const point = pointFromText(inputs[key].value, getNodes());
 		if (!point) return;
 
-		points[key] = point;
+		// The typed text stays in the field, but it does not become a point.
+		const clash = tooCloseForSight(point, otherPoint(key));
+		if (clash) warnTooClose();
+
+		points[key] = clash ? null : point;
 		syncPreview();
 		updateShareButton();
 	};
@@ -150,6 +167,8 @@ export const initTerrainTool = ({ map, setPicker, getNodes, showToast }) => {
 			syncFromInput(key);
 			if (points[key]?.label) inputs[key].value = points[key].label;
 		});
+
+		initNodeSuggestions({ input: inputs[key], anchor: inputs[key].closest('.tool-point'), getNodes, exclude: node => tooCloseForSight(pointFromNode(node), otherPoint(key)), onSelect: node => choosePoint(key, pointFromNode(node)) });
 	}
 
 	const saveHeights = () => {
@@ -217,7 +236,7 @@ export const initTerrainTool = ({ map, setPicker, getNodes, showToast }) => {
 		const { a, b } = points;
 		const total = haversineDistance(a, b);
 		if (total < LOS_MIN_DISTANCE_M) {
-			showToast(t('terrain:errors.pointsTooClose'), { status: 'warning' });
+			warnTooClose();
 			return;
 		}
 
@@ -237,18 +256,18 @@ export const initTerrainTool = ({ map, setPicker, getNodes, showToast }) => {
 			const chartSvg = buildChartSvg({ samples: elevations, distances, total, elevA, elevB, obstructed });
 
 			resultEl.innerHTML = `
-				<div class="terrain-result-summary">
-					<div class="terrain-result-chip">
-						<span class="terrain-result-chip-label">${t('terrain:result.distance')}</span>
-						<span class="terrain-result-chip-value">${formatDistance(total)}</span>
+				<div class="tool-stats">
+					<div class="tool-stat">
+						<span class="tool-stat-label">${t('terrain:result.distance')}</span>
+						<span class="tool-stat-value">${formatDistance(total)}</span>
 					</div>
-					<div class="terrain-result-chip">
-						<span class="terrain-result-chip-label">${t('terrain:result.lineOfSight')}</span>
-						<span class="terrain-result-chip-value ${obstructed ? 'status-blocked' : 'status-ok'}">${obstructed ? t('terrain:result.blocked') : t('terrain:result.clear')}</span>
+					<div class="tool-stat">
+						<span class="tool-stat-label">${t('terrain:result.lineOfSight')}</span>
+						<span class="tool-stat-value ${obstructed ? 'status-blocked' : 'status-ok'}">${obstructed ? t('terrain:result.blocked') : t('terrain:result.clear')}</span>
 					</div>
-					<div class="terrain-result-chip">
-						<span class="terrain-result-chip-label">${t('terrain:result.smallestClearance')}</span>
-						<span class="terrain-result-chip-value">${Math.round(worstClearance)} m</span>
+					<div class="tool-stat">
+						<span class="tool-stat-label">${t('terrain:result.smallestClearance')}</span>
+						<span class="tool-stat-value">${Math.round(worstClearance)} m</span>
 					</div>
 				</div>
 				<div class="terrain-chart-wrap">${chartSvg}</div>
@@ -280,6 +299,11 @@ export const initTerrainTool = ({ map, setPicker, getNodes, showToast }) => {
 	});
 
 	const loadFromUrlState = ({ a: pointA, b: pointB, heightA, heightB }) => {
+		// The link replaces both points, so neither is checked against what was there before.
+		points.a = null;
+		points.b = null;
+		inputA.value = '';
+		inputB.value = '';
 		setPoint('a', pointFromLink(pointA, getNodes()));
 		setPoint('b', pointFromLink(pointB, getNodes()));
 		if (heightA !== null) heightAInput.value = heightA;

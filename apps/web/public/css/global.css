@@ -163,7 +163,7 @@ a:active {
 	--node-color: var(--status-extinct);
 }
 
-.date-input, #route-input, .terrain-height-field input {
+.date-input {
 	padding: 9px 11px;
 	border: 1px solid var(--border);
 	border-radius: var(--radius-sm);
@@ -175,11 +175,11 @@ a:active {
 	transition: border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
 }
 
-.date-input:hover, #route-input:hover, .terrain-height-field input:hover {
+.date-input:hover {
 	border-color: var(--border-strong);
 }
 
-.date-input:focus, #route-input:focus, .terrain-height-field input:focus, #filter-toggle:focus-visible, .region-toggle-btn:focus-visible, .fab:focus-visible, .settings-tab:focus-visible, .settings-btn:focus-visible, .settings-version:focus-visible {
+.date-input:focus, #filter-toggle:focus-visible, .region-toggle-btn:focus-visible, .fab:focus-visible, .settings-tab:focus-visible, .settings-btn:focus-visible, .settings-version:focus-visible {
 	border-color: var(--red);
 	outline: none;
 	box-shadow: var(--focus-ring);
@@ -189,7 +189,7 @@ select.date-input {
 	padding: 9px 30px 9px 11px;
 	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2399a1b5' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
 	background-repeat: no-repeat;
-	background-position: right 10px center;
+	background-position: right 7px center;
 	background-size: 16px;
 	appearance: none;
 	-webkit-appearance: none;

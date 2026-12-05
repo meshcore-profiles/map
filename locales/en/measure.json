@@ -3,7 +3,6 @@
 	"closeAriaLabel": "Close measuring tool",
 	"title": "Distance measurement",
 	"hint": "Select points on the map or nodes to measure the distance between them.",
-	"noPoints": "No points selected yet.",
 	"selectSecondPoint": "First point selected. Select the next point.",
 	"labelsTitle": "Point labels",
 	"labelModes": {
@@ -13,5 +12,20 @@
 		"bytes3": "3 bytes",
 		"mid": "Shortened key"
 	},
-	"undo": "Undo"
+	"undo": "Undo",
+	"total": "Total",
+	"pointCount_one": "{{count}} point",
+	"pointCount_other": "{{count}} points",
+	"removePoint": "Remove point {{n}}",
+	"path": {
+		"title": "MeshCore path",
+		"desc": "Copy these key prefixes into the path field in the MeshCore app.",
+		"hashSize": "Path hash size",
+		"copy": "Copy path",
+		"copied": "Path copied",
+		"empty": "Add a node that forwards packets, such as a repeater, to build a path.",
+		"skipped_one": "Skipped {{count}} point that does not forward packets.",
+		"skipped_other": "Skipped {{count}} points that do not forward packets.",
+		"tooLong": "This path exceeds the {{max}}-hop limit for the selected hash size."
+	}
 }
