@@ -40,8 +40,19 @@
 		"errorReporting": "Error reporting",
 		"errorReportingDesc": "Send anonymous crash reports via Bugsnag. Changes take effect immediately.",
 		"data": "Nodes",
-		"version": "Version {{version}}",
-		"build": "Build {{time}} ({{commit}})",
+		"replayGuide": "Run the setup guide again",
+		"about": {
+			"app": "About the app",
+			"version": "Version",
+			"built": "Built",
+			"commit": "Commit",
+			"buildType": "Build type",
+			"debug": "Development",
+			"release": "Release",
+			"device": "Model",
+			"copy": "Copy details",
+			"details": "Technical details"
+		},
 		"map": "Map",
 		"app": "App",
 		"advanced": "Advanced",
@@ -149,6 +160,14 @@
 		"otherMap": "Current map: {{map}}. Switch to OpenFreeMap to view your downloaded areas.",
 		"switchMap": "Switch to OpenFreeMap",
 		"switched": "Switched to OpenFreeMap. Your downloaded areas are now visible."
+	},
+	"presets": {
+		"title": "Radio presets",
+		"count": "Presets: {{count}}",
+		"downloading": "Downloading...",
+		"missing": "Not downloaded",
+		"offline": "Also available offline.",
+		"auto": "Presets are available offline and refreshed on launch, when returning to the app, and periodically when connected to the internet."
 	},
 	"nodeData": {
 		"pl": "Poland",
@@ -278,16 +297,32 @@
 			"laterHint": "The app will try downloading the list again after setup. You can also start the download under Nodes in settings.",
 			"source": "Node data comes from the public map at map.meshcore.io and includes only nodes that their owners have chosen to share publicly. Additional repeaters may be operating in your area."
 		},
+		"presets": {
+			"text": "Predefined MeshCore radio configurations, downloaded automatically.",
+			"failed": "Check your internet connection. The app will retry after setup.",
+			"later": "Continue without downloading",
+			"uses": {
+				"node": {
+					"title": "Node settings",
+					"info": "See which configuration a node is using."
+				},
+				"coverage": {
+					"title": "Coverage analysis",
+					"info": "Fill in parameters with a single selection."
+				}
+			}
+		},
 		"offline": {
+			"needsLocation": "Set your location to download a map of your area.",
 			"title": "Offline map",
-			"text": "Download a map of your area for use in the field, outside cellular coverage, or during an internet outage.",
+			"text": "Use the map in the field, even without an internet connection.",
 			"radius": "{{radius}} km",
-			"note": "The frame shows the area to download from OpenFreeMap. Use Wi-Fi if you have a limited mobile data plan. You can download more areas later under Offline maps.",
+			"note": "The outlined area will be downloaded from OpenFreeMap. Use Wi-Fi if you have a limited data plan. Download additional areas in the \"Offline maps\" section.",
 			"download": "Download map (approx. {{size}} MB)",
-			"areaName": "My area",
+			"areaName": "My local area",
 			"saved": "Area downloaded",
-			"savedInfo": "Select OpenFreeMap to view this area offline.",
-			"received": "{{size}} saved"
+			"savedInfo": "Available offline when using OpenFreeMap.",
+			"received": "Saved {{size}}"
 		},
 		"consent": {
 			"text": "Allow the app to send anonymous crash reports via Bugsnag? These reports help us identify and fix bugs.",
@@ -315,7 +350,7 @@
 		"summary": {
 			"total": "Total nodes",
 			"nearby": "Repeaters within {{radius}} km",
-			"nearest": "Nearest repeater on the map",
+			"nearest": "Repeater closest to you",
 			"nearestDistance": "Distance"
 		}
 	},

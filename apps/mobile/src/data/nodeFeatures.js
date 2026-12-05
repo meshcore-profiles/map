@@ -22,8 +22,6 @@ export const splitClientLabel = node => {
 
 export const glyphImageName = (glyph, hue) => `glyph-${hue}-${Array.from(glyph, char => char.codePointAt(0).toString(16)).join('-')}`;
 
-const featureCache = new WeakMap();
-
 const clientMarker = node => {
 	const { text, glyph } = splitClientLabel(node);
 	const hue = discHue(node.adv_name);
@@ -33,19 +31,26 @@ const clientMarker = node => {
 	return { icon: text ? discImageName(hue) : 'client-glyph', label: text, color: '' };
 };
 
-// GeoJSON feature built once per node, so changing filters does not recompute labels, colors and coordinates.
 export const toFeature = node => {
-	let feature = featureCache.get(node);
-	if (!feature) {
-		const marker = node.type === 1 ? clientMarker(node) : { icon: `${NODE_TYPE_ICON_NAMES[node.type]}-${node.status}`, label: '', color: '' };
-		feature = {
-			type: 'Feature',
-			geometry: { type: 'Point', coordinates: [node.lon, node.lat] },
-			// order: a marker further south lies on top, as on the website.
-			properties: { key: node.public_key, type: node.type, order: -node.lat, ...marker },
-		};
-		featureCache.set(node, feature);
-	}
+	const marker = node.type === 1 ? clientMarker(node) : { icon: `${NODE_TYPE_ICON_NAMES[node.type]}-${node.status}`, label: '', color: '' };
 
-	return feature;
+	return {
+		type: 'Feature',
+		geometry: { type: 'Point', coordinates: [node.lon, node.lat] },
+		// order: a marker further south lies on top, as on the website.
+		properties: { key: node.public_key, type: node.type, order: -node.lat, ...marker },
+	};
 };
+
+const textCache = new WeakMap();
+
+// The feature of a node as text, written once per node (while the set is decoded, slice by slice), so showing tens of thousands of nodes or changing
+// filters only joins strings instead of holding the JS thread to serialize them all at once.
+export const featureText = node => {
+	let text = textCache.get(node);
+	if (text === undefined) textCache.set(node, text = JSON.stringify(toFeature(node)));
+
+	return text;
+};
+
+export const featureCollectionText = nodes => `{"type":"FeatureCollection","features":[${nodes.map(featureText).join(',')}]}`;

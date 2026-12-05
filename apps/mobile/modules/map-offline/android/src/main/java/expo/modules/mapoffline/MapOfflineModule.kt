@@ -46,7 +46,7 @@ class MapOfflineModule : Module() {
 			mapViews(activity.window.decorView).forEach { view -> view.getMapAsync { map -> map.setPrefetchZoomDelta(0) } }
 		}.runOnQueue(Queues.MAIN)
 
-		// The stored tiles by address: [{ template, saved, bytes }].
+		// The stored tiles by address: [{ template, saved, bytes }]. Reading the database takes a while, so it stays off the queue the Expo modules share.
 		AsyncFunction("cacheUsage") {
 			val context = requireNotNull(appContext.reactContext) { "No React context." }
 			val uri = Uri.parse("content://${context.packageName}${MapCacheUsageProvider.AUTHORITY_SUFFIX}")
@@ -57,7 +57,7 @@ class MapOfflineModule : Module() {
 			val saved = requireNotNull(result.getBooleanArray(MapCacheUsageProvider.SAVED))
 			val bytes = requireNotNull(result.getLongArray(MapCacheUsageProvider.BYTES))
 			templates.indices.map { mapOf("template" to templates[it], "saved" to saved[it], "bytes" to bytes[it].toDouble()) }
-		}
+		}.runOnQueue(appContext.backgroundCoroutineScope)
 
 		// Puts a document into the map's database. A download uses what is already there instead of requesting it.
 		AsyncFunction("putResource") { url: String, body: String, maxAgeSeconds: Int ->

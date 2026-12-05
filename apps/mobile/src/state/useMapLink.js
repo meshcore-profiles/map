@@ -6,6 +6,8 @@ import { toMaplibreView } from '@meshcore-map/core/sites';
 const DEFAULT_LINK_ZOOM = 13;
 const TOOLS = ['measure', 'terrain', 'coverage'];
 
+let initialTaken = false;
+
 // The links the app is opened with (initial URL and later ones): a map link is parsed and handed to onLink.
 const useIncomingLink = onLink => {
 	useEffect(() => {
@@ -14,7 +16,12 @@ const useIncomingLink = onLink => {
 			if (link) onLink(link);
 		};
 
-		Linking.getInitialURL().then(handle).catch(err => console.warn('Could not read the initial link:', err));
+		// Followed once: the map is mounted again after the setup guide.
+		if (!initialTaken) {
+			initialTaken = true;
+			Linking.getInitialURL().then(handle).catch(err => console.warn('Could not read the initial link:', err));
+		}
+
 		const subscription = Linking.addEventListener('url', ({ url }) => handle(url));
 
 		return () => subscription.remove();

@@ -2,7 +2,7 @@
 
 // The server turned the request down (a revoked key, a removed address), which an old copy must not answer. Timeouts, rate limits, server errors
 // and requests without an answer say nothing of the kind.
-const isRefusal = ({ status }) => status >= 400 && status < 500 && status !== 408 && status !== 429;
+export const isRefusal = ({ status }) => status >= 400 && status < 500 && status !== 408 && status !== 429;
 
 // load() fetches, and its failure carries the HTTP status where there was one. save(value) keeps what was fetched, however late it arrives.
 // readSaved() resolves to { value, current } or null; only a current copy (saved for the very same request) is used without waiting for load() to give up,

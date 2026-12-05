@@ -17,7 +17,7 @@ const styles = StyleSheet.create({
 	statValue: typography.title,
 	collapseHead: { minHeight: MIN_TOUCH, flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
 	collapseTitle: { ...typography.label, flex: 1 },
-	collapseSummary: typography.secondary,
+	collapseSummary: { ...typography.secondary, flexShrink: 1, textAlign: 'right' },
 	collapseBody: { gap: spacing.md, paddingBottom: spacing.md },
 });
 

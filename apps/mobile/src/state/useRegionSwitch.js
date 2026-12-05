@@ -8,6 +8,12 @@ import { useDialog } from '../ui/Dialog';
 import { useNodes } from './NodesContext';
 import { useSettings } from './SettingsContext';
 
+// How long the question about a large download waits for its size.
+const SIZE_TIMEOUT_MS = 3000;
+
+// The answer being waited for, shared by every place that switches the region, so repeated taps ask only once.
+let question = null;
+
 // Changes the map scope. A region without a saved copy becomes the current one only once its nodes are here, so a canceled or failed download
 // leaves the map as it was. confirmed: the user has already agreed to the download.
 export const useRegionSwitch = () => {
@@ -15,6 +21,20 @@ export const useRegionSwitch = () => {
 	const { settings, update } = useSettings();
 	const { sync } = useNodes();
 	const { confirm } = useDialog();
+
+	const askToDownload = useCallback(async region => {
+		let size = t('map:unknownSize');
+		try {
+			const { bytes } = await fetchRegionInfo(API_BASE, region, { timeoutMs: SIZE_TIMEOUT_MS });
+			if (bytes) size = t('map:aboutSize', { size: formatBytes(bytes) });
+		} catch { /* offline or too slow - show the unknown size */ }
+
+		return confirm({
+			title: t('map:regionWarningTitle'),
+			message: t('map:regionWarningText', { size }),
+			confirmLabel: t('map:downloadAnyway'),
+		});
+	}, [confirm, t]);
 
 	return useCallback(async (region, { confirmed = false } = {}) => {
 		// Choosing the current region again gives up on the one being fetched.
@@ -27,23 +47,15 @@ export const useRegionSwitch = () => {
 			const status = sync.getStatus();
 			const underway = isSyncing(status) && status.region === region;
 			if (region === 'all' && !confirmed && !underway) {
-				let size = t('map:unknownSize');
-				try {
-					const { bytes } = await fetchRegionInfo(API_BASE, region);
-					if (bytes) size = t('map:aboutSize', { size: formatBytes(bytes) });
-				} catch { /* offline - show the unknown size */ }
-
-				const accepted = await confirm({
-					title: t('map:regionWarningTitle'),
-					message: t('map:regionWarningText', { size }),
-					confirmLabel: t('map:downloadAnyway'),
+				question ??= askToDownload(region).finally(() => {
+					question = null;
 				});
-				if (!accepted) return;
+				if (!await question) return;
 			}
 
 			if (!await sync.sync(region, { switching: true })) return;
 		}
 
 		update({ region });
-	}, [settings.region, update, sync, confirm, t]);
+	}, [settings.region, update, sync, askToDownload]);
 };

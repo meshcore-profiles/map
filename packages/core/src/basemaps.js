@@ -94,6 +94,15 @@ export const createBasemapCatalog = (options = {}) => {
 	};
 };
 
+// A map that failed for lack of a connection or because of the server is tried again, less often each time. A refusal (a rejected key) is not.
+const BASEMAP_RETRY_MS = 60 * 1000;
+const BASEMAP_RETRY_MAX_MS = 15 * BASEMAP_RETRY_MS;
+
+// attempts: how many retries there have been.
+export const basemapRetryDelay = attempts => Math.min(BASEMAP_RETRY_MS * 2 ** attempts, BASEMAP_RETRY_MAX_MS);
+
+export const withoutBasemapFailure = (failures, name) => Object.fromEntries(Object.entries(failures).filter(([failed]) => failed !== name));
+
 // Which map is wanted (the user's choice, else the default), which one is shown, and whether that is a fallback because the wanted one failed.
 // followsDefault: the user has not pinned a map of their own. failures: { [mapName]: { status } } for the maps that failed to load in this session.
 export const resolveBasemap = ({ catalog, selected, failures = {} }) => {

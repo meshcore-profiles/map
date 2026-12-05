@@ -5,14 +5,14 @@ import { decodeNodesAsync } from '@meshcore-map/core/nodes';
 import { createNodesStore } from '@meshcore-map/core/nodes-store';
 import { fileOf, readJson, writeJson } from '../storage/files';
 import { apiFetch, apiHeaders, withTimeout } from './http';
-import { toFeature } from './nodeFeatures';
+import { featureText } from './nodeFeatures';
 
 // A download is given up when nothing arrives for this long.
 const STALL_TIMEOUT_MS = 30000;
 
 const nodesUrl = (apiBase, region) => `${apiBase}/api/v2/nodes?region=${region}`;
 
-export const fetchRegionInfo = (apiBase, region) => withTimeout(async signal => {
+export const fetchRegionInfo = (apiBase, region, { timeoutMs } = {}) => withTimeout(async signal => {
 	const res = await apiFetch(nodesUrl(apiBase, region), { method: 'HEAD', signal });
 	if (!res.ok) throw new Error(`Nodes API returned ${res.status}`);
 
@@ -20,7 +20,7 @@ export const fetchRegionInfo = (apiBase, region) => withTimeout(async signal => 
 	const dataBytes = Number(res.headers.get('X-Data-Length')) || 0;
 
 	return { bytes: Number(res.headers.get('Content-Length')) || dataBytes, dataBytes };
-});
+}, timeoutMs);
 
 // The native download counts decompressed bytes, but knows no total for a compressed response, so the server is asked for the size. Until it answers,
 // the saved copy is the measure.
@@ -52,7 +52,7 @@ const fetchFile = (region, file, { apiBase, savedBytes, onProgress, signal }) =>
 
 const decode = async (file, onProgress) => decodeNodesAsync(await file.bytes(), {
 	unpackMultiple,
-	onNode: toFeature,
+	onNode: featureText,
 	onProgress: onProgress && ((done, total) => onProgress(done / total)),
 });
 

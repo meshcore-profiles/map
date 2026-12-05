@@ -1,7 +1,6 @@
 import { StyleSheet, View } from 'react-native';
 import { MAP_LANGUAGES } from '@meshcore-map/core/map-language';
 import { GITHUB_URL } from '@meshcore-map/core/sites';
-import { APP_VERSION, BUILD } from '../config';
 import { useI18n } from '../i18n';
 import { LANGUAGE_NAMES, languageOptions } from '../i18n/languages';
 import { LocationSettings } from '../location/LocationSettings';
@@ -15,20 +14,17 @@ import { Hint } from '../ui/Field';
 import { Collapsible, Group, Setting } from '../ui/Section';
 import { Sheet } from '../ui/Sheet';
 import { openLink } from '../ui/openLink';
+import { AboutSection } from './AboutSection';
 import { ApiKeysSection } from './ApiKeysSection';
 import { NodeDataSettings } from './NodeDataSettings';
 
-const pad = value => String(value).padStart(2, '0');
-const formatBuildTime = date => `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())} ${pad(date.getHours())}:${pad(date.getMinutes())}`;
-
 const styles = StyleSheet.create({
-	about: { gap: spacing.sm },
-	version: { textAlign: 'center' },
+	actions: { gap: spacing.sm },
 });
 
 export const SettingsSheet = ({ visible, position, onClose, onPickLocation }) => {
 	const { t } = useI18n();
-	const { settings, update } = useSettings();
+	const { settings, update, setGuideOpen } = useSettings();
 	const config = useAppConfig();
 	const ownKeys = Object.keys(settings.apiKeys).length;
 	const toggle = (key, label, description) => <SwitchRow key={key} label={label} description={description} value={settings[key] === true} onValueChange={value => update({ [key]: value })} />;
@@ -92,10 +88,11 @@ export const SettingsSheet = ({ visible, position, onClose, onPickLocation }) =>
 				{config?.bugsnagApiKey ? toggle('errorReportingConsent', t('mobile:settings.errorReporting'), t('mobile:settings.errorReportingDesc')) : null}
 			</Group>
 
-			<View style={styles.about}>
+			<AboutSection />
+
+			<View style={styles.actions}>
+				<Button variant="secondary" icon="info" label={t('mobile:settings.replayGuide')} onPress={() => setGuideOpen(true)} />
 				<Button variant="ghost" icon="github" label={t('common:githubRepoTitle')} onPress={() => openLink(GITHUB_URL)} />
-				<Hint style={styles.version}>{t('mobile:settings.version', { version: APP_VERSION })}</Hint>
-				{BUILD.time && <Hint style={styles.version}>{t('mobile:settings.build', { time: formatBuildTime(BUILD.time), commit: BUILD.commit ?? '?' })}</Hint>}
 			</View>
 		</Sheet>
 	);

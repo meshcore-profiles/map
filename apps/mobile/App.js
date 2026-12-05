@@ -9,6 +9,7 @@ import { AppConfigProvider } from './src/state/AppConfigContext';
 import { NodesProvider } from './src/state/NodesContext';
 import { OfflineAreasProvider } from './src/state/OfflineAreasContext';
 import { SettingsProvider, useSettings } from './src/state/SettingsContext';
+import { useRadioPresetsRefresh } from './src/state/useRadioPresetsRefresh';
 import { ThemeProvider } from './src/state/ThemeContext';
 import { DialogProvider } from './src/ui/Dialog';
 import { ErrorBoundary } from './src/ui/ErrorBoundary';
@@ -19,7 +20,13 @@ installMapRequestHeaders();
 // A rejected basemap style is handled by the fallback chain; the dev toast for it would only cover the buttons in the bottom corner.
 LogBox.ignoreLogs(['loading style failed', 'Basemap "']);
 
-const Root = () => useSettings().settings.onboardingDone ? <MapScreen /> : <OnboardingScreen />;
+const Root = () => {
+	useRadioPresetsRefresh();
+
+	const { settings, guideOpen } = useSettings();
+
+	return settings.onboardingDone && !guideOpen ? <MapScreen /> : <OnboardingScreen />;
+};
 
 export default function App() {
 	return (

@@ -3,6 +3,7 @@ import { StyleSheet, View } from 'react-native';
 import { NODES_MAX_AGE_MS } from '@meshcore-map/core/nodes-refresh';
 import { isSyncing } from '@meshcore-map/core/nodes-sync';
 import { readCachedInfo } from '../data/nodesRepository';
+import { refreshRadioPresets, useRadioPresetsState } from '../data/radioPresets';
 import { useI18n } from '../i18n';
 import { useNodes, useNodesStatus } from '../state/NodesContext';
 import { useSettings } from '../state/SettingsContext';
@@ -11,6 +12,7 @@ import { colors, spacing } from '../theme';
 import { Button } from '../ui/Button';
 import { Option } from '../ui/Choice';
 import { Hint } from '../ui/Field';
+import { Setting } from '../ui/Section';
 
 const MINUTE_MS = 60 * 1000;
 const REGIONS = ['pl', 'all'];
@@ -47,6 +49,7 @@ export const NodeDataSettings = () => {
 	const status = useNodesStatus();
 	const switchRegion = useRegionSwitch();
 	const copies = useSavedCopies(fetchedAt, status.phase);
+	const radio = useRadioPresetsState();
 	const syncing = isSyncing(status);
 	const failed = status.phase === 'failed' && !status.canceled;
 
@@ -68,6 +71,20 @@ export const NodeDataSettings = () => {
 		return parts.filter(Boolean).join(' · ');
 	};
 
+	const describePresets = () => {
+		const count = radio.presets?.length;
+		if (!count) return t(radio.syncing ? 'mobile:presets.downloading' : 'mobile:presets.missing');
+
+		const parts = [t('mobile:presets.count', { count: formatNumber(count) }), radio.fetchedAt === null ? null : t('mobile:nodeData.downloaded', { time: formatDownload(radio.fetchedAt) })];
+
+		return parts.filter(Boolean).join(' · ');
+	};
+
+	const refreshAll = () => {
+		void refresh();
+		void refreshRadioPresets();
+	};
+
 	return (
 		<View style={styles.root}>
 			{REGIONS.map(region => (
@@ -76,8 +93,12 @@ export const NodeDataSettings = () => {
 			{failed && <Hint style={styles.warning}>{t(status.switching ? 'mobile:loading.switchFailed' : nodes.length ? 'mobile:offline.usingCache' : 'mobile:loading.failed')}</Hint>}
 			{status.phase === 'downloading'
 				? <Button variant="ghost" label={t(status.update ? 'mobile:nodeData.cancelUpdate' : 'mobile:nodeData.cancel')} onPress={sync.cancel} />
-				: <Button variant="secondary" label={t('mobile:nodeData.refresh')} disabled={syncing} onPress={refresh} />}
+				: <Button variant="secondary" label={t('mobile:nodeData.refresh')} disabled={syncing} onPress={refreshAll} />}
 			<Hint>{t('mobile:nodeData.auto', { minutes: NODES_MAX_AGE_MS[settings.region] / MINUTE_MS })}</Hint>
+			<Setting label={t('mobile:presets.title')}>
+				<Hint>{describePresets()}</Hint>
+				<Hint>{t('mobile:presets.auto')}</Hint>
+			</Setting>
 		</View>
 	);
 };

@@ -1,18 +1,22 @@
 import { useCallback, useEffect, useEffectEvent, useMemo, useRef, useState } from 'react';
-import { basemapFailureKey, failuresByName, mergeApiKeys, OPENFREEMAP_NAME, resolveBasemap, withBasemapFailure } from '@meshcore-map/core/basemaps';
+import { AppState } from 'react-native';
+import { basemapFailureKey, basemapRetryDelay, failuresByName, mergeApiKeys, OPENFREEMAP_NAME, resolveBasemap, withBasemapFailure, withoutBasemapFailure } from '@meshcore-map/core/basemaps';
 import { localizeMapStyle } from '@meshcore-map/core/map-language';
-import { loadWithSavedCopy } from '@meshcore-map/core/saved-fallback';
+import { isRefusal, loadWithSavedCopy } from '@meshcore-map/core/saved-fallback';
 import { SITES } from '@meshcore-map/core/sites';
 import { tidyEsriStyle, toUnstoredStyle } from '@meshcore-map/core/vector-styles';
 import { createBasemaps, GLYPHS_URL } from '../data/basemaps';
 import { fetchMapDocument } from '../data/basemapStyle';
 import { useI18n } from '../i18n';
 import { useOfflineAreas } from '../state/OfflineAreasContext';
+import { useOnResume } from '../state/useOnResume';
 import { readJson, writeJson } from '../storage/files';
 import { useToast } from '../ui/Toast';
 
 // How long a slow connection may keep the map from showing the style it already has.
 const SAVED_STYLE_GRACE_MS = 2000;
+// How often it is looked whether a failed map is due for another try.
+const RECOVERY_CHECK_MS = 15000;
 
 const styleFile = name => `basemap-style-${name.toLowerCase().replace(/[^a-z0-9]+/g, '-')}.json`;
 
@@ -42,10 +46,22 @@ const readSavedStyle = async (name, url) => {
 	return saved.style ? { value: saved.style, current: saved.url === url } : { value: saved, current: false };
 };
 
+const saveStyle = (name, url, style) => writeJson(styleFile(name), { url, style }).catch(err => console.warn('Basemap style not saved:', err.message));
+
+// Asks the provider itself, since a saved copy says nothing about whether a failed map works again.
+const fetchAnew = async (name, basemap) => {
+	if (basemap.onlineOnly) return loadUnstoredStyle(basemap);
+
+	const style = await fetchStyle(basemap.url);
+	void saveStyle(name, basemap.url, style);
+
+	return style;
+};
+
 const loadStoredStyle = (name, url, onLateRefusal) => loadWithSavedCopy({
 	load: () => fetchStyle(url),
 	readSaved: () => readSavedStyle(name, url),
-	save: style => writeJson(styleFile(name), { url, style }).catch(err => console.warn('Basemap style not saved:', err.message)),
+	save: style => saveStyle(name, url, style),
 	graceMs: SAVED_STYLE_GRACE_MS,
 	onLateRefusal,
 });
@@ -63,6 +79,8 @@ export const useBasemap = ({ config, settings, update, enabled = true }) => {
 	const [failureLog, setFailureLog] = useState({});
 	// The native side can report one failing style several times, so a failure is recognized against the latest value, not the one of the last render.
 	const failureLogRef = useRef(failureLog);
+	// The retries of the failed addresses: { [url]: { count, at } }.
+	const retries = useRef({});
 	// The maps the user has already been told about. Switching the region may fail the same map at another address, which needs no second message.
 	const announced = useRef(new Set());
 	const saveFailureLog = useCallback(log => {
@@ -109,6 +127,8 @@ export const useBasemap = ({ config, settings, update, enabled = true }) => {
 		if (next === failureLogRef.current) return;
 
 		saveFailureLog(next);
+		const { url: address } = basemaps.byName(name);
+		retries.current[address] = { count: retries.current[address]?.count ?? 0, at: Date.now() };
 		if (announced.current.has(name)) return;
 
 		announced.current.add(name);
@@ -121,7 +141,8 @@ export const useBasemap = ({ config, settings, update, enabled = true }) => {
 	const retry = useCallback(name => {
 		const retried = basemaps.byName(name)?.url;
 		announced.current.delete(name);
-		saveFailureLog(Object.fromEntries(Object.entries(failureLogRef.current).filter(([failed]) => failed !== retried)));
+		delete retries.current[retried];
+		saveFailureLog(withoutBasemapFailure(failureLogRef.current, retried));
 		forgetRefused([retried]);
 	}, [basemaps, saveFailureLog, forgetRefused]);
 
@@ -165,6 +186,51 @@ export const useBasemap = ({ config, settings, update, enabled = true }) => {
 		};
 	}, [enabled, offlineAreas.loaded, url, fetched, active, activeBasemap, fail]);
 
+	// Brings the wanted map back once it can be had again, e.g. after a launch without a connection. A vector style is fetched first, so the map shown in the
+	// meantime is left only for one that answers. now: without waiting for the retry to be due.
+	const recovering = useRef(false);
+	const recover = async ({ now = false } = {}) => {
+		const target = basemaps.byName(wanted);
+		const failure = target && failureLogRef.current[target.url];
+		if (!enabled || recovering.current || !failure || isRefusal(failure)) return;
+
+		const { count, at } = retries.current[target.url] ?? { count: 0, at: 0 };
+		if (!now && Date.now() - at < basemapRetryDelay(count)) return;
+
+		retries.current[target.url] = { count: count + 1, at: Date.now() };
+		recovering.current = true;
+		try {
+			const drawnFromAreas = wanted === OPENFREEMAP_NAME && offlineAreas.style;
+			const style = !drawnFromAreas && typeof target.style === 'string' ? await fetchAnew(wanted, target) : null;
+			// A new config or a choice of the user may have settled it meanwhile.
+			if (!failureLogRef.current[target.url]) return;
+
+			if (style) setFetched(current => ({ ...current, [target.url]: style }));
+			refused.current.delete(target.url);
+			saveFailureLog(withoutBasemapFailure(failureLogRef.current, target.url));
+		} catch (err) {
+			console.warn(`Basemap "${wanted}" still unavailable:`, err.message);
+			if (isRefusal(err) && failureLogRef.current[target.url]) saveFailureLog({ ...failureLogRef.current, [target.url]: { status: err.status } });
+		} finally {
+			recovering.current = false;
+		}
+	};
+
+	const wantedFailed = Boolean(failures[wanted]);
+	const checkRecovery = useEffectEvent(() => {
+		if (AppState.currentState === 'active') void recover();
+	});
+
+	useEffect(() => {
+		if (!enabled || !wantedFailed) return undefined;
+
+		const timer = setInterval(() => checkRecovery(), RECOVERY_CHECK_MS);
+
+		return () => clearInterval(timer);
+	}, [enabled, wantedFailed]);
+
+	useOnResume(() => void recover({ now: true }));
+
 	// Raster styles are built locally; comparing the serialized form keeps the map from reloading an identical one when the config arrives.
 	const rasterKey = typeof activeBasemap.style === 'string' ? null : JSON.stringify(activeBasemap.style);
 	const rasterStyle = useMemo(() => rasterKey && JSON.parse(rasterKey), [rasterKey]);
@@ -185,7 +251,9 @@ export const useBasemap = ({ config, settings, update, enabled = true }) => {
 	// While the next style is being fetched the previous one stays: without a style the map would be unmounted and come back at its launch position.
 	const shownStyle = useRef(null);
 	if (localizedStyle) shownStyle.current = localizedStyle;
-	const mapStyle = localizedStyle ?? shownStyle.current;
+	const style = localizedStyle ?? shownStyle.current;
+	// The native map takes the style as text. Given an object, it would write out the whole of it again on every render of the screen.
+	const mapStyle = useMemo(() => style && JSON.stringify(style), [style]);
 
 	// A saved map whose key is gone is dropped (with a note), instead of failing on every launch.
 	useEffect(() => {

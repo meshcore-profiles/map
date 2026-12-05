@@ -206,23 +206,47 @@ export const collectFilteredNodes = (filters, byType) => {
 
 const nameCollator = new Intl.Collator();
 
-// The first `limit` matches in name order. Keeps a small sorted window instead of sorting every match (a one-letter query hits most of the map).
-export const searchNodes = (nodes, query, limit = 20) => {
+// The first `limit` matches in name order, collected node by node. Keeps a small sorted window instead of sorting every match (a one-letter query hits
+// most of the map).
+const createSearch = (query, limit) => {
 	const lower = query.toLowerCase();
-	if (!lower || limit < 1) return [];
-
 	const top = [];
-	for (const node of nodes) {
-		if (!lowerName(node).includes(lower) && !node.public_key.startsWith(lower)) continue;
-		if (top.length === limit && nameCollator.compare(node.adv_name, top[limit - 1].adv_name) >= 0) continue;
+	const add = node => {
+		if (!lowerName(node).includes(lower) && !node.public_key.startsWith(lower)) return;
+		if (top.length === limit && nameCollator.compare(node.adv_name, top[limit - 1].adv_name) >= 0) return;
 
 		let index = top.length;
 		while (index > 0 && nameCollator.compare(node.adv_name, top[index - 1].adv_name) < 0) index--;
 		top.splice(index, 0, node);
 		if (top.length > limit) top.pop();
+	};
+
+	return { empty: !lower || limit < 1, add, top };
+};
+
+export const searchNodes = (nodes, query, limit = 20) => {
+	const search = createSearch(query, limit);
+	if (!search.empty) for (const node of nodes) search.add(node);
+
+	return search.top;
+};
+
+// Same result as searchNodes, but hands the thread back after every sliceMs of work, so typing stays responsive on a UI thread sharing it.
+// Resolves to null once the signal aborts.
+export const searchNodesAsync = async (nodes, query, { limit = 20, sliceMs = 12, clock = Date.now, yieldTurn = yieldToEventLoop, signal } = {}) => {
+	const search = createSearch(query, limit);
+	let started = clock();
+
+	for (let i = 0; !search.empty && i < nodes.length; i++) {
+		search.add(nodes[i]);
+		if ((i + 1) % CLOCK_STRIDE !== 0 || clock() - started < sliceMs) continue;
+
+		await yieldTurn();
+		if (signal?.aborted) return null;
+		started = clock();
 	}
 
-	return top;
+	return signal?.aborted ? null : search.top;
 };
 
 const TIME_UNITS = [

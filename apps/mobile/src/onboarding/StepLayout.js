@@ -15,6 +15,9 @@ const MAX_HEIGHT = 0.74;
 const SHORT_WINDOW = 500;
 const BADGE_SIZE = 80;
 const BADGE_ICON_SIZE = 46;
+// The badge beside the heading of a step with much to show.
+const SIDE_BADGE_SIZE = 56;
+const SIDE_BADGE_ICON_SIZE = 32;
 const ENTER_MS = 220;
 const ENTER_SHIFT = 16;
 
@@ -32,13 +35,19 @@ const styles = StyleSheet.create({
 	pageScroll: { flexGrow: 1, justifyContent: 'center' },
 	content: { paddingHorizontal: spacing.xl, paddingBottom: spacing.md, gap: spacing.md },
 	badge: { width: BADGE_SIZE, height: BADGE_SIZE, borderRadius: radius.full, borderWidth: 1, alignSelf: 'center', alignItems: 'center', justifyContent: 'center' },
+	// The title and its description read as one; what follows them stands a little further off.
+	heading: { gap: spacing.xs, marginBottom: spacing.sm },
 	title: { ...typography.display, textAlign: 'center' },
 	text: { ...typography.body, color: colors.textMuted, textAlign: 'center' },
+	sideHeading: { flexDirection: 'row', alignItems: 'center', gap: spacing.md, marginBottom: spacing.sm },
+	sideBadge: { width: SIDE_BADGE_SIZE, height: SIDE_BADGE_SIZE, borderRadius: radius.full, borderWidth: 1, alignItems: 'center', justifyContent: 'center' },
+	sideWords: { flex: 1, gap: spacing.xs },
+	left: { textAlign: 'left' },
 	footer: { paddingHorizontal: spacing.xl, paddingTop: spacing.sm, gap: spacing.md },
 });
 
-// A null onBack hides the Back button. Custom media replaces the default icon, which is left out over the map to save room.
-export const StepLayout = ({ progress: { index, count, onBack }, icon, media, title, text, children, footer }) => {
+// iconBeside puts a smaller icon to the left of the title and the text, which saves height. A null onBack hides the Back button; onClose, given in a guide opened again, adds one that leaves it. Custom media replaces the default icon, which is left out over the map to save room.
+export const StepLayout = ({ progress: { index, count, onBack, onClose }, icon, iconBeside, media, title, text, children, footer }) => {
 	const { t } = useI18n();
 	const { accent, accentBright } = useTheme();
 	const insets = useSafeAreaInsets();
@@ -56,6 +65,23 @@ export const StepLayout = ({ progress: { index, count, onBack }, icon, media, ti
 
 	const scrollFooter = height < SHORT_WINDOW;
 	const actions = <View style={styles.footer}>{footer}</View>;
+	const words = (
+		<>
+			<Text style={[styles.title, iconBeside && styles.left]} accessibilityRole="header">{title}</Text>
+			{text && <Text style={[styles.text, iconBeside && styles.left]}>{text}</Text>}
+		</>
+	);
+	const heading = iconBeside ? (
+		<View style={styles.sideHeading}>
+			<View style={[styles.sideBadge, tint(accent)]}><Icon name={icon} size={SIDE_BADGE_ICON_SIZE} color={accentBright} /></View>
+			<View style={styles.sideWords}>{words}</View>
+		</View>
+	) : (
+		<>
+			{media ?? (!overMap && <View style={[styles.badge, tint(accent)]}><Icon name={icon} size={BADGE_ICON_SIZE} color={accentBright} /></View>)}
+			<View style={styles.heading}>{words}</View>
+		</>
+	);
 
 	return (
 		<View style={[overMap ? [styles.panel, panelSize] : [styles.page, { paddingTop: insets.top }], { paddingBottom: insets.bottom + spacing.lg }]}>
@@ -66,13 +92,13 @@ export const StepLayout = ({ progress: { index, count, onBack }, icon, media, ti
 				<View style={styles.segments} accessible accessibilityLabel={t('mobile:onboarding.step', { step: index + 1, count })}>
 					{Array.from({ length: count }, (_, step) => <View key={step} style={[styles.segment, step <= index && { backgroundColor: accentBright }]} />)}
 				</View>
-				<View style={styles.side} />
+				<View style={styles.side}>
+					{onClose && <Touchable style={styles.side} onPress={onClose} accessibilityLabel={t('common:close')}><Icon name="close" size={20} color={colors.text} /></Touchable>}
+				</View>
 			</View>
 			<ScrollView style={overMap && styles.scroll} contentContainerStyle={!overMap && styles.pageScroll} keyboardShouldPersistTaps="handled">
 				<Animated.View style={[styles.content, { opacity: enter, transform: [{ translateY }] }]}>
-					{media ?? (!overMap && <View style={[styles.badge, tint(accent)]}><Icon name={icon} size={BADGE_ICON_SIZE} color={accentBright} /></View>)}
-					<Text style={styles.title} accessibilityRole="header">{title}</Text>
-					{text && <Text style={styles.text}>{text}</Text>}
+					{heading}
 					{children}
 				</Animated.View>
 				{scrollFooter && actions}

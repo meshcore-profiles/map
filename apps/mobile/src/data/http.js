@@ -13,3 +13,11 @@ export const apiFetch = (url, init = {}) => fetch(url, { ...init, headers: apiHe
 
 // Runs task(signal) and aborts it after the timeout. The task reads the response body too, so a download that stalls halfway is covered.
 export const withTimeout = (task, timeoutMs = REQUEST_TIMEOUT_MS) => runWithTimeout(task, { timeoutMs });
+
+// The data of an answer of the app's API.
+export const getJson = url => withTimeout(async signal => {
+	const res = await apiFetch(url, { signal });
+	if (!res.ok) throw new Error(`${url} returned ${res.status}`);
+
+	return (await res.json()).data;
+});

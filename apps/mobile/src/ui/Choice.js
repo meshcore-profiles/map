@@ -17,7 +17,7 @@ const styles = StyleSheet.create({
 	segment: { flex: 1, minHeight: CONTROL_HEIGHT - 2 * (SEGMENT_INSET + 1), alignItems: 'center', justifyContent: 'center', borderRadius: radius.md - SEGMENT_INSET, borderWidth: 1, borderColor: 'transparent' },
 	segmentText: { ...typography.body, color: colors.textMuted, fontWeight: '600' },
 	segmentTextSelected: { color: colors.text },
-	stepper: { flexDirection: 'row', alignItems: 'center', alignSelf: 'flex-start', gap: spacing.sm },
+	stepper: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
 	stepButton: { ...control, width: MIN_TOUCH, backgroundColor: colors.chip, alignItems: 'center', justifyContent: 'center' },
 	stepText: { color: colors.text, fontSize: 22 },
 	stepValue: { ...typography.title, minWidth: 36, textAlign: 'center' },

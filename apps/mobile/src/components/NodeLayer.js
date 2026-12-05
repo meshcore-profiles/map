@@ -2,7 +2,7 @@ import { memo, useMemo } from 'react';
 import { GeoJSONSource, Layer } from '@maplibre/maplibre-react-native';
 import { CLUSTER_TIERS } from '@meshcore-map/core/clusters';
 import { useTheme } from '../state/ThemeContext';
-import { toFeature } from '../data/nodeFeatures';
+import { featureCollectionText } from '../data/nodeFeatures';
 import { colors } from '../theme';
 import { CLIENT_CIRCLE_DP, CLIENT_ICON_SIZE, CLIENT_LABEL_DP } from './clientGlyphs';
 
@@ -70,12 +70,12 @@ const SORTED_MARKER_LAYOUT = { ...MARKER_LAYOUT, 'symbol-sort-key': ['get', 'ord
 
 const MARKER_TEXT_PAINT = { 'text-color': colors.onAccent };
 
-// The source serializes all of its data whenever it renders, and its layers are new elements each time, so this component must render only when the
+// The source hands all of its data to the native side whenever it changes, and its layers are new elements each time, so this component must render only when the
 // nodes or their look change: whatever follows a tap belongs elsewhere.
 const NodeSource = memo(({ scope, nodes, clusteringZoom, sourceRef, onPress }) => {
 	const { accentDark } = useTheme();
 	const sortedZoom = Math.max(clusteringZoom, MIN_SORTED_ZOOM);
-	const data = useMemo(() => ({ type: 'FeatureCollection', features: nodes.map(toFeature) }), [nodes]);
+	const data = useMemo(() => featureCollectionText(nodes), [nodes]);
 	const circlePaint = useMemo(() => createCirclePaint(accentDark), [accentDark]);
 
 	return (
@@ -91,7 +91,7 @@ const NodeSource = memo(({ scope, nodes, clusteringZoom, sourceRef, onPress }) =
 
 const SelectionRing = memo(({ scope, node }) => {
 	const { accentBright } = useTheme();
-	const data = useMemo(() => ({ type: 'FeatureCollection', features: node ? [toFeature(node)] : [] }), [node]);
+	const data = useMemo(() => featureCollectionText(node ? [node] : []), [node]);
 	const paint = useMemo(() => createRingPaint(accentBright), [accentBright]);
 
 	return (

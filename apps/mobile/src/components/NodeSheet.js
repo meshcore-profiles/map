@@ -9,7 +9,7 @@ import { radioPresetName } from '@meshcore-map/core/presets';
 import { formatRadioValue, RADIO_DISPLAY_ORDER } from '@meshcore-map/core/radio-filter-utils';
 import { COPY_FEEDBACK_MS } from '@meshcore-map/core/toast';
 import { API_BASE } from '../config';
-import { useRadioPresets } from '../data/appConfig';
+import { useRadioPresets } from '../data/radioPresets';
 import { useI18n } from '../i18n';
 import { NodeDeletionDialog } from './NodeDeletionDialog';
 import { useTheme } from '../state/ThemeContext';
@@ -89,7 +89,8 @@ const Preset = ({ node }) => {
 	const { t } = useI18n();
 	const presets = useRadioPresets();
 
-	return presets && <InfoRow label={t('map:columns.preset')} value={radioPresetName(presets, node.params, t)} />;
+	// Without the list nothing can be told: every setting would pass for a custom one.
+	return presets?.length ? <InfoRow label={t('map:columns.preset')} value={radioPresetName(presets, node.params, t)} /> : null;
 };
 
 const NodePanel = ({ node, visible, onClose, onExited }) => {

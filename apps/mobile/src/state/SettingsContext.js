@@ -8,6 +8,8 @@ const SAVE_DEBOUNCE_MS = 300;
 export const SettingsProvider = ({ children }) => {
 	const [settings, setSettings] = useState(createDefaultSettings);
 	const [ready, setReady] = useState(false);
+	// The setup guide opened again from the settings. Not saved, and the setup stays done: closing the app mid-guide leaves everything as it was.
+	const [guideOpen, setGuideOpen] = useState(false);
 	const saveTimer = useRef(null);
 
 	useEffect(() => {
@@ -28,7 +30,7 @@ export const SettingsProvider = ({ children }) => {
 	}, [settings.haptics]);
 
 	const update = useCallback(patch => setSettings(current => ({ ...current, ...patch })), []);
-	const value = useMemo(() => ({ settings, update }), [settings, update]);
+	const value = useMemo(() => ({ settings, update, guideOpen, setGuideOpen }), [settings, update, guideOpen]);
 
 	// Nothing is drawn with the defaults in place of the saved settings (a flash of another region and its colors).
 	return <SettingsContext.Provider value={value}>{ready ? children : null}</SettingsContext.Provider>;

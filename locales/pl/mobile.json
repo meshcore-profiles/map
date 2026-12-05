@@ -40,8 +40,19 @@
 		"errorReporting": "Raportowanie błędów",
 		"errorReportingDesc": "Wysyłanie anonimowych raportów o awariach przez Bugsnag. Zmiana ustawienia działa od razu.",
 		"data": "Węzły",
-		"version": "Wersja {{version}}",
-		"build": "Kompilacja {{time}} ({{commit}})",
+		"replayGuide": "Uruchom przewodnik ponownie",
+		"about": {
+			"app": "O aplikacji",
+			"version": "Wersja",
+			"built": "Kompilacja",
+			"commit": "Commit",
+			"buildType": "Typ kompilacji",
+			"debug": "Deweloperska",
+			"release": "Produkcyjna",
+			"device": "Model",
+			"copy": "Kopiuj informacje",
+			"details": "Szczegóły techniczne"
+		},
 		"map": "Mapa",
 		"app": "Aplikacja",
 		"advanced": "Zaawansowane",
@@ -149,6 +160,14 @@
 		"otherMap": "Wybrana mapa: {{map}}. Przełącz na OpenFreeMap, aby zobaczyć pobrane obszary.",
 		"switchMap": "Przełącz na OpenFreeMap",
 		"switched": "Przełączono na OpenFreeMap. Pobrane obszary są teraz widoczne na mapie."
+	},
+	"presets": {
+		"title": "Presety radiowe",
+		"count": "Presety: {{count}}",
+		"downloading": "Pobieranie...",
+		"missing": "Nie pobrano",
+		"offline": "Dostępne również offline.",
+		"auto": "Presety są dostępne offline i odświeżane przy uruchomieniu aplikacji, po powrocie do niej oraz okresowo, gdy dostępny jest internet."
 	},
 	"nodeData": {
 		"pl": "Polska",
@@ -278,15 +297,31 @@
 			"laterHint": "Aplikacja ponowi próbę pobrania listy po zakończeniu konfiguracji. Możesz też pobrać ją ręcznie w ustawieniach, w sekcji \"Węzły\".",
 			"source": "Dane pochodzą z publicznej mapy map.meshcore.io i obejmują tylko węzły udostępnione przez ich właścicieli. W Twojej okolicy mogą działać również repeatery niewidoczne na mapie."
 		},
+		"presets": {
+			"text": "Gotowe konfiguracje radiowe MeshCore, pobierane automatycznie.",
+			"failed": "Sprawdź połączenie z internetem. Aplikacja ponowi próbę po zakończeniu konfiguracji.",
+			"later": "Kontynuuj bez pobierania",
+			"uses": {
+				"node": {
+					"title": "Ustawienia węzłów",
+					"info": "Sprawdź, z jakiej konfiguracji korzysta węzeł."
+				},
+				"coverage": {
+					"title": "Analiza zasięgu",
+					"info": "Uzupełnij parametry jednym wyborem."
+				}
+			}
+		},
 		"offline": {
+			"needsLocation": "Ustaw lokalizację, aby pobrać mapę okolicy.",
 			"title": "Mapa offline",
-			"text": "Pobierz mapę swojej okolicy, aby korzystać z niej w terenie, poza zasięgiem sieci komórkowej lub podczas awarii internetu.",
+			"text": "Korzystaj z mapy w terenie, również bez dostępu do internetu.",
 			"radius": "{{radius}} km",
-			"note": "Ramka wyznacza obszar do pobrania z OpenFreeMap. Jeśli masz ograniczony pakiet danych, użyj Wi-Fi. Kolejne obszary możesz pobrać później w sekcji \"Mapy offline\".",
+			"note": "Ramka wyznacza obszar pobierania z OpenFreeMap. Przy ograniczonym pakiecie danych użyj Wi-Fi. Kolejne obszary pobierzesz w sekcji \"Mapy offline\".",
 			"download": "Pobierz mapę (ok. {{size}} MB)",
 			"areaName": "Moja okolica",
 			"saved": "Pobrano obszar",
-			"savedInfo": "Pobrany obszar jest dostępny offline po wybraniu mapy OpenFreeMap.",
+			"savedInfo": "Dostępny offline po wybraniu OpenFreeMap.",
 			"received": "Zapisano {{size}}"
 		},
 		"consent": {
@@ -315,7 +350,7 @@
 		"summary": {
 			"total": "Łączna liczba węzłów",
 			"nearby": "Repeatery w promieniu {{radius}} km",
-			"nearest": "Najbliższy repeater na mapie",
+			"nearest": "Repeater najbliżej Ciebie",
 			"nearestDistance": "Odległość"
 		}
 	},

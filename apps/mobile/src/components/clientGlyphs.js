@@ -70,16 +70,29 @@ const Rasterizer = ({ markers }) => {
 	const refs = useRef(new Map());
 
 	useEffect(() => {
-		const timer = setTimeout(async () => {
-			const rendered = await Promise.all(markers.map(async ({ name }) => [name, await toDataUri(refs.current.get(name))]));
-			const images = Object.fromEntries(rendered.filter(([, uri]) => uri));
+		let canceled = false;
+		const draw = async () => {
+			const rendered = [];
+			// One at a time: each is drawn and encoded on the native UI thread, which gets its frames in between only this way.
+			for (const { name } of markers) {
+				const uri = await toDataUri(refs.current.get(name));
+				// The views are gone, so what is missing was not tried.
+				if (canceled) return;
 
+				rendered.push([name, uri]);
+			}
+
+			const images = Object.fromEntries(rendered.filter(([, uri]) => uri));
 			const drawn = Object.keys(images).length > 0;
 			publish(markers.map(({ name }) => name), drawn ? [images] : []);
 			if (drawn) writeGlyphBatch(images).catch(err => console.warn('Markers not saved:', err.message));
-		}, SETTLE_MS);
+		};
+		const timer = setTimeout(draw, SETTLE_MS);
 
-		return () => clearTimeout(timer);
+		return () => {
+			canceled = true;
+			clearTimeout(timer);
+		};
 	}, [markers]);
 
 	const center = CLIENT_ICON.size / 2;

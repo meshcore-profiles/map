@@ -1,12 +1,12 @@
-import { useDeferredValue, useMemo, useState } from 'react';
+import { useState } from 'react';
 import { FlatList, Keyboard, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 import { NODE_TYPE_COLORS } from '@meshcore-map/core/colors';
-import { searchNodes } from '@meshcore-map/core/nodes';
 import { truncateKey } from '@meshcore-map/core/node-utils';
 import { useI18n } from '../i18n';
 import { haptics } from '../ui/haptics';
 import { Icon } from '../ui/Icon';
 import { colors, MIN_TOUCH, NODE_TYPE_ICONS, radius, spacing, surface, typography } from '../theme';
+import { useNodeSearch } from './useNodeSearch';
 
 const styles = StyleSheet.create({
 	root: { flex: 1 },
@@ -25,9 +25,8 @@ const styles = StyleSheet.create({
 export const SearchBar = ({ nodes, onSelect, leading, children }) => {
 	const { t } = useI18n();
 	const [query, setQuery] = useState('');
-	// The search scans every node (tens of thousands for the worldwide map), so it runs on the deferred value and typing stays responsive.
-	const deferredQuery = useDeferredValue(query);
-	const results = useMemo(() => searchNodes(nodes, deferredQuery.trim()), [nodes, deferredQuery]);
+	const wanted = query.trim();
+	const found = useNodeSearch(nodes, wanted);
 
 	const select = node => {
 		haptics.tap();
@@ -58,13 +57,13 @@ export const SearchBar = ({ nodes, onSelect, leading, children }) => {
 				)}
 				<View style={styles.actions}>{children}</View>
 			</View>
-			{query.trim().length > 0 && (
+			{wanted.length > 0 && (
 				<FlatList
 					style={styles.results}
-					data={results}
+					data={found.results}
 					keyExtractor={node => node.public_key}
 					keyboardShouldPersistTaps="handled"
-					ListEmptyComponent={<Text style={styles.empty}>{t('mobile:search.noResults')}</Text>}
+					ListEmptyComponent={found.query === wanted ? <Text style={styles.empty}>{t('mobile:search.noResults')}</Text> : null}
 					renderItem={({ item }) => (
 						<Pressable style={styles.item} onPress={() => select(item)} accessibilityRole="button">
 							<Icon name={NODE_TYPE_ICONS[item.type]} size={22} color={NODE_TYPE_COLORS[item.type]} />

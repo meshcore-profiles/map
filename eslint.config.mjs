@@ -67,7 +67,7 @@ export default [
 		files: ['apps/mobile/**/*.js'],
 		languageOptions: {
 			sourceType: 'module',
-			globals: { ...globals.commonjs, __dirname: 'readonly' },
+			globals: { ...globals.commonjs, __dirname: 'readonly', __DEV__: 'readonly' },
 			parserOptions: { ecmaFeatures: { jsx: true } },
 		},
 		plugins: { 'react-hooks': reactHooks },

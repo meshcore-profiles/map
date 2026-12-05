@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { boundsOf, buildPathFeatures } from '../src/tools/pathFeatures.js';
-import { toFeature } from '../src/data/nodeFeatures.js';
+import { featureCollectionText, featureText, toFeature } from '../src/data/nodeFeatures.js';
 
 test('bounds cover all points, and a single point gets a box of its own', () => {
 	assert.deepEqual(boundsOf([{ lat: 50, lng: 19 }, { lat: 52, lng: 21 }]), [19, 50, 21, 52]);
@@ -31,6 +31,8 @@ test('a client marker writes letters as map text and leaves other labels to an i
 test('the feature of a node is built once', () => {
 	const node = { type: 2, status: 'recent', adv_name: 'R', public_key: 'bb', lat: 1, lon: 2 };
 
-	assert.equal(toFeature(node), toFeature(node));
+	assert.equal(featureText(node), featureText(node));
+	assert.deepEqual(JSON.parse(featureCollectionText([node, node])), { type: 'FeatureCollection', features: [toFeature(node), toFeature(node)] });
+	assert.deepEqual(JSON.parse(featureCollectionText([])).features, []);
 	assert.equal(toFeature(node).properties.icon, 'repeater-recent');
 });
