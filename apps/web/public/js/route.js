@@ -2,13 +2,15 @@ import { t } from './i18n.js';
 import { initModal } from './modal.js';
 import { initNodeSuggestions } from './node-suggest.js';
 import { buildRoute, lastRouteToken, replaceLastRouteToken, routeTokenForNode } from '/core/route.js';
+import { buildRouteQuery } from '/core/links.js';
 import { PALETTE } from '/core/colors.js';
 import { createPathLayer, formatDistance } from './pathtools.js';
 import { readStored, removeStored, writeStored } from './storage.js';
 
 const STORAGE_KEY = 'routeToolInput';
 
-export const initRouteTool = ({ map, getNodes, escapeHtml }) => {
+// onChange() runs when what getLinkQuery() gives may have changed.
+export const initRouteTool = ({ map, getNodes, escapeHtml, showToast, onChange }) => {
 	const modal = initModal('route-toggle', 'route-overlay');
 	const closeBtn = document.getElementById('route-close-btn');
 	const inputEl = document.getElementById('route-input');
@@ -18,6 +20,9 @@ export const initRouteTool = ({ map, getNodes, escapeHtml }) => {
 	const listEl = document.getElementById('route-result-list');
 
 	const path = createPathLayer({ map, color: PALETTE.green });
+
+	// The part of the address that brings the drawn route back; empty while nothing is drawn.
+	let linkQuery = '';
 
 	// route: the result of buildRoute, or null to empty the list.
 	const renderResults = route => {
@@ -46,6 +51,9 @@ export const initRouteTool = ({ map, getNodes, escapeHtml }) => {
 
 		path.setPoints(route.points);
 		renderResults(route);
+		linkQuery = route.points.length ? buildRouteQuery(inputEl.value) : '';
+
+		return route;
 	};
 
 	initNodeSuggestions({
@@ -56,12 +64,14 @@ export const initRouteTool = ({ map, getNodes, escapeHtml }) => {
 		onSelect: node => {
 			inputEl.value = replaceLastRouteToken(inputEl.value, routeTokenForNode(node, getNodes()));
 			drawRoute();
+			onChange();
 		},
 	});
 
 	drawBtn.addEventListener('click', () => {
 		drawRoute();
 		path.fitBounds();
+		onChange();
 	});
 
 	clearBtn.addEventListener('click', () => {
@@ -69,6 +79,8 @@ export const initRouteTool = ({ map, getNodes, escapeHtml }) => {
 		path.clear();
 		renderResults(null);
 		removeStored(STORAGE_KEY);
+		linkQuery = '';
+		onChange();
 	});
 
 	const closeAndSave = () => {
@@ -85,5 +97,18 @@ export const initRouteTool = ({ map, getNodes, escapeHtml }) => {
 		drawRoute();
 	}
 
-	return { ...modal, close: closeAndSave };
+	// Shows the route of a link on the map itself, without the modal covering it.
+	const loadFromUrl = text => {
+		inputEl.value = text;
+		const { tokens, points, total } = drawRoute();
+		const missing = tokens.filter(token => !token.node).map(token => token.raw);
+
+		path.fitBounds();
+		onChange();
+
+		if (points.length) showToast(t('route:linkLoaded', { distance: formatDistance(total) }), { status: 'info' });
+		if (missing.length) showToast(t('route:linkMissing', { nodes: escapeHtml(missing.join(', ')) }), { status: 'warning' });
+	};
+
+	return { ...modal, close: closeAndSave, loadFromUrl, getLinkQuery: () => linkQuery };
 };

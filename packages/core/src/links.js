@@ -1,9 +1,11 @@
 // The links to the map: what the website and the app put into a shared address, and how both read it back.
 import { MAX_EMBED_NODES } from './embed.js';
 import { parseSharedFilters } from './filter-share.js';
+import { splitRouteTokens } from './route.js';
 
 const KEY_PATTERN = /^[0-9a-f]{64}$/i;
 const MAX_MEASURE_POINTS = 100;
+const MAX_ROUTE_TOKENS = 100;
 const MAX_OWNER_LENGTH = 64;
 // The order of the values after the position in ?coverage=.
 const COVERAGE_FIELDS = ['txHeight', 'rxHeight', 'freq', 'resolution', 'margin', 'erp', 'sf', 'bw'];
@@ -37,6 +39,12 @@ export const buildMeasureQuery = points => `measure=${points.map(formatPoint).jo
 
 // "lat,lng;lat,lng": the readable points, possibly none.
 export const parseMeasure = value => String(value ?? '').split(';').map(pair => toPoint(...pair.split(','))).filter(Boolean).slice(0, MAX_MEASURE_POINTS);
+
+// ?route=<token,token>: the nodes of a route in order, each a name, a public key or the start of one. raw: route text as typed.
+export const buildRouteQuery = raw => `route=${splitRouteTokens(raw).map(encodeURIComponent).join(',')}`;
+
+// The route text a link asks for, or null.
+export const parseRoute = value => splitRouteTokens(String(value ?? '')).slice(0, MAX_ROUTE_TOKENS).join(', ') || null;
 
 // heights: [a, b] as typed in the form.
 export const buildTerrainQuery = (points, heights) => `terrain=${points.map((point, i) => `${formatPoint(point)},${heights[i]}`).join(';')}`;
@@ -86,7 +94,8 @@ const parseView = ({ lat, lon, zoom }) => {
 };
 
 // What a link to the map asks for, from the same parameters the website mirrors into its URL: an object with any of
-// { node } or { view: { lat, lon, zoom } }, { filters } (see parseSharedFilters), { measure: points }, { terrain }, { coverage }, { preview: { keys, owner } }.
+// { node } or { view: { lat, lon, zoom } }, { filters } (see parseSharedFilters), { measure: points }, { route: text }, { terrain }, { coverage },
+// { preview: { keys, owner } }.
 // null when there is nothing of that. Accepts https links and custom-scheme links alike.
 export const parseMapLink = url => {
 	const query = String(url ?? '').split('#')[0].split('?')[1];
@@ -100,6 +109,7 @@ export const parseMapLink = url => {
 		view: node ? null : parseView(params),
 		filters: parseSharedFilters(params),
 		measure: measure.length ? measure : null,
+		route: parseRoute(params.route),
 		terrain: parseTerrain(params.terrain),
 		coverage: parseCoverage(params.coverage),
 		preview: parsePreviewNodes(params.nodes, params.profile),

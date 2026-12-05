@@ -5,6 +5,8 @@
 	"desc": "List the nodes in route order using their names, public key prefixes (e.g. the first 2, 4 or 6 characters), or full keys. Separate entries with commas.",
 	"inputPlaceholder": "e.g. RPT_Warsaw, 3dae, bf83e1",
 	"draw": "Draw route",
+	"linkLoaded": "Route loaded from the link: {{distance}}",
+	"linkMissing": "Nodes from the link not found: {{nodes}}",
 	"notFound": "not found",
 	"total": "Total: {{distance}}"
 }

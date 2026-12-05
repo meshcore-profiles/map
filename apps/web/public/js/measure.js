@@ -17,7 +17,8 @@ const loadSavedPoints = () => {
 	return Array.isArray(raw) ? raw.map(({ nodeKey, ...point }) => nodeKey ? { ...point, key: nodeKey } : point) : [];
 };
 
-export const initMeasureTool = ({ map, setPicker, escapeHtml, getNodes, showToast }) => {
+// onChange() runs when what getLinkQuery() gives may have changed.
+export const initMeasureTool = ({ map, setPicker, escapeHtml, getNodes, showToast, onChange }) => {
 	const toggle = document.getElementById('measure-toggle');
 	const panel = document.getElementById('measure-panel');
 	const closeBtn = document.getElementById('measure-close-btn');
@@ -97,6 +98,11 @@ export const initMeasureTool = ({ map, setPicker, escapeHtml, getNodes, showToas
 		renderPath(points);
 	};
 
+	const update = () => {
+		renderMeasurement();
+		onChange();
+	};
+
 	const savePoints = () => {
 		const points = path.getPoints();
 		if (points.length) writeStored(STORAGE_KEY, JSON.stringify(points));
@@ -114,7 +120,7 @@ export const initMeasureTool = ({ map, setPicker, escapeHtml, getNodes, showToas
 		if (existingIndex !== -1) path.setPoints(path.getPoints().filter((_, i) => i !== existingIndex));
 		else path.addPoint(point);
 
-		renderMeasurement();
+		update();
 	};
 
 	const setActive = value => {
@@ -135,6 +141,8 @@ export const initMeasureTool = ({ map, setPicker, escapeHtml, getNodes, showToas
 			savePoints();
 			path.hide();
 		}
+
+		onChange();
 	};
 
 	toggle.addEventListener('click', () => setActive(!active));
@@ -142,12 +150,12 @@ export const initMeasureTool = ({ map, setPicker, escapeHtml, getNodes, showToas
 
 	undoBtn.addEventListener('click', () => {
 		path.removeLastPoint();
-		renderMeasurement();
+		update();
 	});
 
 	clearBtn.addEventListener('click', () => {
 		path.clear();
-		renderMeasurement();
+		update();
 	});
 
 	labelModesEl.replaceChildren(...MEASURE_LABEL_MODES.map(mode => new Option(t(measureLabelModeKey(mode)), mode)));
@@ -174,7 +182,7 @@ export const initMeasureTool = ({ map, setPicker, escapeHtml, getNodes, showToas
 		if (index === undefined) return;
 
 		path.setPoints(path.getPoints().filter((_, i) => i !== Number(index)));
-		renderMeasurement();
+		update();
 	});
 
 	copyPathBtn.addEventListener('click', () => {
@@ -204,5 +212,7 @@ export const initMeasureTool = ({ map, setPicker, escapeHtml, getNodes, showToas
 		toggle,
 		close: () => setActive(false),
 		loadFromUrlPoints,
+		// The part of the address that brings the shown measurement back; empty while the tool is closed.
+		getLinkQuery: () => active && path.getPoints().length ? buildMeasureQuery(path.getPoints()) : '',
 	};
 };

@@ -51,6 +51,18 @@ npm start
 
 The map will be available by default at `http://127.0.0.1:8080`.
 
+## Links
+
+A route can be put into a link, for example by a script:
+
+```
+https://map.meshcoreprofiles.com/?route=a1b2,c3d4,e5f6
+```
+
+`route` lists the nodes in order, separated by commas: names, public keys or the start of a key (the path of the MeshCore app can be pasted as it is). For a prefix, repeaters and room servers come first; a short one may fit several of them, so longer prefixes are more reliable. Names must be URL-encoded and cannot contain a comma or `>`. Only nodes of the region shown by the site are found.
+
+`measure=52.1537,19.3250;53.2712,16.4711` does the same for a distance measurement between positions. The address bar of the map follows the drawn route and the open measurement, so it can be copied at any time.
+
 ## API
 Both node endpoints answer in MessagePw Zack, compressed with Brotli or gzip when the client accepts it. `X-Data-Length` holds the decoded size, and `ETag` allows revalidation.
 

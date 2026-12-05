@@ -1,9 +1,10 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
+import { buildRouteQuery, parseMapLink, parseRoute } from '../src/links.js';
 import { buildMeshCorePath } from '../src/measure.js';
 import { tooCloseForSight } from '../src/los.js';
 import { suggestionQuery } from '../src/points.js';
-import { appendRouteToken, lastRouteToken, replaceLastRouteToken, routeTokenForNode } from '../src/route.js';
+import { appendRouteToken, lastRouteToken, replaceLastRouteToken, resolveRouteToken, routeTokenForNode } from '../src/route.js';
 
 test('nodes are suggested for names and keys, not for coordinates', () => {
 	assert.equal(suggestionQuery(' wałcz '), 'wałcz');
@@ -58,4 +59,18 @@ test('a tapped node is appended to a route after a comma', () => {
 	assert.equal(appendRouteToken('Alfa', 'Bravo'), 'Alfa, Bravo');
 	assert.equal(appendRouteToken('Alfa, ', 'Bravo'), 'Alfa, Bravo');
 	assert.equal(appendRouteToken('Alfa >\n', 'Bravo'), 'Alfa, Bravo');
+});
+
+test('a route travels in a link and prefers the nodes that forward packets', () => {
+	assert.equal(buildRouteQuery('a1b2, Piła Rpt > c3'), 'route=a1b2,Pi%C5%82a%20Rpt,c3');
+	assert.deepEqual(parseMapLink(`https://x.test/?${buildRouteQuery('a1b2, Piła Rpt')}`), { route: 'a1b2, Piła Rpt' });
+	assert.equal(parseRoute(' , '), null);
+
+	const client = { adv_name: 'Client', public_key: 'a1000000', type: 1 };
+	const repeater = { adv_name: 'Repeater', public_key: 'a1ffffff', type: 2 };
+	const named = { adv_name: 'a1', public_key: 'bb000000', type: 1 };
+
+	assert.equal(resolveRouteToken('A1', [client, repeater]), repeater);
+	assert.equal(resolveRouteToken('a1000000', [client, repeater]), client);
+	assert.equal(resolveRouteToken('a1', [client, repeater, named]), named);
 });

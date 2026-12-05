@@ -12,6 +12,7 @@ import { NodeSuggestions } from './NodeSuggestions';
 import { boundsOf, buildPathFeatures } from './pathFeatures';
 import { ToolHelp } from './ToolHelp';
 import { useMapPicker } from './useMapPicker';
+import { useOnMount } from './useOnMount';
 import { useOverlayCleanup } from './useOverlayCleanup';
 
 const styles = StyleSheet.create({
@@ -23,8 +24,8 @@ const COLOR = colors.green;
 
 export const RouteTool = ({ ctx }) => {
 	const { t } = useI18n();
-	const { nodes, setOverlay, setPicker, fitTo, onClose } = ctx;
-	const [input, setInput] = useState('');
+	const { initial, nodes, setOverlay, setPicker, fitTo, onClose } = ctx;
+	const [input, setInput] = useState(initial ?? '');
 	const [route, setRoute] = useState(null);
 	const [suggesting, setSuggesting] = useState(false);
 
@@ -37,6 +38,10 @@ export const RouteTool = ({ ctx }) => {
 		setOverlay(buildPathFeatures(result.points, { color: COLOR, labelFor: p => p.label }));
 		if (fit && result.points.length > 0) fitTo(boundsOf(result.points));
 	};
+
+	useOnMount(() => {
+		if (initial) draw(initial);
+	});
 
 	const showRoute = next => {
 		setInput(next);

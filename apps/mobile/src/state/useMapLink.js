@@ -4,7 +4,7 @@ import { parseMapLink } from '@meshcore-map/core/links';
 import { toMaplibreView } from '@meshcore-map/core/sites';
 
 const DEFAULT_LINK_ZOOM = 13;
-const TOOLS = ['measure', 'terrain', 'coverage'];
+const TOOLS = ['measure', 'route', 'terrain', 'coverage'];
 
 let initialTaken = false;
 

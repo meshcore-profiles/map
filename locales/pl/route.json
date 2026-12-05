@@ -5,6 +5,8 @@
 	"desc": "Wpisz węzły w kolejności trasy, podając ich nazwy, prefiksy kluczy publicznych (np. pierwsze 2, 4 lub 6 znaków) albo pełne klucze. Oddziel wpisy przecinkami.",
 	"inputPlaceholder": "np. Piła_Wodna_Rpt, 3dae, bf83e1",
 	"draw": "Narysuj trasę",
+	"linkLoaded": "Wczytano trasę z linku: {{distance}}",
+	"linkMissing": "Nie znaleziono węzłów z linku: {{nodes}}",
 	"notFound": "nie znaleziono",
 	"total": "Łącznie: {{distance}}"
 }

@@ -1,7 +1,7 @@
 /* global L */
 import * as ntools from './node-utils.js';
 import { CLUSTERING_ZOOM, collectFilteredNodes as collectFilteredNodesCore, countByType, createDefaultFilters } from '/core/nodes.js';
-import { parseCoverage, parseMeasure, parsePreviewNodes, parseTerrain } from '/core/links.js';
+import { parseCoverage, parseMeasure, parsePreviewNodes, parseRoute, parseTerrain } from '/core/links.js';
 import { readStored, readStoredJson, writeStored } from './storage.js';
 import { t } from './i18n.js';
 import { initApiKeySettings } from './api-keys.js';
@@ -224,8 +224,8 @@ document.getElementById('settings-version').addEventListener('click', () => {
 	settingsModal.close();
 	changelogModal.open();
 });
-const measureTool = initMeasureTool({ map, setPicker, escapeHtml, getNodes: () => state.nodes, showToast });
-const routeTool = initRouteTool({ map, getNodes: () => state.nodes, escapeHtml });
+const measureTool = initMeasureTool({ map, setPicker, escapeHtml, getNodes: () => state.nodes, showToast, onChange: () => syncUrlParams() });
+const routeTool = initRouteTool({ map, getNodes: () => state.nodes, escapeHtml, showToast, onChange: () => syncUrlParams() });
 const terrainTool = initTerrainTool({ map, setPicker, getNodes: () => state.nodes, showToast });
 const COVERAGE_STYLES = ['tiles', 'lines'];
 const savedCoverageStyle = readStored('coverageStyle');
@@ -261,10 +261,12 @@ const buildViewQuery = ({ withFilters }) => {
 
 let openedNode = null;
 
-const syncUrlParams = () => {
+function syncUrlParams() {
 	if (openedNode) return history.replaceState({}, '', getShareUrl(openedNode));
-	history.replaceState({}, '', `${location.pathname}?${buildViewQuery({ withFilters: filtersFromLink })}`);
-};
+	// The address also carries the route or measurement on the map, so copying it shares them.
+	const toolQuery = measureTool.getLinkQuery() || routeTool.getLinkQuery();
+	history.replaceState({}, '', `${location.pathname}?${[buildViewQuery({ withFilters: filtersFromLink }), toolQuery].filter(Boolean).join('&')}`);
+}
 
 const nodeLayer = createNodeLayer({ map, clusterLabel });
 
@@ -653,6 +655,9 @@ loadRegion(state.region).then(loaded => {
 			runFilterPass();
 		}
 	}
+
+	const route = parseRoute(urlParams.route);
+	if (route) routeTool.loadFromUrl(route);
 
 	const measure = parseMeasure(urlParams.measure);
 	if (measure.length) measureTool.loadFromUrlPoints(measure);
