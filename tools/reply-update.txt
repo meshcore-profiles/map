@@ -1,0 +1,30 @@
+Dzień dobry!
+
+W Sklepie Play dostępna jest już nowa wersja aplikacji MeshCore Map z 5 grudnia 2026 r. Prosimy o zaktualizowanie aplikacji i sprawdzenie przede wszystkim działania mapy, dostępnych narzędzi oraz pozostałych funkcji. Zachęcamy również do regularnego korzystania z aplikacji i zwracania uwagi na jej stabilność oraz wydajność.
+
+https://play.google.com/store/apps/details?id=com.sefinek.meshcoremap
+
+Zakończenie zamkniętych testów planujemy na poniedziałek lub wtorek (7-8 grudnia), najpóźniej w środę (9 grudnia). O ich zakończeniu poinformujemy Cię w osobnej wiadomości e-mail.
+
+Do tego czasu prosimy o pozostanie w programie testowym i aktywne korzystanie z aplikacji. Twoje uczestnictwo jest dla nas bardzo ważne. Pomaga nam spełnić wymagania niezbędne do zakończenia testów i udostępnienia aplikacji szerszemu gronu użytkowników.
+
+Po zakończeniu testów Twój adres e-mail zostanie usunięty z naszej listy mailingowej. Jeżeli chcesz, aby został usunięty wcześniej, wystarczy, że odpiszesz na tę wiadomość.
+
+Jeśli zauważysz błędy, coś będzie dla Ciebie niejasne lub masz pomysł na usprawnienie aplikacji, zachęcamy do kontaktu. Wystarczy, że odpiszesz na tę wiadomość.
+
+W przypadku zgłaszania błędu prosimy w miarę możliwości o podanie modelu telefonu, wersji systemu Android oraz opisu problemu. Warto również opisać kroki pozwalające go odtworzyć. Pomocne będą także zrzuty ekranu lub nagrania pokazujące problem.
+
+Co dalej?
+
+Planujemy również stworzenie aplikacji MeshCore Flasher. Umożliwi ona flashowanie płytek oraz aktualizowanie ich oprogramowania układowego (firmware) bezpośrednio z telefonu.
+
+Aplikacja będzie w pełni zintegrowana z oficjalnym repozytorium firmware MeshCore. Naszym celem jest uproszczenie procesu instalacji i aktualizacji oprogramowania bez konieczności korzystania z komputera.
+
+O postępach prac będziemy informować na bieżąco.
+
+Wersja poglądowa: https://flasher.meshcorepolska.org
+
+Dziękujemy za poświęcony czas, zaangażowanie oraz pomoc w rozwoju naszych projektów. Wszystkie uwagi i sugestie są dla nas cenne!
+
+Życzymy miłego dnia,
+Zespół MeshCore Polska
