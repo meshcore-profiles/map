@@ -20,7 +20,7 @@
     "mongoose": "^9.13.2",
     "morgan": "^1.12.1",
     "msgpackr": "^2.1.4",
-    "nodemailer": "^10.6.3",
+    "nodemailer": "^10.6.4",
     "rate-limit-redis": "^6.0.2",
     "redis": "^6.4.0"
   },

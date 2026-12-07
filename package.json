@@ -26,6 +26,7 @@
     "m": "ncu -u --workspaces --root --reject \"react,react-native,react-native-svg,react-native-safe-area-context,expo,expo-*\" && npm install && npm update && npm run mobile:check",
     "mobile": "npm start -w apps/mobile",
     "mobile:android": "npm run android -w apps/mobile",
+    "mobile:android:emulator": "npm run android -w apps/mobile -- --device main_emulator",
     "mobile:check": "npm exec -w apps/mobile -- expo install --check",
     "mobile:export": "npm exec -w apps/mobile -- expo export --platform android",
     "mobile:ios": "npm run ios -w apps/mobile",
