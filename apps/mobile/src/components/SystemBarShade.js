@@ -4,8 +4,9 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg';
 import { colors, spacing } from '../theme';
 
-// How far the shade reaches into the map past the system bar.
-const FADE = spacing.xl;
+// How far the shade reaches into the map past the system bar. What stands on the map above the bar (the credits, the buttons) starts at this height, so
+// the shade never darkens part of it.
+export const SHADE_FADE = spacing.md;
 const OPACITY = 0.75;
 
 const styles = StyleSheet.create({
@@ -15,7 +16,7 @@ const styles = StyleSheet.create({
 });
 
 const Shade = ({ edge, inset }) => {
-	const height = inset + FADE;
+	const height = inset + SHADE_FADE;
 	const id = `shade-${edge}`;
 	// Strongest at the screen edge, where the white icons of the system bar are.
 	const from = edge === 'top' ? 0 : 1;
