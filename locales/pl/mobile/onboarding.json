@@ -5,7 +5,7 @@
 	"step": "Krok {{step}} z {{count}}",
 	"welcome": {
 		"title": "Witaj w MeshCore Map",
-		"text": "Poznaj sieć MeshCore w swojej okolicy i na całym świecie. Odkrywaj węzły, analizuj zasięg radiowy i planuj łączność.",
+		"text": "Odkrywaj sieć MeshCore, sprawdzaj rozmieszczenie węzłów i planuj łączność radiową dzięki interaktywnej mapie.",
 		"start": "Rozpocznij",
 		"nodes": {
 			"title": "Węzły sieci MeshCore",
@@ -13,7 +13,7 @@
 		},
 		"offline": {
 			"title": "Dostęp offline",
-			"info": "Pobierz mapę wybranego obszaru i listę węzłów, aby korzystać z nich również bez dostępu do internetu."
+			"info": "Pobierz mapę wybranego obszaru i listę węzłów, aby korzystać z nich bez dostępu do internetu."
 		},
 		"tools": {
 			"title": "Narzędzia analityczne",
@@ -22,7 +22,7 @@
 	},
 	"location": {
 		"title": "Twoja lokalizacja",
-		"text": "Gdy ustawisz lokalizację, zobaczysz, gdzie jesteś na mapie, i łatwiej znajdziesz pobliskie repeatery. Możesz też pominąć ten krok i ustawić lokalizację później.",
+		"text": "Ustaw lokalizację, aby zobaczyć swoją pozycję na mapie i łatwiej znaleźć pobliskie repeatery. Możesz pominąć ten krok i ustawić lokalizację później.",
 		"allow": "Użyj lokalizacji urządzenia",
 		"set": {
 			"gps": "Ustalono lokalizację",
@@ -49,11 +49,11 @@
 		"text": "Wybierz region, dla którego chcesz pobrać listę węzłów MeshCore.",
 		"pl": {
 			"title": "Tylko Polska",
-			"info": "Mniej danych i płynniejsza mapa na starszych urządzeniach. Bez węzłów za granicą, także tuż przy granicy."
+			"info": "Mniej danych i płynniejsze działanie mapy na starszych urządzeniach. Obejmuje wyłącznie węzły na terenie Polski."
 		},
 		"all": {
 			"title": "Cały świat",
-			"info": "Wszystkie węzły z publicznej mapy, także z sąsiednich krajów."
+			"info": "Wszystkie węzły dostępne na publicznej mapie MeshCore, bez ograniczeń geograficznych."
 		}
 	},
 	"nodes": {
@@ -75,7 +75,7 @@
 			},
 			"coverage": {
 				"title": "Analiza zasięgu",
-				"info": "Wybierz preset, aby automatycznie uzupełnić parametry radiowe."
+				"info": "Wybierz gotową konfigurację, aby automatycznie uzupełnić parametry radiowe."
 			}
 		}
 	},
@@ -87,8 +87,8 @@
 		"note": "Aplikacja pobierze z OpenFreeMap obszar zaznaczony ramką. Jeśli masz ograniczony pakiet danych, skorzystaj z Wi-Fi. Kolejne obszary możesz pobrać w sekcji \"Mapy offline\".",
 		"download": "Pobierz mapę (ok. {{size}} MB)",
 		"areaName": "Moja okolica",
-		"saved": "Pobrano obszar",
-		"savedInfo": "Dostępny offline po wybraniu OpenFreeMap.",
+		"saved": "Mapa została pobrana",
+		"savedInfo": "Mapa jest dostępna offline po wybraniu podkładu OpenFreeMap.",
 		"received": "Zapisano {{size}}"
 	},
 	"consent": {
@@ -116,8 +116,8 @@
 	},
 	"summary": {
 		"total": "Łączna liczba węzłów",
-		"nearby": "Repeatery do {{radius}} km",
-		"nearest": "Repeater najbliżej Ciebie",
+		"nearby": "Repeatery w promieniu {{radius}} km",
+		"nearest": "Najbliższy repeater",
 		"nearestDistance": "Odległość"
 	}
 }

@@ -5,15 +5,15 @@
 	"step": "Step {{step}} of {{count}}",
 	"welcome": {
 		"title": "Welcome to MeshCore Map",
-		"text": "Explore the MeshCore network near you and around the world. Discover nodes, analyze radio coverage, and plan your communications.",
+		"text": "Explore the MeshCore network, discover node locations, and plan radio communications with an interactive map.",
 		"start": "Get started",
 		"nodes": {
 			"title": "MeshCore network nodes",
-			"info": "Search for repeaters, companions, room servers, and sensors, and view their details."
+			"info": "Find repeaters, companions, room servers, and sensors, and view their details."
 		},
 		"offline": {
 			"title": "Offline access",
-			"info": "Download a map of your chosen area and the node list so you can use both offline."
+			"info": "Download a map of your selected area and the node list to access them without an internet connection."
 		},
 		"tools": {
 			"title": "Analysis tools",
@@ -22,22 +22,22 @@
 	},
 	"location": {
 		"title": "Your location",
-		"text": "Set your location to see where you are on the map and find nearby repeaters more easily. You can also skip this step and set your location later.",
+		"text": "Set your location to see your position on the map and easily find nearby repeaters. You can skip this step and set your location later.",
 		"allow": "Use device location",
 		"set": {
-			"gps": "Location found",
+			"gps": "Location acquired",
 			"manual": "Location set manually",
-			"rough": "Approximate location"
+			"rough": "Approximate location acquired"
 		},
-		"roughHint": "The app will update your position if your device provides a more accurate reading.",
+		"roughHint": "Your location will be updated when a more accurate reading becomes available.",
 		"uses": {
 			"map": {
 				"title": "Your position on the map",
-				"info": "If you use your device's location, the app updates your position as you use the map."
+				"info": "If you use your device's location, the app will update your position while you use the map."
 			},
 			"offline": {
 				"title": "Offline map of your area",
-				"info": "Download a map of your area to use without an internet connection."
+				"info": "Download a map of your area and use it without an internet connection."
 			},
 			"nodes": {
 				"title": "Nearby repeaters",
@@ -46,78 +46,78 @@
 		}
 	},
 	"region": {
-		"text": "Choose a region for downloading MeshCore node data.",
+		"text": "Choose the region for which you want to download the MeshCore node list.",
 		"pl": {
 			"title": "Poland only",
-			"info": "Download less data for smoother performance on older devices. This option covers nodes within Poland's borders."
+			"info": "Less data and smoother map performance on older devices. Includes only nodes located in Poland."
 		},
 		"all": {
 			"title": "Worldwide",
-			"info": "All nodes shown on the public map, including those just across the Polish border."
+			"info": "All nodes available on the public MeshCore map, with no geographic restrictions."
 		}
 	},
 	"nodes": {
 		"title": "Node list",
-		"text": "The downloaded node list is available offline. It refreshes automatically while the app is open and online.",
+		"text": "The downloaded node list is available offline and automatically updated whenever the app is open and connected to the internet.",
 		"download": "Download node list",
 		"later": "Continue without downloading",
-		"laterHint": "The app will try downloading the list again after setup. You can also start the download under Nodes in settings.",
-		"source": "Node data comes from the public map at map.meshcore.io and includes only nodes that their owners have chosen to share publicly. Additional repeaters may be operating in your area."
+		"laterHint": "The app will retry downloading the node list after setup is complete. You can also download it manually in the \"Nodes\" section of Settings.",
+		"source": "Data comes from the public map at map.meshcore.io and includes only nodes shared by their owners. There may be other repeaters operating in your area that are not shown on the map."
 	},
 	"presets": {
-		"text": "The app automatically downloads MeshCore radio presets so you can use them offline, too.",
-		"failed": "Check your internet connection. The app will retry after setup.",
+		"text": "The app automatically downloads MeshCore radio presets so you can access them offline.",
+		"failed": "Check your internet connection. The app will try again after setup is complete.",
 		"later": "Continue without downloading",
 		"uses": {
 			"node": {
 				"title": "Node settings",
-				"info": "See which configuration a node is using."
+				"info": "Check which radio configuration a node uses."
 			},
 			"coverage": {
 				"title": "Coverage analysis",
-				"info": "Select a preset to fill in the radio parameters automatically."
+				"info": "Select a preset to automatically fill in the radio parameters."
 			}
 		}
 	},
 	"offline": {
 		"needsLocation": "Set your location to download a map of your area.",
 		"title": "Offline map",
-		"text": "Save a map of your area to your device so you have it handy wherever you go, even without an internet connection.",
+		"text": "Save a map of your area to your device so you can access it even without an internet connection.",
 		"radius": "{{radius}} km",
-		"note": "The app downloads the outlined area from OpenFreeMap. If you have a limited data plan, use Wi-Fi. You can download more areas under \"Offline maps\".",
+		"note": "The app will download the area outlined on the map from OpenFreeMap. If you have a limited data plan, use Wi-Fi. You can download additional areas in the \"Offline maps\" section.",
 		"download": "Download map (approx. {{size}} MB)",
-		"areaName": "My local area",
-		"saved": "Area downloaded",
-		"savedInfo": "Available offline when using OpenFreeMap.",
+		"areaName": "My area",
+		"saved": "Map downloaded",
+		"savedInfo": "The map is available offline when the OpenFreeMap basemap is selected.",
 		"received": "Saved {{size}}"
 	},
 	"consent": {
-		"text": "Allow the app to send anonymous crash reports via Bugsnag? These reports help us identify and fix bugs.",
-		"note": "The app sends crash reports only with your permission. You can change your choice in settings.",
+		"text": "Do you allow anonymous crash reports to be sent via Bugsnag? These reports help us identify and fix bugs.",
+		"note": "Reports are sent only with your consent. You can change your preference in Settings.",
 		"sent": {
-			"title": "Included in reports",
+			"title": "Data included in reports",
 			"info": "Error details, app and operating system versions, and the device manufacturer and model."
 		},
 		"notSent": {
-			"title": "Excluded from reports",
+			"title": "Data not included in reports",
 			"info": "Location, user and device identifiers, and in-app activity history."
 		}
 	},
 	"open": "Open map",
 	"facts": {
-		"transfer": "To download",
+		"transfer": "Download size",
 		"stored": "On device",
 		"refresh": "Automatic refresh",
 		"refreshEvery": "every {{minutes}} min",
-		"free": "Free space",
+		"free": "Available storage",
 		"detail": "Level of detail",
 		"area": "Area dimensions",
-		"areaSize": "Approx. {{side}} × {{side}} km"
+		"areaSize": "approx. {{side}} × {{side}} km"
 	},
 	"summary": {
 		"total": "Total nodes",
 		"nearby": "Repeaters within {{radius}} km",
-		"nearest": "Repeater closest to you",
+		"nearest": "Nearest repeater",
 		"nearestDistance": "Distance"
 	}
 }
