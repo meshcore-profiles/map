@@ -12,6 +12,7 @@ const CONTROLS_WIDTH = 72;
 
 const styles = StyleSheet.create({
 	root: { position: 'absolute', left: spacing.sm, alignItems: 'flex-start' },
+	rootCentered: { alignItems: 'center' },
 	inline: { alignSelf: 'flex-start', alignItems: 'flex-start' },
 	box: { backgroundColor: colors.attributionBg, borderRadius: radius.sm, paddingHorizontal: 6, paddingVertical: 3 },
 	logo: { marginBottom: spacing.xs },
@@ -37,8 +38,8 @@ const parse = html => {
 
 // Always visible credits of the active basemap, as the website shows them (the licenses of the tile providers require them); the links open the providers' terms.
 // Pass the bottom panel height as offset and reserve space for map controls with right. inline: placed by the parent instead of at the bottom, where a panel
-// of unknown height would hide it.
-export const MapAttribution = memo(({ html, logo, offset = 0, right = CONTROLS_WIDTH, inline = false }) => {
+// of unknown height would hide it. centered: in the middle of the width left, where no buttons lie on the map.
+export const MapAttribution = memo(({ html, logo, offset = 0, right = CONTROLS_WIDTH, inline = false, centered = false }) => {
 	const { accentBright } = useTheme();
 	const insets = useSafeAreaInsets();
 	const parts = useMemo(() => (html ? parse(html) : []), [html]);
@@ -46,7 +47,7 @@ export const MapAttribution = memo(({ html, logo, offset = 0, right = CONTROLS_W
 	if (!parts.length) return null;
 
 	return (
-		<View style={inline ? styles.inline : [styles.root, { right, bottom: (offset || insets.bottom) + spacing.sm }]} pointerEvents="box-none">
+		<View style={inline ? styles.inline : [styles.root, centered && styles.rootCentered, { right, bottom: (offset || insets.bottom) + spacing.sm }]} pointerEvents="box-none">
 			{logo && (
 				<Pressable style={styles.logo} onPress={() => openLink(logo.url)} accessibilityRole="link" accessibilityLabel={logo.alt}>
 					<SvgXml xml={MAP_LOGOS[logo.id]} width={logo.width} height={logo.height} />

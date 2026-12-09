@@ -94,7 +94,7 @@ export const SetupMap = ({ basemap: { mapStyle, attribution, logo, handleStyleFa
 			)}
 			{!loaded && <View pointerEvents="none" style={styles.curtain} />}
 			<SystemBarShade />
-			{ready && <MapAttribution html={attribution} logo={logo} offset={picking ? 0 : covered} right={spacing.sm} />}
+			{ready && <MapAttribution html={attribution} logo={logo} offset={picking ? 0 : covered} right={spacing.sm} centered />}
 			{picking && <LocationPickOverlay mapRef={mapRef} ready={loaded} onConfirm={onPick} onCancel={onCancelPick} />}
 		</>
 	);
