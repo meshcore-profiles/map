@@ -9,6 +9,7 @@ import { typography } from '../theme';
 import { Button } from '../ui/Button';
 import { ErrorText, Hint } from '../ui/Field';
 import { ProgressBar } from '../ui/ProgressBar';
+import { useToast } from '../ui/Toast';
 import { freeSpace } from './freeSpace';
 import { NodeSummary } from './NodeSummary';
 import { Facts, InfoCard } from './parts';
@@ -29,6 +30,7 @@ export const NodesStep = ({ progress, offerRegion, nextLabel, onNext }) => {
 	const { region: shown, byType, sync } = useNodes();
 	const status = useNodesStatus();
 	const sizes = useRegionSizes();
+	const showToast = useToast();
 	// Reading it is a native call, too costly to repeat on every step of the progress.
 	const [free, setFree] = useState(freeSpace);
 	const { region } = settings;
@@ -39,6 +41,10 @@ export const NodesStep = ({ progress, offerRegion, nextLabel, onNext }) => {
 	const stopped = !ready && status.phase === 'failed' && status.region === region;
 	// A download the user canceled is not an error: the step just goes back to offering it.
 	const failed = stopped && !status.canceled;
+	const cancel = () => {
+		sync.cancel();
+		showToast(t('mobile:loading.canceled'), { status: 'info', group: 'nodes' });
+	};
 	const download = () => void sync.sync(region).then(() => setFree(freeSpace()));
 
 	const renderFooter = () => {
@@ -48,7 +54,7 @@ export const NodesStep = ({ progress, offerRegion, nextLabel, onNext }) => {
 			return (
 				<>
 					<Button label={nextLabel} disabled onPress={onNext} />
-					<Button variant="ghost" label={t('mobile:nodeData.cancel')} onPress={sync.cancel} />
+					<Button variant="ghost" label={t('mobile:nodeData.cancel')} onPress={cancel} />
 				</>
 			);
 		}

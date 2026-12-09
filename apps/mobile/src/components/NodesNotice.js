@@ -39,7 +39,9 @@ export const NodesNotice = () => {
 		if (status.loaded !== undefined) {
 			haptics.success();
 			show(t(status.update ? 'mobile:loading.updated' : 'mobile:loading.downloaded'), { group: 'nodes' });
-		} else if (status.phase === 'failed' && !status.canceled) {
+		} else if (status.phase === 'failed' && status.canceled) {
+			show(t('mobile:loading.canceled'), { status: 'info', group: 'nodes' });
+		} else if (status.phase === 'failed') {
 			if (status.manual) haptics.error();
 			// Said once per streak of failures. A refresh the user asked for and a change of region have their own messages.
 			if (hasNodes && !status.switching && !status.manual && !status.repeated) show(t('mobile:loading.usingCache'), { status: 'error', group: 'nodes' });
