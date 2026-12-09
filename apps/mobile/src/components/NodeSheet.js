@@ -7,7 +7,6 @@ import { CONTACT_ADDABLE_TYPES, NODE_TYPE_KEYS, formatTimeAgo } from '@meshcore-
 import { truncateKey } from '@meshcore-map/core/node-utils';
 import { radioPresetName } from '@meshcore-map/core/presets';
 import { formatRadioValue, RADIO_DISPLAY_ORDER } from '@meshcore-map/core/radio-filter-utils';
-import { COPY_FEEDBACK_MS } from '@meshcore-map/core/toast';
 import { API_BASE } from '../config';
 import { useRadioPresets } from '../data/radioPresets';
 import { useI18n } from '../i18n';
@@ -16,6 +15,7 @@ import { useTheme } from '../state/ThemeContext';
 import { card, colors, MIN_TOUCH, NODE_TYPE_ICONS, radius, spacing, typography } from '../theme';
 import { Button } from '../ui/Button';
 import { useDialog } from '../ui/Dialog';
+import { useToast } from '../ui/Toast';
 import { haptics } from '../ui/haptics';
 import { Icon } from '../ui/Icon';
 import { ActionRow } from '../ui/Layout';
@@ -96,28 +96,20 @@ const Preset = ({ node }) => {
 const NodePanel = ({ node, visible, onClose, onExited }) => {
 	const { t } = useI18n();
 	const { accentBright } = useTheme();
-	const [copied, setCopied] = useState(false);
+	const showToast = useToast();
 	const [deleting, setDeleting] = useState(false);
 	const dialog = useDialog();
 
 	useEffect(() => {
-		setCopied(false);
 		setDeleting(false);
 	}, [node.public_key]);
-
-	useEffect(() => {
-		if (!copied) return undefined;
-
-		const timer = setTimeout(() => setCopied(false), COPY_FEEDBACK_MS);
-		return () => clearTimeout(timer);
-	}, [copied]);
 
 	const radio = RADIO_DISPLAY_ORDER.filter(key => node.radio[key] !== 'unknown');
 
 	const copyKey = async () => {
 		await Clipboard.setStringAsync(node.public_key);
 		haptics.success();
-		setCopied(true);
+		showToast(t('common:clipboard.copied'));
 	};
 
 	const share = () => Share.share({ message: `${node.adv_name}\n${API_BASE}/?node=${node.public_key}` }).catch(err => console.warn('Share failed:', err.message));
@@ -164,7 +156,7 @@ const NodePanel = ({ node, visible, onClose, onExited }) => {
 				<Tooltip text={t('node:actions.copyPublicKey')} style={styles.key} onPress={copyKey} accessibilityRole="button" accessibilityLabel={t('node:actions.copyPublicKey')}>
 					<Text style={styles.keyText} numberOfLines={1}>{truncateKey(node.public_key, 12)}</Text>
 					<View style={styles.copy}>
-						<Icon name={copied ? 'check' : 'copy'} size={18} color={copied ? colors.green : accentBright} />
+						<Icon name="copy" size={18} color={accentBright} />
 					</View>
 				</Tooltip>
 				<Pressable style={styles.report} onPress={() => setDeleting(true)} accessibilityRole="button" accessibilityHint={t('deletion:actionTooltip')}>
