@@ -8,7 +8,7 @@ export const colors = {
 	onAccent: '#ffffff',
 	mapHalo: '#000000',
 	scrim: 'rgba(0, 0, 0, 0.6)',
-	attributionBg: 'rgba(18, 21, 28, 0.6)',
+	attributionBg: 'rgba(18, 21, 28, 0.42)',
 	shadow: '#000000',
 	qrDark: '#000000',
 	qrLight: '#ffffff',

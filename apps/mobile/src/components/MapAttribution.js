@@ -15,7 +15,7 @@ const styles = StyleSheet.create({
 	inline: { alignSelf: 'flex-start', alignItems: 'flex-start' },
 	box: { backgroundColor: colors.attributionBg, borderRadius: radius.sm, paddingHorizontal: 6, paddingVertical: 3 },
 	logo: { marginBottom: spacing.xs },
-	text: { color: colors.text, fontSize: 9.5, lineHeight: 13 },
+	text: { color: colors.text, fontSize: 8.5, lineHeight: 12 },
 });
 
 // The credits are the website's own strings (locale "basemap:attribution"): plain text with <a href> links and the &copy; entity.
