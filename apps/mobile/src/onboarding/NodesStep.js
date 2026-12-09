@@ -36,7 +36,9 @@ export const NodesStep = ({ progress, offerRegion, nextLabel, onNext }) => {
 	const busy = isSyncing(status) && status.region === region;
 	const ready = shown === region && !busy;
 	// With a copy already on the phone a failed refresh takes nothing away, so the step goes on as ready.
-	const failed = !ready && status.phase === 'failed' && status.region === region;
+	const stopped = !ready && status.phase === 'failed' && status.region === region;
+	// A download the user canceled is not an error: the step just goes back to offering it.
+	const failed = stopped && !status.canceled;
 	const download = () => void sync.sync(region).then(() => setFree(freeSpace()));
 
 	const renderFooter = () => {
@@ -54,7 +56,7 @@ export const NodesStep = ({ progress, offerRegion, nextLabel, onNext }) => {
 		return (
 			<>
 				<Button label={t(failed ? 'common:retry' : 'onboarding:nodes.download')} onPress={download} />
-				{failed && <Button variant="ghost" label={t('onboarding:nodes.later')} onPress={onNext} />}
+				{stopped && <Button variant="ghost" label={t('onboarding:nodes.later')} onPress={onNext} />}
 			</>
 		);
 	};
@@ -74,8 +76,8 @@ export const NodesStep = ({ progress, offerRegion, nextLabel, onNext }) => {
 					<Hint>{stage()}</Hint>
 				</InfoCard>
 			)}
-			{failed && <ErrorText>{t(status.canceled ? 'mobile:loading.canceled' : 'mobile:loading.failed')}</ErrorText>}
-			{failed && <Hint>{t('onboarding:nodes.laterHint')}</Hint>}
+			{failed && <ErrorText>{t('mobile:loading.failed')}</ErrorText>}
+			{stopped && <Hint>{t('onboarding:nodes.laterHint')}</Hint>}
 			{ready ? <NodeSummary byType={byType} location={settings.location} /> : (
 				<Facts rows={[
 					[t('onboarding:facts.transfer'), sizes[region].transfer],
