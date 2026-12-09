@@ -4,7 +4,6 @@ import helmet from 'helmet';
 import cors from 'cors';
 import crypto from 'node:crypto';
 import path from 'node:path';
-// The version lives in the root package.json only (the shared global/ code reads it too).
 import pkg from '../../package.json' with { type: 'json' };
 import { parseAppVersion } from '@meshcore-map/core/version';
 import { BANDWIDTHS, COVERAGE_DEFAULTS, RESOLUTION_LABEL_KEYS } from '@meshcore-map/core/coverage';
@@ -47,16 +46,13 @@ const app = express();
 
 // Configure the app
 if (isProd) app.set('trust proxy', 1);
-// Absolute paths, so the start directory does not matter (`node .` from the repo root works like `npm start`).
 app.set('views', path.join(import.meta.dirname, 'views'));
 app.set('view engine', 'ejs');
 app.locals.domain = `${process.env.DOMAIN}${isProd ? '' : `:${process.env.PORT}`}`;
-// package.json holds "x.y.z+YYYYMMDD": the version and the release date are shown separately.
 const release = parseAppVersion(version);
 app.locals.v = release.version;
 app.locals.releaseDate = release.date;
 app.locals.features = features;
-// Choices and starting values of the tool forms, shared with the app
 app.locals.toolForms = { BANDWIDTHS, COVERAGE_DEFAULTS, RESOLUTION_LABEL_KEYS, DEFAULT_ANTENNA_HEIGHTS };
 app.locals.buildSeo = buildSeo;
 
