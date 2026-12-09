@@ -37,7 +37,7 @@ Shared verbatim by every MeshCore backend repo (`cronjobs`, `meshcoreprofiles.co
 ## i18n and CSS
 
 - A site's default language has no URL prefix (`poland`: `en` lives under `/en`; `global`: `pl` under `/pl`).
-- `locales/{pl,en}/*.json` feed the web and the app; both languages must keep identical files and keys. `mobile.json`, `onboarding.json`, `location.json`, `offlineAreas.json` and `appChangelog.json` are app-only, `changelog.json` is the site's.
+- `locales/{pl,en}/*.json` feed the web and the app; both languages must keep identical files and keys. The app-only files (`mobile.json`, `onboarding.json`, `location.json`, `offlineAreas.json`, `appChangelog.json`) live in `locales/{pl,en}/mobile/`, which the server does not load and the website must not use; `changelog.json` is the site's. A namespace is its file name, wherever the file lies.
 - Namespaces follow features, keys are nested camelCase (`settings:showScale.label`, `.desc`); suffixes: `title` (heading), `Tooltip`, `AriaLabel`, `desc`. Texts are whole sentences with `{{placeholders}}`, never glued from fragments. Plurals use i18next suffixes (`_one`, `_few`, `_many`, `_other`) picked by a numeric `count`; pass a formatted number under another name. `packages/core/test/locales.test.js` checks parity, plural forms and the keys written out in the sources.
 - Register new CSS files in `views/partials/stylesheets.ejs`; load order matters.
 

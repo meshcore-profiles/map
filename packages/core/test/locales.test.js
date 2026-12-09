@@ -13,7 +13,10 @@ const CONTEXT = /_(all|pl)$/;
 // `node` is both a namespace and the prefix of Node.js modules, hence imports are left out.
 const KEY = /(?<!from |import\()['"]([a-zA-Z]+):([\w.]+)['"]/g;
 
-const filesOf = language => readdirSync(new URL(`locales/${language}/`, root)).sort();
+const APP_FOLDER = 'mobile/';
+const jsonIn = (language, folder) => readdirSync(new URL(`locales/${language}/${folder}`, root)).filter(file => file.endsWith('.json')).map(file => `${folder}${file}`);
+const filesOf = language => [...jsonIn(language, ''), ...jsonIn(language, APP_FOLDER)].sort();
+const namespaceOf = file => file.slice(file.lastIndexOf('/') + 1, -5);
 const read = (language, file) => JSON.parse(readFileSync(new URL(`locales/${language}/${file}`, root), 'utf8'));
 const leaves = (value, prefix = '') => Object.entries(value).flatMap(([name, child]) => child && typeof child === 'object' && !Array.isArray(child)
 	? leaves(child, `${prefix}${name}.`)
@@ -60,7 +63,7 @@ test('every translation key written in the sources exists', () => {
 		const names = [...entriesOf('en', file).keys()].flatMap(name => [name, name.replace(CONTEXT, '')]);
 		for (const name of names) name.split('.').forEach((_, i, parts) => keys.add(parts.slice(0, i + 1).join('.')));
 
-		return [file.slice(0, -5), keys];
+		return [namespaceOf(file), keys];
 	}));
 	const used = SOURCES.flatMap(folder => readdirSync(new URL(folder, root), { recursive: true })
 		.map(file => file.replaceAll('\\', '/'))
@@ -70,4 +73,18 @@ test('every translation key written in the sources exists', () => {
 
 	assert.ok(used.length > 0);
 	assert.deepEqual(used.filter(({ namespace, key }) => !known.get(namespace).has(key)).map(({ file, namespace, key }) => `${file}: ${namespace}:${key}`), []);
+});
+
+test('a namespace is one file, and the website does not use the files of the app', () => {
+	const files = filesOf('en');
+	const namespaces = files.map(namespaceOf);
+	assert.equal(new Set(namespaces).size, namespaces.length);
+
+	const appOnly = new Set(files.filter(file => file.startsWith(APP_FOLDER)).map(namespaceOf));
+	const web = readdirSync(new URL('apps/web/', root), { recursive: true })
+		.map(file => file.replaceAll('\\', '/'))
+		.filter(file => (/\.(js|ejs)$/).test(file) && !SKIPPED.test(file))
+		.flatMap(file => [...readFileSync(new URL(`apps/web/${file}`, root), 'utf8').matchAll(KEY)].map(([, namespace, key]) => ({ file, namespace, key })));
+
+	assert.deepEqual(web.filter(({ namespace }) => appOnly.has(namespace)).map(({ file, namespace, key }) => `${file}: ${namespace}:${key}`), []);
 });
