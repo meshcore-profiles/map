@@ -50,6 +50,7 @@ import { Notice } from '../ui/Notice';
 import { ToastViewport, useToast } from '../ui/Toast';
 import { useBasemap } from './useBasemap';
 import { NO_PADDING, useMapCamera } from './useMapCamera';
+import { useMouseWheelZoom } from './useMouseWheelZoom';
 import { useNodeSelection } from './useNodeSelection';
 import { usePanels } from './usePanels';
 import { useSavedCamera } from './useSavedCamera';
@@ -194,6 +195,7 @@ export const MapScreen = () => {
 	}, [setLinkFilters, update, settings.closeFiltersOnApply, closeSheet]);
 
 	const mapRef = useRef(null);
+	useMouseWheelZoom({ mapRef, cameraRef, enabled: mapReady });
 	// The geographic box under a rectangle of the screen, [west, south, east, north].
 	const getBoundsWithin = useCallback(async ({ left, top, right, bottom }) => {
 		const map = mapRef.current;
