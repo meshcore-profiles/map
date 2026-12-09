@@ -13,7 +13,7 @@
 		},
 		"offline": {
 			"title": "Offline access",
-			"info": "Download a map of your selected area and the node list to access them without an internet connection."
+			"info": "Download the node list to browse it without an internet connection."
 		},
 		"tools": {
 			"title": "Analysis tools",
@@ -62,16 +62,16 @@
 		"download": "Download node list",
 		"later": "Continue without downloading",
 		"laterHint": "The app will retry downloading the node list after setup is complete. You can also download it manually in the \"Nodes\" section of Settings.",
-		"source": "Data comes from the public map at map.meshcore.io and includes only nodes shared by their owners. There may be other repeaters operating in your area that are not shown on the map."
+		"source": "The map uses data from map.meshcore.io and displays only nodes that their owners have chosen to share publicly. There may therefore be more nodes operating in your area than shown on the map."
 	},
 	"presets": {
 		"text": "The app automatically downloads MeshCore radio presets so you can access them offline.",
-		"failed": "Check your internet connection. The app will try again after setup is complete.",
+		"failed": "Check your internet connection. You can try again now or wait for the app to retry automatically.",
 		"later": "Continue without downloading",
 		"uses": {
 			"node": {
 				"title": "Node settings",
-				"info": "Check which radio configuration a node uses."
+				"info": "See which radio preset matches the node's settings."
 			},
 			"coverage": {
 				"title": "Coverage analysis",
@@ -92,7 +92,7 @@
 		"received": "Saved {{size}}"
 	},
 	"consent": {
-		"text": "Do you allow anonymous crash reports to be sent via Bugsnag? These reports help us identify and fix bugs.",
+		"text": "Allow the app to send error reports to Bugsnag? These reports help us identify and fix bugs in the app.",
 		"note": "Reports are sent only with your consent. You can change your preference in Settings.",
 		"sent": {
 			"title": "Data included in reports",

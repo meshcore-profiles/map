@@ -13,7 +13,7 @@
 		},
 		"offline": {
 			"title": "Dostęp offline",
-			"info": "Pobierz mapę wybranego obszaru i listę węzłów, aby korzystać z nich bez dostępu do internetu."
+			"info": "Pobierz listę węzłów, aby przeglądać ją bez dostępu do internetu."
 		},
 		"tools": {
 			"title": "Narzędzia analityczne",
@@ -62,16 +62,16 @@
 		"download": "Pobierz listę węzłów",
 		"later": "Kontynuuj bez pobierania",
 		"laterHint": "Aplikacja ponowi próbę pobrania listy po zakończeniu konfiguracji. Możesz też pobrać ją ręcznie w ustawieniach, w sekcji \"Węzły\".",
-		"source": "Dane pochodzą z publicznej mapy map.meshcore.io i obejmują tylko węzły udostępnione przez ich właścicieli. W Twojej okolicy mogą działać również repeatery niewidoczne na mapie."
+		"source": "Mapa korzysta z danych map.meshcore.io i wyświetla wyłącznie węzły udostępnione publicznie przez ich właścicieli. W Twojej okolicy może więc działać więcej węzłów, niż pokazuje mapa."
 	},
 	"presets": {
 		"text": "Aplikacja automatycznie pobiera gotowe konfiguracje radiowe MeshCore, dzięki czemu możesz z nich korzystać także offline.",
-		"failed": "Sprawdź połączenie z internetem. Aplikacja ponowi próbę po zakończeniu konfiguracji.",
+		"failed": "Sprawdź połączenie z internetem. Możesz spróbować ponownie teraz lub poczekać na kolejną automatyczną próbę.",
 		"later": "Kontynuuj bez pobierania",
 		"uses": {
 			"node": {
 				"title": "Ustawienia węzłów",
-				"info": "Sprawdź, z jakiej konfiguracji korzysta węzeł."
+				"info": "Sprawdź, do której gotowej konfiguracji pasują parametry węzła."
 			},
 			"coverage": {
 				"title": "Analiza zasięgu",
@@ -92,7 +92,7 @@
 		"received": "Zapisano {{size}}"
 	},
 	"consent": {
-		"text": "Czy zezwalasz na wysyłanie anonimowych raportów o awariach przez Bugsnag? Raporty pomagają nam wykrywać i naprawiać błędy.",
+		"text": "Czy zezwalasz na wysyłanie raportów o błędach do Bugsnag? Pomagają nam wykrywać i naprawiać błędy w aplikacji.",
 		"note": "Raporty są wysyłane tylko za Twoją zgodą. Decyzję możesz zmienić w ustawieniach.",
 		"sent": {
 			"title": "Przesyłane dane",

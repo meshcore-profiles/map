@@ -3,14 +3,14 @@
 		"noResults": "Brak wyników"
 	},
 	"loading": {
-		"usingCache": "Nie udało się odświeżyć danych. Wyświetlane są ostatnio zapisane dane.",
+		"usingCache": "Nie udało się odświeżyć danych. Wyświetlana jest ostatnio zapisana lista węzłów.",
 		"reading": "Wczytywanie listy węzłów...",
-		"downloading": "Pobieranie danych węzłów... {{percent}}%",
-		"failed": "Nie udało się pobrać danych węzłów. Sprawdź połączenie z internetem.",
+		"downloading": "Pobieranie listy węzłów... {{percent}}%",
+		"failed": "Nie udało się pobrać listy węzłów. Sprawdź połączenie z internetem.",
 		"canceled": "Anulowano pobieranie.",
 		"updated": "Zaktualizowano listę węzłów.",
 		"switchFailed": "Nie udało się pobrać listy węzłów dla wybranego regionu.",
-		"updating": "Aktualizowanie danych węzłów... {{percent}}%",
+		"updating": "Aktualizowanie listy węzłów... {{percent}}%",
 		"downloaded": "Pobrano listę węzłów.",
 		"processing": "Przetwarzanie danych węzłów... {{percent}}%"
 	},
@@ -24,7 +24,7 @@
 	},
 	"errorConsent": {
 		"title": "Raportowanie błędów",
-		"message": "Czy zezwalasz na wysyłanie anonimowych raportów o awariach przez Bugsnag? Raporty pomagają nam wykrywać i naprawiać błędy. Decyzję możesz zmienić w ustawieniach.",
+		"message": "Czy zezwalasz na wysyłanie raportów o błędach do Bugsnag? Pomagają nam wykrywać i naprawiać błędy w aplikacji. Decyzję możesz zmienić w ustawieniach.",
 		"allow": "Zezwól",
 		"decline": "Nie zezwalaj"
 	},
@@ -33,22 +33,22 @@
 		"mapLanguageDesc": "Dotyczy map OpenFreeMap i MapTiler.",
 		"languageAuto": "Systemowy",
 		"haptics": "Wibracje",
-		"hapticsDesc": "Wibracje podczas dotykania przycisków i wskazywania punktów na mapie.",
+		"hapticsDesc": "Wibracje podczas naciskania przycisków i wskazywania punktów na mapie.",
 		"rotateTilt": "Obracanie i pochylanie mapy",
-		"rotateTiltDesc": "Obracaj i pochylaj mapę gestami dwóch palców.",
+		"rotateTiltDesc": "Umożliwia obracanie i pochylanie mapy za pomocą gestów dwoma palcami.",
 		"errorReporting": "Raportowanie błędów",
-		"errorReportingDesc": "Wysyłanie anonimowych raportów o awariach przez Bugsnag. Zmiana ustawienia działa od razu.",
+		"errorReportingDesc": "Wysyłanie raportów o błędach do Bugsnag. Zmiana ustawienia obowiązuje natychmiast.",
 		"data": "Węzły",
-		"replayGuide": "Uruchom przewodnik ponownie",
+		"replayGuide": "Uruchom ponownie przewodnik",
 		"about": {
 			"app": "O aplikacji",
 			"version": "Wersja",
-			"built": "Kompilacja",
+			"built": "Data kompilacji",
 			"commit": "Commit",
 			"buildType": "Typ kompilacji",
 			"debug": "Deweloperska",
 			"release": "Produkcyjna",
-			"device": "Model",
+			"device": "Model urządzenia",
 			"copy": "Kopiuj informacje",
 			"details": "Szczegóły techniczne"
 		},
@@ -57,9 +57,9 @@
 		"advanced": "Zaawansowane",
 		"ownKeys": "Własne: {{count}}",
 		"builtInKeys": "Wbudowane",
-		"showAddButtonDesc": "Wyświetla w rogu mapy przycisk z instrukcją dodawania węzła.",
-		"closeFiltersDesc": "Zamyka panel po zastosowaniu filtrów.",
-		"coverageStyleDesc": "Kafelki: im ciemniejszy kolor, tym większa szansa na odbiór sygnału. Linie: granice widoczności bezpośredniej (LOS) i strefy Fresnela.",
+		"showAddButtonDesc": "Wyświetla w rogu mapy przycisk prowadzący do instrukcji dodawania węzła.",
+		"closeFiltersDesc": "Automatycznie zamyka panel filtrów po ich zastosowaniu.",
+		"coverageStyleDesc": "Kafelki: im ciemniejszy kolor, tym korzystniejsze przewidywane warunki odbioru sygnału. Linie: granice widoczności bezpośredniej (LOS) i zasięgu z uwzględnieniem strefy Fresnela.",
 		"filtersTools": "Filtry i narzędzia",
 		"locationBadge": "Dokładność lokalizacji",
 		"locationBadgeDesc": "Wyświetla źródło i dokładność lokalizacji pod paskiem wyszukiwania."
@@ -69,14 +69,14 @@
 		"needsConnection": "Pobranie danych wysokościowych wymaga połączenia z internetem.",
 		"howItWorks": "Jak to działa",
 		"parameters": "Parametry radiowe",
-		"tapCoverage": "Dotknij węzła lub miejsca na mapie albo wpisz nazwę węzła.",
-		"tapTerrain": "Dotknij na mapie punktu A, a potem B. Możesz też wpisać nazwy węzłów.",
-		"tapRoute": "Dotykaj węzłów na mapie, aby dodawać je do trasy.",
+		"tapCoverage": "Wskaż węzeł lub dowolny punkt na mapie. Możesz też wpisać nazwę węzła.",
+		"tapTerrain": "Wskaż na mapie punkt A, a następnie punkt B. Możesz też wpisać nazwy węzłów.",
+		"tapRoute": "Wskazuj kolejne węzły na mapie, aby dodać je do trasy.",
 		"computing": "Obliczanie...",
 		"computingProgress": "Obliczanie {{current}}/{{total}}",
 		"resolution": {
 			"fast": "Szybki",
-			"standard": "Standard",
+			"standard": "Standardowy",
 			"high": "Dokładny"
 		},
 		"resolutionInfo": "Kierunki: {{bearings}} · Punkty wysokościowe: {{points}}",
@@ -86,36 +86,36 @@
 			"min": "Min.",
 			"fresnel": {
 				"title": "Fresnel 60%",
-				"info": "realistyczny"
+				"info": "z uwzględnieniem prześwitu"
 			},
 			"optical": {
 				"title": "Optyczny",
-				"info": "teoretyczny"
+				"info": "widoczność bezpośrednia"
 			}
 		}
 	},
 	"basemap": {
-		"legend": "Wszystkie mapy działają online. OpenFreeMap jest dostępna również offline po pobraniu obszaru.",
+		"legend": "Wszystkie mapy są dostępne online. Z OpenFreeMap możesz korzystać również offline po pobraniu wybranego obszaru.",
 		"offline": "Online i offline",
 		"online": "Online",
-		"areasNone": "Pobierz mapę okolicy, aby korzystać z niej offline.",
+		"areasNone": "Pobierz mapę okolicy, aby korzystać z niej bez dostępu do internetu.",
 		"areasSummary": "Pobrane obszary: {{count}} ({{size}} MB)",
 		"info": {
-			"OpenFreeMap": "Mapa uliczna z możliwością pobierania obszarów.",
+			"OpenFreeMap": "Mapa uliczna z możliwością pobierania obszarów do użytku offline.",
 			"Esri Hybrid": "Zdjęcia satelitarne z nazwami miejsc. Wymaga klucza API.",
-			"MapTiler Hybrid": "Zdjęcia satelitarne z nazwami miejsc. Wymaga klucza API. Darmowy plan tylko do użytku niekomercyjnego.",
+			"MapTiler Hybrid": "Zdjęcia satelitarne z nazwami miejsc. Wymaga klucza API. Bezpłatny plan wyłącznie do użytku niekomercyjnego.",
 			"OpenStreetMap": "Standardowa mapa uliczna. Publiczny serwer bez gwarancji dostępności.",
 			"CartoDB Dark": "Ciemna mapa uliczna. Wymaga klucza API.",
 			"CartoDB Positron": "Jasna, minimalistyczna mapa uliczna. Wymaga klucza API.",
-			"OpenTopoMap": "Społecznościowa mapa topograficzna.",
-			"MapTiler Outdoor": "Mapa terenowa ze szlakami. Wymaga klucza API. Darmowy plan tylko do użytku niekomercyjnego.",
-			"CyclOSM": "Społecznościowa mapa rowerowa.",
-			"Humanitarian OSM": "Społecznościowa mapa na potrzeby działań humanitarnych."
+			"OpenTopoMap": "Mapa topograficzna tworzona przez społeczność.",
+			"MapTiler Outdoor": "Mapa terenowa ze szlakami. Wymaga klucza API. Bezpłatny plan wyłącznie do użytku niekomercyjnego.",
+			"CyclOSM": "Mapa rowerowa tworzona przez społeczność.",
+			"Humanitarian OSM": "Mapa tworzona przez społeczność na potrzeby działań humanitarnych."
 		},
 		"whyOfflineTitle": "Dlaczego tylko OpenFreeMap działa offline?",
 		"whyOffline": [
-			"Możliwość pobierania map zależy od zasad ich dostawców.",
-			"OpenFreeMap umożliwia zapisywanie obszarów na urządzeniu. Pozostałe mapy są dostępne tylko online."
+			"Możliwość zapisywania map do użytku offline zależy od zasad określonych przez ich dostawców.",
+			"Aplikacja pobiera obszary tylko z OpenFreeMap. Pozostałe mapy wymagają internetu, aby wczytać nowe miejsca."
 		]
 	},
 	"presets": {
@@ -124,7 +124,7 @@
 		"downloading": "Pobieranie...",
 		"missing": "Nie pobrano",
 		"offline": "Dostępne również offline.",
-		"auto": "Presety są dostępne offline i odświeżane przy uruchomieniu aplikacji, po powrocie do niej oraz okresowo, gdy dostępny jest internet."
+		"auto": "Pobrane presety są dostępne offline. Aplikacja automatycznie odświeża je przy uruchomieniu, po powrocie do aplikacji oraz okresowo podczas jej używania, jeśli ma dostęp do internetu."
 	},
 	"nodeData": {
 		"pl": "Polska",
@@ -135,14 +135,14 @@
 		"missing": "Nie pobrano",
 		"missingAll": "Nie pobrano · ok. 6 MB",
 		"refresh": "Odśwież teraz",
-		"auto": "Pobrana lista węzłów jest dostępna offline. Dane są automatycznie odświeżane co {{minutes}} min, gdy aplikacja jest otwarta i ma dostęp do internetu.",
+		"auto": "Pobrana lista węzłów jest dostępna offline i automatycznie odświeżana co {{minutes}} min, gdy aplikacja jest otwarta i ma dostęp do internetu.",
 		"cancel": "Anuluj pobieranie",
 		"cancelUpdate": "Anuluj aktualizację"
 	},
 	"legend": {
 		"types": "Typy węzłów",
 		"updates": "Ostatnia aktualizacja",
-		"updatesNote": "Kolor znacznika wskazuje, kiedy ostatnio zaktualizowano dane repeatera, room serwera lub czujnika. Symbol oznacza typ węzła.",
+		"updatesNote": "Kolor znacznika informuje, kiedy ostatnio zaktualizowano dane repeatera, room serwera lub czujnika. Symbol wskazuje typ węzła.",
 		"age": {
 			"none": "Bez automatycznych aktualizacji",
 			"recent": "Do {{to}} dni temu",
@@ -150,19 +150,19 @@
 			"old": "{{from}}-{{to}} dni temu",
 			"extinct": "Ponad {{from}} dni temu"
 		},
-		"clientColor": "Kolor i napis na znaczniku zależą od nazwy węzła, a nie od daty aktualizacji.",
+		"clientColor": "Kolor i napis na znaczniku zależą od nazwy węzła, niezależnie od daty aktualizacji jego danych.",
 		"onMap": "Na mapie",
 		"cluster": {
 			"title": "Grupa węzłów",
-			"info": "Liczba zgrupowanych węzłów. Dotknij, aby przybliżyć mapę."
+			"info": "Liczba węzłów w danej grupie. Dotknij znacznika, aby przybliżyć mapę."
 		},
 		"device": {
 			"title": "Twoja lokalizacja",
-			"info": "Lokalizacja odczytana z urządzenia."
+			"info": "Pozycja ustalona na podstawie lokalizacji urządzenia."
 		},
 		"manual": {
 			"title": "Wybrany punkt",
-			"info": "Lokalizacja wskazana na mapie."
+			"info": "Lokalizacja wskazana ręcznie na mapie."
 		},
 		"about": "Informacje",
 		"dataUpdate": "Ostatnie pobranie danych",

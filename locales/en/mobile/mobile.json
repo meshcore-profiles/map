@@ -3,51 +3,51 @@
 		"noResults": "No results"
 	},
 	"loading": {
-		"usingCache": "Could not refresh node data. Showing the most recently saved data.",
+		"usingCache": "Unable to refresh data. Showing the last saved node list.",
 		"reading": "Loading node list...",
-		"downloading": "Downloading node data... {{percent}}%",
-		"failed": "Could not download node data. Check your internet connection.",
+		"downloading": "Downloading node list... {{percent}}%",
+		"failed": "Unable to download the node list. Check your internet connection.",
 		"canceled": "Download canceled.",
 		"updated": "Node list updated.",
-		"switchFailed": "Could not download the node list for the selected region.",
-		"updating": "Updating node data... {{percent}}%",
+		"switchFailed": "Unable to download the node list for the selected region.",
+		"updating": "Updating node list... {{percent}}%",
 		"downloaded": "Node list downloaded.",
 		"processing": "Processing node data... {{percent}}%"
 	},
 	"filters": {
-		"linkApplied": "Filters from the shared link are temporarily active.",
+		"linkApplied": "Filters from the shared link have been temporarily applied.",
 		"anyTime": "Any time",
 		"lastDays_one": "Last 24 hours",
 		"lastDays_other": "Last {{count}} days"
 	},
 	"errorConsent": {
 		"title": "Error reporting",
-		"message": "Allow anonymous crash reports via Bugsnag? These reports help us identify and fix bugs. You can change your choice in settings.",
+		"message": "Allow the app to send error reports to Bugsnag? These reports help us identify and fix bugs in the app. You can change your preference in Settings.",
 		"allow": "Allow",
 		"decline": "Don't allow"
 	},
 	"settings": {
-		"mapLanguageAuto": "Region default",
+		"mapLanguageAuto": "Regional default",
 		"mapLanguageDesc": "Applies to OpenFreeMap and MapTiler maps.",
 		"languageAuto": "System default",
 		"haptics": "Haptic feedback",
-		"hapticsDesc": "Vibrate when you tap buttons or select points on the map.",
+		"hapticsDesc": "Vibrations when tapping buttons and selecting points on the map.",
 		"rotateTilt": "Map rotation and tilt",
-		"rotateTiltDesc": "Use two fingers to rotate or tilt the map.",
+		"rotateTiltDesc": "Rotate and tilt the map using two-finger gestures.",
 		"errorReporting": "Error reporting",
-		"errorReportingDesc": "Send anonymous crash reports via Bugsnag. Changes take effect immediately.",
+		"errorReportingDesc": "Send error reports to Bugsnag. Changes take effect immediately.",
 		"data": "Nodes",
-		"replayGuide": "Run the setup guide again",
+		"replayGuide": "Restart setup guide",
 		"about": {
 			"app": "About the app",
 			"version": "Version",
-			"built": "Built",
+			"built": "Build date",
 			"commit": "Commit",
 			"buildType": "Build type",
 			"debug": "Development",
-			"release": "Release",
-			"device": "Model",
-			"copy": "Copy details",
+			"release": "Production",
+			"device": "Device model",
+			"copy": "Copy information",
 			"details": "Technical details"
 		},
 		"map": "Map",
@@ -55,65 +55,65 @@
 		"advanced": "Advanced",
 		"ownKeys": "Custom: {{count}}",
 		"builtInKeys": "Built-in",
-		"showAddButtonDesc": "Show a button in the corner of the map with instructions for adding a node.",
-		"closeFiltersDesc": "Close the filters panel after applying filters.",
-		"coverageStyleDesc": "Darker tiles indicate a higher likelihood of signal reception. Lines show line-of-sight (LOS) and Fresnel zone boundaries.",
+		"showAddButtonDesc": "Displays a button in the corner of the map with instructions for adding a node.",
+		"closeFiltersDesc": "Automatically closes the filter panel after applying filters.",
+		"coverageStyleDesc": "Tiles: darker colors indicate better predicted signal reception conditions. Lines: boundaries of direct line of sight (LOS) and coverage accounting for Fresnel zone clearance.",
 		"filtersTools": "Filters and tools",
 		"locationBadge": "Location accuracy",
-		"locationBadgeDesc": "Show the source and accuracy of your location below the search bar."
+		"locationBadgeDesc": "Displays the location source and accuracy below the search bar."
 	},
 	"tools": {
-		"picking": "Tap a point on the map...",
-		"needsConnection": "An internet connection is required to download elevation data.",
+		"picking": "Select a point on the map...",
+		"needsConnection": "Downloading elevation data requires an internet connection.",
 		"howItWorks": "How it works",
 		"parameters": "Radio parameters",
-		"tapCoverage": "Tap a node or a place on the map, or type a node name.",
-		"tapTerrain": "Tap point A on the map, then point B. You can also type node names.",
-		"tapRoute": "Tap nodes on the map to add them to the route.",
+		"tapCoverage": "Select a node or any point on the map. You can also enter a node name.",
+		"tapTerrain": "Select point A on the map, then point B. You can also enter node names.",
+		"tapRoute": "Select nodes on the map to add them to the route.",
 		"computing": "Calculating...",
 		"computingProgress": "Calculating {{current}}/{{total}}",
 		"resolution": {
 			"fast": "Fast",
 			"standard": "Standard",
-			"high": "Detailed"
+			"high": "High precision"
 		},
-		"resolutionInfo": "Directions: {{bearings}} · Elevation points: {{points}}",
+		"resolutionInfo": "Bearings: {{bearings}} · Elevation samples: {{points}}",
 		"results": {
-			"max": "Max",
-			"avg": "Avg",
-			"min": "Min",
+			"max": "Max.",
+			"avg": "Avg.",
+			"min": "Min.",
 			"fresnel": {
 				"title": "Fresnel 60%",
-				"info": "realistic"
+				"info": "with Fresnel clearance"
 			},
 			"optical": {
 				"title": "Optical",
-				"info": "theoretical"
+				"info": "direct line of sight"
 			}
 		}
 	},
 	"basemap": {
-		"legend": "All maps work online. OpenFreeMap is also available offline after downloading an area.",
+		"legend": "All maps are available online. OpenFreeMap is also available offline after downloading a selected area.",
 		"offline": "Online and offline",
 		"online": "Online",
-		"areasNone": "Download a map of your area for offline use.",
+		"areasNone": "Download a map of your area to use it without an internet connection.",
 		"areasSummary": "Downloaded areas: {{count}} ({{size}} MB)",
 		"info": {
-			"OpenFreeMap": "Street map with offline area downloads.",
+			"OpenFreeMap": "Street map with downloadable areas for offline use.",
 			"Esri Hybrid": "Satellite imagery with place labels. Requires an API key.",
-			"MapTiler Hybrid": "Satellite imagery with place labels. Requires an API key. Free plan for non-commercial use only.",
+			"MapTiler Hybrid": "Satellite imagery with place labels. Requires an API key. The free plan is for non-commercial use only.",
 			"OpenStreetMap": "Standard street map. Public server with no availability guarantee.",
 			"CartoDB Dark": "Dark street map. Requires an API key.",
 			"CartoDB Positron": "Light, minimalist street map. Requires an API key.",
-			"OpenTopoMap": "Community-maintained topographic map.",
-			"MapTiler Outdoor": "Outdoor map with trails. Requires an API key. Free plan for non-commercial use only.",
-			"CyclOSM": "Community-maintained cycling map.",
-			"Humanitarian OSM": "Community-maintained map for humanitarian efforts."
+			"OpenTopoMap": "Community-driven topographic map.",
+			"MapTiler Outdoor": "Outdoor map with trails. Requires an API key. The free plan is for non-commercial use only.",
+			"CyclOSM": "Community-driven cycling map.",
+			"Humanitarian OSM": "Community-driven map designed to support humanitarian efforts."
 		},
 		"whyOfflineTitle": "Why is only OpenFreeMap available offline?",
 		"whyOffline": [
-			"Map downloads are subject to each provider's terms.",
-			"OpenFreeMap allows areas to be saved on your device. Other maps are available online only."
+			"The ability to save maps for offline use depends on the policies of their providers.",
+			"The app can download areas only from OpenFreeMap. Other maps need an internet connection to load new places."
 		]
 	},
 	"presets": {
@@ -122,7 +122,7 @@
 		"downloading": "Downloading...",
 		"missing": "Not downloaded",
 		"offline": "Also available offline.",
-		"auto": "Presets are available offline and refreshed on launch, when returning to the app, and periodically when connected to the internet."
+		"auto": "Downloaded presets are available offline. The app automatically refreshes them on launch, when returning to the app, and periodically during use when an internet connection is available."
 	},
 	"nodeData": {
 		"pl": "Poland",
@@ -133,36 +133,36 @@
 		"missing": "Not downloaded",
 		"missingAll": "Not downloaded · approx. 6 MB",
 		"refresh": "Refresh now",
-		"auto": "The downloaded node list is available offline. It refreshes automatically every {{minutes}} min while the app is open and online.",
+		"auto": "The downloaded node list is available offline and automatically refreshed every {{minutes}} min while the app is open and connected to the internet.",
 		"cancel": "Cancel download",
 		"cancelUpdate": "Cancel update"
 	},
 	"legend": {
 		"types": "Node types",
-		"updates": "Last updated",
-		"updatesNote": "Marker color indicates when a repeater, room server, or sensor was last updated. The symbol indicates the node type.",
+		"updates": "Last update",
+		"updatesNote": "The marker color indicates when the data for a repeater, room server, or sensor was last updated. The symbol indicates the node type.",
 		"age": {
 			"none": "No automatic updates",
 			"recent": "Up to {{to}} days ago",
 			"stale": "{{from}}-{{to}} days ago",
 			"old": "{{from}}-{{to}} days ago",
-			"extinct": "Over {{from}} days ago"
+			"extinct": "More than {{from}} days ago"
 		},
-		"clientColor": "The marker color and label are based on the node name, not the last update.",
+		"clientColor": "The marker color and label are based on the node name, regardless of when its data was last updated.",
 		"onMap": "On the map",
 		"cluster": {
 			"title": "Node cluster",
-			"info": "Number of nodes in the cluster. Tap to zoom in."
+			"info": "Number of nodes in the cluster. Tap the marker to zoom in."
 		},
 		"device": {
 			"title": "Your location",
-			"info": "Location provided by your device."
+			"info": "Position determined using your device's location."
 		},
 		"manual": {
 			"title": "Selected point",
-			"info": "Location selected on the map."
+			"info": "Location manually selected on the map."
 		},
-		"about": "About",
+		"about": "Information",
 		"dataUpdate": "Last data download",
 		"appVersion": "App version",
 		"back": "Back to legend"
