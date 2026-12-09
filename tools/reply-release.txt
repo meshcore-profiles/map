@@ -1,0 +1,15 @@
+Dzień dobry!
+
+Dziękujemy za udział w zamkniętych testach MeshCore Map na Androida, poświęcony czas oraz wszystkie przesłane uwagi. Dzięki Waszemu zaangażowaniu aplikacja jest już publicznie dostępna w Google Play!
+
+Jeśli nadal korzystacie z wersji testowej, zalecamy jej odinstalowanie i zainstalowanie wersji publicznej bezpośrednio z Google Play:
+https://play.google.com/store/apps/details?id=com.sefinek.meshcoremap
+
+Wkrótce rozpoczną się również testy MeshCore Flasher. Będzie to niezależna aplikacja open source na Androida, umożliwiająca wgrywanie i aktualizowanie oprogramowania MeshCore przez USB na urządzeniach wyposażonych w układy ESP32 oraz nRF52, bez konieczności korzystania z komputera. Aplikacja będzie również obsługiwać bezprzewodowe aktualizacje przez Bluetooth (OTA) oraz umożliwiać korzystanie z wcześniej pobranych plików w trybie offline.
+
+To nasza ostatnia wiadomość dotycząca zamkniętych testów MeshCore Map. Adres e-mail, na który wysłano tę wiadomość, został usunięty z naszej bazy danych oraz listy testerów w Google Play i nie będzie już przez nas przetwarzany.
+
+Jeszcze raz dziękujemy za pomoc w rozwoju aplikacji!
+
+Pozdrawiamy,
+Zespół MeshCore Polska
