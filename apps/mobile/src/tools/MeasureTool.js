@@ -5,7 +5,7 @@ import { formatDistance, pathSegments, totalDistance } from '@meshcore-map/core/
 import { buildMeasureQuery } from '@meshcore-map/core/links';
 import { buildMeshCorePath, MEASURE_LABEL_MODES, measureLabelModeKey, measurePointLabel, PATH_HASH_SIZES } from '@meshcore-map/core/measure';
 import { truncateKey } from '@meshcore-map/core/node-utils';
-import { pointFromLink } from '@meshcore-map/core/points';
+import { indexOfSamePoint, pointFromLink } from '@meshcore-map/core/points';
 import { useI18n } from '../i18n';
 import { useSettings } from '../state/SettingsContext';
 import { useTheme } from '../state/ThemeContext';
@@ -28,6 +28,8 @@ import { useOnMount } from './useOnMount';
 import { useOverlayCleanup } from './useOverlayCleanup';
 
 const MARKER_SIZE = 24;
+// A row of the points is only as tall as it looks; the remove button reaches the touch size with its hit slop, not with its box.
+const POINT_ROW_HEIGHT = 36;
 const LABEL_MENU_WIDTH = 170;
 
 const styles = StyleSheet.create({
@@ -41,17 +43,17 @@ const styles = StyleSheet.create({
 	boxBody: { gap: spacing.sm, padding: spacing.md },
 	labelMenu: { width: LABEL_MENU_WIDTH },
 	points: { paddingVertical: spacing.xs },
-	point: { minHeight: MIN_TOUCH, flexDirection: 'row', alignItems: 'center', gap: spacing.sm, paddingLeft: spacing.md },
+	point: { minHeight: POINT_ROW_HEIGHT, flexDirection: 'row', alignItems: 'center', gap: spacing.sm, paddingLeft: spacing.md },
 	marker: { width: MARKER_SIZE, alignSelf: 'stretch', alignItems: 'center', justifyContent: 'center' },
 	// The line joining a point with its neighbors, from the edge of the row to the number.
-	link: { position: 'absolute', width: 2, height: (MIN_TOUCH - MARKER_SIZE) / 2, backgroundColor: `${colors.blue}80` },
+	link: { position: 'absolute', width: 2, height: (POINT_ROW_HEIGHT - MARKER_SIZE) / 2, backgroundColor: `${colors.blue}80` },
 	linkUp: { top: 0 },
 	linkDown: { bottom: 0 },
 	number: { width: MARKER_SIZE, height: MARKER_SIZE, borderRadius: radius.full, borderWidth: 2, borderColor: colors.blue, backgroundColor: `${colors.blue}40`, alignItems: 'center', justifyContent: 'center' },
 	numberText: { ...typography.small, color: colors.text, fontWeight: '700' },
 	name: { ...typography.body, flex: 1 },
 	distance: { ...typography.mono, color: colors.text, fontWeight: '700', backgroundColor: colors.chip, borderRadius: radius.full, paddingHorizontal: spacing.sm, paddingVertical: 2 },
-	remove: { width: MIN_TOUCH, height: MIN_TOUCH, alignItems: 'center', justifyContent: 'center' },
+	remove: { width: POINT_ROW_HEIGHT, height: POINT_ROW_HEIGHT, alignItems: 'center', justifyContent: 'center' },
 	pathRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
 	path: { flex: 1, minHeight: CONTROL_HEIGHT, justifyContent: 'center', borderRadius: radius.md, backgroundColor: colors.chip, paddingHorizontal: spacing.md, paddingVertical: spacing.sm },
 	pathText: { ...typography.mono, color: colors.blue },
@@ -69,7 +71,12 @@ export const MeasureTool = ({ ctx }) => {
 	const { accent, accentBright } = useTheme();
 	const showToast = useToast();
 
-	useMapPicker(setPicker, point => setPoints(current => [...current, point]), { map: true, node: true });
+	// Tapping a point again takes it off, as on the website, so one place is never measured to itself.
+	useMapPicker(setPicker, point => setPoints(current => {
+		const same = indexOfSamePoint(current, point);
+
+		return same === -1 ? [...current, point] : current.filter((_, index) => index !== same);
+	}), { map: true, node: true });
 
 	useOverlayCleanup(setOverlay);
 
@@ -134,7 +141,7 @@ export const MeasureTool = ({ ctx }) => {
 									</View>
 									<Text style={styles.name} numberOfLines={1}>{nameOf(point, i)}</Text>
 									{i > 0 && <Text style={styles.distance}>+{formatDistance(segments[i - 1].distance)}</Text>}
-									<Touchable style={styles.remove} onPress={() => setPoints(current => current.filter((_, index) => index !== i))} accessibilityLabel={t('measure:removePoint', { n: i + 1 })}>
+									<Touchable style={styles.remove} hitSlop={(MIN_TOUCH - POINT_ROW_HEIGHT) / 2} onPress={() => setPoints(current => current.filter((_, index) => index !== i))} accessibilityLabel={t('measure:removePoint', { n: i + 1 })}>
 										<Icon name="close" size={16} color={colors.textMuted} />
 									</Touchable>
 								</View>

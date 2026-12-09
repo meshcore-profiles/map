@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { describePoint, pointFromLink, pointFromText } from '../src/points.js';
+import { describePoint, indexOfSamePoint, pointFromLink, pointFromNode, pointFromText } from '../src/points.js';
 
 const node = { lat: 52.2, lon: 21, adv_name: 'Alpha', public_key: 'ab'.repeat(32), type: 2, params: { freq: 869.5 } };
 
@@ -20,4 +20,14 @@ test('typed text is read as a position or as a node', () => {
 test('a point is described by its name, else by its position', () => {
 	assert.equal(describePoint({ lat: 1, lng: 2, label: 'Alpha' }), 'Alpha');
 	assert.equal(describePoint({ lat: 1, lng: 2, label: null }), '1.00000, 2.00000');
+});
+
+test('a point is found again by its node key or by its position', () => {
+	const other = { lat: 10, lng: 10, label: null };
+	const points = [pointFromNode(node), other];
+
+	assert.equal(indexOfSamePoint(points, pointFromNode({ ...node, lat: 53 })), 0);
+	assert.equal(indexOfSamePoint(points, { lat: 10.000001, lng: 10, label: null }), 1);
+	assert.equal(indexOfSamePoint(points, { lat: 11, lng: 10, label: null }), -1);
+	assert.equal(indexOfSamePoint(points, pointFromNode({ ...node, public_key: 'cd'.repeat(32), lat: 10, lon: 10 })), 1);
 });

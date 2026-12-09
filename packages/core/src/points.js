@@ -28,3 +28,11 @@ export const pointFromText = (text, nodes) => {
 export const suggestionQuery = text => parseLatLng(text) ? '' : text.trim();
 
 export const describePoint = point => point.label ?? `${point.lat.toFixed(5)}, ${point.lng.toFixed(5)}`;
+
+// How near two points without a node are to count as one spot (about a meter), so a second tap on the same place is not a new point.
+const SAME_SPOT_DEGREES = 0.00001;
+
+// Where a point already stands in a list: a node by its key, any other point by its position. -1 when it is not there.
+export const indexOfSamePoint = (points, point) => points.findIndex(other => point.key && other.key
+	? other.key === point.key
+	: Math.abs(other.lat - point.lat) < SAME_SPOT_DEGREES && Math.abs(other.lng - point.lng) < SAME_SPOT_DEGREES);

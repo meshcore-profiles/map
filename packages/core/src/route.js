@@ -29,6 +29,13 @@ export const routeTokenForNode = (node, nodes) => {
 	return byName ? node.adv_name : node.public_key.slice(0, 12);
 };
 
+// The node the route text ends with, null when it ends with nothing that leads to one.
+export const lastRouteNode = (raw, nodes) => {
+	const last = splitRouteTokens(raw).at(-1);
+
+	return last ? resolveRouteToken(last, nodes) : null;
+};
+
 // Adds a token after those already written, separated by a comma as in the path field of the MeshCore app.
 export const appendRouteToken = (raw, token) => {
 	const written = raw.replace(/[\s,>]+$/, '');

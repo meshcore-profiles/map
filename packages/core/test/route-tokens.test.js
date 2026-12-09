@@ -4,7 +4,7 @@ import { buildRouteQuery, parseMapLink, parseRoute } from '../src/links.js';
 import { buildMeshCorePath } from '../src/measure.js';
 import { tooCloseForSight } from '../src/los.js';
 import { suggestionQuery } from '../src/points.js';
-import { appendRouteToken, lastRouteToken, replaceLastRouteToken, resolveRouteToken, routeTokenForNode } from '../src/route.js';
+import { appendRouteToken, lastRouteNode, lastRouteToken, replaceLastRouteToken, resolveRouteToken, routeTokenForNode } from '../src/route.js';
 
 test('nodes are suggested for names and keys, not for coordinates', () => {
 	assert.equal(suggestionQuery(' wałcz '), 'wałcz');
@@ -73,4 +73,13 @@ test('a route travels in a link and prefers the nodes that forward packets', () 
 	assert.equal(resolveRouteToken('A1', [client, repeater]), repeater);
 	assert.equal(resolveRouteToken('a1000000', [client, repeater]), client);
 	assert.equal(resolveRouteToken('a1', [client, repeater, named]), named);
+});
+
+test('the node a route ends with is found, nothing for an empty or unknown end', () => {
+	const nodes = [{ adv_name: 'Alpha', public_key: 'ab'.repeat(32), type: 2, lat: 1, lon: 1 }];
+
+	assert.equal(lastRouteNode('Alpha', nodes), nodes[0]);
+	assert.equal(lastRouteNode('Zulu, abab, ', nodes), nodes[0]);
+	assert.equal(lastRouteNode('', nodes), null);
+	assert.equal(lastRouteNode('Zulu', nodes), null);
 });

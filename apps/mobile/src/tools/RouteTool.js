@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { StyleSheet, Text } from 'react-native';
 import { formatDistance } from '@meshcore-map/core/geo';
 import { buildRouteQuery } from '@meshcore-map/core/links';
-import { appendRouteToken, buildRoute, lastRouteToken, replaceLastRouteToken, routeTokenForNode } from '@meshcore-map/core/route';
+import { appendRouteToken, buildRoute, lastRouteNode, lastRouteToken, replaceLastRouteToken, routeTokenForNode } from '@meshcore-map/core/route';
 import { useI18n } from '../i18n';
 import { useShareLink } from '../state/useShareLink';
 import { Button } from '../ui/Button';
@@ -55,6 +55,8 @@ export const RouteTool = ({ ctx }) => {
 	};
 
 	useMapPicker(setPicker, point => {
+		if (lastRouteNode(input, nodes)?.public_key === point.key) return;
+
 		const token = routeTokenForNode({ adv_name: point.label, public_key: point.key }, nodes);
 		showRoute(appendRouteToken(input, token));
 	}, { node: true });
