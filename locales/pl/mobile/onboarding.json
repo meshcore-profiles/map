@@ -116,7 +116,7 @@
 	},
 	"summary": {
 		"total": "Łączna liczba węzłów",
-		"nearby": "Repeatery w promieniu {{radius}} km",
+		"nearby": "Repeatery do {{radius}} km",
 		"nearest": "Najbliższy repeater",
 		"nearestDistance": "Odległość"
 	}
