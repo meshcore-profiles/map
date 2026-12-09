@@ -82,7 +82,8 @@
 	"offline": {
 		"needsLocation": "Ustaw lokalizację, aby pobrać mapę okolicy.",
 		"title": "Mapa offline",
-		"text": "Zapisz mapę okolicy na urządzeniu, żeby mieć ją pod ręką także tam, gdzie nie ma internetu.",
+		"finished": "Wszystko gotowe!",
+		"text": "Zapisz mapę swojej okolicy na urządzeniu, aby korzystać z niej również bez dostępu do internetu, np. podczas awarii sieci.",
 		"radius": "{{radius}} km",
 		"note": "Aplikacja pobierze z OpenFreeMap obszar zaznaczony ramką. Jeśli masz ograniczony pakiet danych, skorzystaj z Wi-Fi. Kolejne obszary możesz pobrać w sekcji \"Mapy offline\".",
 		"download": "Pobierz mapę (ok. {{size}} MB)",
@@ -117,7 +118,7 @@
 	"summary": {
 		"total": "Łączna liczba węzłów",
 		"nearby": "Repeatery do {{radius}} km",
-		"nearest": "Najbliższy repeater",
+		"nearest": "Repeater najbliżej Ciebie",
 		"nearestDistance": "Odległość"
 	}
 }

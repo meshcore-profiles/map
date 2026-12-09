@@ -82,7 +82,8 @@
 	"offline": {
 		"needsLocation": "Set your location to download a map of your area.",
 		"title": "Offline map",
-		"text": "Save a map of your area to your device so you can access it even without an internet connection.",
+		"finished": "All done!",
+		"text": "Save a map of your area to your device so you can use it even without an internet connection, for example during a network outage.",
 		"radius": "{{radius}} km",
 		"note": "The app will download the area outlined on the map from OpenFreeMap. If you have a limited data plan, use Wi-Fi. You can download additional areas in the \"Offline maps\" section.",
 		"download": "Download map (approx. {{size}} MB)",
@@ -117,7 +118,7 @@
 	"summary": {
 		"total": "Total nodes",
 		"nearby": "Repeaters within {{radius}} km",
-		"nearest": "Nearest repeater",
+		"nearest": "Repeater closest to you",
 		"nearestDistance": "Distance"
 	}
 }

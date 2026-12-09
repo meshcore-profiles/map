@@ -30,6 +30,7 @@ export const OfflineStep = ({ progress, nextLabel, onNext, onPickOnMap, onPrevie
 	const [radius, setRadius] = useState(() => plans[0]?.radiusKm);
 	const plan = plans.find(item => item.radiusKm === radius) ?? plans[0];
 	const saved = download ? null : areas.find(area => area.complete) ?? null;
+	const finished = Boolean(saved) && progress.index === progress.count - 1;
 	const unfinished = download || saved ? null : areas.find(area => !area.complete) ?? null;
 	const overLimit = unfinished !== null && reachesSizeLimit(unfinished.bytes);
 	// An area being downloaded or already on the phone keeps its own frame, whatever the plan says by now.
@@ -57,7 +58,7 @@ export const OfflineStep = ({ progress, nextLabel, onNext, onPickOnMap, onPrevie
 			);
 		}
 
-		if (saved) return <Button label={nextLabel} onPress={onNext} />;
+		if (saved) return <Button label={finished ? t('onboarding:offline.finished') : nextLabel} onPress={onNext} />;
 
 		if (unfinished) {
 			return (
