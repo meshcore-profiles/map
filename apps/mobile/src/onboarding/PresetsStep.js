@@ -26,7 +26,7 @@ export const PresetsStep = ({ progress, nextLabel, onNext }) => {
 	);
 
 	const status = {
-		ready: { icon: 'preset', title: t('mobile:presets.count', { count: formatNumber(count) }), info: t('mobile:presets.offline') },
+		ready: { icon: 'check', title: t('mobile:presets.count', { count: formatNumber(count) }), info: t('mobile:presets.offline') },
 		pending: { icon: 'info', title: t('mobile:presets.downloading') },
 		failed: { icon: 'warning', title: t('mobile:presets.missing'), info: t('onboarding:presets.failed') },
 	}[state];

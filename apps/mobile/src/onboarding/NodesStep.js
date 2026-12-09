@@ -74,7 +74,7 @@ export const NodesStep = ({ progress, offerRegion, nextLabel, onNext }) => {
 	};
 
 	return (
-		<StepLayout progress={progress} icon="paper-line" iconBeside title={t('onboarding:nodes.title')} text={t(offerRegion ? 'onboarding:region.text' : 'onboarding:nodes.text')} footer={renderFooter()}>
+		<StepLayout progress={progress} icon="list-bulleted" iconBeside title={t('onboarding:nodes.title')} text={t(offerRegion ? 'onboarding:region.text' : 'onboarding:nodes.text')} footer={renderFooter()}>
 			{offerRegion && <RegionPicker region={region} disabled={busy} onChange={scope => update({ region: scope })} />}
 			{busy && (
 				<InfoCard>
