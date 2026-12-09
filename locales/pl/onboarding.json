@@ -5,24 +5,24 @@
 	"step": "Krok {{step}} z {{count}}",
 	"welcome": {
 		"title": "Witaj w MeshCore Map",
-		"text": "Skonfiguruj aplikację i wybierz dane, które chcesz mieć dostępne również offline.",
+		"text": "Poznaj sieć MeshCore w swojej okolicy i na całym świecie. Odkrywaj węzły, analizuj zasięg radiowy i planuj łączność.",
 		"start": "Rozpocznij",
 		"nodes": {
 			"title": "Węzły sieci MeshCore",
-			"info": "Znajduj repeatery, companiony, room serwery i czujniki."
+			"info": "Wyszukuj repeatery, companiony, room serwery i czujniki oraz przeglądaj informacje o nich."
 		},
 		"offline": {
 			"title": "Dostęp offline",
-			"info": "Przeglądaj pobraną listę węzłów bez dostępu do internetu."
+			"info": "Pobierz mapę wybranego obszaru i listę węzłów, aby korzystać z nich również bez dostępu do internetu."
 		},
 		"tools": {
-			"title": "Narzędzia terenowe",
-			"info": "Analizuj ukształtowanie terenu i zasięg radiowy, wyznaczaj trasy między węzłami oraz mierz odległości."
+			"title": "Narzędzia analityczne",
+			"info": "Analizuj profile terenu, widoczność optyczną i teoretyczny zasięg radiowy, rysuj trasy między węzłami oraz mierz odległości."
 		}
 	},
 	"location": {
 		"title": "Twoja lokalizacja",
-		"text": "Ustaw lokalizację, aby zobaczyć swoją pozycję na mapie i znaleźć pobliskie repeatery. Możesz to zrobić później.",
+		"text": "Gdy ustawisz lokalizację, zobaczysz, gdzie jesteś na mapie, i łatwiej znajdziesz pobliskie repeatery. Możesz też pominąć ten krok i ustawić lokalizację później.",
 		"allow": "Użyj lokalizacji urządzenia",
 		"set": {
 			"gps": "Ustalono lokalizację",
@@ -33,7 +33,7 @@
 		"uses": {
 			"map": {
 				"title": "Twoja pozycja na mapie",
-				"info": "Jeśli użyjesz lokalizacji urządzenia, Twoja pozycja będzie odświeżana, gdy aplikacja jest otwarta."
+				"info": "Jeśli wybierzesz lokalizację urządzenia, aplikacja będzie aktualizować Twoją pozycję podczas korzystania z mapy."
 			},
 			"offline": {
 				"title": "Mapa okolicy offline",
@@ -49,13 +49,12 @@
 		"text": "Wybierz region, dla którego chcesz pobrać listę węzłów MeshCore.",
 		"pl": {
 			"title": "Tylko Polska",
-			"info": "Pobierzesz mniej danych, a mapa może działać płynniej na starszych urządzeniach."
+			"info": "Mniej danych i płynniejsza mapa na starszych urządzeniach. Bez węzłów za granicą, także tuż przy granicy."
 		},
 		"all": {
 			"title": "Cały świat",
-			"info": "Pełna lista węzłów MeshCore dostępnych na publicznej mapie."
-		},
-		"note": "Jeśli jesteś w pobliżu polskiej granicy, wybierz opcję \"Cały świat\", aby uwzględnić węzły w sąsiednich krajach. Region możesz później zmienić w ustawieniach, w sekcji \"Węzły\"."
+			"info": "Wszystkie węzły z publicznej mapy, także z sąsiednich krajów."
+		}
 	},
 	"nodes": {
 		"title": "Lista węzłów",
@@ -66,7 +65,7 @@
 		"source": "Dane pochodzą z publicznej mapy map.meshcore.io i obejmują tylko węzły udostępnione przez ich właścicieli. W Twojej okolicy mogą działać również repeatery niewidoczne na mapie."
 	},
 	"presets": {
-		"text": "Gotowe konfiguracje radiowe MeshCore, pobierane automatycznie.",
+		"text": "Aplikacja automatycznie pobiera gotowe konfiguracje radiowe MeshCore, dzięki czemu możesz z nich korzystać także offline.",
 		"failed": "Sprawdź połączenie z internetem. Aplikacja ponowi próbę po zakończeniu konfiguracji.",
 		"later": "Kontynuuj bez pobierania",
 		"uses": {
@@ -76,16 +75,16 @@
 			},
 			"coverage": {
 				"title": "Analiza zasięgu",
-				"info": "Uzupełnij parametry jednym wyborem."
+				"info": "Wybierz preset, aby automatycznie uzupełnić parametry radiowe."
 			}
 		}
 	},
 	"offline": {
 		"needsLocation": "Ustaw lokalizację, aby pobrać mapę okolicy.",
 		"title": "Mapa offline",
-		"text": "Korzystaj z mapy w terenie, również bez dostępu do internetu.",
+		"text": "Zapisz mapę okolicy na urządzeniu, żeby mieć ją pod ręką także tam, gdzie nie ma internetu.",
 		"radius": "{{radius}} km",
-		"note": "Ramka wyznacza obszar pobierania z OpenFreeMap. Przy ograniczonym pakiecie danych użyj Wi-Fi. Kolejne obszary pobierzesz w sekcji \"Mapy offline\".",
+		"note": "Aplikacja pobierze z OpenFreeMap obszar zaznaczony ramką. Jeśli masz ograniczony pakiet danych, skorzystaj z Wi-Fi. Kolejne obszary możesz pobrać w sekcji \"Mapy offline\".",
 		"download": "Pobierz mapę (ok. {{size}} MB)",
 		"areaName": "Moja okolica",
 		"saved": "Pobrano obszar",

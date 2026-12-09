@@ -5,24 +5,24 @@
 	"step": "Step {{step}} of {{count}}",
 	"welcome": {
 		"title": "Welcome to MeshCore Map",
-		"text": "Set up the app and choose what to download for offline use.",
+		"text": "Explore the MeshCore network near you and around the world. Discover nodes, analyze radio coverage, and plan your communications.",
 		"start": "Get started",
 		"nodes": {
 			"title": "MeshCore network nodes",
-			"info": "Discover repeaters, companions, room servers, and sensors."
+			"info": "Search for repeaters, companions, room servers, and sensors, and view their details."
 		},
 		"offline": {
 			"title": "Offline access",
-			"info": "View saved node data without an internet connection."
+			"info": "Download a map of your chosen area and the node list so you can use both offline."
 		},
 		"tools": {
-			"title": "Field tools",
-			"info": "Analyze terrain and radio coverage, plan routes between nodes, and measure distances."
+			"title": "Analysis tools",
+			"info": "Analyze terrain profiles, optical line of sight, and theoretical radio coverage, draw routes between nodes, and measure distances."
 		}
 	},
 	"location": {
 		"title": "Your location",
-		"text": "Set your location to see your position on the map and find nearby repeaters. You can do this later.",
+		"text": "Set your location to see where you are on the map and find nearby repeaters more easily. You can also skip this step and set your location later.",
 		"allow": "Use device location",
 		"set": {
 			"gps": "Location found",
@@ -33,7 +33,7 @@
 		"uses": {
 			"map": {
 				"title": "Your position on the map",
-				"info": "When you use device location, your position updates while the app is open."
+				"info": "If you use your device's location, the app updates your position as you use the map."
 			},
 			"offline": {
 				"title": "Offline map of your area",
@@ -49,13 +49,12 @@
 		"text": "Choose a region for downloading MeshCore node data.",
 		"pl": {
 			"title": "Poland only",
-			"info": "Download less data. The map may run more smoothly on older devices."
+			"info": "Download less data for smoother performance on older devices. This option covers nodes within Poland's borders."
 		},
 		"all": {
 			"title": "Worldwide",
-			"info": "All MeshCore nodes shown on the public map."
-		},
-		"note": "If you're near the Polish border, choose Worldwide to include nodes in neighboring countries. You can change the region later under Nodes in settings."
+			"info": "All nodes shown on the public map, including those just across the Polish border."
+		}
 	},
 	"nodes": {
 		"title": "Node list",
@@ -66,7 +65,7 @@
 		"source": "Node data comes from the public map at map.meshcore.io and includes only nodes that their owners have chosen to share publicly. Additional repeaters may be operating in your area."
 	},
 	"presets": {
-		"text": "Predefined MeshCore radio configurations, downloaded automatically.",
+		"text": "The app automatically downloads MeshCore radio presets so you can use them offline, too.",
 		"failed": "Check your internet connection. The app will retry after setup.",
 		"later": "Continue without downloading",
 		"uses": {
@@ -76,16 +75,16 @@
 			},
 			"coverage": {
 				"title": "Coverage analysis",
-				"info": "Fill in parameters with a single selection."
+				"info": "Select a preset to fill in the radio parameters automatically."
 			}
 		}
 	},
 	"offline": {
 		"needsLocation": "Set your location to download a map of your area.",
 		"title": "Offline map",
-		"text": "Use the map in the field, even without an internet connection.",
+		"text": "Save a map of your area to your device so you have it handy wherever you go, even without an internet connection.",
 		"radius": "{{radius}} km",
-		"note": "The outlined area will be downloaded from OpenFreeMap. Use Wi-Fi if you have a limited data plan. Download additional areas in the \"Offline maps\" section.",
+		"note": "The app downloads the outlined area from OpenFreeMap. If you have a limited data plan, use Wi-Fi. You can download more areas under \"Offline maps\".",
 		"download": "Download map (approx. {{size}} MB)",
 		"areaName": "My local area",
 		"saved": "Area downloaded",
