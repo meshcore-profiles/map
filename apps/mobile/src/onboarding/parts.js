@@ -8,7 +8,7 @@ import { ValueRow } from '../ui/Layout';
 import { BackdropContext } from './SetupBackground';
 
 const ICON_BOX = 40;
-const BLUR_INTENSITY = 40;
+const BLUR_INTENSITY = 34;
 // Android divides the intensity by this to get the blur radius (4 by default); the darkness of the tint stays.
 const BLUR_REDUCTION = 6;
 
@@ -27,14 +27,18 @@ const styles = StyleSheet.create({
 // Let the surface show through a control's background and border.
 export const clear = { backgroundColor: 'transparent', borderColor: 'transparent' };
 
-// Cards over the map use an opaque background. Other cards use a black tint and blur the backdrop on supported devices.
-export const Surface = ({ children }) => {
+// A box that blurs the backdrop of the setup behind it on supported devices. Over the map there is no backdrop, so it is a plain View with the fallback style.
+// The shape (radius, overflow) comes from the style.
+export const Blur = ({ style, fallback, children }) => {
 	const backdrop = useContext(BackdropContext);
 
-	if (!backdrop) return <View style={[styles.surface, styles.solid]}>{children}</View>;
+	if (!backdrop) return <View style={[style, fallback]}>{children}</View>;
 
-	return <BlurView style={styles.surface} tint="systemChromeMaterialDark" intensity={BLUR_INTENSITY} blurReductionFactor={BLUR_REDUCTION} blurMethod="dimezisBlurViewSdk31Plus" blurTarget={backdrop}>{children}</BlurView>;
+	return <BlurView style={style} tint="systemChromeMaterialDark" intensity={BLUR_INTENSITY} blurReductionFactor={BLUR_REDUCTION} blurMethod="dimezisBlurViewSdk31Plus" blurTarget={backdrop}>{children}</BlurView>;
 };
+
+// Cards over the map use an opaque background. Other cards use a black tint and blur the backdrop on supported devices.
+export const Surface = ({ children }) => <Blur style={styles.surface} fallback={styles.solid}>{children}</Blur>;
 
 export const InfoCard = ({ children }) => <Surface><View style={styles.content}>{children}</View></Surface>;
 

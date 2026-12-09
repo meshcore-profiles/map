@@ -7,6 +7,7 @@ import { colors, MIN_TOUCH, radius, spacing, surface, tint, typography } from '.
 import { Icon } from '../ui/Icon';
 import { SHEET_BLEED, sheetEdges } from '../ui/Sheet';
 import { Touchable } from '../ui/Touchable';
+import { Blur } from './parts';
 
 const MAX_WIDTH = 480;
 // Limit the panel height to keep part of the map visible.
@@ -34,13 +35,13 @@ const styles = StyleSheet.create({
 	scroll: { flexGrow: 0, flexShrink: 1 },
 	pageScroll: { flexGrow: 1, justifyContent: 'center' },
 	content: { paddingHorizontal: spacing.xl, paddingBottom: spacing.md, gap: spacing.md },
-	badge: { width: BADGE_SIZE, height: BADGE_SIZE, borderRadius: radius.full, borderWidth: 1, alignSelf: 'center', alignItems: 'center', justifyContent: 'center' },
+	badge: { width: BADGE_SIZE, height: BADGE_SIZE, borderRadius: radius.full, borderWidth: 1, overflow: 'hidden', alignSelf: 'center', alignItems: 'center', justifyContent: 'center' },
 	// The title and its description read as one; what follows them stands a little further off.
 	heading: { gap: spacing.xs, marginBottom: spacing.sm },
 	title: { ...typography.display, textAlign: 'center' },
 	text: { ...typography.body, color: colors.textMuted, textAlign: 'center' },
 	sideHeading: { flexDirection: 'row', alignItems: 'center', gap: spacing.md, marginBottom: spacing.sm },
-	sideBadge: { width: SIDE_BADGE_SIZE, height: SIDE_BADGE_SIZE, borderRadius: radius.full, borderWidth: 1, alignItems: 'center', justifyContent: 'center' },
+	sideBadge: { width: SIDE_BADGE_SIZE, height: SIDE_BADGE_SIZE, borderRadius: radius.full, borderWidth: 1, overflow: 'hidden', alignItems: 'center', justifyContent: 'center' },
 	sideWords: { flex: 1, gap: spacing.xs },
 	left: { textAlign: 'left' },
 	footer: { paddingHorizontal: spacing.xl, paddingTop: spacing.sm, gap: spacing.md },
@@ -73,12 +74,12 @@ export const StepLayout = ({ progress: { index, count, onBack, onClose }, icon, 
 	);
 	const heading = iconBeside ? (
 		<View style={styles.sideHeading}>
-			<View style={[styles.sideBadge, tint(accent)]}><Icon name={icon} size={SIDE_BADGE_ICON_SIZE} color={accentBright} /></View>
+			<Blur style={[styles.sideBadge, tint(accent)]}><Icon name={icon} size={SIDE_BADGE_ICON_SIZE} color={accentBright} /></Blur>
 			<View style={styles.sideWords}>{words}</View>
 		</View>
 	) : (
 		<>
-			{media ?? (!overMap && <View style={[styles.badge, tint(accent)]}><Icon name={icon} size={BADGE_ICON_SIZE} color={accentBright} /></View>)}
+			{media ?? (!overMap && <Blur style={[styles.badge, tint(accent)]}><Icon name={icon} size={BADGE_ICON_SIZE} color={accentBright} /></Blur>)}
 			<View style={styles.heading}>{words}</View>
 		</>
 	);
