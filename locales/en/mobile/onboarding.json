@@ -83,7 +83,7 @@
 		"needsLocation": "Set your location to download a map of your area.",
 		"title": "Offline map",
 		"finished": "All done!",
-		"text": "Save a map of your area to your device so you can use it even without an internet connection, for example during a network outage.",
+		"text": "Save a map of your area to your device so you can use it even without an internet connection, for example during a telecommunications network outage.",
 		"radius": "{{radius}} km",
 		"note": "The app will download the area outlined on the map from OpenFreeMap. If you have a limited data plan, use Wi-Fi. You can download additional areas in the \"Offline maps\" section.",
 		"download": "Download map (approx. {{size}} MB)",
