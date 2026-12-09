@@ -17,13 +17,13 @@ const styles = StyleSheet.create({
 	totalLabel: { ...typography.label, flexShrink: 1 },
 	totalValue: typography.display,
 	grid: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm },
-	tile: { ...card, backgroundColor: colors.chip, flexGrow: 1, flexBasis: '45%', flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
+	tile: { ...card, paddingVertical: spacing.sm, backgroundColor: `${colors.text}0f`, borderWidth: 1, borderColor: `${colors.text}14`, flexGrow: 1, flexBasis: '45%', flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
 	words: { flex: 1 },
-	value: typography.label,
-	label: typography.caption,
+	value: { ...typography.label, lineHeight: 20, includeFontPadding: false },
+	label: { ...typography.caption, lineHeight: 16, includeFontPadding: false },
 });
 
-// A number with what it counts, a few of them side by side.
+// A number with what it counts, a few of them side by side. A faint light layer, neither the accent (that marks a selected choice) nor a dark track.
 const Tile = ({ icon, color, value, label }) => (
 	<View style={styles.tile} accessible>
 		{icon && <Icon name={icon} size={22} color={color} />}

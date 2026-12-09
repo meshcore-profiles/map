@@ -34,7 +34,7 @@ const styles = StyleSheet.create({
 	segment: { flex: 1, height: 6, borderRadius: radius.full, backgroundColor: `${colors.text}33` },
 	scroll: { flexGrow: 0, flexShrink: 1 },
 	pageScroll: { flexGrow: 1, justifyContent: 'center' },
-	content: { paddingHorizontal: spacing.xl, paddingBottom: spacing.md, gap: spacing.md },
+	content: { paddingHorizontal: spacing.lg, paddingBottom: spacing.md, gap: spacing.md },
 	badge: { width: BADGE_SIZE, height: BADGE_SIZE, borderRadius: radius.full, borderWidth: 1, overflow: 'hidden', alignSelf: 'center', alignItems: 'center', justifyContent: 'center' },
 	// The title and its description read as one; what follows them stands a little further off.
 	heading: { gap: spacing.xs, marginBottom: spacing.sm },
@@ -44,7 +44,7 @@ const styles = StyleSheet.create({
 	sideBadge: { width: SIDE_BADGE_SIZE, height: SIDE_BADGE_SIZE, borderRadius: radius.full, borderWidth: 1, overflow: 'hidden', alignItems: 'center', justifyContent: 'center' },
 	sideWords: { flex: 1, gap: spacing.xs },
 	left: { textAlign: 'left' },
-	footer: { paddingHorizontal: spacing.xl, paddingTop: spacing.sm, gap: spacing.md },
+	footer: { paddingHorizontal: spacing.lg, paddingTop: spacing.sm, gap: spacing.md },
 });
 
 // iconBeside puts a smaller icon to the left of the title and the text, which saves height. A null onBack hides the Back button; onClose, given in a guide opened again, adds one that leaves it. Custom media replaces the default icon, which is left out over the map to save room.

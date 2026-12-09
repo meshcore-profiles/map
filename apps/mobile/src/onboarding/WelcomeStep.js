@@ -5,7 +5,7 @@ import { useSettings } from '../state/SettingsContext';
 import { radius } from '../theme';
 import { Button } from '../ui/Button';
 import { SegmentedControl } from '../ui/Choice';
-import { clear, InfoCard, InfoRow, Surface } from './parts';
+import { InfoCard, InfoRow, Surface, translucent } from './parts';
 import { StepLayout } from './StepLayout';
 
 const APP_ICON = require('../../assets/icon.png');
@@ -36,7 +36,7 @@ export const WelcomeStep = ({ progress, onNext }) => {
 			</InfoCard>
 			<Surface>
 				<SegmentedControl
-					style={clear}
+					style={translucent}
 					value={settings.language}
 					onChange={language => update({ language })}
 					options={languageOptions(t('mobile:settings.languageAuto'))}

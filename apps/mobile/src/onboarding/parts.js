@@ -24,8 +24,8 @@ const styles = StyleSheet.create({
 	info: { ...typography.secondary, lineHeight: 18 },
 });
 
-// Let the surface show through a control's background and border.
-export const clear = { backgroundColor: 'transparent', borderColor: 'transparent' };
+// A control's track that keeps its outline and shows the surface through a darker, translucent background.
+export const translucent = { backgroundColor: `${colors.bg}66` };
 
 // A box that blurs the backdrop of the setup behind it on supported devices. Over the map there is no backdrop, so it is a plain View with the fallback style.
 // The shape (radius, overflow) comes from the style.
