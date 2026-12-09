@@ -1,0 +1,1503 @@
+==============================================
+Angielski (Stany Zjednoczone) - en-US
+==============================================
+
+NAZWA APLIKACJI
+MeshCore Map
+
+KRÓTKI OPIS (71/80 znaków)
+Interactive map of MeshCore nodes with analysis tools and offline mode.
+
+PEŁNY OPIS (1739/4000 znaków)
+MeshCore Map is an interactive map of MeshCore network nodes with tools for terrain analysis, radio coverage estimation and network expansion planning. The app allows you to explore nodes in Poland and around the world, including in offline mode.
+
+The app is a new project under active development. Future updates are planned to introduce new features, tools and improvements.
+
+// MAIN FEATURES
+• Interactive map of MeshCore nodes.
+• Display of repeaters, companions and room servers.
+• Search and clustering of nodes on the map.
+• Node status indicators based on recent activity.
+• Choice of data coverage: Poland or worldwide.
+• Offline mode support.
+
+// TOOLS
+• Measure distances between nodes or any points on the map.
+• Draw routes using node names or public keys.
+• Analyze terrain elevation profiles.
+• Analyze line of sight, taking antenna heights into account.
+• Estimate radio coverage based on terrain and radio parameters.
+
+// OFFLINE MODE
+Previously downloaded node data and previously viewed map areas remain available without an internet connection.
+
+// NETWORK EXPANSION PLANNING
+Analyze terrain, identify potential obstacles and estimate radio coverage. The available tools help you choose locations for new repeaters and expand the existing MeshCore network.
+
+// ANALYSIS ACCURACY
+Radio coverage calculations are estimates. Actual coverage may vary depending on terrain, vegetation, buildings and the parameters of the equipment used.
+
+// INFORMATION
+The app is developed as part of the MeshCore Poland community and the MeshCore Profiles project.
+
+Global map: https://map.meshcoreprofiles.com
+MeshCore Profiles project: https://meshcoreprofiles.com
+MeshCore Poland community and documentation: https://meshcorepolska.org
+
+
+==============================================
+Arabski - ar
+==============================================
+
+NAZWA APLIKACJI
+خريطة MeshCore
+
+KRÓTKI OPIS (71/80 znaków)
+خريطة تفاعلية لعُقد MeshCore مع أدوات للتحليل ووضع دون اتصال بالإنترنت.
+
+PEŁNY OPIS (1621/4000 znaków)
+خريطة MeshCore هي خريطة تفاعلية لعُقد شبكة MeshCore مزودة بأدوات لتحليل التضاريس وتقدير تغطية الإشارة اللاسلكية والتخطيط لتوسيع الشبكة. يتيح التطبيق استعراض العُقد في بولندا وفي جميع أنحاء العالم، بما في ذلك وضع عدم الاتصال بالإنترنت.
+
+التطبيق مشروع جديد لا يزال قيد التطوير النشط. ومن المخطط إضافة ميزات وأدوات وتحسينات جديدة في التحديثات القادمة.
+
+// الميزات الرئيسية
+• خريطة تفاعلية لعُقد MeshCore.
+• عرض المكررات (Repeaters) والأجهزة المرافقة (Companions) وخوادم الغرف (Room Servers).
+• البحث عن العُقد وتجميعها على الخريطة.
+• مؤشرات حالة العُقد بناءً على آخر نشاط لها.
+• اختيار نطاق البيانات: بولندا أو العالم بأسره.
+• دعم وضع عدم الاتصال بالإنترنت.
+
+// الأدوات
+• قياس المسافات بين العُقد أو أي نقاط على الخريطة.
+• رسم المسارات باستخدام أسماء العُقد أو مفاتيحها العامة.
+• تحليل المقطع الارتفاعي للتضاريس.
+• تحليل خط الرؤية مع مراعاة ارتفاع الهوائيات.
+• تقدير تغطية الإشارة اللاسلكية بناءً على التضاريس ومعلمات الراديو.
+
+// وضع عدم الاتصال بالإنترنت
+تظل بيانات العُقد التي تم تنزيلها سابقًا وأجزاء الخريطة التي تم استعراضها متاحة دون اتصال بالإنترنت.
+
+// التخطيط لتوسيع الشبكة
+حلّل التضاريس وحدد العوائق المحتملة وقدّر تغطية الإشارة اللاسلكية. تساعدك الأدوات المتاحة على اختيار مواقع المكررات الجديدة وتوسيع شبكة MeshCore الحالية.
+
+// دقة التحليلات
+حسابات التغطية اللاسلكية تقديرية. قد تختلف التغطية الفعلية حسب التضاريس والغطاء النباتي والمباني ومعلمات المعدات المستخدمة.
+
+// معلومات
+يُطوَّر التطبيق ضمن مجتمع MeshCore بولندا ومشروع MeshCore Profiles.
+
+الخريطة العالمية: https://map.meshcoreprofiles.com
+مشروع MeshCore Profiles: https://meshcoreprofiles.com
+مجتمع MeshCore بولندا والوثائق: https://meshcorepolska.org
+
+
+==============================================
+Bułgarski - bg
+==============================================
+
+NAZWA APLIKACJI
+Карта MeshCore
+
+KRÓTKI OPIS (78/80 znaków)
+Интерактивна карта на MeshCore възлите с инструменти за анализ и офлайн режим.
+
+PEŁNY OPIS (1958/4000 znaków)
+Карта MeshCore е интерактивна карта на възлите в мрежата MeshCore с инструменти за анализ на релефа, оценка на радиопокритието и планиране на разширяването на мрежата. Приложението позволява преглед на възлите в Полша и по целия свят, включително в офлайн режим.
+
+Приложението е нов проект в процес на активно разработване. В бъдещите актуализации се планира добавяне на нови функции, инструменти и подобрения.
+
+// ОСНОВНИ ФУНКЦИИ
+• Интерактивна карта на възлите на MeshCore.
+• Показване на ретранслатори (Repeaters), устройства Companion и сървъри Room Server.
+• Търсене и групиране на възли на картата.
+• Индикатори за състоянието на възлите според последната им активност.
+• Избор на обхват на данните: Полша или целият свят.
+• Поддръжка на офлайн режим.
+
+// ИНСТРУМЕНТИ
+• Измерване на разстояния между възли или произволни точки на картата.
+• Чертане на маршрути по имена на възли или публичните им ключове.
+• Анализ на височинния профил на терена.
+• Анализ на пряката видимост с отчитане на височината на антените.
+• Оценка на радиопокритието въз основа на релефа и радиопараметрите.
+
+// ОФЛАЙН РЕЖИМ
+Изтеглените по-рано данни за възлите и преглежданите участъци от картата остават достъпни без интернет връзка.
+
+// ПЛАНИРАНЕ НА РАЗШИРЯВАНЕТО НА МРЕЖАТА
+Анализирайте релефа, определяйте потенциалните препятствия и оценявайте радиопокритието. Наличните инструменти помагат при избора на места за нови ретранслатори и разширяването на съществуващата мрежа MeshCore.
+
+// ТОЧНОСТ НА АНАЛИЗИТЕ
+Изчисленията на радиопокритието са ориентировъчни. Реалното покритие може да се различава в зависимост от релефа, растителността, сградите и параметрите на използваното оборудване.
+
+// ИНФОРМАЦИЯ
+Приложението се разработва в рамките на общността MeshCore Полша и проекта MeshCore Profiles.
+
+Глобална карта: https://map.meshcoreprofiles.com
+Проект MeshCore Profiles: https://meshcoreprofiles.com
+Общност и документация на MeshCore Полша: https://meshcorepolska.org
+
+
+==============================================
+Chiński (tradycyjny) - zh-TW
+==============================================
+
+NAZWA APLIKACJI
+MeshCore 地圖
+
+KRÓTKI OPIS (30/80 znaków)
+互動式 MeshCore 節點地圖，提供分析工具及離線模式。
+
+PEŁNY OPIS (739/4000 znaków)
+MeshCore 地圖是一款 MeshCore 網路節點的互動式地圖，提供地形分析、無線電涵蓋範圍估算及網路擴建規劃工具。應用程式可瀏覽波蘭及全球各地的節點，並支援離線模式。
+
+本應用程式是一項正在積極開發的新專案，預計在後續更新中加入新功能、工具及改進項目。
+
+// 主要功能
+• 互動式 MeshCore 節點地圖。
+• 顯示中繼器（Repeater）、伴隨裝置（Companion）及聊天室伺服器（Room Server）。
+• 在地圖上搜尋及分群顯示節點。
+• 根據最近活動顯示節點狀態。
+• 選擇資料範圍：波蘭或全球。
+• 支援離線模式。
+
+// 工具
+• 測量節點之間或地圖上任意兩點的距離。
+• 依據節點名稱或公開金鑰繪製路徑。
+• 分析地形高程剖面。
+• 考量天線高度進行視線分析。
+• 根據地形及無線電參數估算涵蓋範圍。
+
+// 離線模式
+先前下載的節點資料及已瀏覽的地圖區域，在沒有網路連線時仍可使用。
+
+// 網路擴建規劃
+分析地形、辨識潛在障礙物並估算無線電涵蓋範圍。內建工具有助於選擇新中繼器的位置，以及擴建現有的 MeshCore 網路。
+
+// 分析準確性
+無線電涵蓋範圍的計算結果僅供估算。實際涵蓋範圍可能因地形、植被、建築物及所用設備的參數而有所不同。
+
+// 相關資訊
+本應用程式在 MeshCore 波蘭 社群及 MeshCore Profiles 專案框架下開發。
+
+全球地圖: https://map.meshcoreprofiles.com
+MeshCore Profiles 專案: https://meshcoreprofiles.com
+MeshCore 波蘭 社群及文件: https://meshcorepolska.org
+
+
+==============================================
+Chiński (uproszczony) - zh-CN
+==============================================
+
+NAZWA APLIKACJI
+MeshCore 地图
+
+KRÓTKI OPIS (30/80 znaków)
+交互式 MeshCore 节点地图，提供分析工具和离线模式。
+
+PEŁNY OPIS (734/4000 znaków)
+MeshCore 地图是一款 MeshCore 网络节点的交互式地图，提供地形分析、无线电覆盖范围估算和网络扩展规划工具。应用支持查看波兰及全球各地的节点，包括离线模式下的查看。
+
+本应用是一个正在积极开发的新项目，计划在后续更新中推出新功能、工具和改进。
+
+// 主要功能
+• 交互式 MeshCore 节点地图。
+• 显示中继器（Repeater）、伴侣设备（Companion）和聊天室服务器（Room Server）。
+• 在地图上搜索和聚合显示节点。
+• 根据最近活动显示节点状态。
+• 选择数据范围：波兰或全球。
+• 支持离线模式。
+
+// 工具
+• 测量节点之间或地图上任意两点的距离。
+• 根据节点名称或公钥绘制路线。
+• 分析地形高程剖面。
+• 考虑天线高度进行视距分析。
+• 根据地形和无线电参数估算覆盖范围。
+
+// 离线模式
+此前下载的节点数据和浏览过的地图区域在无互联网连接时仍可使用。
+
+// 网络扩展规划
+分析地形、识别潜在障碍物并估算无线电覆盖范围。应用提供的工具有助于选择新中继器的位置，并扩展现有的 MeshCore 网络。
+
+// 分析准确性
+无线电覆盖范围的计算结果为估算值。实际覆盖范围可能因地形、植被、建筑物及所用设备的参数而有所不同。
+
+// 相关信息
+本应用在 MeshCore 波兰 社区和 MeshCore Profiles 项目框架下开发。
+
+全球地图: https://map.meshcoreprofiles.com
+MeshCore Profiles 项目: https://meshcoreprofiles.com
+MeshCore 波兰 社区及文档: https://meshcorepolska.org
+
+
+==============================================
+Chorwacki - hr
+==============================================
+
+NAZWA APLIKACJI
+Karta MeshCore
+
+KRÓTKI OPIS (80/80 znaków)
+Interaktivna karta MeshCore čvorova s alatima za analizu i offline načinom rada.
+
+PEŁNY OPIS (1819/4000 znaków)
+Karta MeshCore interaktivna je karta čvorova mreže MeshCore s alatima za analizu terena, procjenu radijskog dometa i planiranje širenja mreže. Aplikacija omogućuje pregled čvorova u Poljskoj i diljem svijeta, uključujući izvanmrežni način rada.
+
+Aplikacija je novi projekt u aktivnom razvoju. U budućim ažuriranjima planirano je uvođenje novih funkcija, alata i poboljšanja.
+
+// GLAVNE ZNAČAJKE
+• Interaktivna karta čvorova MeshCore.
+• Prikaz repetitora (Repeater), uređaja Companion i poslužitelja Room Server.
+• Pretraživanje i grupiranje čvorova na karti.
+• Oznake statusa čvorova na temelju posljednje aktivnosti.
+• Odabir obuhvata podataka: Poljska ili cijeli svijet.
+• Podrška za izvanmrežni način rada.
+
+// ALATI
+• Mjerenje udaljenosti između čvorova ili bilo kojih točaka na karti.
+• Iscrtavanje ruta prema nazivima čvorova ili njihovim javnim ključevima.
+• Analiza visinskog profila terena.
+• Analiza optičke vidljivosti uz uvažavanje visine antena.
+• Procjena radijskog dometa na temelju reljefa i radijskih parametara.
+
+// IZVANMREŽNI NAČIN RADA
+Prethodno preuzeti podaci o čvorovima i pregledani dijelovi karte ostaju dostupni bez internetske veze.
+
+// PLANIRANJE ŠIRENJA MREŽE
+Analizirajte reljef, utvrdite moguće prepreke i procijenite radijski domet. Dostupni alati pomažu pri odabiru lokacija novih repetitora i širenju postojeće mreže MeshCore.
+
+// TOČNOST ANALIZA
+Izračuni radijskog dometa približne su procjene. Stvarni domet može se razlikovati ovisno o reljefu, vegetaciji, građevinama i parametrima korištene opreme.
+
+// INFORMACIJE
+Aplikacija se razvija u okviru zajednice MeshCore Poljska i projekta MeshCore Profiles.
+
+Globalna karta: https://map.meshcoreprofiles.com
+Projekt MeshCore Profiles: https://meshcoreprofiles.com
+Zajednica i dokumentacija MeshCore Poljska: https://meshcorepolska.org
+
+
+==============================================
+Czeski - cs-CZ
+==============================================
+
+NAZWA APLIKACJI
+Mapa MeshCore
+
+KRÓTKI OPIS (74/80 znaków)
+Interaktivní mapa uzlů MeshCore s analytickými nástroji a offline režimem.
+
+PEŁNY OPIS (1693/4000 znaków)
+Mapa MeshCore je interaktivní mapa uzlů sítě MeshCore s nástroji pro analýzu terénu, odhad rádiového dosahu a plánování rozšiřování sítě. Aplikace umožňuje prohlížet uzly v Polsku i po celém světě, a to i v offline režimu.
+
+Aplikace je nový projekt v aktivním vývoji. V dalších aktualizacích se plánuje přidání nových funkcí, nástrojů a vylepšení.
+
+// HLAVNÍ FUNKCE
+• Interaktivní mapa uzlů MeshCore.
+• Zobrazení opakovačů (Repeater), zařízení Companion a serverů Room Server.
+• Vyhledávání a seskupování uzlů na mapě.
+• Ukazatele stavu uzlů podle poslední aktivity.
+• Volba rozsahu dat: Polsko nebo celý svět.
+• Podpora offline režimu.
+
+// NÁSTROJE
+• Měření vzdálenosti mezi uzly nebo libovolnými body na mapě.
+• Vykreslování tras podle názvů uzlů nebo jejich veřejných klíčů.
+• Analýza výškového profilu terénu.
+• Analýza přímé viditelnosti se zohledněním výšky antén.
+• Odhad rádiového dosahu podle terénu a rádiových parametrů.
+
+// OFFLINE REŽIM
+Dříve stažená data o uzlech a prohlížené části mapy zůstávají dostupné bez připojení k internetu.
+
+// PLÁNOVÁNÍ ROZŠIŘOVÁNÍ SÍTĚ
+Analyzujte terén, identifikujte možné překážky a odhadujte rádiový dosah. Dostupné nástroje pomáhají s výběrem umístění nových opakovačů a rozšiřováním stávající sítě MeshCore.
+
+// PŘESNOST ANALÝZ
+Výpočty rádiového dosahu jsou orientační. Skutečný dosah se může lišit v závislosti na terénu, vegetaci, zástavbě a parametrech použitého vybavení.
+
+// INFORMACE
+Aplikace je vyvíjena v rámci komunity MeshCore Polsko a projektu MeshCore Profiles.
+
+Globální mapa: https://map.meshcoreprofiles.com
+Projekt MeshCore Profiles: https://meshcoreprofiles.com
+Komunita a dokumentace MeshCore Polsko: https://meshcorepolska.org
+
+
+==============================================
+Duński - da-DK
+==============================================
+
+NAZWA APLIKACJI
+MeshCore-kort
+
+KRÓTKI OPIS (77/80 znaków)
+Interaktivt kort over MeshCore-noder med analyseværktøjer og offlinetilstand.
+
+PEŁNY OPIS (1851/4000 znaków)
+MeshCore-kort er et interaktivt kort over noder i MeshCore-netværket med værktøjer til terrænanalyse, estimering af radiodækning og planlægning af netværksudvidelse. Appen gør det muligt at se noder i Polen og resten af verden, også i offlinetilstand.
+
+Appen er et nyt projekt under aktiv udvikling. Nye funktioner, værktøjer og forbedringer er planlagt til kommende opdateringer.
+
+// VIGTIGSTE FUNKTIONER
+• Interaktivt kort over MeshCore-noder.
+• Visning af repeatere, companion-enheder og room-servere.
+• Søgning efter og gruppering af noder på kortet.
+• Statusindikatorer for noder baseret på seneste aktivitet.
+• Valg af dataområde: Polen eller hele verden.
+• Understøttelse af offlinetilstand.
+
+// VÆRKTØJER
+• Måling af afstand mellem noder eller vilkårlige punkter på kortet.
+• Tegning af ruter ud fra nodenavne eller deres offentlige nøgler.
+• Analyse af terrænets højdeprofil.
+• Analyse af fri sigtelinje med hensyntagen til antennehøjder.
+• Estimering af radiodækning ud fra terræn og radioparametre.
+
+// OFFLINETILSTAND
+Tidligere downloadede nodedata og viste kortområder er fortsat tilgængelige uden internetforbindelse.
+
+// PLANLÆGNING AF NETVÆRKSUDVIDELSE
+Analysér terrænet, identificér mulige forhindringer, og estimér radiodækningen. De tilgængelige værktøjer hjælper med at vælge placeringer til nye repeatere og udvide det eksisterende MeshCore-netværk.
+
+// ANALYSERNES NØJAGTIGHED
+Beregninger af radiodækning er vejledende estimater. Den faktiske dækning kan variere afhængigt af terræn, vegetation, bygninger og parametrene for det anvendte udstyr.
+
+// INFORMATION
+Appen udvikles som en del af MeshCore Polen-fællesskabet og MeshCore Profiles-projektet.
+
+Globalt kort: https://map.meshcoreprofiles.com
+MeshCore Profiles-projektet: https://meshcoreprofiles.com
+MeshCore Polen-fællesskabet og dokumentation: https://meshcorepolska.org
+
+
+==============================================
+Estoński - et
+==============================================
+
+NAZWA APLIKACJI
+MeshCore'i kaart
+
+KRÓTKI OPIS (80/80 znaków)
+Interaktiivne MeshCore'i sõlmede kaart analüüsitööriistade ja offline-režiimiga.
+
+PEŁNY OPIS (1792/4000 znaków)
+MeshCore'i kaart on MeshCore'i võrgu sõlmede interaktiivne kaart koos tööriistadega maastiku analüüsimiseks, raadiolevi hindamiseks ja võrgu laiendamise kavandamiseks. Rakendus võimaldab vaadata sõlmi Poolas ja kogu maailmas, ka võrguühenduseta.
+
+Rakendus on uus projekt, mida aktiivselt arendatakse. Järgmistes uuendustes on kavas lisada uusi funktsioone, tööriistu ja täiustusi.
+
+// PEAMISED FUNKTSIOONID
+• Interaktiivne MeshCore'i sõlmede kaart.
+• Repiiterite (Repeater), Companion-seadmete ja Room Serverite kuvamine.
+• Sõlmede otsimine ja rühmitamine kaardil.
+• Sõlmede olekutähised viimase aktiivsuse põhjal.
+• Andmete ulatuse valik: Poola või kogu maailm.
+• Võrguühenduseta režiimi tugi.
+
+// TÖÖRIISTAD
+• Sõlmede või kaardi mis tahes punktide vahelise kauguse mõõtmine.
+• Marsruutide joonistamine sõlmede nimede või avalike võtmete alusel.
+• Maastiku kõrgusprofiili analüüs.
+• Otsenähtavuse analüüs antennide kõrgust arvestades.
+• Raadiolevi hindamine maastiku ja raadioparameetrite põhjal.
+
+// VÕRGUÜHENDUSETA REŽIIM
+Varem alla laaditud sõlmeandmed ja vaadatud kaardialad jäävad kättesaadavaks ka internetiühenduseta.
+
+// VÕRGU LAIENDAMISE KAVANDAMINE
+Analüüsi maastikku, tuvasta võimalikke takistusi ja hinda raadiolevi. Olemasolevad tööriistad aitavad valida uute repiiterite asukohti ning laiendada olemasolevat MeshCore'i võrku.
+
+// ANALÜÜSIDE TÄPSUS
+Raadiolevi arvutused on hinnangulised. Tegelik levi võib erineda sõltuvalt maastikust, taimestikust, hoonestusest ja kasutatavate seadmete parameetritest.
+
+// TEAVE
+Rakendust arendatakse MeshCore Poola kogukonna ja MeshCore Profiles projekti raames.
+
+Ülemaailmne kaart: https://map.meshcoreprofiles.com
+MeshCore Profiles projekt: https://meshcoreprofiles.com
+MeshCore Poola kogukond ja dokumentatsioon: https://meshcorepolska.org
+
+
+==============================================
+Fiński - fi-FI
+==============================================
+
+NAZWA APLIKACJI
+MeshCore-kartta
+
+KRÓTKI OPIS (71/80 znaków)
+Interaktiivinen MeshCore-solmukartta, analyysityökalut ja offline-tila.
+
+PEŁNY OPIS (1877/4000 znaków)
+MeshCore-kartta on MeshCore-verkon solmujen interaktiivinen kartta, joka sisältää työkaluja maaston analysointiin, radiokantaman arviointiin ja verkon laajentamisen suunnitteluun. Sovelluksella voi tarkastella solmuja Puolassa ja kaikkialla maailmassa myös offline-tilassa.
+
+Sovellus on uusi, aktiivisesti kehitettävä projekti. Tulevissa päivityksissä on tarkoitus ottaa käyttöön uusia ominaisuuksia, työkaluja ja parannuksia.
+
+// TÄRKEIMMÄT OMINAISUUDET
+• Interaktiivinen MeshCore-solmukartta.
+• Toistimien (Repeater), Companion-laitteiden ja Room Server -palvelimien näyttäminen.
+• Solmujen haku ja ryhmittely kartalla.
+• Solmujen tilamerkinnät viimeisimmän aktiivisuuden perusteella.
+• Tietojen kattavuuden valinta: Puola tai koko maailma.
+• Offline-tilan tuki.
+
+// TYÖKALUT
+• Solmujen tai kartan minkä tahansa pisteiden välisten etäisyyksien mittaus.
+• Reittien piirtäminen solmujen nimien tai julkisten avainten perusteella.
+• Maaston korkeusprofiilin analysointi.
+• Näköyhteyden analysointi antennien korkeudet huomioiden.
+• Radiokantaman arviointi maaston ja radioparametrien perusteella.
+
+// OFFLINE-TILA
+Aiemmin ladatut solmutiedot ja tarkastellut kartta-alueet ovat käytettävissä ilman internetyhteyttä.
+
+// VERKON LAAJENTAMISEN SUUNNITTELU
+Analysoi maastoa, tunnista mahdolliset esteet ja arvioi radiokantamaa. Työkalut auttavat valitsemaan uusien toistimien sijainteja ja laajentamaan nykyistä MeshCore-verkkoa.
+
+// ANALYYSIEN TARKKUUS
+Radiokantaman laskelmat ovat arvioita. Todellinen kantama voi vaihdella maaston, kasvillisuuden, rakennusten ja käytettävien laitteiden parametrien mukaan.
+
+// TIETOA
+Sovellusta kehitetään osana MeshCore Puola -yhteisöä ja MeshCore Profiles -projektia.
+
+Maailmankartta: https://map.meshcoreprofiles.com
+MeshCore Profiles -projekti: https://meshcoreprofiles.com
+MeshCore Puola -yhteisö ja dokumentaatio: https://meshcorepolska.org
+
+
+==============================================
+Francuski (Francja) - fr-FR
+==============================================
+
+NAZWA APLIKACJI
+Carte MeshCore
+
+KRÓTKI OPIS (78/80 znaków)
+Carte interactive des nœuds MeshCore avec outils d'analyse et mode hors ligne.
+
+PEŁNY OPIS (2144/4000 znaków)
+Carte MeshCore est une carte interactive des nœuds du réseau MeshCore, dotée d'outils d'analyse du terrain, d'estimation de la couverture radio et de planification de l'extension du réseau. L'application permet de consulter les nœuds en Pologne et dans le monde entier, y compris en mode hors ligne.
+
+L'application est un nouveau projet en cours de développement actif. De nouvelles fonctionnalités, de nouveaux outils et des améliorations sont prévus dans les prochaines mises à jour.
+
+// FONCTIONNALITÉS PRINCIPALES
+• Carte interactive des nœuds MeshCore.
+• Affichage des répéteurs (Repeater), des appareils Companion et des serveurs Room Server.
+• Recherche et regroupement des nœuds sur la carte.
+• Indicateurs d'état des nœuds selon leur dernière activité.
+• Choix de la couverture des données : Pologne ou monde entier.
+• Prise en charge du mode hors ligne.
+
+// OUTILS
+• Mesure des distances entre les nœuds ou entre des points quelconques de la carte.
+• Tracé d'itinéraires à partir des noms des nœuds ou de leurs clés publiques.
+• Analyse du profil altimétrique du terrain.
+• Analyse de la visibilité directe en tenant compte de la hauteur des antennes.
+• Estimation de la couverture radio selon le relief et les paramètres radio.
+
+// MODE HORS LIGNE
+Les données des nœuds téléchargées précédemment et les zones de la carte déjà consultées restent accessibles sans connexion Internet.
+
+// PLANIFICATION DE L'EXTENSION DU RÉSEAU
+Analysez le relief, identifiez les obstacles potentiels et estimez la couverture radio. Les outils disponibles aident à choisir l'emplacement de nouveaux répéteurs et à étendre le réseau MeshCore existant.
+
+// PRÉCISION DES ANALYSES
+Les calculs de couverture radio sont des estimations. La couverture réelle peut varier selon le relief, la végétation, les bâtiments et les paramètres du matériel utilisé.
+
+// INFORMATIONS
+L'application est développée dans le cadre de la communauté MeshCore Pologne et du projet MeshCore Profiles.
+
+Carte mondiale: https://map.meshcoreprofiles.com
+Projet MeshCore Profiles: https://meshcoreprofiles.com
+Communauté et documentation MeshCore Pologne: https://meshcorepolska.org
+
+
+==============================================
+Grecki - el-GR
+==============================================
+
+NAZWA APLIKACJI
+Χάρτης MeshCore
+
+KRÓTKI OPIS (80/80 znaków)
+Διαδραστικός χάρτης κόμβων MeshCore με εργαλεία ανάλυσης και offline λειτουργία.
+
+PEŁNY OPIS (2054/4000 znaków)
+Ο Χάρτης MeshCore είναι ένας διαδραστικός χάρτης των κόμβων του δικτύου MeshCore, με εργαλεία ανάλυσης εδάφους, εκτίμησης ραδιοκάλυψης και σχεδιασμού επέκτασης του δικτύου. Η εφαρμογή επιτρέπει την προβολή κόμβων στην Πολωνία και σε ολόκληρο τον κόσμο, ακόμη και εκτός σύνδεσης.
+
+Η εφαρμογή είναι ένα νέο έργο που βρίσκεται σε ενεργό ανάπτυξη. Στις επόμενες ενημερώσεις προβλέπεται η προσθήκη νέων λειτουργιών, εργαλείων και βελτιώσεων.
+
+// ΒΑΣΙΚΕΣ ΛΕΙΤΟΥΡΓΙΕΣ
+• Διαδραστικός χάρτης κόμβων MeshCore.
+• Προβολή αναμεταδοτών (Repeater), συσκευών Companion και διακομιστών Room Server.
+• Αναζήτηση και ομαδοποίηση κόμβων στον χάρτη.
+• Ενδείξεις κατάστασης κόμβων βάσει της τελευταίας δραστηριότητάς τους.
+• Επιλογή εμβέλειας δεδομένων: Πολωνία ή ολόκληρος ο κόσμος.
+• Υποστήριξη λειτουργίας εκτός σύνδεσης.
+
+// ΕΡΓΑΛΕΙΑ
+• Μέτρηση αποστάσεων μεταξύ κόμβων ή οποιωνδήποτε σημείων στον χάρτη.
+• Σχεδίαση διαδρομών βάσει των ονομάτων των κόμβων ή των δημόσιων κλειδιών τους.
+• Ανάλυση υψομετρικού προφίλ του εδάφους.
+• Ανάλυση οπτικής επαφής λαμβάνοντας υπόψη το ύψος των κεραιών.
+• Εκτίμηση ραδιοκάλυψης βάσει του ανάγλυφου και των ραδιοπαραμέτρων.
+
+// ΛΕΙΤΟΥΡΓΙΑ ΕΚΤΟΣ ΣΥΝΔΕΣΗΣ
+Τα δεδομένα κόμβων που έχουν ήδη ληφθεί και οι περιοχές του χάρτη που έχουν ήδη προβληθεί παραμένουν διαθέσιμα χωρίς σύνδεση στο διαδίκτυο.
+
+// ΣΧΕΔΙΑΣΜΟΣ ΕΠΕΚΤΑΣΗΣ ΤΟΥ ΔΙΚΤΥΟΥ
+Αναλύστε το ανάγλυφο, εντοπίστε πιθανά εμπόδια και εκτιμήστε τη ραδιοκάλυψη. Τα διαθέσιμα εργαλεία βοηθούν στην επιλογή θέσεων για νέους αναμεταδότες και στην επέκταση του υπάρχοντος δικτύου MeshCore.
+
+// ΑΚΡΙΒΕΙΑ ΑΝΑΛΥΣΕΩΝ
+Οι υπολογισμοί ραδιοκάλυψης είναι εκτιμήσεις. Η πραγματική κάλυψη μπορεί να διαφέρει ανάλογα με το ανάγλυφο, τη βλάστηση, τα κτίρια και τις παραμέτρους του εξοπλισμού που χρησιμοποιείται.
+
+// ΠΛΗΡΟΦΟΡΙΕΣ
+Η εφαρμογή αναπτύσσεται στο πλαίσιο της κοινότητας MeshCore Πολωνία και του έργου MeshCore Profiles.
+
+Παγκόσμιος χάρτης: https://map.meshcoreprofiles.com
+Έργο MeshCore Profiles: https://meshcoreprofiles.com
+Κοινότητα και τεκμηρίωση MeshCore Πολωνία: https://meshcorepolska.org
+
+
+==============================================
+Hiszpański (Ameryka Łacińska) - es-419
+==============================================
+
+NAZWA APLIKACJI
+Mapa MeshCore
+
+KRÓTKI OPIS (79/80 znaków)
+Mapa interactivo de nodos MeshCore con herramientas de análisis y modo offline.
+
+PEŁNY OPIS (2092/4000 znaków)
+Mapa MeshCore es un mapa interactivo de los nodos de la red MeshCore, con herramientas para analizar el terreno, estimar la cobertura de radio y planificar la expansión de la red. La aplicación permite consultar nodos en Polonia y en todo el mundo, incluso en modo sin conexión.
+
+La aplicación es un proyecto nuevo que se encuentra en desarrollo activo. En próximas actualizaciones se prevé incorporar nuevas funciones, herramientas y mejoras.
+
+// FUNCIONES PRINCIPALES
+• Mapa interactivo de nodos MeshCore.
+• Visualización de repetidores (Repeater), dispositivos Companion y servidores Room Server.
+• Búsqueda y agrupación de nodos en el mapa.
+• Indicadores del estado de los nodos según su última actividad.
+• Selección del alcance de los datos: Polonia o todo el mundo.
+• Compatibilidad con el modo sin conexión.
+
+// HERRAMIENTAS
+• Medición de distancias entre nodos o entre puntos arbitrarios del mapa.
+• Trazado de rutas a partir de los nombres de los nodos o sus claves públicas.
+• Análisis del perfil de elevación del terreno.
+• Análisis de la línea de visión teniendo en cuenta la altura de las antenas.
+• Estimación de la cobertura de radio según el relieve y los parámetros de radio.
+
+// MODO SIN CONEXIÓN
+Los datos de nodos descargados previamente y las áreas del mapa ya consultadas siguen disponibles sin conexión a Internet.
+
+// PLANIFICACIÓN DE LA EXPANSIÓN DE LA RED
+Analiza el relieve, identifica posibles obstáculos y estima la cobertura de radio. Las herramientas disponibles ayudan a elegir ubicaciones para nuevos repetidores y a expandir la red MeshCore existente.
+
+// PRECISIÓN DE LOS ANÁLISIS
+Los cálculos de cobertura de radio son estimaciones. La cobertura real puede variar según el relieve, la vegetación, las construcciones y los parámetros de los equipos utilizados.
+
+// INFORMACIÓN
+Aplicación desarrollada como parte de la comunidad MeshCore Polonia y del proyecto MeshCore Profiles.
+
+Mapa global: https://map.meshcoreprofiles.com
+Proyecto MeshCore Profiles: https://meshcoreprofiles.com
+Comunidad y documentación de MeshCore Polonia: https://meshcorepolska.org
+
+
+==============================================
+Hiszpański (Hiszpania) - es-ES
+==============================================
+
+NAZWA APLIKACJI
+Mapa MeshCore
+
+KRÓTKI OPIS (79/80 znaków)
+Mapa interactivo de nodos MeshCore con herramientas de análisis y modo offline.
+
+PEŁNY OPIS (2092/4000 znaków)
+Mapa MeshCore es un mapa interactivo de los nodos de la red MeshCore, con herramientas para analizar el terreno, estimar la cobertura de radio y planificar la ampliación de la red. La aplicación permite consultar nodos en Polonia y en todo el mundo, incluso en modo sin conexión.
+
+La aplicación es un proyecto nuevo que se encuentra en desarrollo activo. En próximas actualizaciones se prevé incorporar nuevas funciones, herramientas y mejoras.
+
+// FUNCIONES PRINCIPALES
+• Mapa interactivo de nodos MeshCore.
+• Visualización de repetidores (Repeater), dispositivos Companion y servidores Room Server.
+• Búsqueda y agrupación de nodos en el mapa.
+• Indicadores del estado de los nodos según su última actividad.
+• Selección del ámbito de los datos: Polonia o todo el mundo.
+• Compatibilidad con el modo sin conexión.
+
+// HERRAMIENTAS
+• Medición de distancias entre nodos o entre puntos cualesquiera del mapa.
+• Trazado de rutas a partir de los nombres de los nodos o sus claves públicas.
+• Análisis del perfil de elevación del terreno.
+• Análisis de la línea de visión teniendo en cuenta la altura de las antenas.
+• Estimación de la cobertura de radio según el relieve y los parámetros de radio.
+
+// MODO SIN CONEXIÓN
+Los datos de nodos descargados previamente y las zonas del mapa ya consultadas siguen disponibles sin conexión a Internet.
+
+// PLANIFICACIÓN DE LA AMPLIACIÓN DE LA RED
+Analiza el relieve, identifica posibles obstáculos y estima la cobertura de radio. Las herramientas disponibles ayudan a elegir ubicaciones para nuevos repetidores y a ampliar la red MeshCore existente.
+
+// PRECISIÓN DE LOS ANÁLISIS
+Los cálculos de cobertura de radio son estimaciones. La cobertura real puede variar según el relieve, la vegetación, las edificaciones y los parámetros de los equipos utilizados.
+
+// INFORMACIÓN
+Aplicación desarrollada como parte de la comunidad MeshCore Polonia y del proyecto MeshCore Profiles.
+
+Mapa global: https://map.meshcoreprofiles.com
+Proyecto MeshCore Profiles: https://meshcoreprofiles.com
+Comunidad y documentación de MeshCore Polonia: https://meshcorepolska.org
+
+
+==============================================
+Indonezyjski - id
+==============================================
+
+NAZWA APLIKACJI
+Peta MeshCore
+
+KRÓTKI OPIS (68/80 znaków)
+Peta interaktif node MeshCore dengan alat analisis dan mode offline.
+
+PEŁNY OPIS (1838/4000 znaków)
+Peta MeshCore adalah peta interaktif node jaringan MeshCore yang dilengkapi alat untuk analisis medan, estimasi jangkauan radio, dan perencanaan perluasan jaringan. Aplikasi ini memungkinkan pengguna melihat node di Polandia dan di seluruh dunia, termasuk dalam mode offline.
+
+Aplikasi ini merupakan proyek baru yang masih aktif dikembangkan. Fitur, alat, dan penyempurnaan baru direncanakan untuk pembaruan berikutnya.
+
+// FITUR UTAMA
+• Peta interaktif node MeshCore.
+• Menampilkan repeater, perangkat Companion, dan Room Server.
+• Pencarian dan pengelompokan node pada peta.
+• Indikator status node berdasarkan aktivitas terakhir.
+• Pilihan cakupan data: Polandia atau seluruh dunia.
+• Dukungan mode offline.
+
+// ALAT
+• Mengukur jarak antar-node atau antara titik mana pun pada peta.
+• Menggambar rute berdasarkan nama node atau kunci publiknya.
+• Menganalisis profil elevasi medan.
+• Menganalisis garis pandang dengan mempertimbangkan ketinggian antena.
+• Memperkirakan jangkauan radio berdasarkan medan dan parameter radio.
+
+// MODE OFFLINE
+Data node yang telah diunduh dan area peta yang telah dilihat tetap dapat diakses tanpa koneksi internet.
+
+// PERENCANAAN PERLUASAN JARINGAN
+Analisis medan, identifikasi potensi hambatan, dan perkirakan jangkauan radio. Alat yang tersedia membantu memilih lokasi repeater baru dan memperluas jaringan MeshCore yang ada.
+
+// AKURASI ANALISIS
+Perhitungan jangkauan radio bersifat perkiraan. Jangkauan sebenarnya dapat berbeda tergantung medan, vegetasi, bangunan, dan parameter perangkat yang digunakan.
+
+// INFORMASI
+Aplikasi ini dikembangkan sebagai bagian dari komunitas MeshCore Polandia dan proyek MeshCore Profiles.
+
+Peta global: https://map.meshcoreprofiles.com
+Proyek MeshCore Profiles: https://meshcoreprofiles.com
+Komunitas dan dokumentasi MeshCore Polandia: https://meshcorepolska.org
+
+
+==============================================
+Japoński - ja-JP
+==============================================
+
+NAZWA APLIKACJI
+MeshCore マップ
+
+KRÓTKI OPIS (42/80 znaków)
+分析ツールとオフラインモードを備えたMeshCoreノードのインタラクティブマップ。
+
+PEŁNY OPIS (970/4000 znaków)
+MeshCore マップは、地形分析、無線通信範囲の推定、ネットワーク拡張計画のためのツールを備えた、MeshCoreネットワークのノードを表示するインタラクティブマップです。ポーランドおよび世界各地のノードを、オフラインモードでも閲覧できます。
+
+本アプリは新しいプロジェクトであり、現在も積極的に開発が進められています。今後のアップデートでは、新機能やツールの追加、各種改善を予定しています。
+
+// 主な機能
+• MeshCoreノードのインタラクティブマップ。
+• リピーター（Repeater）、コンパニオン（Companion）、ルームサーバー（Room Server）の表示。
+• マップ上でのノード検索とグループ化。
+• 最終アクティビティに基づくノードの状態表示。
+• データの対象範囲を選択：ポーランドまたは全世界。
+• オフラインモードに対応。
+
+// ツール
+• ノード間、またはマップ上の任意の地点間の距離測定。
+• ノード名や公開鍵に基づくルートの描画。
+• 地形の標高プロファイル分析。
+• アンテナの高さを考慮した見通し分析。
+• 地形や無線パラメーターに基づく無線通信範囲の推定。
+
+// オフラインモード
+ダウンロード済みのノードデータと閲覧済みのマップ領域は、インターネット接続がなくても利用できます。
+
+// ネットワーク拡張計画
+地形を分析し、潜在的な障害物を特定して、無線通信範囲を推定できます。搭載ツールは、新しいリピーターの設置場所の選定や既存のMeshCoreネットワークの拡張に役立ちます。
+
+// 分析の精度
+無線通信範囲の計算結果は推定値です。実際の通信範囲は、地形、植生、建物、使用機器のパラメーターによって異なる場合があります。
+
+// 関連情報
+本アプリはMeshCore ポーランドコミュニティおよびMeshCore Profilesプロジェクトの一環として開発されています。
+
+世界地図: https://map.meshcoreprofiles.com
+MeshCore Profilesプロジェクト: https://meshcoreprofiles.com
+MeshCore ポーランドコミュニティとドキュメント: https://meshcorepolska.org
+
+
+==============================================
+Koreański - ko-KR
+==============================================
+
+NAZWA APLIKACJI
+MeshCore 지도
+
+KRÓTKI OPIS (40/80 znaków)
+분석 도구와 오프라인 모드를 제공하는 MeshCore 노드 대화형 지도.
+
+PEŁNY OPIS (1006/4000 znaków)
+MeshCore 지도는 지형 분석, 무선 통신 범위 추정, 네트워크 확장 계획을 위한 도구를 갖춘 MeshCore 네트워크 노드의 대화형 지도입니다. 폴란드와 전 세계의 노드를 오프라인 모드에서도 살펴볼 수 있습니다.
+
+이 앱은 현재 활발히 개발 중인 새로운 프로젝트입니다. 향후 업데이트를 통해 새로운 기능과 도구를 추가하고 개선 사항을 반영할 예정입니다.
+
+// 주요 기능
+• MeshCore 노드의 대화형 지도.
+• 리피터(Repeater), 컴패니언(Companion), 룸 서버(Room Server) 표시.
+• 지도에서 노드 검색 및 그룹화.
+• 최근 활동을 기반으로 한 노드 상태 표시.
+• 데이터 범위 선택: 폴란드 또는 전 세계.
+• 오프라인 모드 지원.
+
+// 도구
+• 노드 간 또는 지도상의 임의 지점 간 거리 측정.
+• 노드 이름이나 공개 키를 기반으로 경로 그리기.
+• 지형의 고도 프로파일 분석.
+• 안테나 높이를 고려한 가시선 분석.
+• 지형 및 무선 통신 매개변수를 기반으로 통신 범위 추정.
+
+// 오프라인 모드
+이전에 다운로드한 노드 데이터와 열람한 지도 영역은 인터넷 연결 없이도 이용할 수 있습니다.
+
+// 네트워크 확장 계획
+지형을 분석하고 잠재적인 장애물을 파악하며 무선 통신 범위를 추정할 수 있습니다. 제공되는 도구는 새로운 리피터의 설치 위치를 선정하고 기존 MeshCore 네트워크를 확장하는 데 도움이 됩니다.
+
+// 분석 정확도
+무선 통신 범위 계산은 추정치입니다. 실제 통신 범위는 지형, 식생, 건물 및 사용 장비의 매개변수에 따라 달라질 수 있습니다.
+
+// 정보
+이 앱은 MeshCore 폴란드 커뮤니티 및 MeshCore Profiles 프로젝트의 일환으로 개발되고 있습니다.
+
+전 세계 지도: https://map.meshcoreprofiles.com
+MeshCore Profiles 프로젝트: https://meshcoreprofiles.com
+MeshCore 폴란드 커뮤니티 및 문서: https://meshcorepolska.org
+
+
+==============================================
+Litewski - lt
+==============================================
+
+NAZWA APLIKACJI
+MeshCore žemėlapis
+
+KRÓTKI OPIS (79/80 znaków)
+Interaktyvus MeshCore mazgų žemėlapis su analizės įrankiais ir režimu be ryšio.
+
+PEŁNY OPIS (1885/4000 znaków)
+MeshCore žemėlapis yra interaktyvus MeshCore tinklo mazgų žemėlapis su reljefo analizės, radijo ryšio aprėpties vertinimo ir tinklo plėtros planavimo įrankiais. Programėlė leidžia peržiūrėti mazgus Lenkijoje ir visame pasaulyje, taip pat ir neprisijungus prie interneto.
+
+Programėlė yra naujas aktyviai plėtojamas projektas. Būsimuose atnaujinimuose planuojama įdiegti naujų funkcijų, įrankių ir patobulinimų.
+
+// PAGRINDINĖS FUNKCIJOS
+• Interaktyvus MeshCore mazgų žemėlapis.
+• Retransliatorių (Repeater), Companion įrenginių ir Room Server serverių rodymas.
+• Mazgų paieška ir grupavimas žemėlapyje.
+• Mazgų būsenos žymos pagal paskutinį aktyvumą.
+• Duomenų aprėpties pasirinkimas: Lenkija arba visas pasaulis.
+• Režimo neprisijungus palaikymas.
+
+// ĮRANKIAI
+• Atstumų tarp mazgų arba bet kurių žemėlapio taškų matavimas.
+• Maršrutų braižymas pagal mazgų pavadinimus arba jų viešuosius raktus.
+• Reljefo aukščio profilio analizė.
+• Tiesioginio matomumo analizė atsižvelgiant į antenų aukštį.
+• Radijo ryšio aprėpties vertinimas pagal reljefą ir radijo ryšio parametrus.
+
+// REŽIMAS NEPRISIJUNGUS
+Anksčiau atsisiųsti mazgų duomenys ir peržiūrėtos žemėlapio sritys lieka pasiekiami be interneto ryšio.
+
+// TINKLO PLĖTROS PLANAVIMAS
+Analizuokite reljefą, nustatykite galimas kliūtis ir įvertinkite radijo ryšio aprėptį. Įrankiai padeda pasirinkti naujų retransliatorių vietas ir plėsti esamą MeshCore tinklą.
+
+// ANALIZĖS TIKSLUMAS
+Radijo ryšio aprėpties skaičiavimai yra apytiksliai. Faktinė aprėptis gali skirtis priklausomai nuo reljefo, augmenijos, pastatų ir naudojamos įrangos parametrų.
+
+// INFORMACIJA
+Programėlė kuriama MeshCore Lenkija bendruomenės ir MeshCore Profiles projekto iniciatyva.
+
+Pasaulio žemėlapis: https://map.meshcoreprofiles.com
+MeshCore Profiles projektas: https://meshcoreprofiles.com
+MeshCore Lenkija bendruomenė ir dokumentacija: https://meshcorepolska.org
+
+
+==============================================
+Niderlandzki - nl-NL
+==============================================
+
+NAZWA APLIKACJI
+MeshCore-kaart
+
+KRÓTKI OPIS (71/80 znaków)
+Interactieve kaart van MeshCore-nodes met analysetools en offlinemodus.
+
+PEŁNY OPIS (1918/4000 znaków)
+MeshCore-kaart is een interactieve kaart van nodes in het MeshCore-netwerk, voorzien van tools voor terreinanalyse, het schatten van radiodekking en het plannen van netwerkuitbreiding. Met de app kun je nodes in Polen en wereldwijd bekijken, ook in de offlinemodus.
+
+De app is een nieuw project dat actief wordt ontwikkeld. In toekomstige updates staan nieuwe functies, tools en verbeteringen gepland.
+
+// BELANGRIJKSTE FUNCTIES
+• Interactieve kaart van MeshCore-nodes.
+• Weergave van repeaters, companion-apparaten en roomservers.
+• Nodes zoeken en groeperen op de kaart.
+• Statusindicatoren voor nodes op basis van hun laatste activiteit.
+• Keuze van gegevensbereik: Polen of wereldwijd.
+• Ondersteuning voor de offlinemodus.
+
+// TOOLS
+• Afstanden meten tussen nodes of willekeurige punten op de kaart.
+• Routes tekenen op basis van nodenamen of hun openbare sleutels.
+• Het hoogteprofiel van het terrein analyseren.
+• Zichtlijnanalyse met inachtneming van antennehoogtes.
+• Radiodekking schatten op basis van het terrein en radioparameters.
+
+// OFFLINEMODUS
+Eerder gedownloade nodegegevens en bekeken kaartgebieden blijven zonder internetverbinding beschikbaar.
+
+// NETWERKUITBREIDING PLANNEN
+Analyseer het terrein, identificeer mogelijke obstakels en schat de radiodekking. De beschikbare tools helpen bij het kiezen van locaties voor nieuwe repeaters en het uitbreiden van het bestaande MeshCore-netwerk.
+
+// NAUWKEURIGHEID VAN ANALYSES
+Berekeningen van de radiodekking zijn schattingen. De werkelijke dekking kan variëren afhankelijk van het terrein, de begroeiing, bebouwing en de parameters van de gebruikte apparatuur.
+
+// INFORMATIE
+De app wordt ontwikkeld als onderdeel van de MeshCore Polen-community en het MeshCore Profiles-project.
+
+Wereldkaart: https://map.meshcoreprofiles.com
+MeshCore Profiles-project: https://meshcoreprofiles.com
+MeshCore Polen-community en documentatie: https://meshcorepolska.org
+
+
+==============================================
+Niemiecki - de-DE
+==============================================
+
+NAZWA APLIKACJI
+MeshCore-Karte
+
+KRÓTKI OPIS (73/80 znaków)
+Interaktive Karte der MeshCore-Knoten mit Analysetools und Offline-Modus.
+
+PEŁNY OPIS (1940/4000 znaków)
+MeshCore-Karte ist eine interaktive Karte der Knoten im MeshCore-Netzwerk mit Tools zur Geländeanalyse, Abschätzung der Funkreichweite und Planung des Netzausbaus. Mit der App lassen sich Knoten in Polen und weltweit anzeigen, auch im Offline-Modus.
+
+Die App ist ein neues Projekt, das aktiv weiterentwickelt wird. Für kommende Updates sind neue Funktionen, Tools und Verbesserungen geplant.
+
+// WICHTIGSTE FUNKTIONEN
+• Interaktive Karte der MeshCore-Knoten.
+• Anzeige von Repeatern, Companion-Geräten und Room-Servern.
+• Suche und Gruppierung von Knoten auf der Karte.
+• Statusanzeigen der Knoten anhand ihrer letzten Aktivität.
+• Auswahl des Datenbereichs: Polen oder weltweit.
+• Unterstützung des Offline-Modus.
+
+// TOOLS
+• Entfernungsmessung zwischen Knoten oder beliebigen Punkten auf der Karte.
+• Zeichnen von Routen anhand von Knotennamen oder öffentlichen Schlüsseln.
+• Analyse des Höhenprofils des Geländes.
+• Sichtlinienanalyse unter Berücksichtigung der Antennenhöhen.
+• Abschätzung der Funkreichweite anhand des Geländes und der Funkparameter.
+
+// OFFLINE-MODUS
+Zuvor heruntergeladene Knotendaten und bereits betrachtete Kartenbereiche bleiben auch ohne Internetverbindung verfügbar.
+
+// PLANUNG DES NETZAUSBAUS
+Analysieren Sie das Gelände, erkennen Sie mögliche Hindernisse und schätzen Sie die Funkreichweite ab. Die verfügbaren Tools helfen bei der Standortwahl für neue Repeater und beim Ausbau des bestehenden MeshCore-Netzwerks.
+
+// GENAUIGKEIT DER ANALYSEN
+Berechnungen der Funkreichweite sind Schätzungen. Die tatsächliche Reichweite kann je nach Gelände, Vegetation, Bebauung und Parametern der verwendeten Geräte abweichen.
+
+// INFORMATIONEN
+Die App wird im Rahmen der MeshCore Polen-Community und des MeshCore Profiles-Projekts entwickelt.
+
+Weltweite Karte: https://map.meshcoreprofiles.com
+MeshCore Profiles-Projekt: https://meshcoreprofiles.com
+MeshCore Polen-Community und Dokumentation: https://meshcorepolska.org
+
+
+==============================================
+Norweski - no-NO
+==============================================
+
+NAZWA APLIKACJI
+MeshCore-kart
+
+KRÓTKI OPIS (75/80 znaków)
+Interaktivt kart over MeshCore-noder med analyseverktøy og frakoblet modus.
+
+PEŁNY OPIS (1821/4000 znaków)
+MeshCore-kart er et interaktivt kart over nodene i MeshCore-nettverket, med verktøy for terrenganalyse, estimering av radiodekning og planlegging av nettverksutvidelse. Appen lar deg se noder i Polen og resten av verden, også uten nettilkobling.
+
+Appen er et nytt prosjekt under aktiv utvikling. Nye funksjoner, verktøy og forbedringer er planlagt i kommende oppdateringer.
+
+// VIKTIGSTE FUNKSJONER
+• Interaktivt kart over MeshCore-noder.
+• Visning av repeatere, companion-enheter og room-servere.
+• Søk etter og gruppering av noder på kartet.
+• Statusindikatorer for noder basert på siste aktivitet.
+• Valg av dataområde: Polen eller hele verden.
+• Støtte for frakoblet modus.
+
+// VERKTØY
+• Måling av avstand mellom noder eller vilkårlige punkter på kartet.
+• Tegning av ruter basert på nodenavn eller deres offentlige nøkler.
+• Analyse av terrengets høydeprofil.
+• Analyse av fri sikt med hensyn til antennehøyder.
+• Estimering av radiodekning basert på terreng og radioparametere.
+
+// FRAKOBLET MODUS
+Tidligere nedlastede nodedata og viste kartområder forblir tilgjengelige uten internettilkobling.
+
+// PLANLEGGING AV NETTVERKSUTVIDELSE
+Analyser terrenget, identifiser mulige hindringer og estimer radiodekningen. De tilgjengelige verktøyene hjelper deg med å velge plasseringer for nye repeatere og utvide det eksisterende MeshCore-nettverket.
+
+// ANALYSENES NØYAKTIGHET
+Beregninger av radiodekning er estimater. Den faktiske dekningen kan variere avhengig av terreng, vegetasjon, bebyggelse og parametrene for utstyret som brukes.
+
+// INFORMASJON
+Appen utvikles som en del av MeshCore Polen-fellesskapet og MeshCore Profiles-prosjektet.
+
+Globalt kart: https://map.meshcoreprofiles.com
+MeshCore Profiles-prosjektet: https://meshcoreprofiles.com
+MeshCore Polen-fellesskapet og dokumentasjon: https://meshcorepolska.org
+
+
+==============================================
+Polski - pl-PL
+==============================================
+
+NAZWA APLIKACJI
+Mapa MeshCore
+
+KRÓTKI OPIS (76/80 znaków)
+Interaktywna mapa węzłów MeshCore z narzędziami do analizy i trybem offline.
+
+PEŁNY OPIS (1960/4000 znaków)
+Mapa MeshCore to interaktywna mapa węzłów sieci MeshCore, wyposażona w narzędzia do analizy terenu, szacowania zasięgu radiowego i planowania rozbudowy sieci. Aplikacja umożliwia przeglądanie węzłów w Polsce oraz na całym świecie, również w trybie offline.
+
+Aplikacja jest nowym projektem i pozostaje w aktywnym rozwoju. W kolejnych aktualizacjach planowane jest wprowadzenie nowych funkcji, narzędzi oraz usprawnień.
+
+// GŁÓWNE FUNKCJE
+• Interaktywna mapa węzłów MeshCore.
+• Wyświetlanie repeaterów, companionów i room serwerów.
+• Wyszukiwanie i grupowanie węzłów na mapie.
+• Oznaczenia statusu węzłów na podstawie ostatniej aktywności.
+• Wybór zakresu danych: Polska lub cały świat.
+• Obsługa trybu offline.
+
+// NARZĘDZIA
+• Pomiar odległości między węzłami lub dowolnymi punktami na mapie.
+• Rysowanie tras na podstawie nazw węzłów lub ich kluczy publicznych.
+• Analiza profilu wysokościowego terenu.
+• Analiza widoczności optycznej z uwzględnieniem wysokości anten.
+• Szacowanie zasięgu radiowego na podstawie ukształtowania terenu i parametrów radiowych.
+
+// TRYB OFFLINE
+Wcześniej pobrane dane węzłów oraz przeglądane fragmenty mapy pozostają dostępne bez połączenia z internetem.
+
+// PLANOWANIE ROZBUDOWY SIECI
+Analizuj ukształtowanie terenu, identyfikuj potencjalne przeszkody i szacuj zasięg radiowy. Dostępne narzędzia pomagają w wyborze lokalizacji nowych repeaterów oraz rozbudowie istniejącej sieci MeshCore.
+
+// DOKŁADNOŚĆ ANALIZ
+Obliczenia zasięgu radiowego mają charakter szacunkowy. Rzeczywisty zasięg może się różnić w zależności od ukształtowania terenu, roślinności, zabudowy i parametrów wykorzystywanego sprzętu.
+
+// INFORMACJE
+Aplikacja rozwijana w ramach społeczności MeshCore Polska oraz projektu MeshCore Profiles.
+
+Mapa globalna: https://map.meshcoreprofiles.com
+Mapa Polski: https://mapa.meshcorepolska.org
+Projekt MeshCore Profiles: https://meshcoreprofiles.com
+Społeczność MeshCore Polska i dokumentacja: https://meshcorepolska.org
+
+
+==============================================
+Portugalski (Brazylia) - pt-BR
+==============================================
+
+NAZWA APLIKACJI
+Mapa MeshCore
+
+KRÓTKI OPIS (74/80 znaków)
+Mapa interativo de nós MeshCore com ferramentas de análise e modo offline.
+
+PEŁNY OPIS (1965/4000 znaków)
+Mapa MeshCore é um mapa interativo dos nós da rede MeshCore, equipado com ferramentas para análise do terreno, estimativa de cobertura de rádio e planejamento da expansão da rede. O aplicativo permite visualizar nós na Polônia e em todo o mundo, inclusive no modo offline.
+
+O aplicativo é um projeto novo que está em desenvolvimento ativo. Novos recursos, ferramentas e melhorias estão previstos para as próximas atualizações.
+
+// PRINCIPAIS RECURSOS
+• Mapa interativo de nós MeshCore.
+• Exibição de repetidores (Repeater), dispositivos Companion e servidores Room Server.
+• Busca e agrupamento de nós no mapa.
+• Indicadores de status dos nós com base na última atividade.
+• Seleção da abrangência dos dados: Polônia ou todo o mundo.
+• Suporte ao modo offline.
+
+// FERRAMENTAS
+• Medição de distâncias entre nós ou quaisquer pontos do mapa.
+• Traçado de rotas com base nos nomes dos nós ou em suas chaves públicas.
+• Análise do perfil de elevação do terreno.
+• Análise da linha de visada considerando a altura das antenas.
+• Estimativa de cobertura de rádio com base no relevo e nos parâmetros de rádio.
+
+// MODO OFFLINE
+Os dados dos nós baixados anteriormente e as áreas do mapa já visualizadas permanecem disponíveis sem conexão com a internet.
+
+// PLANEJAMENTO DA EXPANSÃO DA REDE
+Analise o relevo, identifique possíveis obstáculos e estime a cobertura de rádio. As ferramentas disponíveis ajudam a escolher locais para novos repetidores e a expandir a rede MeshCore existente.
+
+// PRECISÃO DAS ANÁLISES
+Os cálculos de cobertura de rádio são estimativas. A cobertura real pode variar conforme o relevo, a vegetação, as construções e os parâmetros dos equipamentos utilizados.
+
+// INFORMAÇÕES
+Aplicativo desenvolvido como parte da comunidade MeshCore Polônia e do projeto MeshCore Profiles.
+
+Mapa global: https://map.meshcoreprofiles.com
+Projeto MeshCore Profiles: https://meshcoreprofiles.com
+Comunidade e documentação MeshCore Polônia: https://meshcorepolska.org
+
+
+==============================================
+Portugalski (Portugalia) - pt-PT
+==============================================
+
+NAZWA APLIKACJI
+Mapa MeshCore
+
+KRÓTKI OPIS (74/80 znaków)
+Mapa interativo de nós MeshCore com ferramentas de análise e modo offline.
+
+PEŁNY OPIS (1999/4000 znaków)
+Mapa MeshCore é um mapa interativo dos nós da rede MeshCore, equipado com ferramentas de análise do terreno, estimativa da cobertura rádio e planeamento da expansão da rede. A aplicação permite consultar nós na Polónia e em todo o mundo, incluindo no modo offline.
+
+A aplicação é um projeto novo que se encontra em desenvolvimento ativo. Está prevista a introdução de novas funcionalidades, ferramentas e melhorias nas próximas atualizações.
+
+// PRINCIPAIS FUNCIONALIDADES
+• Mapa interativo de nós MeshCore.
+• Visualização de repetidores (Repeater), dispositivos Companion e servidores Room Server.
+• Pesquisa e agrupamento de nós no mapa.
+• Indicadores do estado dos nós com base na última atividade.
+• Seleção da abrangência dos dados: Polónia ou todo o mundo.
+• Suporte para o modo offline.
+
+// FERRAMENTAS
+• Medição de distâncias entre nós ou quaisquer pontos do mapa.
+• Traçado de rotas com base nos nomes dos nós ou nas respetivas chaves públicas.
+• Análise do perfil de elevação do terreno.
+• Análise da linha de vista, tendo em conta a altura das antenas.
+• Estimativa da cobertura rádio com base no relevo e nos parâmetros de rádio.
+
+// MODO OFFLINE
+Os dados dos nós descarregados anteriormente e as áreas do mapa já consultadas permanecem disponíveis sem ligação à Internet.
+
+// PLANEAMENTO DA EXPANSÃO DA REDE
+Analise o relevo, identifique potenciais obstáculos e estime a cobertura rádio. As ferramentas disponíveis ajudam a escolher locais para novos repetidores e a expandir a rede MeshCore existente.
+
+// PRECISÃO DAS ANÁLISES
+Os cálculos da cobertura rádio são estimativas. A cobertura real pode variar em função do relevo, da vegetação, dos edifícios e dos parâmetros dos equipamentos utilizados.
+
+// INFORMAÇÕES
+Aplicação desenvolvida no âmbito da comunidade MeshCore Polónia e do projeto MeshCore Profiles.
+
+Mapa global: https://map.meshcoreprofiles.com
+Projeto MeshCore Profiles: https://meshcoreprofiles.com
+Comunidade e documentação MeshCore Polónia: https://meshcorepolska.org
+
+
+==============================================
+Rosyjski - ru-RU
+==============================================
+
+NAZWA APLIKACJI
+Карта MeshCore
+
+KRÓTKI OPIS (76/80 znaków)
+Интерактивная карта узлов MeshCore с инструментами анализа и офлайн-режимом.
+
+PEŁNY OPIS (1853/4000 znaków)
+Карта MeshCore - интерактивная карта узлов сети MeshCore с инструментами для анализа рельефа, оценки радиопокрытия и планирования расширения сети. Приложение позволяет просматривать узлы в Польше и по всему миру, в том числе в офлайн-режиме.
+
+Приложение представляет собой новый проект, который активно развивается. В следующих обновлениях планируется добавление новых функций, инструментов и улучшений.
+
+// ОСНОВНЫЕ ФУНКЦИИ
+• Интерактивная карта узлов MeshCore.
+• Отображение ретрансляторов (Repeater), устройств Companion и серверов Room Server.
+• Поиск и группировка узлов на карте.
+• Индикаторы состояния узлов на основе последней активности.
+• Выбор охвата данных: Польша или весь мир.
+• Поддержка офлайн-режима.
+
+// ИНСТРУМЕНТЫ
+• Измерение расстояний между узлами или произвольными точками на карте.
+• Построение маршрутов по именам узлов или их открытым ключам.
+• Анализ высотного профиля рельефа.
+• Анализ прямой видимости с учётом высоты антенн.
+• Оценка радиопокрытия на основе рельефа и радиопараметров.
+
+// ОФЛАЙН-РЕЖИМ
+Ранее загруженные данные об узлах и просмотренные участки карты остаются доступными без подключения к интернету.
+
+// ПЛАНИРОВАНИЕ РАСШИРЕНИЯ СЕТИ
+Анализируйте рельеф, выявляйте возможные препятствия и оценивайте радиопокрытие. Доступные инструменты помогают выбирать места для новых ретрансляторов и расширять существующую сеть MeshCore.
+
+// ТОЧНОСТЬ АНАЛИЗА
+Расчёты радиопокрытия носят оценочный характер. Фактическое покрытие может отличаться в зависимости от рельефа, растительности, застройки и параметров используемого оборудования.
+
+// ИНФОРМАЦИЯ
+Приложение разрабатывается в рамках сообщества MeshCore Польша и проекта MeshCore Profiles.
+
+Глобальная карта: https://map.meshcoreprofiles.com
+Проект MeshCore Profiles: https://meshcoreprofiles.com
+Сообщество и документация MeshCore Польша: https://meshcorepolska.org
+
+
+==============================================
+Rumuński - ro
+==============================================
+
+NAZWA APLIKACJI
+Harta MeshCore
+
+KRÓTKI OPIS (80/80 znaków)
+Hartă interactivă a nodurilor MeshCore cu instrumente de analiză și mod offline.
+
+PEŁNY OPIS (1993/4000 znaków)
+Harta MeshCore este o hartă interactivă a nodurilor rețelei MeshCore, dotată cu instrumente pentru analiza terenului, estimarea acoperirii radio și planificarea extinderii rețelei. Aplicația permite consultarea nodurilor din Polonia și din întreaga lume, inclusiv în modul offline.
+
+Aplicația este un proiect nou, aflat în dezvoltare activă. În actualizările viitoare sunt planificate funcții, instrumente și îmbunătățiri noi.
+
+// FUNCȚII PRINCIPALE
+• Hartă interactivă a nodurilor MeshCore.
+• Afișarea repetoarelor (Repeater), a dispozitivelor Companion și a serverelor Room Server.
+• Căutarea și gruparea nodurilor pe hartă.
+• Indicatori de stare ai nodurilor pe baza ultimei activități.
+• Alegerea acoperirii datelor: Polonia sau întreaga lume.
+• Suport pentru modul offline.
+
+// INSTRUMENTE
+• Măsurarea distanțelor între noduri sau între puncte arbitrare de pe hartă.
+• Trasarea rutelor pe baza numelor nodurilor sau a cheilor lor publice.
+• Analiza profilului altimetric al terenului.
+• Analiza vizibilității directe, ținând cont de înălțimea antenelor.
+• Estimarea acoperirii radio în funcție de relief și de parametrii radio.
+
+// MOD OFFLINE
+Datele nodurilor descărcate anterior și zonele hărții consultate rămân disponibile fără conexiune la internet.
+
+// PLANIFICAREA EXTINDERII REȚELEI
+Analizați relieful, identificați eventualele obstacole și estimați acoperirea radio. Instrumentele disponibile ajută la alegerea amplasamentelor pentru noi repetoare și la extinderea rețelei MeshCore existente.
+
+// PRECIZIA ANALIZELOR
+Calculele privind acoperirea radio sunt estimative. Acoperirea reală poate varia în funcție de relief, vegetație, construcții și parametrii echipamentelor utilizate.
+
+// INFORMAȚII
+Aplicația este dezvoltată în cadrul comunității MeshCore Polonia și al proiectului MeshCore Profiles.
+
+Hartă globală: https://map.meshcoreprofiles.com
+Proiectul MeshCore Profiles: https://meshcoreprofiles.com
+Comunitatea și documentația MeshCore Polonia: https://meshcorepolska.org
+
+
+==============================================
+Słowacki - sk
+==============================================
+
+NAZWA APLIKACJI
+Mapa MeshCore
+
+KRÓTKI OPIS (76/80 znaków)
+Interaktívna mapa uzlov MeshCore s analytickými nástrojmi a režimom offline.
+
+PEŁNY OPIS (1755/4000 znaków)
+Mapa MeshCore je interaktívna mapa uzlov siete MeshCore s nástrojmi na analýzu terénu, odhad rádiového dosahu a plánovanie rozširovania siete. Aplikácia umožňuje prehliadanie uzlov v Poľsku a na celom svete, aj v režime offline.
+
+Aplikácia je nový projekt v aktívnom vývoji. V ďalších aktualizáciách sa plánuje pridanie nových funkcií, nástrojov a vylepšení.
+
+// HLAVNÉ FUNKCIE
+• Interaktívna mapa uzlov MeshCore.
+• Zobrazenie opakovačov (Repeater), zariadení Companion a serverov Room Server.
+• Vyhľadávanie a zoskupovanie uzlov na mape.
+• Označenia stavu uzlov podľa poslednej aktivity.
+• Výber rozsahu údajov: Poľsko alebo celý svet.
+• Podpora režimu offline.
+
+// NÁSTROJE
+• Meranie vzdialenosti medzi uzlami alebo ľubovoľnými bodmi na mape.
+• Vykresľovanie trás podľa názvov uzlov alebo ich verejných kľúčov.
+• Analýza výškového profilu terénu.
+• Analýza priamej viditeľnosti so zohľadnením výšky antén.
+• Odhad rádiového dosahu na základe terénu a rádiových parametrov.
+
+// REŽIM OFFLINE
+Predtým stiahnuté údaje o uzloch a prehliadané časti mapy zostávajú dostupné bez pripojenia k internetu.
+
+// PLÁNOVANIE ROZŠIROVANIA SIETE
+Analyzujte terén, identifikujte možné prekážky a odhadujte rádiový dosah. Dostupné nástroje pomáhajú pri výbere umiestnenia nových opakovačov a rozširovaní existujúcej siete MeshCore.
+
+// PRESNOSŤ ANALÝZ
+Výpočty rádiového dosahu sú orientačné. Skutočný dosah sa môže líšiť v závislosti od terénu, vegetácie, zástavby a parametrov používaného vybavenia.
+
+// INFORMÁCIE
+Aplikácia sa vyvíja v rámci komunity MeshCore Poľsko a projektu MeshCore Profiles.
+
+Globálna mapa: https://map.meshcoreprofiles.com
+Projekt MeshCore Profiles: https://meshcoreprofiles.com
+Komunita a dokumentácia MeshCore Poľsko: https://meshcorepolska.org
+
+
+==============================================
+Szwedzki - sv-SE
+==============================================
+
+NAZWA APLIKACJI
+MeshCore-karta
+
+KRÓTKI OPIS (71/80 znaków)
+Interaktiv karta över MeshCore-noder med analysverktyg och offlineläge.
+
+PEŁNY OPIS (1826/4000 znaków)
+MeshCore-karta är en interaktiv karta över noder i MeshCore-nätverket med verktyg för terränganalys, uppskattning av radiotäckning och planering av nätverksutbyggnad. Appen låter dig visa noder i Polen och över hela världen, även i offlineläge.
+
+Appen är ett nytt projekt under aktiv utveckling. Nya funktioner, verktyg och förbättringar planeras i kommande uppdateringar.
+
+// VIKTIGASTE FUNKTIONERNA
+• Interaktiv karta över MeshCore-noder.
+• Visning av repeatrar, companion-enheter och room-servrar.
+• Sökning och gruppering av noder på kartan.
+• Statusmarkeringar för noder baserat på deras senaste aktivitet.
+• Val av dataområde: Polen eller hela världen.
+• Stöd för offlineläge.
+
+// VERKTYG
+• Mätning av avstånd mellan noder eller valfria punkter på kartan.
+• Ritning av rutter utifrån nodnamn eller deras publika nycklar.
+• Analys av terrängens höjdprofil.
+• Analys av fri sikt med hänsyn till antennhöjder.
+• Uppskattning av radiotäckning baserat på terräng och radioparametrar.
+
+// OFFLINELÄGE
+Tidigare nedladdade noddata och visade kartområden förblir tillgängliga utan internetanslutning.
+
+// PLANERING AV NÄTVERKSUTBYGGNAD
+Analysera terrängen, identifiera potentiella hinder och uppskatta radiotäckningen. De tillgängliga verktygen hjälper dig att välja platser för nya repeatrar och bygga ut det befintliga MeshCore-nätverket.
+
+// ANALYSERNAS NOGGRANNHET
+Beräkningar av radiotäckning är uppskattningar. Den faktiska täckningen kan variera beroende på terräng, vegetation, bebyggelse och parametrarna för den utrustning som används.
+
+// INFORMATION
+Appen utvecklas som en del av MeshCore Polen-gemenskapen och MeshCore Profiles-projektet.
+
+Världskarta: https://map.meshcoreprofiles.com
+MeshCore Profiles-projektet: https://meshcoreprofiles.com
+MeshCore Polen-gemenskapen och dokumentation: https://meshcorepolska.org
+
+
+==============================================
+Turecki - tr-TR
+==============================================
+
+NAZWA APLIKACJI
+MeshCore Haritası
+
+KRÓTKI OPIS (77/80 znaków)
+Analiz araçları ve çevrimdışı mod içeren etkileşimli MeshCore düğüm haritası.
+
+PEŁNY OPIS (1955/4000 znaków)
+MeshCore Haritası, MeshCore ağındaki düğümlerin etkileşimli bir haritasıdır. Arazi analizi, radyo kapsama alanı tahmini ve ağ genişletme planlaması için araçlar sunar. Uygulama, Polonya'daki ve dünyanın dört bir yanındaki düğümlerin çevrimdışı modda da görüntülenmesini sağlar.
+
+Uygulama, aktif olarak geliştirilmekte olan yeni bir projedir. Gelecek güncellemelerde yeni özellikler, araçlar ve iyileştirmeler sunulması planlanmaktadır.
+
+// TEMEL ÖZELLİKLER
+• Etkileşimli MeshCore düğüm haritası.
+• Tekrarlayıcıların (Repeater), Companion cihazlarının ve Room Server sunucularının görüntülenmesi.
+• Haritada düğüm arama ve gruplandırma.
+• Son etkinliğe göre düğüm durumu göstergeleri.
+• Veri kapsamı seçimi: Polonya veya tüm dünya.
+• Çevrimdışı mod desteği.
+
+// ARAÇLAR
+• Düğümler veya haritadaki herhangi iki nokta arasındaki mesafenin ölçülmesi.
+• Düğüm adlarına veya açık anahtarlarına göre rotaların çizilmesi.
+• Arazinin yükseklik profilinin analizi.
+• Anten yüksekliklerini dikkate alan görüş hattı analizi.
+• Arazi yapısına ve radyo parametrelerine göre radyo kapsama alanının tahmin edilmesi.
+
+// ÇEVRİMDIŞI MOD
+Daha önce indirilen düğüm verileri ve görüntülenen harita alanları, internet bağlantısı olmadan da kullanılabilir.
+
+// AĞ GENİŞLETME PLANLAMASI
+Araziyi analiz edin, olası engelleri belirleyin ve radyo kapsama alanını tahmin edin. Mevcut araçlar, yeni tekrarlayıcılar için konum seçmenize ve mevcut MeshCore ağını genişletmenize yardımcı olur.
+
+// ANALİZLERİN DOĞRULUĞU
+Radyo kapsama alanı hesaplamaları tahmini niteliktedir. Gerçek kapsama alanı araziye, bitki örtüsüne, yapılaşmaya ve kullanılan ekipmanın parametrelerine bağlı olarak değişebilir.
+
+// BİLGİLER
+Uygulama, MeshCore Polonya topluluğu ve MeshCore Profiles projesi kapsamında geliştirilmektedir.
+
+Küresel harita: https://map.meshcoreprofiles.com
+MeshCore Profiles projesi: https://meshcoreprofiles.com
+MeshCore Polonya topluluğu ve dokümantasyon: https://meshcorepolska.org
+
+
+==============================================
+Węgierski - hu-HU
+==============================================
+
+NAZWA APLIKACJI
+MeshCore térkép
+
+KRÓTKI OPIS (72/80 znaków)
+Interaktív MeshCore-csomóponttérkép elemzőeszközökkel és offline móddal.
+
+PEŁNY OPIS (2008/4000 znaków)
+A MeshCore térkép a MeshCore-hálózat csomópontjainak interaktív térképe, amely terepelemzési, rádiós lefedettséget becslő és hálózatbővítést tervező eszközöket kínál. Az alkalmazással Lengyelországban és világszerte is megtekinthetők a csomópontok, akár offline módban is.
+
+Az alkalmazás egy új, aktív fejlesztés alatt álló projekt. A következő frissítésekben új funkciók, eszközök és fejlesztések bevezetését tervezzük.
+
+// FŐBB FUNKCIÓK
+• Interaktív MeshCore-csomóponttérkép.
+• Átjátszók (Repeater), Companion-eszközök és Room Server-kiszolgálók megjelenítése.
+• Csomópontok keresése és csoportosítása a térképen.
+• Csomópontok állapotjelzése az utolsó aktivitás alapján.
+• Az adatok földrajzi hatókörének kiválasztása: Lengyelország vagy az egész világ.
+• Offline mód támogatása.
+
+// ESZKÖZÖK
+• Távolságmérés csomópontok vagy a térkép tetszőleges pontjai között.
+• Útvonalak rajzolása a csomópontok neve vagy nyilvános kulcsa alapján.
+• A terep magassági profiljának elemzése.
+• A közvetlen rálátás elemzése az antennák magasságának figyelembevételével.
+• A rádiós lefedettség becslése a domborzat és a rádiós paraméterek alapján.
+
+// OFFLINE MÓD
+A korábban letöltött csomópontadatok és a megtekintett térképterületek internetkapcsolat nélkül is elérhetők maradnak.
+
+// HÁLÓZATBŐVÍTÉS TERVEZÉSE
+Elemezd a domborzatot, azonosítsd a lehetséges akadályokat, és becsüld meg a rádiós lefedettséget. Az elérhető eszközök segítenek az új átjátszók helyének kiválasztásában és a meglévő MeshCore-hálózat bővítésében.
+
+// AZ ELEMZÉSEK PONTOSSÁGA
+A rádiós lefedettség számításai becslések. A tényleges lefedettség a domborzattól, a növényzettől, a beépítettségtől és a használt berendezések paramétereitől függően eltérhet.
+
+// INFORMÁCIÓK
+Az alkalmazás a MeshCore Lengyelország közösség és a MeshCore Profiles projekt keretében készül.
+
+Világtérkép: https://map.meshcoreprofiles.com
+MeshCore Profiles projekt: https://meshcoreprofiles.com
+MeshCore Lengyelország közösség és dokumentáció: https://meshcorepolska.org
+
+
+==============================================
+Wietnamski - vi
+==============================================
+
+NAZWA APLIKACJI
+Bản đồ MeshCore
+
+KRÓTKI OPIS (78/80 znaków)
+Bản đồ tương tác các nút MeshCore với công cụ phân tích và chế độ ngoại tuyến.
+
+PEŁNY OPIS (1879/4000 znaków)
+Bản đồ MeshCore là bản đồ tương tác các nút của mạng MeshCore, được trang bị các công cụ phân tích địa hình, ước tính vùng phủ sóng vô tuyến và lập kế hoạch mở rộng mạng. Ứng dụng cho phép xem các nút ở Ba Lan và trên toàn thế giới, kể cả trong chế độ ngoại tuyến.
+
+Ứng dụng là một dự án mới đang được tích cực phát triển. Các bản cập nhật tiếp theo dự kiến sẽ bổ sung các tính năng, công cụ và cải tiến mới.
+
+// TÍNH NĂNG CHÍNH
+• Bản đồ tương tác các nút MeshCore.
+• Hiển thị bộ lặp (Repeater), thiết bị Companion và máy chủ Room Server.
+• Tìm kiếm và nhóm các nút trên bản đồ.
+• Chỉ báo trạng thái nút dựa trên hoạt động gần nhất.
+• Lựa chọn phạm vi dữ liệu: Ba Lan hoặc toàn thế giới.
+• Hỗ trợ chế độ ngoại tuyến.
+
+// CÔNG CỤ
+• Đo khoảng cách giữa các nút hoặc giữa các điểm bất kỳ trên bản đồ.
+• Vẽ tuyến đường dựa trên tên nút hoặc khóa công khai của nút.
+• Phân tích mặt cắt độ cao địa hình.
+• Phân tích tầm nhìn thẳng có tính đến độ cao của ăng-ten.
+• Ước tính vùng phủ sóng vô tuyến dựa trên địa hình và các thông số vô tuyến.
+
+// CHẾ ĐỘ NGOẠI TUYẾN
+Dữ liệu nút đã tải xuống và các khu vực bản đồ đã xem trước đó vẫn có thể truy cập khi không có kết nối Internet.
+
+// LẬP KẾ HOẠCH MỞ RỘNG MẠNG
+Phân tích địa hình, xác định các vật cản tiềm ẩn và ước tính vùng phủ sóng vô tuyến. Các công cụ có sẵn giúp lựa chọn vị trí đặt bộ lặp mới và mở rộng mạng MeshCore hiện có.
+
+// ĐỘ CHÍNH XÁC CỦA PHÂN TÍCH
+Các phép tính vùng phủ sóng vô tuyến chỉ mang tính ước tính. Vùng phủ sóng thực tế có thể khác nhau tùy theo địa hình, thảm thực vật, công trình xây dựng và thông số của thiết bị được sử dụng.
+
+// THÔNG TIN
+Ứng dụng được phát triển trong khuôn khổ cộng đồng MeshCore Ba Lan và dự án MeshCore Profiles.
+
+Bản đồ toàn cầu: https://map.meshcoreprofiles.com
+Dự án MeshCore Profiles: https://meshcoreprofiles.com
+Cộng đồng và tài liệu MeshCore Ba Lan: https://meshcorepolska.org
+
+
+==============================================
+Włoski - it-IT
+==============================================
+
+NAZWA APLIKACJI
+Mappa MeshCore
+
+KRÓTKI OPIS (80/80 znaków)
+Mappa interattiva dei nodi MeshCore con strumenti di analisi e modalità offline.
+
+PEŁNY OPIS (2071/4000 znaków)
+Mappa MeshCore è una mappa interattiva dei nodi della rete MeshCore, dotata di strumenti per l'analisi del terreno, la stima della copertura radio e la pianificazione dell'espansione della rete. L'app permette di consultare i nodi in Polonia e in tutto il mondo, anche in modalità offline.
+
+L'app è un nuovo progetto in fase di sviluppo attivo. Nei prossimi aggiornamenti è prevista l'introduzione di nuove funzionalità, strumenti e miglioramenti.
+
+// FUNZIONALITÀ PRINCIPALI
+• Mappa interattiva dei nodi MeshCore.
+• Visualizzazione di ripetitori (Repeater), dispositivi Companion e server Room Server.
+• Ricerca e raggruppamento dei nodi sulla mappa.
+• Indicatori dello stato dei nodi in base all'ultima attività.
+• Scelta della copertura dei dati: Polonia o tutto il mondo.
+• Supporto della modalità offline.
+
+// STRUMENTI
+• Misurazione delle distanze tra nodi o punti qualsiasi sulla mappa.
+• Tracciamento di percorsi a partire dai nomi dei nodi o dalle loro chiavi pubbliche.
+• Analisi del profilo altimetrico del terreno.
+• Analisi della visibilità diretta tenendo conto dell'altezza delle antenne.
+• Stima della copertura radio in base al terreno e ai parametri radio.
+
+// MODALITÀ OFFLINE
+I dati dei nodi scaricati in precedenza e le aree della mappa già consultate rimangono disponibili senza connessione a Internet.
+
+// PIANIFICAZIONE DELL'ESPANSIONE DELLA RETE
+Analizza il terreno, individua potenziali ostacoli e stima la copertura radio. Gli strumenti disponibili aiutano a scegliere le posizioni dei nuovi ripetitori e ad ampliare la rete MeshCore esistente.
+
+// ACCURATEZZA DELLE ANALISI
+I calcoli della copertura radio sono stime. La copertura effettiva può variare in base al terreno, alla vegetazione, agli edifici e ai parametri delle apparecchiature utilizzate.
+
+// INFORMAZIONI
+L'app è sviluppata nell'ambito della comunità MeshCore Polonia e del progetto MeshCore Profiles.
+
+Mappa globale: https://map.meshcoreprofiles.com
+Progetto MeshCore Profiles: https://meshcoreprofiles.com
+Comunità e documentazione MeshCore Polonia: https://meshcorepolska.org
