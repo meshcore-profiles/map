@@ -1027,7 +1027,6 @@ Obliczenia zasięgu radiowego mają charakter szacunkowy. Rzeczywisty zasięg mo
 // INFORMACJE
 Aplikacja rozwijana w ramach społeczności MeshCore Polska oraz projektu MeshCore Profiles.
 
-Mapa globalna: https://map.meshcoreprofiles.com
 Mapa Polski: https://mapa.meshcorepolska.org
 Projekt MeshCore Profiles: https://meshcoreprofiles.com
 Społeczność MeshCore Polska i dokumentacja: https://meshcorepolska.org
