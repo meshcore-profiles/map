@@ -1,18 +1,16 @@
 import { useRef, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { mayBeFromPoland } from '@meshcore-map/core/home-location';
 import { isSyncing } from '@meshcore-map/core/nodes-sync';
-import { regionForLocale } from '@meshcore-map/core/sites';
 import { hasCachedRegion } from '../data/nodesRepository';
 import { canDownloadAreas } from '../data/offlineAreas';
 import { useI18n } from '../i18n';
-import { deviceLocale } from '../i18n/deviceLocale';
 import { useLiveLocation } from '../location/useLiveLocation';
 import { useBasemap } from '../screens/useBasemap';
 import { useAppConfig } from '../state/AppConfigContext';
 import { useNodesStatus } from '../state/NodesContext';
 import { useOfflineDownload } from '../state/OfflineAreasContext';
+import { useRegionChoice } from '../state/useRegionChoice';
 import { useSettings } from '../state/SettingsContext';
 import { ThemeProvider } from '../state/ThemeContext';
 import { colors, spacing } from '../theme';
@@ -54,7 +52,7 @@ export const OnboardingScreen = () => {
 	// Track foreground location during setup so later readings can replace the initial fix.
 	const { position } = useLiveLocation();
 
-	const offerRegion = mayBeFromPoland(regionForLocale(deviceLocale()), settings.location);
+	const offerRegion = useRegionChoice();
 	// The number of steps must not change on the way, so nothing here depends on what the user does. The consent step is left out only once the server has
 	// said that it takes no reports: while it has not answered, or cannot, the question is asked, and nothing is sent without a key anyway.
 	const included = {

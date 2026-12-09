@@ -7,6 +7,7 @@ import { refreshRadioPresets, useRadioPresetsState } from '../data/radioPresets'
 import { useI18n } from '../i18n';
 import { useNodes, useNodesStatus } from '../state/NodesContext';
 import { useSettings } from '../state/SettingsContext';
+import { useRegionChoice } from '../state/useRegionChoice';
 import { useRegionSwitch } from '../state/useRegionSwitch';
 import { colors, spacing } from '../theme';
 import { Button } from '../ui/Button';
@@ -48,6 +49,7 @@ export const NodeDataSettings = () => {
 	const { region: shown, nodes, fetchedAt, refresh, sync } = useNodes();
 	const status = useNodesStatus();
 	const switchRegion = useRegionSwitch();
+	const regionChoice = useRegionChoice();
 	const copies = useSavedCopies(fetchedAt, status.phase);
 	const radio = useRadioPresetsState();
 	const syncing = isSyncing(status);
@@ -87,9 +89,9 @@ export const NodeDataSettings = () => {
 
 	return (
 		<View style={styles.root}>
-			{REGIONS.map(region => (
-				<Option key={region} label={t(`mobile:nodeData.${region}`)} info={describe(region)} selected={settings.region === region} onPress={() => switchRegion(region)} />
-			))}
+			{regionChoice
+				? REGIONS.map(region => <Option key={region} label={t(`mobile:nodeData.${region}`)} info={describe(region)} selected={settings.region === region} onPress={() => switchRegion(region)} />)
+				: <Hint>{describe('all')}</Hint>}
 			{failed && <Hint style={styles.warning}>{t(status.switching ? 'mobile:loading.switchFailed' : nodes.length ? 'mobile:loading.usingCache' : 'mobile:loading.failed')}</Hint>}
 			{status.phase === 'downloading'
 				? <Button variant="ghost" label={t(status.update ? 'mobile:nodeData.cancelUpdate' : 'mobile:nodeData.cancel')} onPress={sync.cancel} />

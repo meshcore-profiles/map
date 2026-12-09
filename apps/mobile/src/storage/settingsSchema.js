@@ -18,7 +18,7 @@ export const createDefaultSettings = locale => ({
 	mapLanguage: null,
 	rotateTilt: false,
 	haptics: true,
-	showAddButton: true,
+	showAddButton: false,
 	// The badge on the map telling where the shown position of the user comes from.
 	showLocationBadge: false,
 	closeFiltersOnApply: true,
@@ -54,7 +54,7 @@ export const sanitizeSettings = (saved, locale) => {
 		mapLanguage: normalizeMapLanguage(saved?.mapLanguage),
 		rotateTilt: saved?.rotateTilt === true,
 		haptics: saved?.haptics !== false,
-		showAddButton: saved?.showAddButton !== false,
+		showAddButton: saved?.showAddButton === true,
 		showLocationBadge: saved?.showLocationBadge === true,
 		closeFiltersOnApply: saved?.closeFiltersOnApply !== false,
 		errorReportingConsent: readConsent(saved),
