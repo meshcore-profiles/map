@@ -56,7 +56,7 @@
 	"banners": {
 		"app": {
 			"title": "Otworzyć w aplikacji MeshCore Map?",
-			"text": "Otwórz link w aplikacji z natywną mapą i dostępem do zapisanych danych offline.",
+			"text": "Interaktywna i wydajna mapa zawsze pod ręką. Przeglądaj zapisane obszary i dane węzłów także bez dostępu do internetu.",
 			"open": "Otwórz w aplikacji"
 		},
 		"telemavix": {

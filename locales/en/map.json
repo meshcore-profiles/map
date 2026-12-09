@@ -52,7 +52,7 @@
 	"banners": {
 		"app": {
 			"title": "Open in the MeshCore Map app?",
-			"text": "Open this link in the app for a native map and offline access to saved data.",
+			"text": "Keep a fast, interactive map handy. Browse saved map areas and node data even without an internet connection.",
 			"open": "Open in app"
 		},
 		"telemavix": {
