@@ -11,9 +11,6 @@ private const val EVENT = "onWheel"
 // The wheel of a mouse, which emulators and Android devices with a mouse send as scroll events. Native views get them first; what none of them takes
 // (the map takes none) arrives here and goes to JS in pixels of the window, with the notches turned so that a positive value means rolling the wheel up.
 class MouseWheelModule : Module() {
-	@Volatile
-	private var decor: View? = null
-
 	private val listener = View.OnGenericMotionListener { _, event ->
 		if (event.action != MotionEvent.ACTION_SCROLL || !event.isFromSource(InputDevice.SOURCE_CLASS_POINTER)) return@OnGenericMotionListener false
 
@@ -24,26 +21,16 @@ class MouseWheelModule : Module() {
 		true
 	}
 
-	private fun start() {
+	private fun attach(listener: View.OnGenericMotionListener?) {
 		val activity = appContext.currentActivity ?: return
-		activity.runOnUiThread {
-			val view = activity.window.decorView
-			view.setOnGenericMotionListener(listener)
-			decor = view
-		}
-	}
-
-	private fun stop() {
-		val view = decor ?: return
-		decor = null
-		view.post { view.setOnGenericMotionListener(null) }
+		activity.runOnUiThread { activity.window.decorView.setOnGenericMotionListener(listener) }
 	}
 
 	override fun definition() = ModuleDefinition {
 		Name("MouseWheel")
 		Events(EVENT)
-		OnStartObserving { start() }
-		OnStopObserving { stop() }
-		OnDestroy { stop() }
+		OnStartObserving { attach(listener) }
+		OnStopObserving { attach(null) }
+		OnDestroy { attach(null) }
 	}
 }
