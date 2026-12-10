@@ -1,6 +1,19 @@
 {
 	"entries": [
 		{
+			"version": "0.1.2",
+			"date": "2026-12-10",
+			"changes": [
+				"Przycisk „i” pokazuje teraz, ile węzłów jest na mapie, kiedy je pobrano i co jest zapisane offline. Przeniesiono tu też informacje o aplikacji.",
+				"Wyniki wyszukiwania mają takie same ikony węzłów jak mapa.",
+				"Przełącznik między Polską a całym światem widzą teraz tylko użytkownicy z Polski.",
+				"Naciśnięty węzeł jest od teraz sensowniej pozycjonowany na mapie.",
+				"Dostosowano wygląd interfejsu systemowego Androida.",
+				"Zmieniono User-Agent aplikacji: osobny dla mapy Polski i mapy świata.",
+				"Wiele innych drobnych ulepszeń i poprawek."
+			]
+		},
+		{
 			"version": "0.1.1",
 			"date": "2026-12-09",
 			"changes": [

@@ -11,8 +11,7 @@ import { Icon } from '../ui/Icon';
 import { Tooltip } from '../ui/Tooltip';
 
 const styles = StyleSheet.create({
-	row: { gap: spacing.sm, paddingVertical: spacing.sm, paddingHorizontal: spacing.xs },
-	centered: { flexGrow: 1, justifyContent: 'center' },
+	row: { flexGrow: 1, justifyContent: 'center', gap: spacing.sm, paddingVertical: spacing.sm, paddingHorizontal: spacing.xs },
 	chip: { ...surface, height: 36, flexDirection: 'row', alignItems: 'center', gap: 6, paddingHorizontal: spacing.md, borderRadius: radius.full },
 	text: typography.action,
 });
@@ -32,7 +31,7 @@ const Chip = ({ icon, label, onPress, accessibilityLabel, tooltip, accent }) => 
 // Whether the row has anything to show: the region switch or the counts of the shown nodes.
 export const useQuickChipsShown = nodes => useRegionChoice() || nodes.length > 0;
 
-// Without the region switch the counts alone are centered under the search bar.
+// Centered under the search bar; a row wider than the screen scrolls from its start.
 export const QuickChips = memo(({ nodes, onStats }) => {
 	const { formatNumber, t } = useI18n();
 	const { settings } = useSettings();
@@ -44,7 +43,7 @@ export const QuickChips = memo(({ nodes, onStats }) => {
 	if (!regionChoice && nodes.length === 0) return null;
 
 	return (
-		<ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={[styles.row, !regionChoice && styles.centered]} keyboardShouldPersistTaps="handled">
+		<ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.row} keyboardShouldPersistTaps="handled">
 			{regionChoice && <Chip icon="globe" accent label={pl ? t('mobile:chips.poland') : t('map:region.allNodes')} tooltip={pl ? t('map:region.polandOnly') : undefined} accessibilityLabel={t(pl ? 'map:region.showAll' : 'map:region.showPolandOnly')} onPress={() => switchRegion(pl ? 'all' : 'pl')} />}
 			{nodes.length > 0 && (
 				<>

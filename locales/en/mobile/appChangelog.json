@@ -1,6 +1,19 @@
 {
 	"entries": [
 		{
+			"version": "0.1.2",
+			"date": "2026-12-10",
+			"changes": [
+				"The \"i\" button now shows how many nodes are on the map, when they were downloaded and what is saved offline. App details moved there too.",
+				"Search results use the same node icons as the map.",
+				"The switch between Poland and the whole world is now shown only to users in Poland.",
+				"A tapped node is now positioned better on the map.",
+				"Adjusted the look of the Android system interface.",
+				"Changed the app's User-Agent: a separate one for the Poland map and the world map.",
+				"Many other small improvements and fixes."
+			]
+		},
+		{
 			"version": "0.1.1",
 			"date": "2026-12-09",
 			"changes": [
