@@ -8,9 +8,10 @@ import { ApiKeysSheet } from '../components/ApiKeysSheet';
 import { BasemapSheet } from '../components/BasemapSheet';
 import { FiltersSheet } from '../components/FiltersSheet';
 import { FocusBanner } from '../components/FocusBanner';
-import { LegendSheet } from '../components/LegendSheet';
+import { InfoSheet } from '../components/InfoSheet';
 import { MapAttribution } from '../components/MapAttribution';
 import { MapControls } from '../components/MapControls';
+import { useQuickChipsShown } from '../components/QuickChips';
 import { ClientGlyphRasterizer } from '../components/clientGlyphs';
 import { MarkerImages } from '../components/MarkerImages';
 import { NodeLayer } from '../components/NodeLayer';
@@ -45,7 +46,7 @@ import { boundsOf } from '../tools/pathFeatures';
 import { RouteTool } from '../tools/RouteTool';
 import { TerrainTool } from '../tools/TerrainTool';
 import { useI18n } from '../i18n';
-import { colors, TOP_BAR_HEIGHT } from '../theme';
+import { colors, QUICK_CHIPS_HEIGHT, TOP_BAR_HEIGHT } from '../theme';
 import { Notice } from '../ui/Notice';
 import { ToastViewport, useToast } from '../ui/Toast';
 import { useBasemap } from './useBasemap';
@@ -71,6 +72,7 @@ const TOOLS = { measure: MeasureTool, route: RouteTool, terrain: TerrainTool, co
 export const MapScreen = () => {
 	const { settings, update } = useSettings();
 	const { nodes, byType, radioOptions, filters, filtered, linkFilters, setLinkFilters, settled, refreshForLink } = useNodes();
+	const chipsShown = useQuickChipsShown(filtered);
 	const config = useAppConfig();
 	const { region } = settings;
 
@@ -91,7 +93,7 @@ export const MapScreen = () => {
 	const byKey = useMemo(() => new Map(nodes.map(node => [node.public_key, node])), [nodes]);
 
 	const { sourceRef, selected, focused, clearSelection, clearFocus, setPicker, showNode, focusNodes, handleNodePress, handleMapPress } = useNodeSelection({ cameraRef, byKey, camera });
-	const { sheet, openSheet, closeSheet, openBasemapSheet, openLegendSheet, tool, openTool, closeTool, toolsOpen, toggleTools } = usePanels({ onToolOpen: clearSelection });
+	const { sheet, openSheet, closeSheet, openBasemapSheet, openInfoSheet, tool, openTool, closeTool, toolsOpen, toggleTools } = usePanels({ onToolOpen: clearSelection });
 	const [overlay, setOverlay] = useState(null);
 
 	const { t } = useI18n();
@@ -257,7 +259,7 @@ export const MapScreen = () => {
 			{!placing && <TopBar nodes={filtered} filters={filters} onSelectNode={showNode} onOpenSheet={openSheet} />}
 
 			{!ActiveTool && !selected && !placing && (
-				<MapControls region={region} showAddButton={settings.showAddButton} features={config?.features} toolsOpen={toolsOpen} onToggleTools={toggleTools} onOpenTool={openTool} onOpenBasemap={openBasemapSheet} onOpenLegend={openLegendSheet} onShowLocation={showMyLocation} />
+				<MapControls region={region} showAddButton={settings.showAddButton} features={config?.features} toolsOpen={toolsOpen} onToggleTools={toggleTools} onOpenTool={openTool} onOpenBasemap={openBasemapSheet} onOpenInfo={openInfoSheet} onShowLocation={showMyLocation} />
 			)}
 
 			{ActiveTool && <ActiveTool key={tool.session} ctx={toolContext} />}
@@ -265,7 +267,7 @@ export const MapScreen = () => {
 			<NodeSheet node={selected && !tool ? selected : null} onClose={clearSelection} />
 
 			{placing ? <LocationPickOverlay mapRef={mapRef} onConfirm={place} onCancel={stopPlacing} /> : (
-				<ToastViewport top={insets.top + TOP_BAR_HEIGHT}>
+				<ToastViewport top={insets.top + TOP_BAR_HEIGHT - (chipsShown ? 0 : QUICK_CHIPS_HEIGHT)}>
 					{mapReady && bottomPanel && <MapAttribution inline html={attribution} logo={logo} />}
 					{settings.showLocationBadge && location.position && !tool && !selected && <FloatingLocationBadge position={location.position} onPress={() => openSheet('location')} />}
 					<StatusBanner />
@@ -282,7 +284,7 @@ export const MapScreen = () => {
 			<BasemapSheet visible={sheet === 'basemap'} onClose={closeSheet} basemaps={basemaps} view={basemapView} onSelect={selectBasemap} onOpenOffline={openOfflineSheet} onOpenKeys={openKeysSheet} />
 			<OfflineSheet visible={sheet === 'offline'} onClose={closeSheet} activeBasemap={basemapView.own} onPickArea={pickOfflineArea} onShowArea={showArea} onSwitchMap={switchToOfflineMap} />
 			{sheet === 'keys' && <ApiKeysSheet visible onClose={openBasemapSheet} />}
-			<LegendSheet visible={sheet === 'legend'} onClose={closeSheet} />
+			<InfoSheet visible={sheet === 'info'} onClose={closeSheet} />
 			<SettingsSheet visible={sheet === 'settings'} position={location.position} onClose={closeSheet} onPickLocation={startPlacing} />
 			<LocationSheet visible={sheet === 'location'} position={location.position} onClose={closeSheet} onPickOnMap={startPlacing} onLocated={showPosition} />
 		</View>

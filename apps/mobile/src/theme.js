@@ -25,6 +25,8 @@ export const MIN_TOUCH = 44;
 export const CONTROL_HEIGHT = 40;
 // Height of the search bar and the quick chips; floating notices sit below it.
 export const TOP_BAR_HEIGHT = 124;
+// The row of quick chips within TOP_BAR_HEIGHT; without it the notices move up by this much.
+export const QUICK_CHIPS_HEIGHT = 52;
 
 const shadow = { elevation: 8, shadowColor: colors.shadow, shadowOpacity: 0.4, shadowRadius: 14, shadowOffset: { width: 0, height: 4 } };
 

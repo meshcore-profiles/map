@@ -44,7 +44,7 @@ const Tools = ({ tools, compact, onOpenTool }) => {
 	);
 };
 
-export const MapControls = ({ region, features, showAddButton, toolsOpen, onToggleTools, onOpenTool, onOpenBasemap, onOpenLegend, onShowLocation }) => {
+export const MapControls = ({ region, features, showAddButton, toolsOpen, onToggleTools, onOpenTool, onOpenBasemap, onOpenInfo, onShowLocation }) => {
 	const { t } = useI18n();
 	const insets = useSafeAreaInsets();
 	const { height } = useWindowDimensions();
@@ -58,7 +58,7 @@ export const MapControls = ({ region, features, showAddButton, toolsOpen, onTogg
 		<View style={[styles.fabStack, { bottom }]}>
 			{toolsOpen && <Tools tools={tools} compact={compact} onOpenTool={onOpenTool} />}
 			<Fab icon={toolsOpen ? 'close' : 'wrench'} label={t('settings:tabs.tools.label')} onPress={onToggleTools} />
-			<Fab icon="info" label={t('legend:toggleTooltip')} onPress={onOpenLegend} />
+			<Fab icon="info" label={t('mobile:info.title')} onPress={onOpenInfo} />
 			<Fab icon="layers" label={t('basemap:change')} onPress={onOpenBasemap} />
 			<Fab icon="locate" label={t('location:title')} onPress={onShowLocation} />
 			{showAddButton && <Fab primary icon="plus" label={t('map:addNodeTooltip')} onPress={() => openLink(SITES[region].addNodeUrl)} />}

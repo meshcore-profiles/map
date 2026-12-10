@@ -5,6 +5,7 @@ import { isSyncing } from '@meshcore-map/core/nodes-sync';
 import { readCachedInfo } from '../data/nodesRepository';
 import { refreshRadioPresets, useRadioPresetsState } from '../data/radioPresets';
 import { useI18n } from '../i18n';
+import { useDownloadTime } from '../i18n/useDownloadTime';
 import { useNodes, useNodesStatus } from '../state/NodesContext';
 import { useSettings } from '../state/SettingsContext';
 import { useRegionChoice } from '../state/useRegionChoice';
@@ -44,7 +45,8 @@ const useSavedCopies = (fetchedAt, phase) => {
 // The two node sets, each saved on its own: what is in them, and which one the map shows. A failure is told here, next to the button
 // that tries again.
 export const NodeDataSettings = () => {
-	const { formatDate, formatNumber, formatTime, t } = useI18n();
+	const { formatNumber, t } = useI18n();
+	const formatDownload = useDownloadTime();
 	const { settings } = useSettings();
 	const { region: shown, nodes, fetchedAt, refresh, sync } = useNodes();
 	const status = useNodesStatus();
@@ -54,13 +56,6 @@ export const NodeDataSettings = () => {
 	const radio = useRadioPresetsState();
 	const syncing = isSyncing(status);
 	const failed = status.phase === 'failed' && !status.canceled;
-
-	const formatDownload = time => {
-		const date = new Date(time);
-		const clock = formatTime(date);
-
-		return date.toDateString() === new Date().toDateString() ? t('mobile:nodeData.today', { time: clock }) : `${formatDate(date)}, ${clock}`;
-	};
 
 	const describe = region => {
 		const copy = copies[region];

@@ -1,5 +1,6 @@
 {
 	"search": {
+		"searching": "Wyszukiwanie...",
 		"noResults": "Brak wyników"
 	},
 	"loading": {
@@ -40,18 +41,6 @@
 		"errorReportingDesc": "Wysyłanie raportów o błędach do Bugsnag. Zmiana ustawienia obowiązuje natychmiast.",
 		"data": "Węzły",
 		"replayGuide": "Uruchom ponownie przewodnik",
-		"about": {
-			"app": "O aplikacji",
-			"version": "Wersja",
-			"built": "Data kompilacji",
-			"commit": "Commit",
-			"buildType": "Typ kompilacji",
-			"debug": "Deweloperska",
-			"release": "Produkcyjna",
-			"device": "Model urządzenia",
-			"copy": "Kopiuj informacje",
-			"details": "Szczegóły techniczne"
-		},
 		"map": "Mapa",
 		"app": "Aplikacja",
 		"advanced": "Zaawansowane",
@@ -131,13 +120,52 @@
 		"all": "Cały świat",
 		"count": "Węzły: {{count}}",
 		"downloaded": "Pobrano: {{time}}",
-		"today": "Dzisiaj, {{time}}",
+		"today": "dzisiaj o {{time}}",
 		"missing": "Nie pobrano",
 		"missingAll": "Nie pobrano · ok. 6 MB",
 		"refresh": "Odśwież teraz",
 		"auto": "Pobrana lista węzłów jest dostępna offline i automatycznie odświeżana co {{minutes}} min, gdy aplikacja jest otwarta i ma dostęp do internetu.",
 		"cancel": "Anuluj pobieranie",
 		"cancelUpdate": "Anuluj aktualizację"
+	},
+	"info": {
+		"title": "Informacje",
+		"data": {
+			"title": "Dane",
+			"nodes": "Węzły",
+			"nodesValue": "{{nodes}} · {{region}}",
+			"region": {
+				"pl": "Polska",
+				"all": "cały świat"
+			},
+			"downloaded": "Pobrano",
+			"refresh": "Aktualizacja",
+			"every": "automatycznie co {{minutes}} min",
+			"state": "Stan",
+			"updating": "Pobieranie...",
+			"failed": "Błąd pobierania",
+			"presets": "Presety radiowe",
+			"maps": "Mapy offline",
+			"areas_one": "{{areas}} obszar · {{size}} MB",
+			"areas_few": "{{areas}} obszary · {{size}} MB",
+			"areas_many": "{{areas}} obszarów · {{size}} MB",
+			"areas_other": "{{areas}} obszaru · {{size}} MB",
+			"none": "Brak",
+			"source": "Źródło węzłów"
+		},
+		"app": {
+			"title": "Aplikacja",
+			"version": "Wersja",
+			"built": "Data kompilacji",
+			"commit": "Commit",
+			"buildType": "Typ kompilacji",
+			"debug": "Deweloperska",
+			"release": "Produkcyjna",
+			"device": "Model urządzenia",
+			"copy": "Kopiuj informacje",
+			"details": "Szczegóły techniczne"
+		},
+		"back": "Wróć"
 	},
 	"legend": {
 		"types": "Typy węzłów",
@@ -163,10 +191,6 @@
 		"manual": {
 			"title": "Wybrany punkt",
 			"info": "Lokalizacja wskazana ręcznie na mapie."
-		},
-		"about": "Informacje",
-		"dataUpdate": "Ostatnie pobranie danych",
-		"appVersion": "Wersja aplikacji",
-		"back": "Wróć do legendy"
+		}
 	}
 }

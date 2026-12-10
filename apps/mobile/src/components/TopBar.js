@@ -37,7 +37,7 @@ export const TopBar = memo(({ nodes, filters, onSelectNode, onOpenSheet }) => {
 
 	return (
 		<View style={[styles.root, { top: insets.top + spacing.sm }]}>
-			<SearchBar nodes={nodes} onSelect={onSelectNode} leading={<BrandLogo />}>
+			<SearchBar nodes={nodes} onSelect={onSelectNode} leading={<BrandLogo />} below={<QuickChips nodes={nodes} onStats={openStats} />}>
 				<Tooltip text={t('filters:toggleTooltip')} style={styles.button} onPress={openFilters} accessibilityRole="button" accessibilityLabel={t('filters:toggleTooltip')}>
 					<Icon name="filter" size={22} color={filtersOn ? accentBright : colors.text} />
 					{filtersOn && <View style={[styles.activeDot, { backgroundColor: accentBright }]} />}
@@ -46,7 +46,6 @@ export const TopBar = memo(({ nodes, filters, onSelectNode, onOpenSheet }) => {
 					<Icon name="settings" size={22} color={colors.text} />
 				</Tooltip>
 			</SearchBar>
-			<QuickChips nodes={nodes} onStats={openStats} />
 		</View>
 	);
 });

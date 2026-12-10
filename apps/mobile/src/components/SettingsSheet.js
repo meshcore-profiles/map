@@ -1,26 +1,18 @@
-import { StyleSheet, View } from 'react-native';
 import { MAP_LANGUAGES } from '@meshcore-map/core/map-language';
-import { GITHUB_URL } from '@meshcore-map/core/sites';
 import { useI18n } from '../i18n';
 import { LANGUAGE_NAMES, languageOptions } from '../i18n/languages';
 import { LocationSettings } from '../location/LocationSettings';
 import { useAppConfig } from '../state/AppConfigContext';
 import { useSettings } from '../state/SettingsContext';
-import { spacing } from '../theme';
 import { Button } from '../ui/Button';
 import { SegmentedControl, SwitchRow } from '../ui/Choice';
 import { Dropdown } from '../ui/Dropdown';
 import { Hint } from '../ui/Field';
 import { Collapsible, Group, Setting } from '../ui/Section';
 import { Sheet } from '../ui/Sheet';
-import { openLink } from '../ui/openLink';
-import { AboutSection } from './AboutSection';
+import { VersionFooter } from './AboutSection';
 import { ApiKeysSection } from './ApiKeysSection';
 import { NodeDataSettings } from './NodeDataSettings';
-
-const styles = StyleSheet.create({
-	actions: { gap: spacing.sm },
-});
 
 export const SettingsSheet = ({ visible, position, onClose, onPickLocation }) => {
 	const { t } = useI18n();
@@ -88,12 +80,8 @@ export const SettingsSheet = ({ visible, position, onClose, onPickLocation }) =>
 				{config?.bugsnagApiKey ? toggle('errorReportingConsent', t('mobile:settings.errorReporting'), t('mobile:settings.errorReportingDesc')) : null}
 			</Group>
 
-			<AboutSection />
-
-			<View style={styles.actions}>
-				<Button variant="secondary" icon="book" label={t('mobile:settings.replayGuide')} onPress={() => setGuideOpen(true)} />
-				<Button variant="ghost" icon="github" label={t('common:githubTooltip')} onPress={() => openLink(GITHUB_URL)} />
-			</View>
+			<Button variant="secondary" icon="book" label={t('mobile:settings.replayGuide')} onPress={() => setGuideOpen(true)} />
+			<VersionFooter />
 		</Sheet>
 	);
 };

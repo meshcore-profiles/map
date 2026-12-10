@@ -9,7 +9,8 @@
       "ios"
     ],
     "icon": "./assets/icon.png",
-    "userInterfaceStyle": "automatic",
+    "userInterfaceStyle": "dark",
+    "backgroundColor": "#12151c",
     "plugins": [
       "@maplibre/maplibre-react-native",
       [

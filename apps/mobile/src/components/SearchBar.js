@@ -1,8 +1,10 @@
-import { useState } from 'react';
+import { useCallback, useState } from 'react';
 import { FlatList, Keyboard, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 import { useI18n } from '../i18n';
+import { useTheme } from '../state/ThemeContext';
 import { haptics } from '../ui/haptics';
 import { Icon } from '../ui/Icon';
+import { Spinner } from '../ui/Spinner';
 import { colors, MIN_TOUCH, radius, spacing, surface, typography } from '../theme';
 import { NodeResult } from './NodeResult';
 import { useNodeSearch } from './useNodeSearch';
@@ -13,22 +15,30 @@ const styles = StyleSheet.create({
 	input: { flex: 1, minHeight: MIN_TOUCH, color: colors.text, fontSize: typography.body.fontSize, paddingHorizontal: spacing.sm },
 	clear: { padding: spacing.xs },
 	actions: { flexDirection: 'row', alignItems: 'center' },
-	results: { ...surface, marginTop: spacing.xs, maxHeight: 280, borderRadius: radius.md, padding: spacing.xs },
-	empty: { ...typography.secondary, padding: spacing.lg },
+	results: { ...surface, marginTop: spacing.xs, maxHeight: 280, borderRadius: radius.md },
+	resultsContent: { padding: spacing.xs },
+	empty: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm, padding: spacing.lg },
+	emptyText: typography.secondary,
 });
 
-export const SearchBar = ({ nodes, onSelect, leading, children }) => {
+const keyOf = node => node.public_key;
+
+// below: what shows under the bar while nothing is searched; the results take its place.
+export const SearchBar = ({ nodes, onSelect, leading, below, children }) => {
 	const { t } = useI18n();
+	const { accentBright } = useTheme();
 	const [query, setQuery] = useState('');
 	const wanted = query.trim();
 	const found = useNodeSearch(nodes, wanted);
+	const searching = found.query !== wanted;
 
-	const select = node => {
+	const select = useCallback(node => {
 		haptics.tap();
 		Keyboard.dismiss();
 		setQuery('');
 		onSelect(node);
-	};
+	}, [onSelect]);
+	const renderItem = useCallback(({ item }) => <NodeResult node={item} onPress={select} />, [select]);
 
 	return (
 		<View style={styles.root}>
@@ -52,16 +62,22 @@ export const SearchBar = ({ nodes, onSelect, leading, children }) => {
 				)}
 				<View style={styles.actions}>{children}</View>
 			</View>
-			{wanted.length > 0 && (
+			{wanted.length > 0 ? (
 				<FlatList
 					style={styles.results}
+					contentContainerStyle={styles.resultsContent}
 					data={found.results}
-					keyExtractor={node => node.public_key}
+					keyExtractor={keyOf}
 					keyboardShouldPersistTaps="handled"
-					ListEmptyComponent={found.query === wanted ? <Text style={styles.empty}>{t('mobile:search.noResults')}</Text> : null}
-					renderItem={({ item }) => <NodeResult node={item} onPress={select} />}
+					ListEmptyComponent={(
+						<View style={styles.empty} accessibilityLiveRegion="polite">
+							{searching && <Spinner size={18} color={accentBright} />}
+							<Text style={styles.emptyText}>{t(searching ? 'mobile:search.searching' : 'mobile:search.noResults')}</Text>
+						</View>
+					)}
+					renderItem={renderItem}
 				/>
-			)}
+			) : below}
 		</View>
 	);
 };

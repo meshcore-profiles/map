@@ -53,7 +53,8 @@ export const prepareNode = (raw, thresholds, shared = new Map()) => {
 	return {
 		public_key: raw.pk && bytesToHex(raw.pk),
 		type: raw.t,
-		adv_name: raw.n,
+		// Some nodes advertise their name with spaces or a tab around it, which would push it out of line wherever it is shown.
+		adv_name: raw.n?.trim(),
 		last_advert: raw.la,
 		inserted_date: raw.id,
 		updated_date: raw.ud,

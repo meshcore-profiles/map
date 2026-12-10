@@ -1,5 +1,6 @@
 {
 	"search": {
+		"searching": "Searching...",
 		"noResults": "No results"
 	},
 	"loading": {
@@ -38,18 +39,6 @@
 		"errorReportingDesc": "Send error reports to Bugsnag. Changes take effect immediately.",
 		"data": "Nodes",
 		"replayGuide": "Restart setup guide",
-		"about": {
-			"app": "About the app",
-			"version": "Version",
-			"built": "Build date",
-			"commit": "Commit",
-			"buildType": "Build type",
-			"debug": "Development",
-			"release": "Production",
-			"device": "Device model",
-			"copy": "Copy information",
-			"details": "Technical details"
-		},
 		"map": "Map",
 		"app": "App",
 		"advanced": "Advanced",
@@ -129,13 +118,50 @@
 		"all": "Worldwide",
 		"count": "Nodes: {{count}}",
 		"downloaded": "Downloaded: {{time}}",
-		"today": "Today, {{time}}",
+		"today": "today at {{time}}",
 		"missing": "Not downloaded",
 		"missingAll": "Not downloaded · approx. 6 MB",
 		"refresh": "Refresh now",
 		"auto": "The downloaded node list is available offline and automatically refreshed every {{minutes}} min while the app is open and connected to the internet.",
 		"cancel": "Cancel download",
 		"cancelUpdate": "Cancel update"
+	},
+	"info": {
+		"title": "Information",
+		"data": {
+			"title": "Data",
+			"nodes": "Nodes",
+			"nodesValue": "{{nodes}} · {{region}}",
+			"region": {
+				"pl": "Poland",
+				"all": "worldwide"
+			},
+			"downloaded": "Downloaded",
+			"refresh": "Updates",
+			"every": "automatically every {{minutes}} min",
+			"state": "Status",
+			"updating": "Downloading...",
+			"failed": "Download failed",
+			"presets": "Radio presets",
+			"maps": "Offline maps",
+			"areas_one": "{{areas}} area · {{size}} MB",
+			"areas_other": "{{areas}} areas · {{size}} MB",
+			"none": "None",
+			"source": "Node source"
+		},
+		"app": {
+			"title": "App",
+			"version": "Version",
+			"built": "Build date",
+			"commit": "Commit",
+			"buildType": "Build type",
+			"debug": "Development",
+			"release": "Production",
+			"device": "Device model",
+			"copy": "Copy information",
+			"details": "Technical details"
+		},
+		"back": "Back"
 	},
 	"legend": {
 		"types": "Node types",
@@ -161,10 +187,6 @@
 		"manual": {
 			"title": "Selected point",
 			"info": "Location manually selected on the map."
-		},
-		"about": "Information",
-		"dataUpdate": "Last data download",
-		"appVersion": "App version",
-		"back": "Back to legend"
+		}
 	}
 }

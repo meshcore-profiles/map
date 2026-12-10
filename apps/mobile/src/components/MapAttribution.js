@@ -6,7 +6,6 @@ import { useTheme } from '../state/ThemeContext';
 import { colors, radius, spacing } from '../theme';
 import { openLink } from '../ui/openLink';
 import { MAP_LOGOS } from './mapLogos';
-import { SHADE_FADE } from './SystemBarShade';
 
 // Room left for the buttons in the bottom right corner of the map screen.
 const CONTROLS_WIDTH = 72;
@@ -48,7 +47,7 @@ export const MapAttribution = memo(({ html, logo, offset = 0, right = CONTROLS_W
 	if (!parts.length) return null;
 
 	return (
-		<View style={inline ? styles.inline : [styles.root, centered && styles.rootCentered, { right, bottom: offset ? offset + spacing.sm : insets.bottom + SHADE_FADE }]} pointerEvents="box-none">
+		<View style={inline ? styles.inline : [styles.root, centered && styles.rootCentered, { right, bottom: offset ? offset + spacing.sm : insets.bottom + spacing.sm }]} pointerEvents="box-none">
 			{logo && (
 				<Pressable style={styles.logo} onPress={() => openLink(logo.url)} accessibilityRole="link" accessibilityLabel={logo.alt}>
 					<SvgXml xml={MAP_LOGOS[logo.id]} width={logo.width} height={logo.height} />
