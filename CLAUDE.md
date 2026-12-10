@@ -12,11 +12,12 @@ One codebase serves two sites, chosen by request host (`apps/web/config/sites.js
 - `packages/core` is shared plain-ESM logic without DOM or Leaflet dependencies. The browser imports it as `/core/<file>.js`, Node.js and the app as `@meshcore-map/core/*`.
 - Shared map links (what the tools put into an address and how it is read back) live in `packages/core/src/links.js`; the website and the app both go through it.
 - Pages carry only the translations `apps/web/utils/clientBundle.js` picks; a new app-only locale file or a namespace needed by `/embed` goes there.
-- From the root: `npm test` (core, web and app tests; app tests cover only modules free of React Native; web tests must not need Redis, MongoDB or a listening port), `npm run lint`, `npm run mobile:export` (verifies Android bundling).
+- From the root: `npm test` (core, web and app tests; app tests cover only modules free of React Native; web tests must not need Redis, MongoDB or a listening port), `npm run lint`.
 - The web release version (`x.y.z+YYYYMMDD`) lives in the root `package.json`, the app's in `apps/mobile/app.json`.
 - `.env` sits in the repo root and is documented in `.env.example`. Scripts reading environment variables import `loadEnv.js` first.
 - Production: PM2 process `mcmap` (`ecosystem.config.js`), deployed with `npm run update`.
 - `npm run indexnow` (manual, after a deploy) submits the sitemaps of both domains to IndexNow with the key file `apps/web/public/<key>.txt`; it calls an external service, so it needs explicit user authorization.
+- App development: `npm run mobile:dev` forwards Metro to every phone connected over adb (`global/tools/adb-wifi.js --reverse`) and starts it, so JS changes reach a development build live; `npm run mobile:install` builds and installs the development build (needed after native changes: Kotlin, `app.json`, config plugins, native dependencies); `npm run mobile:wifi` switches a phone on the cable to adb over Wi-Fi, which frees its USB port; `npm run mobile:deps` checks dependency versions against Expo; `npm run mobile:bundle` verifies Android bundling.
 - `npm run mobile:release-notes [-- <version>]` (`global/tools/play-release-notes.js`) writes the Google Play release notes of the app version from `locales/{en,pl}/mobile/appChangelog.json` to `locales/changelogs/<version>.txt`.
 
 ## `global` submodule
