@@ -46,7 +46,7 @@ import { boundsOf } from '../tools/pathFeatures';
 import { RouteTool } from '../tools/RouteTool';
 import { TerrainTool } from '../tools/TerrainTool';
 import { useI18n } from '../i18n';
-import { colors, QUICK_CHIPS_HEIGHT, TOP_BAR_HEIGHT } from '../theme';
+import { colors, QUICK_CHIPS_HEIGHT, spacing, TOP_BAR_HEIGHT } from '../theme';
 import { Notice } from '../ui/Notice';
 import { ToastViewport, useToast } from '../ui/Toast';
 import { useBasemap } from './useBasemap';
@@ -73,6 +73,9 @@ export const MapScreen = () => {
 	const { settings, update } = useSettings();
 	const { nodes, byType, radioOptions, filters, filtered, linkFilters, setLinkFilters, settled, refreshForLink } = useNodes();
 	const chipsShown = useQuickChipsShown(filtered);
+	// Notices and the credits start spacing.sm below the last element of the top bar, the same gap as between the search bar and the chips.
+	// The chips row already ends with that gap.
+	const noticesTop = chipsShown ? TOP_BAR_HEIGHT : TOP_BAR_HEIGHT - QUICK_CHIPS_HEIGHT + spacing.sm;
 	const config = useAppConfig();
 	const { region } = settings;
 
@@ -267,8 +270,8 @@ export const MapScreen = () => {
 			<NodeSheet node={selected && !tool ? selected : null} onClose={clearSelection} />
 
 			{placing ? <LocationPickOverlay mapRef={mapRef} onConfirm={place} onCancel={stopPlacing} /> : (
-				<ToastViewport top={insets.top + TOP_BAR_HEIGHT - (chipsShown ? 0 : QUICK_CHIPS_HEIGHT)}>
-					{mapReady && bottomPanel && <MapAttribution inline html={attribution} logo={logo} />}
+				<ToastViewport top={insets.top + noticesTop}>
+					{mapReady && bottomPanel && <MapAttribution inline centered html={attribution} logo={logo} />}
 					{settings.showLocationBadge && location.position && !tool && !selected && <FloatingLocationBadge position={location.position} onPress={() => openSheet('location')} />}
 					<StatusBanner />
 					<OfflineDownloadNotice onOpen={openOfflineSheet} />

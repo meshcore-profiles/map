@@ -3,6 +3,9 @@
 		"searching": "Wyszukiwanie...",
 		"noResults": "Brak wyników"
 	},
+	"chips": {
+		"poland": "Polska"
+	},
 	"loading": {
 		"usingCache": "Nie udało się odświeżyć danych. Wyświetlana jest ostatnio zapisana lista węzłów.",
 		"reading": "Wczytywanie listy węzłów...",

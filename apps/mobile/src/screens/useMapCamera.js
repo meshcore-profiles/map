@@ -45,8 +45,8 @@ export const useMapCamera = ({ mapReady, region, rotateTilt, launchView }) => {
 		if (!rotateTilt) cameraRef.current?.easeTo({ bearing: 0, pitch: 0, duration: 300 });
 	}, [rotateTilt]);
 
-	// The node panel covers the bottom half of the screen, so the camera is padded to keep the node in the visible part of the map.
-	const nodePadding = useMemo(() => ({ top: 0, left: 0, right: 0, bottom: windowHeight * DOCKED_MAX_HEIGHT }), [windowHeight]);
+	// The top bar and the node panel (the bottom half of the screen) cover the map, so the node is centered in the part left between them.
+	const nodePadding = useMemo(() => ({ top: insets.top + TOP_BAR_HEIGHT + spacing.sm, left: 0, right: 0, bottom: windowHeight * DOCKED_MAX_HEIGHT }), [insets.top, windowHeight]);
 	const flyToNode = useCallback(node => cameraRef.current?.flyTo({ center: [node.lon, node.lat], zoom: 14, padding: nodePadding, duration: 800 }), [nodePadding]);
 	const easeToNode = useCallback(node => cameraRef.current?.easeTo({ center: [node.lon, node.lat], padding: nodePadding, duration: 400 }), [nodePadding]);
 	const flyToView = useCallback(({ center, zoom }) => cameraRef.current?.flyTo({ center, zoom, padding: NO_PADDING, duration: 800 }), []);

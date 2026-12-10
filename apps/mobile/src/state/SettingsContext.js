@@ -1,4 +1,6 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
+import { setUserAgentRegion } from '../data/http';
+import { updateMapUserAgent } from '../data/mapRequests';
 import { createDefaultSettings, loadSettings, saveSettings } from '../storage/settings';
 import { setHapticsEnabled } from '../ui/haptics';
 
@@ -28,6 +30,12 @@ export const SettingsProvider = ({ children }) => {
 	useEffect(() => {
 		setHapticsEnabled(settings.haptics);
 	}, [settings.haptics]);
+
+	// Set while rendering: an effect here would run after the children's effects, which already send requests.
+	setUserAgentRegion(settings.region);
+	useEffect(() => {
+		updateMapUserAgent();
+	}, [settings.region]);
 
 	const update = useCallback(patch => setSettings(current => ({ ...current, ...patch })), []);
 	const value = useMemo(() => ({ settings, update, guideOpen, setGuideOpen }), [settings, update, guideOpen]);

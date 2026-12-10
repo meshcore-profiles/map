@@ -23,10 +23,11 @@ export const radius = { sm: 6, md: 10, lg: 16, full: 999 };
 export const MIN_TOUCH = 44;
 // Buttons, inputs, dropdowns and segmented controls; a little under MIN_TOUCH, which buttons make up with a hit slop.
 export const CONTROL_HEIGHT = 40;
-// Height of the search bar and the quick chips; floating notices sit below it.
-export const TOP_BAR_HEIGHT = 124;
-// The row of quick chips within TOP_BAR_HEIGHT; without it the notices move up by this much.
+export const SEARCH_BAR_HEIGHT = MIN_TOUCH + spacing.sm;
+// The row of quick chips: the chips with spacing.sm above and below them.
 export const QUICK_CHIPS_HEIGHT = 52;
+// From the status bar to the bottom of the quick chips row: the bar's offset, the search bar and the chips.
+export const TOP_BAR_HEIGHT = spacing.sm + SEARCH_BAR_HEIGHT + QUICK_CHIPS_HEIGHT;
 
 const shadow = { elevation: 8, shadowColor: colors.shadow, shadowOpacity: 0.4, shadowRadius: 14, shadowOffset: { width: 0, height: 4 } };
 

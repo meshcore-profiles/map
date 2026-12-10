@@ -17,11 +17,12 @@ const styles = StyleSheet.create({
 	text: typography.action,
 });
 
-const Chip = ({ icon, label, onPress, accessibilityLabel, accent }) => {
+// tooltip: the text of the bubble on a long press, the accessibility label by default.
+const Chip = ({ icon, label, onPress, accessibilityLabel, tooltip, accent }) => {
 	const { accentBright } = useTheme();
 
 	return (
-		<Tooltip text={accessibilityLabel ?? label} onPress={onPress} accessibilityRole="button" accessibilityLabel={accessibilityLabel ?? label} style={({ pressed }) => [styles.chip, accent && { borderColor: accentBright }, pressed && { opacity: 0.8 }]}>
+		<Tooltip text={tooltip ?? accessibilityLabel ?? label} onPress={onPress} accessibilityRole="button" accessibilityLabel={accessibilityLabel ?? label} style={({ pressed }) => [styles.chip, accent && { borderColor: accentBright }, pressed && { opacity: 0.8 }]}>
 			{icon && <Icon name={icon} size={16} color={accent ? accentBright : colors.text} />}
 			<Text style={styles.text}>{label}</Text>
 		</Tooltip>
@@ -44,7 +45,7 @@ export const QuickChips = memo(({ nodes, onStats }) => {
 
 	return (
 		<ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={[styles.row, !regionChoice && styles.centered]} keyboardShouldPersistTaps="handled">
-			{regionChoice && <Chip icon="globe" accent label={pl ? t('map:region.polandOnly') : t('map:region.allNodes')} accessibilityLabel={t(pl ? 'map:region.showAll' : 'map:region.showPolandOnly')} onPress={() => switchRegion(pl ? 'all' : 'pl')} />}
+			{regionChoice && <Chip icon="globe" accent label={pl ? t('mobile:chips.poland') : t('map:region.allNodes')} tooltip={pl ? t('map:region.polandOnly') : undefined} accessibilityLabel={t(pl ? 'map:region.showAll' : 'map:region.showPolandOnly')} onPress={() => switchRegion(pl ? 'all' : 'pl')} />}
 			{nodes.length > 0 && (
 				<>
 					<Chip icon={NODE_TYPE_ICONS[2]} label={formatNumber(counts.repeaters)} accessibilityLabel={t('map:counts.repeatersTooltip')} onPress={onStats} />

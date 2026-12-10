@@ -5,9 +5,20 @@ import { APP_VERSION } from '../config';
 const REQUEST_TIMEOUT_MS = 15000;
 
 // Cloudflare in front of the API answers 403 to the default okhttp/CFNetwork user agent, so identify the app explicitly.
-export const USER_AGENT = `MeshCoreMap/${APP_VERSION} (+${GITHUB_URL})`;
+const USER_AGENTS = {
+	pl: `MeshCoreMapPoland/${APP_VERSION} (+${GITHUB_URL})`,
+	all: `MeshCoreMapGlobal/${APP_VERSION} (+${GITHUB_URL})`,
+};
 
-export const apiHeaders = headers => ({ 'User-Agent': USER_AGENT, ...headers });
+let userAgent = USER_AGENTS.all;
+
+export const getUserAgent = () => userAgent;
+
+export const setUserAgentRegion = region => {
+	userAgent = USER_AGENTS[region] ?? USER_AGENTS.all;
+};
+
+export const apiHeaders = headers => ({ 'User-Agent': userAgent, ...headers });
 
 export const apiFetch = (url, init = {}) => fetch(url, { ...init, headers: apiHeaders(init.headers) });
 

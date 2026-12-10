@@ -7,7 +7,7 @@ import { Tooltip } from './Tooltip';
 export const FAB_SIZE = 46;
 
 const styles = StyleSheet.create({
-	fab: { ...surface, width: FAB_SIZE, height: FAB_SIZE, borderRadius: radius.full, alignItems: 'center', justifyContent: 'center' },
+	fab: { ...surface, backgroundColor: `${colors.panelSolid}d9`, elevation: 0, boxShadow: `0 4px 14px ${colors.shadow}66`, width: FAB_SIZE, height: FAB_SIZE, borderRadius: radius.full, alignItems: 'center', justifyContent: 'center' },
 	pressed: { opacity: 0.8, transform: [{ scale: 0.95 }] },
 });
 

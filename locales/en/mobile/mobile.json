@@ -3,6 +3,9 @@
 		"searching": "Searching...",
 		"noResults": "No results"
 	},
+	"chips": {
+		"poland": "Poland"
+	},
 	"loading": {
 		"usingCache": "Unable to refresh data. Showing the last saved node list.",
 		"reading": "Loading node list...",

@@ -5,13 +5,13 @@ import { useTheme } from '../state/ThemeContext';
 import { haptics } from '../ui/haptics';
 import { Icon } from '../ui/Icon';
 import { Spinner } from '../ui/Spinner';
-import { colors, MIN_TOUCH, radius, spacing, surface, typography } from '../theme';
+import { colors, MIN_TOUCH, radius, SEARCH_BAR_HEIGHT, spacing, surface, typography } from '../theme';
 import { NodeResult } from './NodeResult';
 import { useNodeSearch } from './useNodeSearch';
 
 const styles = StyleSheet.create({
 	root: { flex: 1 },
-	bar: { ...surface, minHeight: MIN_TOUCH + 8, flexDirection: 'row', alignItems: 'center', borderRadius: radius.md, paddingHorizontal: spacing.xs },
+	bar: { ...surface, minHeight: SEARCH_BAR_HEIGHT, flexDirection: 'row', alignItems: 'center', borderRadius: radius.md, paddingHorizontal: spacing.xs },
 	input: { flex: 1, minHeight: MIN_TOUCH, color: colors.text, fontSize: typography.body.fontSize, paddingHorizontal: spacing.sm },
 	clear: { padding: spacing.xs },
 	actions: { flexDirection: 'row', alignItems: 'center' },
