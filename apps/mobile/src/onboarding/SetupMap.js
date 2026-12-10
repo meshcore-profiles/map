@@ -7,7 +7,7 @@ import { MapAttribution } from '../components/MapAttribution';
 import { OverlayLayer } from '../components/OverlayLayer';
 import { SystemBarShade } from '../components/SystemBarShade';
 import { DEFAULT_VIEW } from '../config';
-import { disableMapPrefetch } from '../data/mapPrefetch';
+import { disableMapPrefetch } from '../data/mapOffline';
 import { LocationMarker } from '../location/LocationMarker';
 import { LocationPickOverlay } from '../location/LocationPickOverlay';
 import { NO_PADDING } from '../screens/useMapCamera';

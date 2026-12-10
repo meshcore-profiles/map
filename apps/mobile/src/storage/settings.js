@@ -1,4 +1,4 @@
-import { deviceLocale } from '../i18n/deviceLocale';
+import { deviceLocale } from '../i18n/languages';
 import { readJson, writeJson } from './files';
 import { createDefaultSettings as defaultsFor, sanitizeSettings } from './settingsSchema';
 

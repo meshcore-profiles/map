@@ -1,6 +1,6 @@
 import { mayBeFromPoland } from '@meshcore-map/core/home-location';
 import { regionForLocale } from '@meshcore-map/core/sites';
-import { deviceLocale } from '../i18n/deviceLocale';
+import { deviceLocale } from '../i18n/languages';
 import { useSettings } from './SettingsContext';
 
 // Whether choosing between the Polish node set and the whole world makes sense for the user: they have it saved, their device is set to Poland, or their location

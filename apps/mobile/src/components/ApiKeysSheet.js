@@ -3,11 +3,11 @@ import { Sheet } from '../ui/Sheet';
 import { ApiKeysSection } from './ApiKeysSection';
 
 // The API keys on their own, opened from a map that needs one.
-export const ApiKeysSheet = ({ visible, onClose }) => {
+export const ApiKeysSheet = ({ onClose }) => {
 	const { t } = useI18n();
 
 	return (
-		<Sheet visible={visible} title={t('settings:apiKeys.label')} onClose={onClose}>
+		<Sheet title={t('settings:apiKeys.label')} onClose={onClose}>
 			<ApiKeysSection />
 		</Sheet>
 	);

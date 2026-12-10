@@ -26,8 +26,7 @@ import { StatusBanner } from '../components/StatusBanner';
 import { SystemBarShade } from '../components/SystemBarShade';
 import { TopBar } from '../components/TopBar';
 import { DEFAULT_VIEW } from '../config';
-import { configureMapCache } from '../data/mapCache';
-import { disableMapPrefetch } from '../data/mapPrefetch';
+import { configureMapCache, disableMapPrefetch } from '../data/mapOffline';
 import { FloatingLocationBadge } from '../location/LocationBadge';
 import { LocationMarker } from '../location/LocationMarker';
 import { LocationPickOverlay } from '../location/LocationPickOverlay';
@@ -281,15 +280,15 @@ export const MapScreen = () => {
 			)}
 
 			{sheet === 'filters' && (
-				<FiltersSheet visible filters={filters} byType={byType} radioOptions={radioOptions} total={nodes.length} onApply={applyFilters} onClose={closeSheet} />
+				<FiltersSheet filters={filters} byType={byType} radioOptions={radioOptions} total={nodes.length} onApply={applyFilters} onClose={closeSheet} />
 			)}
-			<StatsSheet visible={sheet === 'stats'} onClose={closeSheet} nodes={nodes} repeaters={repeaters} onSelectNode={selectNodeFromStats} onShowOnMap={showRepeaters} />
-			<BasemapSheet visible={sheet === 'basemap'} onClose={closeSheet} basemaps={basemaps} view={basemapView} onSelect={selectBasemap} onOpenOffline={openOfflineSheet} onOpenKeys={openKeysSheet} />
-			<OfflineSheet visible={sheet === 'offline'} onClose={closeSheet} activeBasemap={basemapView.own} onPickArea={pickOfflineArea} onShowArea={showArea} onSwitchMap={switchToOfflineMap} />
-			{sheet === 'keys' && <ApiKeysSheet visible onClose={openBasemapSheet} />}
-			<InfoSheet visible={sheet === 'info'} onClose={closeSheet} />
-			<SettingsSheet visible={sheet === 'settings'} position={location.position} onClose={closeSheet} onPickLocation={startPlacing} />
-			<LocationSheet visible={sheet === 'location'} position={location.position} onClose={closeSheet} onPickOnMap={startPlacing} onLocated={showPosition} />
+			{sheet === 'stats' && <StatsSheet onClose={closeSheet} nodes={nodes} repeaters={repeaters} onSelectNode={selectNodeFromStats} onShowOnMap={showRepeaters} />}
+			{sheet === 'basemap' && <BasemapSheet onClose={closeSheet} basemaps={basemaps} view={basemapView} onSelect={selectBasemap} onOpenOffline={openOfflineSheet} onOpenKeys={openKeysSheet} />}
+			{sheet === 'offline' && <OfflineSheet onClose={closeSheet} activeBasemap={basemapView.own} onPickArea={pickOfflineArea} onShowArea={showArea} onSwitchMap={switchToOfflineMap} />}
+			{sheet === 'keys' && <ApiKeysSheet onClose={openBasemapSheet} />}
+			{sheet === 'info' && <InfoSheet onClose={closeSheet} />}
+			{sheet === 'settings' && <SettingsSheet position={location.position} onClose={closeSheet} onPickLocation={startPlacing} />}
+			{sheet === 'location' && <LocationSheet position={location.position} onClose={closeSheet} onPickOnMap={startPlacing} onLocated={showPosition} />}
 		</View>
 	);
 };

@@ -1,7 +1,7 @@
 import { createContext, useContext, useMemo } from 'react';
 import { createI18n } from '@meshcore-map/core/i18n';
 import { useSettings } from '../state/SettingsContext';
-import { deviceLocale } from './deviceLocale';
+import { deviceLocale } from './languages';
 
 // The repo-root locales/ directory is shared with the website (the same files feed the server-side i18next); the app-only strings are in the mobile/ subfolder of each language.
 import plCommon from '../../../../locales/pl/common.json';

@@ -14,7 +14,7 @@ import { VersionFooter } from './AboutSection';
 import { ApiKeysSection } from './ApiKeysSection';
 import { NodeDataSettings } from './NodeDataSettings';
 
-export const SettingsSheet = ({ visible, position, onClose, onPickLocation }) => {
+export const SettingsSheet = ({ position, onClose, onPickLocation }) => {
 	const { t } = useI18n();
 	const { settings, update, setGuideOpen } = useSettings();
 	const config = useAppConfig();
@@ -22,7 +22,7 @@ export const SettingsSheet = ({ visible, position, onClose, onPickLocation }) =>
 	const toggle = (key, label, description) => <SwitchRow key={key} label={label} description={description} value={settings[key] === true} onValueChange={value => update({ [key]: value })} />;
 
 	return (
-		<Sheet visible={visible} title={t('settings:title')} onClose={onClose}>
+		<Sheet title={t('settings:title')} onClose={onClose}>
 			<Group title={t('mobile:settings.app')}>
 				<Setting key="language" label={t('common:language')}>
 					<Dropdown

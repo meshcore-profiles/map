@@ -15,7 +15,7 @@ import { ProgressBar } from '../ui/ProgressBar';
 import { DOCKED_MAX_HEIGHT } from '../ui/Sheet';
 import { ToolPanel } from '../ui/ToolPanel';
 import { areaFeatures } from './pathFeatures';
-import { useOverlayCleanup } from './useOverlayCleanup';
+import { useOverlayCleanup } from './hooks';
 
 const MIN_FRAME_HEIGHT = 120;
 

@@ -29,7 +29,7 @@ const styles = StyleSheet.create({
 });
 
 // For a sheet with more than one view: onBack takes over the Android back button, and a new scrollKey starts the content from the top.
-export const Sheet = ({ visible, title, onClose, onBack, scrollKey, children, footer }) => {
+export const Sheet = ({ visible = true, title, onClose, onBack, scrollKey, children, footer }) => {
 	const { t } = useI18n();
 	const insets = useSafeAreaInsets();
 	const { height } = useWindowDimensions();

@@ -12,3 +12,11 @@ export const configureMapCache = () => OfflineManager.setMaximumAmbientCacheSize
 
 // What is stored per map (see summarizeCache), null where it cannot be measured (iOS, or a development build made before this was added).
 export const readCacheUsage = async () => MapOffline?.cacheUsage ? summarizeCache(await MapOffline.cacheUsage()) : null;
+
+// Without the module the native map also requests tiles ahead of the view, which some providers forbid (basemap-config.js).
+export const mapPrefetches = !MapOffline?.disablePrefetch;
+
+// Tiles are requested for what is on screen only (Android; the module is not built in elsewhere). It applies to the maps mounted at the time of the call.
+export const disableMapPrefetch = () => {
+	MapOffline?.disablePrefetch?.().catch(err => console.warn('Cannot turn off tile prefetching:', err.message));
+};

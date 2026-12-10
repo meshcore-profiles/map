@@ -92,7 +92,7 @@ const RadioGroup = ({ title, values, shown, selection, search, hint, onToggle, o
 };
 
 // Filters are edited on a draft copy; the match count updates live and settings change only on "Apply".
-export const FiltersSheet = ({ visible, filters, byType, radioOptions, total, onApply, onClose }) => {
+export const FiltersSheet = ({ filters, byType, radioOptions, total, onApply, onClose }) => {
 	const { formatNumber, t } = useI18n();
 	const share = useShareLink();
 	const { accentBright } = useTheme();
@@ -125,7 +125,6 @@ export const FiltersSheet = ({ visible, filters, byType, radioOptions, total, on
 
 	return (
 		<Sheet
-			visible={visible}
 			title={t('filters:title')}
 			onClose={onClose}
 			footer={(

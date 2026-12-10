@@ -24,10 +24,7 @@ import { boundsOf, pointFeature } from './pathFeatures';
 import { PointField } from './PointField';
 import { ToolHelp } from './ToolHelp';
 import { useMapPicker } from './useMapPicker';
-import { useOnMount } from './useOnMount';
-import { useOverlayCleanup } from './useOverlayCleanup';
-import { usePointInput } from './usePointInput';
-import { useTask } from './useTask';
+import { useOnMount, useOverlayCleanup, usePointInput, useTask } from './hooks';
 
 const styles = StyleSheet.create({
 	// Aligned to the bottom, so the inputs of a row stay level when one label takes two lines.

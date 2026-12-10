@@ -149,21 +149,16 @@ const Markers = () => {
 	);
 };
 
-export const InfoSheet = ({ visible, onClose }) => {
+export const InfoSheet = ({ onClose }) => {
 	const { t } = useI18n();
 	const [changelog, setChangelog] = useState(false);
 
-	const close = () => {
-		setChangelog(false);
-		onClose();
-	};
 	const back = () => setChangelog(false);
 
 	return (
 		<Sheet
-			visible={visible}
 			title={changelog ? t('legend:changelog') : t('mobile:info.title')}
-			onClose={close}
+			onClose={onClose}
 			onBack={changelog ? back : undefined}
 			scrollKey={changelog ? 'changelog' : 'info'}
 			footer={changelog ? <Button variant="secondary" icon="chevron-left" label={t('mobile:info.back')} onPress={back} /> : null}

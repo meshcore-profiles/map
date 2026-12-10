@@ -3,7 +3,7 @@ import { StyleSheet, Text, View } from 'react-native';
 import { OPENFREEMAP_NAME } from '@meshcore-map/core/basemaps';
 import { toMegabytes } from '@meshcore-map/core/map-cache';
 import { detailLevel, OFFLINE_DOWNLOAD, reachesSizeLimit } from '@meshcore-map/core/offline-areas';
-import { AMBIENT_CACHE_BYTES } from '../data/mapCache';
+import { AMBIENT_CACHE_BYTES } from '../data/mapOffline';
 import { canDownloadAreas } from '../data/offlineAreas';
 import { useI18n } from '../i18n';
 import { useOfflineAreas, useOfflineDownload } from '../state/OfflineAreasContext';
@@ -23,17 +23,17 @@ const styles = StyleSheet.create({
 	warning: { color: colors.amber },
 });
 
-export const OfflineSheet = ({ visible, activeBasemap, onClose, onPickArea, onShowArea, onSwitchMap }) => {
+export const OfflineSheet = ({ activeBasemap, onClose, onPickArea, onShowArea, onSwitchMap }) => {
 	const { formatDate, t, tRaw } = useI18n();
 	const whyOffline = tRaw('mobile:basemap.whyOffline') ?? [];
 	const dialog = useDialog();
 	const { areas, savedAt, resume, pause, remove, reload } = useOfflineAreas();
 	const download = useOfflineDownload();
-	const usage = useCacheUsage(visible, areas);
+	const usage = useCacheUsage(areas);
 
 	useEffect(() => {
-		if (visible) reload().catch(err => console.error('Failed to read the offline areas:', err));
-	}, [visible, reload]);
+		reload().catch(err => console.error('Failed to read the offline areas:', err));
+	}, [reload]);
 
 	const sizeOf = bytes => t('offlineAreas:size', { size: toMegabytes(bytes) });
 	const dateOf = time => formatDate(new Date(time));
@@ -78,7 +78,7 @@ export const OfflineSheet = ({ visible, activeBasemap, onClose, onPickArea, onSh
 	) : <Hint>{t('offlineAreas:unsupported')}</Hint>;
 
 	return (
-		<Sheet visible={visible} title={t('offlineAreas:title')} onClose={onClose} footer={footer}>
+		<Sheet title={t('offlineAreas:title')} onClose={onClose} footer={footer}>
 			<Hint>{t('offlineAreas:intro')}</Hint>
 			{areas.length > 0 && activeBasemap !== OPENFREEMAP_NAME && (
 				<View style={styles.card}>

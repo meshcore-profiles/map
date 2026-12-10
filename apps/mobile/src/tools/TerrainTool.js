@@ -18,10 +18,7 @@ import { boundsOf, buildPathFeatures } from './pathFeatures';
 import { PointField } from './PointField';
 import { ToolHelp } from './ToolHelp';
 import { useMapPicker } from './useMapPicker';
-import { useOnMount } from './useOnMount';
-import { useOverlayCleanup } from './useOverlayCleanup';
-import { usePointInput } from './usePointInput';
-import { useTask } from './useTask';
+import { useOnMount, useOverlayCleanup, usePointInput, useTask } from './hooks';
 
 const CHART_WIDTH = 320;
 const CHART_HEIGHT = 120;

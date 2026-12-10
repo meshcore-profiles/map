@@ -24,8 +24,7 @@ import { Touchable } from '../ui/Touchable';
 import { card, colors, CONTROL_HEIGHT, MIN_TOUCH, radius, spacing, tint, typography } from '../theme';
 import { boundsOf, buildPathFeatures } from './pathFeatures';
 import { useMapPicker } from './useMapPicker';
-import { useOnMount } from './useOnMount';
-import { useOverlayCleanup } from './useOverlayCleanup';
+import { useOnMount, useOverlayCleanup } from './hooks';
 
 const MARKER_SIZE = 24;
 // A row of the points is only as tall as it looks; the remove button reaches the touch size with its hit slop, not with its box.

@@ -19,7 +19,7 @@ const styles = StyleSheet.create({
 	offlineTitle: typography.label,
 });
 
-export const BasemapSheet = ({ visible, onClose, basemaps, view, onSelect, onOpenOffline, onOpenKeys }) => {
+export const BasemapSheet = ({ onClose, basemaps, view, onSelect, onOpenOffline, onOpenKeys }) => {
 	const { t, tRaw } = useI18n();
 	const info = tRaw('mobile:basemap.info');
 	const { areas } = useOfflineAreas();
@@ -77,7 +77,7 @@ export const BasemapSheet = ({ visible, onClose, basemaps, view, onSelect, onOpe
 	);
 
 	return (
-		<Sheet visible={visible} title={t('basemap:change')} onClose={onClose} footer={footer}>
+		<Sheet title={t('basemap:change')} onClose={onClose} footer={footer}>
 			<Hint>{t('mobile:basemap.legend')}</Hint>
 			{view.usingFallback && <Hint>{t('basemap:using', { active: view.active, failed: view.wanted, reason: view.describeFailure(view.wanted) })}</Hint>}
 			{BASEMAP_CATEGORIES.map(category => {

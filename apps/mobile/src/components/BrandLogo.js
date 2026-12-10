@@ -1,3 +1,4 @@
+import { useMemo } from 'react';
 import { Image, StyleSheet, View } from 'react-native';
 import { SITES } from '@meshcore-map/core/sites';
 import { API_BASE } from '../config';
@@ -18,10 +19,12 @@ export const BrandLogo = () => {
 	// The header logo, or the PNG icon when that is an SVG (React Native cannot draw SVG images).
 	const source = mobileLogo ?? (logo.endsWith('.svg') ? icon192 : logo);
 	const uri = source.startsWith('/') ? `${API_BASE}${source}` : source;
+	// A new source object makes the native image load it again. Each region has its own logo, so the User-Agent of the region is sent with it.
+	const image = useMemo(() => ({ uri, headers: apiHeaders() }), [uri]);
 
 	return (
 		<View style={styles.box}>
-			<Image source={{ uri, headers: apiHeaders() }} style={styles.logo} accessibilityIgnoresInvertColors />
+			<Image source={image} style={styles.logo} accessibilityIgnoresInvertColors />
 		</View>
 	);
 };

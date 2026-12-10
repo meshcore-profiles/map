@@ -6,7 +6,7 @@ import { isRefusal, loadWithSavedCopy } from '@meshcore-map/core/saved-fallback'
 import { SITES } from '@meshcore-map/core/sites';
 import { ESRI_POWERED_BY, esriSourceCredits, tidyEsriStyle, toUnstoredStyle } from '@meshcore-map/core/vector-styles';
 import { createBasemaps, GLYPHS_URL } from '../data/basemaps';
-import { mapPrefetches } from '../data/mapPrefetch';
+import { mapPrefetches } from '../data/mapOffline';
 import { fetchMapDocument } from '../data/basemapStyle';
 import { useI18n } from '../i18n';
 import { useOfflineAreas } from '../state/OfflineAreasContext';

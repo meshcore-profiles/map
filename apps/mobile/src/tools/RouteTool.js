@@ -14,8 +14,7 @@ import { NodeSuggestions } from './NodeSuggestions';
 import { boundsOf, buildPathFeatures } from './pathFeatures';
 import { ToolHelp } from './ToolHelp';
 import { useMapPicker } from './useMapPicker';
-import { useOnMount } from './useOnMount';
-import { useOverlayCleanup } from './useOverlayCleanup';
+import { useOnMount, useOverlayCleanup } from './hooks';
 
 const styles = StyleSheet.create({
 	total: typography.title,
