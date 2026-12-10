@@ -7,7 +7,7 @@ Vendored as-is. Each directory holds the license text of its library (`LICENSE`,
 | Directory       | Library               | Version | License      | Project page                                                              |
 |-----------------|-----------------------|---------|--------------|---------------------------------------------------------------------------|
 | `leaflet`       | Leaflet               | 1.9.4   | BSD-2-Clause | [Leaflet](https://github.com/Leaflet/Leaflet)                             |
-| `maplibre`      | MapLibre GL JS        | 6.20.0  | BSD-3-Clause | [MapLibre GL JS](https://github.com/maplibre/maplibre-gl-js)              |
+| `maplibre`      | MapLibre GL JS        | 6.22.0  | BSD-3-Clause | [MapLibre GL JS](https://github.com/maplibre/maplibre-gl-js)              |
 | `maplibre`      | MapLibre GL Leaflet   | 0.1.4   | ISC          | [MapLibre GL Leaflet](https://github.com/maplibre/maplibre-gl-leaflet)    |
 | `msgpackr`      | msgpackr              | 2.1.4   | MIT          | [msgpackr](https://github.com/kriszyp/msgpackr)                           |
 | `supercluster`  | Supercluster          | 9.1.0   | ISC          | [Supercluster](https://github.com/mapbox/supercluster)                    |
@@ -20,9 +20,9 @@ Vendored as-is. Each directory holds the license text of its library (`LICENSE`,
 
 - `leaflet.js`, `leaflet.js.map`, `leaflet.css` - from [jsDelivr](https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/), unmodified.
 
-### MapLibre GL JS 6.20.0
+### MapLibre GL JS 6.22.0
 
-- `maplibre-gl.mjs`, `maplibre-gl-worker.mjs`, `maplibre-gl.css` and their `.map` files - from [jsDelivr](https://cdn.jsdelivr.net/npm/maplibre-gl@6.20.0/dist/), unmodified. Since 6.15 the main module bundles the code previously in a separate shared file.
+- `maplibre-gl.mjs`, `maplibre-gl-worker.mjs`, `maplibre-gl.css` and the two JavaScript source maps - from [jsDelivr](https://cdn.jsdelivr.net/npm/maplibre-gl@6.22.0/dist/), unmodified. Since 6.15 the main module bundles the code previously in a separate shared file.
 
 ### MapLibre GL Leaflet 0.1.4
 
