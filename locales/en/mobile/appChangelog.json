@@ -1,6 +1,14 @@
 {
 	"entries": [
 		{
+			"version": "0.1.3",
+			"date": "2026-12-11",
+			"changes": [
+				"IMPORTANT! The API endpoints have been rebuilt and their paths have changed.",
+				"Other improvements."
+			]
+		},
+		{
 			"version": "0.1.2",
 			"date": "2026-12-10",
 			"changes": [

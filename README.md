@@ -64,17 +64,17 @@ https://map.meshcoreprofiles.com/?route=a1b2,c3d4,e5f6
 `measure=52.1537,19.3250;53.2712,16.4711` does the same for a distance measurement between positions. The address bar of the map follows the drawn route and the open measurement, so it can be copied at any time.
 
 ## API
-Both node endpoints answer in MessagePw Zack, compressed with Brotli or gzip when the client accepts it. `X-Data-Length` holds the decoded size, and `ETag` allows revalidation.
+The node endpoints answer in MessagePack, compressed with Brotli or gzip when the client accepts it. `X-Data-Length` holds the decoded size, and `ETag` allows revalidation.
 
-- `GET /api/v2/nodes` - the set used by the website and the app, without the contact links.
-- `GET /api/v1/nodes` - the whole set, with the contact links.
-- `GET /api/v1/node-link/:publicKey` - the contact link of one node.
+- `GET /api/v1/nodes?region=<pl|all>` - the node set.
+- `GET /api/v1/repeater-stats?region=<pl|all>` - node counts.
+- `GET /api/v1/stats/history?region=<pl|all>&days=<1-365|all>` - daily node counts; `days` defaults to 90.
 - `GET /api/v1/health` - for uptime monitors: `503` once the node data stops being refreshed.
 
-By default, the node endpoints return only the nodes located in Poland. The `region=all` parameter fetches all available nodes:
+`region` is required: `pl` returns the nodes located in Poland, `all` every available node. A missing or unknown value is answered with `400`.
 
 ```text
-GET /api/v2/nodes?region=all
+GET /api/v1/nodes?region=all
 ```
 
 ## Credits

@@ -8,7 +8,7 @@ const router = Router();
 router.get('/', (req, res) => res.render('index.ejs'));
 if (process.env.NODE_ENV !== 'production') router.get('/test', (req, res) => res.render('test.ejs'));
 
-router.get('/robots.txt', createRobots({ allow: ['/api/v2/nodes', '/api/v1/radio-presets'], disallow: ['/api/'] }));
+router.get('/robots.txt', createRobots({ allow: ['/api/v1/nodes', '/api/v1/radio-presets'], disallow: ['/api/'] }));
 
 router.get('/sitemap.xml', createSitemap((domain, req) => {
 	const { defaultLanguage } = req.site;

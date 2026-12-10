@@ -1,0 +1,16 @@
+<en-US>
+• The "i" button now shows how many nodes are on the map, when they were downloaded and what is saved offline. App details moved there too.
+• Search results use the same node icons as the map.
+• The switch between Poland and the whole world is now shown only to users in Poland.
+• A tapped node is now positioned better on the map.
+• Adjusted the look of the Android system interface.
+[...] Full list in the app.
+</en-US>
+<pl-PL>
+• Przycisk „i” pokazuje teraz, ile węzłów jest na mapie, kiedy je pobrano i co jest zapisane offline. Przeniesiono tu też informacje o aplikacji.
+• Wyniki wyszukiwania mają takie same ikony węzłów jak mapa.
+• Przełącznik między Polską a całym światem widzą teraz tylko użytkownicy z Polski.
+• Naciśnięty węzeł jest od teraz sensowniej pozycjonowany na mapie.
+• Dostosowano wygląd interfejsu systemowego Androida.
+[...] Pełna lista w aplikacji.
+</pl-PL>

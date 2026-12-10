@@ -1,14 +1,13 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import zlib from 'node:zlib';
-import { pack, unpack } from 'msgpackr';
+import { pack } from 'msgpackr';
 import { createNodeBundles } from '../utils/nodeBundles.js';
-import { createHealthHandler, createNodeLinkHandler, createNodesHandler, MAX_DATA_AGE_MS } from '../utils/nodeHandlers.js';
+import { createHealthHandler, createNodesHandler, MAX_DATA_AGE_MS } from '../utils/nodeHandlers.js';
 
 const KEY = 'ab'.repeat(32);
-const LINK = Buffer.from([1, 2, 3, 4]);
 const REFRESHED_AT = new Date('2026-12-04T09:00:00Z');
-const SOURCE = pack([{ pk: Buffer.from(KEY, 'hex'), t: 2, n: 'Repeater', l: LINK }]);
+const SOURCE = pack([{ pk: Buffer.from(KEY, 'hex'), t: 2, n: 'Repeater' }]);
 
 const setup = ({ source = SOURCE, refreshedAt = REFRESHED_AT } = {}) => {
 	const reads = [];
@@ -21,7 +20,7 @@ const setup = ({ source = SOURCE, refreshedAt = REFRESHED_AT } = {}) => {
 };
 
 // Runs a handler against the parts of an Express request and response it uses.
-const run = async (handler, { query = {}, params = {}, accepts = [], fresh = false } = {}) => {
+const run = async (handler, { query = {}, accepts = [], fresh = false } = {}) => {
 	const res = {
 		statusCode: 200,
 		headers: {},
@@ -35,29 +34,40 @@ const run = async (handler, { query = {}, params = {}, accepts = [], fresh = fal
 		end() { return this; },
 	};
 
-	await handler({ query, params, fresh, t: key => key, acceptsEncodings: name => (accepts.includes(name) ? name : false) }, res);
+	await handler({ query, fresh, t: key => key, acceptsEncodings: name => (accepts.includes(name) ? name : false) }, res);
 	return res;
 };
 
-test('the slim node set leaves out the contact links, the first version keeps them', async () => {
-	const { sources } = setup();
+test('the node set is sent as it is cached', async () => {
+	const res = await run(createNodesHandler(setup().sources), { query: { region: 'all' } });
 
-	const slim = await run(createNodesHandler({ ...sources, slim: true }));
-	const full = await run(createNodesHandler({ ...sources, slim: false }));
+	assert.equal(res.headers['Content-Type'], 'application/octet-stream');
+	assert.deepEqual(res.body, SOURCE);
+});
 
-	assert.equal(unpack(slim.body)[0].l, undefined);
-	assert.equal(unpack(slim.body)[0].n, 'Repeater');
-	assert.deepEqual(unpack(full.body)[0].l, LINK);
-	assert.notEqual(slim.headers.ETag, full.headers.ETag);
+test('the node set needs a known region, and each region has its own tag', async () => {
+	const { reads, sources } = setup();
+	const handler = createNodesHandler(sources);
+
+	for (const query of [{}, { region: 'de' }, { region: ['pl', 'all'] }, { region: 'constructor' }]) {
+		assert.equal((await run(handler, { query })).statusCode, 400);
+	}
+	assert.equal(reads.length, 0);
+
+	const pl = await run(handler, { query: { region: 'pl' } });
+	const all = await run(handler, { query: { region: 'all' } });
+	assert.notEqual(pl.headers.ETag, all.headers.ETag);
+	assert.deepEqual(reads, ['pl', 'all']);
 });
 
 test('the node set is compressed as the client accepts and tells its decoded size', async () => {
-	const handler = createNodesHandler({ ...setup().sources, slim: true });
-	const plain = await run(handler);
+	const handler = createNodesHandler(setup().sources);
+	const query = { region: 'pl' };
+	const plain = await run(handler, { query });
 
 	assert.equal(plain.headers['Content-Encoding'], undefined);
 	for (const [accepts, encoding, decode] of [[['gzip', 'br'], 'br', zlib.brotliDecompressSync], [['gzip'], 'gzip', zlib.gunzipSync]]) {
-		const res = await run(handler, { accepts });
+		const res = await run(handler, { query, accepts });
 
 		assert.equal(res.headers['Content-Encoding'], encoding);
 		assert.equal(res.headers.Vary, 'Accept-Encoding');
@@ -68,35 +78,29 @@ test('the node set is compressed as the client accepts and tells its decoded siz
 
 test('an unchanged node set is answered without reading it, and requests share one build', async () => {
 	const { reads, sources } = setup();
-	const handler = createNodesHandler({ ...sources, slim: true });
+	const handler = createNodesHandler(sources);
+	const request = { query: { region: 'pl' } };
 
-	assert.equal((await run(handler, { fresh: true })).statusCode, 304);
+	assert.equal((await run(handler, { ...request, fresh: true })).statusCode, 304);
 	assert.equal(reads.length, 0);
 
-	await Promise.all([run(handler), run(handler)]);
-	await run(handler);
+	await Promise.all([run(handler, request), run(handler, request)]);
+	await run(handler, request);
 	assert.equal(reads.length, 1);
 });
 
 test('without cached nodes the answer is 503 and the next request tries again', async () => {
 	const { reads, sources } = setup({ source: null });
-	const handler = createNodesHandler({ ...sources, slim: true });
+	const handler = createNodesHandler(sources);
+	const request = { query: { region: 'pl' } };
 
-	const res = await run(handler);
+	const res = await run(handler, request);
 	assert.equal(res.statusCode, 503);
 	assert.equal(res.headers.ETag, undefined);
 	assert.equal(res.headers['Cache-Control'], 'no-store');
 
-	await run(handler);
+	await run(handler, request);
 	assert.equal(reads.length, 2);
-});
-
-test('the contact link of a node is given by its public key', async () => {
-	const handler = createNodeLinkHandler(setup().sources);
-
-	assert.equal((await run(handler, { params: { publicKey: KEY.toUpperCase() } })).body.data.link, LINK.toString('hex'));
-	assert.equal((await run(handler, { params: { publicKey: 'cd'.repeat(32) } })).statusCode, 404);
-	assert.equal((await run(handler, { params: { publicKey: 'abc' } })).statusCode, 400);
 });
 
 test('health turns to 503 once the nodes stop being refreshed', async () => {

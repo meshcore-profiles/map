@@ -4,7 +4,7 @@ import { getPresets } from './radio-presets.js';
 import { showToast } from './toast.js';
 import { t } from './i18n.js';
 
-export const apiUrl = region => `/api/v2/nodes?region=${region}`;
+export const apiUrl = region => `/api/v1/nodes?region=${region}`;
 
 // Downloads the node set of a region with the progress shown on the loading overlay. A region is downloaded once per page load.
 export const initNodeDownload = ({ loading }) => {

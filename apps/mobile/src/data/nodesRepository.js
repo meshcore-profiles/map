@@ -10,7 +10,7 @@ import { featureText } from './nodeFeatures';
 // A download is given up when nothing arrives for this long.
 const STALL_TIMEOUT_MS = 30000;
 
-const nodesUrl = (apiBase, region) => `${apiBase}/api/v2/nodes?region=${region}`;
+const nodesUrl = (apiBase, region) => `${apiBase}/api/v1/nodes?region=${region}`;
 
 export const fetchRegionInfo = (apiBase, region, { timeoutMs } = {}) => withTimeout(async signal => {
 	const res = await apiFetch(nodesUrl(apiBase, region), { method: 'HEAD', signal });

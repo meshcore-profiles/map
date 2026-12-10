@@ -154,6 +154,13 @@ export const initNodeView = ({ map, getMarker, onChange }) => {
 
 		const marker = getMarker(node);
 		ensurePopup(marker, node);
+		// Leaflet rebuilds the content of a popup opened again without firing popupopen, which would leave it without its QR code and owner card.
+		if (marker.isPopupOpen()) {
+			openedPopup = marker.getPopup();
+			panPopupIntoView(openedPopup, center);
+			return;
+		}
+
 		const withOwner = Boolean(peekOwner(node.public_key));
 		setPopupWidth(marker.getPopup(), withOwner ? ownerPopupWidth() : POPUP_WIDTH);
 		centerNextPopup = center;

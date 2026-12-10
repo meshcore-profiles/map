@@ -26,7 +26,7 @@ import { PROFILES_ORIGIN, FLASHER_ORIGIN } from './config/profiles.js';
 import AppLinksRouter from './routes/AppLinks.js';
 import * as SITES from './config/sites.js';
 import IndexRouter from './routes/Index.js';
-import APIRouter, { routerV2 as APIv2Router } from './routes/Api.js';
+import APIRouter from './routes/Api.js';
 import NodeDeletionRouter from './routes/NodeDeletion.js';
 import EmbedRouter from './routes/Embed.js';
 
@@ -143,7 +143,6 @@ app.use(timeout());
 app.use(IndexRouter);
 app.use(EmbedRouter);
 app.use('/api/v1', APIRouter);
-app.use('/api/v2', APIv2Router);
 app.use('/api/v1', NodeDeletionRouter);
 
 

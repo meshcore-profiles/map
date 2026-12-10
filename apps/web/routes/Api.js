@@ -2,29 +2,41 @@ import { Router } from 'express';
 import { getLastRefreshedAt, getStats, formatWarsawDate } from '../../../global/services/nodeCache.js';
 import getRadioPresets from '../services/radioPresets.js';
 import getNodeBundle from '../services/nodeBundle.js';
-import { createHealthHandler, createNodeLinkHandler, createNodesHandler } from '../utils/nodeHandlers.js';
+import { createHealthHandler, createNodesHandler } from '../utils/nodeHandlers.js';
+import { fail, getRegion } from '../utils/api.js';
 import features from '../config/features.js';
 import { PROFILES_URL } from '../config/profiles.js';
 import getNodeProfile, { getProfileKeys } from '../services/nodeProfile.js';
-import { nodeProfile as nodeProfileLimiter } from '../middlewares/ratelimit.js';
+import { nodeProfile as nodeProfileLimiter, statsHistory as statsHistoryLimiter } from '../middlewares/ratelimit.js';
 import StatsDaily from '../../../global/database/models/statsDaily.model.js';
 
 const router = Router();
-// Version 2 differs in the node set only.
-const routerV2 = Router();
 const nodeSources = { getLastRefreshedAt, getBundle: getNodeBundle };
 
 const MAX_HISTORY_DAYS = 365;
 const DEFAULT_HISTORY_DAYS = 90;
 const MAX_HISTORY_ROWS = 5000;
 
-const getRegion = req => req.query.region === 'all' ? 'all' : 'pl';
+const DAYS_PATTERN = /^[1-9]\d{0,2}$/;
 
-// The set with the contact links, as it has been published since the first version; the website and the app use version 2.
-router.get('/nodes', createNodesHandler({ ...nodeSources, slim: false }));
-routerV2.get('/nodes', createNodesHandler({ ...nodeSources, slim: true }));
+// For endpoints read by other sites. Set first, so their errors (rate limit included) are readable there too.
+const allowAnyOrigin = (req, res, next) => {
+	res.set('Access-Control-Allow-Origin', '*');
+	next();
+};
 
-router.get('/node-link/:publicKey', createNodeLinkHandler(nodeSources));
+// The number of days of history a request asks for: null for the whole history, undefined when the value is not valid.
+const getHistoryDays = ({ days }) => {
+	if (days === undefined) return DEFAULT_HISTORY_DAYS;
+	if (days === 'all') return null;
+	if (typeof days !== 'string' || !DAYS_PATTERN.test(days)) return undefined;
+
+	const value = Number(days);
+	return value <= MAX_HISTORY_DAYS ? value : undefined;
+};
+
+router.get('/nodes', createNodesHandler(nodeSources));
+
 router.get('/health', createHealthHandler({ getLastRefreshedAt }));
 
 // Basemap keys for the mobile app: its own keys (*_MOBILE, created for the app without the website's referrer restriction), never the site's.
@@ -47,43 +59,40 @@ router.get('/node-profile-keys', nodeProfileLimiter, async (req, res) => {
 
 router.get('/node-profile/:publicKey', nodeProfileLimiter, async (req, res) => {
 	const profile = await getNodeProfile(req.params.publicKey);
-	if (profile === undefined) return res.status(400).json({ success: false, status: 400, message: req.t('error:badRequest') });
+	if (profile === undefined) return fail(res, 400, req.t('error:badRequest'));
 
 	res.set('Cache-Control', 'public, max-age=60');
-	if (!profile) return res.status(404).json({ success: false, status: 404, message: req.t('error:notFound') });
+	if (!profile) return fail(res, 404, req.t('error:notFound'));
 
 	res.json({ success: true, status: 200, message: 'OK', data: { ...profile, profileUrl: PROFILES_URL } });
 });
 
 router.get('/radio-presets', async (req, res) => {
 	const presets = await getRadioPresets();
-	if (!presets.length) return res.status(503).json({ success: false, status: 503, message: req.t('error:radioPresetsNotAvailable') });
+	if (!presets.length) return fail(res, 503, req.t('error:radioPresetsNotAvailable'));
 
 	res.set('Cache-Control', 'public, max-age=300');
 	res.json({ success: true, status: 200, message: 'OK', data: presets });
 });
 
-router.get('/repeater-stats', async (req, res) => {
-	res.set('Access-Control-Allow-Origin', '*');
+router.get('/repeater-stats', allowAnyOrigin, async (req, res) => {
+	const region = getRegion(req);
+	if (!region) return fail(res, 400, req.t('error:badRequest'));
 
-	const stats = await getStats(getRegion(req));
-	if (!stats) return res.status(503).json({ success: false, status: 503, message: req.t('error:nodesNotAvailable') });
+	const stats = await getStats(region);
+	if (!stats) return fail(res, 503, req.t('error:nodesNotAvailable'));
 
 	res.set('Cache-Control', 'public, max-age=60');
 	res.json({ success: true, status: 200, message: 'OK', data: stats });
 });
 
-router.get('/stats/history', async (req, res) => {
-	res.set('Access-Control-Allow-Origin', '*');
+router.get('/stats/history', allowAnyOrigin, statsHistoryLimiter, async (req, res) => {
+	const region = getRegion(req);
+	const days = getHistoryDays(req.query);
+	if (!region || days === undefined) return fail(res, 400, req.t('error:badRequest'));
 
-	const query = { region: getRegion(req) };
-
-	if (req.query.days !== 'all') {
-		const days = Math.min(Math.max(parseInt(req.query.days, 10) || DEFAULT_HISTORY_DAYS, 1), MAX_HISTORY_DAYS);
-
-		const cutoff = new Date(Date.now() - days * 24 * 60 * 60 * 1000);
-		query.date = { $gte: formatWarsawDate(cutoff) };
-	}
+	const query = { region };
+	if (days !== null) query.date = { $gte: formatWarsawDate(new Date(Date.now() - days * 24 * 60 * 60 * 1000)) };
 
 	const history = await StatsDaily.find(query, '-_id -region')
 		.sort({ date: 1 })
@@ -100,10 +109,9 @@ const handleError = (err, req, res, _next) => {
 	if (res.headersSent) return res.end();
 
 	res.set('Cache-Control', 'no-store');
-	res.status(500).json({ success: false, status: 500, message: req.t('error:internalServerError') });
+	fail(res, 500, req.t('error:internalServerError'));
 };
 
 router.use(handleError);
-routerV2.use(handleError);
 
-export { router as default, routerV2 };
+export default router;

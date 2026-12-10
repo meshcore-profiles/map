@@ -1,0 +1,6 @@
+<en-US>
+• First release of the mobile app with a native MapLibre map.
+</en-US>
+<pl-PL>
+• Pierwsza wersja aplikacji mobilnej z natywną mapą MapLibre.
+</pl-PL>

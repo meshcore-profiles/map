@@ -1,6 +1,6 @@
 {
   "name": "meshcore-map",
-  "version": "0.15.4+20261210",
+  "version": "0.15.5+20261211",
   "private": true,
   "homepage": "https://map.meshcoreprofiles.com",
   "bugs": {
@@ -30,6 +30,7 @@
     "mobile:check": "npm exec -w apps/mobile -- expo install --check",
     "mobile:export": "npm exec -w apps/mobile -- expo export --platform android",
     "mobile:ios": "npm run ios -w apps/mobile",
+    "mobile:release-notes": "node global/tools/play-release-notes.js",
     "pull": "git pull origin main && git submodule update --init",
     "start": "npm start -w apps/web",
     "test": "npm test --workspaces --if-present",

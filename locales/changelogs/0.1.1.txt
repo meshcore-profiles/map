@@ -1,0 +1,6 @@
+<en-US>
+• Public release of the app on Google Play.
+</en-US>
+<pl-PL>
+• Wydanie publiczne aplikacji w Google Play.
+</pl-PL>

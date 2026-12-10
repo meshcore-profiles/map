@@ -54,7 +54,7 @@ export const initNodeDeletionDialog = () => {
 			const response = await fetch(window.MAP_CONFIG.nodeDeletionUrl, {
 				method: 'POST',
 				headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-				body: JSON.stringify({ publicKey, ownerConfirmed: true, token, language: window.MAP_CONFIG.languageCode }),
+				body: JSON.stringify({ publicKey, ownerConfirmed: true, token }),
 				signal: request.signal,
 			});
 			if (response.status === 429) {

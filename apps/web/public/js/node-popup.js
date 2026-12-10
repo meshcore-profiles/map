@@ -8,7 +8,7 @@ import { escapeHtml } from './pathtools.js';
 import { getPresetLabel } from './radio-presets.js';
 import { ownerCardPlaceholder, spotlightPlaceholder } from './owner-card.js';
 
-// The HTML of a node's popup (and the mobile node panel): header with QR code, info table, actions. Copy buttons carry data-copy-value and are handled by map.js.
+// The HTML of a node's popup (and the mobile node panel): header with QR code, info table, actions. Copy buttons carry data-copy-value and are handled by node-actions.js.
 
 const typeName = type => t(`node:types.${NODE_TYPE_KEYS[type]}`);
 const statusDesc = status => t(`node:status.${status}`);
@@ -82,13 +82,12 @@ const columns = {
 	},
 	link: {
 		label: t('node:fields.link'),
-		value: publicKey => `<button type="button" class="copy-link-btn" data-copy-node-link="${escapeHtml(publicKey)}">${t('node:actions.copyLink')}</button>`,
+		value: url => `<button type="button" class="copy-link-btn" data-copy-value="${escapeHtml(url)}">${t('node:actions.copyLink')}</button>`,
 	},
 };
 
 const getRow = (node, key) => {
-	// The contact link is not part of the node data; its button fetches it by the public key.
-	const value = key === 'link' ? node.public_key : key === 'coords' ? formatCoords(node) : node[key];
+	const value = key === 'link' ? CONTACT_ADDABLE_TYPES.includes(node.type) && buildContactUrl(node) : key === 'coords' ? formatCoords(node) : node[key];
 	if (!value && key !== 'preset' && key !== 'params') return [];
 
 	const { label, value: format } = columns[key];

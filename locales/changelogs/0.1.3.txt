@@ -1,0 +1,8 @@
+<en-US>
+• IMPORTANT! The API endpoints have been rebuilt and their paths have changed.
+• Other improvements.
+</en-US>
+<pl-PL>
+• WAŻNE! Przebudowano endpointy API i zmieniono ich ścieżki.
+• Inne ulepszenia.
+</pl-PL>

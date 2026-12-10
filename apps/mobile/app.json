@@ -2,7 +2,7 @@
   "expo": {
     "name": "MeshCore Map",
     "slug": "meshcore-map",
-    "version": "0.1.2",
+    "version": "0.1.3",
     "orientation": "default",
     "platforms": [
       "android",
@@ -32,7 +32,7 @@
     },
     "android": {
       "package": "com.sefinek.meshcoremap",
-      "versionCode": 3,
+      "versionCode": 4,
       "allowBackup": false,
       "blockedPermissions": [
         "android.permission.SYSTEM_ALERT_WINDOW",

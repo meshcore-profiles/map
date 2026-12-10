@@ -1,6 +1,5 @@
 import { COPY_FEEDBACK_MS } from '/core/toast.js';
 import { initModal } from './modal.js';
-import { copyNodeLink } from './node-link.js';
 import { dismissToast, showToast } from './toast.js';
 import { t } from './i18n.js';
 
@@ -28,9 +27,7 @@ export const initNodeActions = () => {
 		const button = e.target.closest('.copy-link-btn, .copy-icon-btn');
 		if (!button) return;
 
-		const { copyValue, copyNodeLink: publicKey } = button.dataset;
-		const copying = publicKey ? copyNodeLink(publicKey) : navigator.clipboard.writeText(copyValue);
-		copying.then(() => {
+		navigator.clipboard.writeText(button.dataset.copyValue).then(() => {
 			showToast(t('common:clipboard.copied'));
 			markCopied(button);
 		}).catch(err => {

@@ -1,9 +1,11 @@
 import createRateLimit from '../../../global/middlewares/rateLimit.js';
 import HttpError from '../utils/httpError.js';
+import { fail } from '../utils/api.js';
 
 export const global = createRateLimit({ windowMs: 40 * 1000, limit: 24, prefix: 'mcprof-map:ratelimit:global:', handler: (req, res) => HttpError(res, 429) });
 
-const deletionLimitHandler = (req, res) => res.status(429).json({ success: false, status: 429, message: req.t('deletion:errors.rateLimited') });
+const deletionLimitHandler = (req, res) => fail(res, 429, req.t('deletion:errors.rateLimited'));
+const apiLimitHandler = (req, res) => fail(res, 429, req.t('error:http.429.message'));
 
 export const nodeDeletionAttempts = createRateLimit({
 	windowMs: 10 * 60 * 1000,
@@ -22,4 +24,6 @@ export const nodeDeletion = createRateLimit({
 	handler: deletionLimitHandler,
 });
 
-export const nodeProfile = createRateLimit({ windowMs: 60 * 1000, limit: 60, prefix: 'mcprof-map:ratelimit:node-profile:', handler: (req, res) => HttpError(res, 429) });
+export const nodeProfile = createRateLimit({ windowMs: 60 * 1000, limit: 60, prefix: 'mcprof-map:ratelimit:node-profile:', handler: apiLimitHandler });
+
+export const statsHistory = createRateLimit({ windowMs: 60 * 1000, limit: 30, prefix: 'mcprof-map:ratelimit:stats-history:', handler: apiLimitHandler });
