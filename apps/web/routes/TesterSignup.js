@@ -8,6 +8,9 @@ import { TESTER_SIGNUP_ORIGINS } from '../config/testerSignup.js';
 import FlasherTesterSignup from '../../../global/database/models/flasherTesterSignup.model.js';
 
 const router = express.Router();
+const tcpClient = process.env.TCPDATA_HOST && process.env.TCPDATA_PORT
+	? await import('../../../global/services/tcpClient.js')
+	: null;
 // failOpen: a DNS hiccup must not turn away a real address; only a domain that answers without mail servers is refused.
 const MX_OPTIONS = { validateSyntax: false, timeout: 2500, tries: 2, failOpen: true };
 
@@ -21,7 +24,7 @@ router.use('/tester-signup', (req, res, next) => {
 
 // Signups for the closed alpha of the MeshCore Flasher app, from this map and the forms of TESTER_SIGNUP_ORIGINS.
 router.post('/tester-signup', limiter.testerSignup, express.json({ limit: '4kb' }), async (req, res) => {
-	if (!req.site.testerSignup || !process.env.TESTERS_TURNSTILE_SITEKEY || !process.env.TESTERS_TURNSTILE_SECRET) {
+	if (!req.site.testerSignup || !process.env.TESTERS_TURNSTILE_SITEKEY || !process.env.TESTERS_TURNSTILE_SECRET || !tcpClient) {
 		return fail(res, 503, req.t('map:testers.errors.unavailable'));
 	}
 
@@ -35,7 +38,19 @@ router.post('/tester-signup', limiter.testerSignup, express.json({ limit: '4kb' 
 		return fail(res, 400, req.t('map:testers.errors.captcha'));
 	}
 
-	if (!(await verifyMx(normalized, MX_OPTIONS))) {
+	const [emailCheck, acceptsMail] = await Promise.all([tcpClient.checkEmail(normalized), verifyMx(normalized, MX_OPTIONS)]);
+	if (emailCheck?.success !== true) {
+		return fail(res, 503, req.t('map:testers.errors.unavailable'));
+	}
+
+	if (emailCheck.blacklisted) {
+		const message = emailCheck.reason === 'domain'
+			? req.t('map:testers.errors.disposableEmail')
+			: req.t('map:testers.errors.blockedEmail');
+		return fail(res, 400, message);
+	}
+
+	if (!acceptsMail) {
 		return fail(res, 400, req.t('map:testers.errors.invalidDomain'));
 	}
 

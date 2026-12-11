@@ -76,6 +76,8 @@
 			"unavailable": "Sign-ups are temporarily unavailable. Please try again later.",
 			"invalidRequest": "Enter a valid email address and tick the required consent box.",
 			"invalidDomain": "The domain of this email address does not accept incoming mail. Check that the address is correct.",
+			"disposableEmail": "Temporary email addresses are not allowed.",
+			"blockedEmail": "Use a different email address.",
 			"captcha": "Cloudflare Turnstile verification failed. Please try again.",
 			"expired": "Verification expired. Please try again.",
 			"load": "Could not load Cloudflare Turnstile. Check your internet connection and content blocker settings, then try again.",

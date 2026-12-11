@@ -80,6 +80,8 @@
 			"unavailable": "Zapisy są chwilowo niedostępne. Spróbuj ponownie później.",
 			"invalidRequest": "Podaj poprawny adres e-mail i zaznacz wymaganą zgodę.",
 			"invalidDomain": "Domena podanego adresu e-mail nie obsługuje poczty przychodzącej. Sprawdź poprawność adresu.",
+			"disposableEmail": "Tymczasowe adresy e-mail są niedozwolone.",
+			"blockedEmail": "Użyj innego adresu e-mail.",
 			"captcha": "Weryfikacja Cloudflare Turnstile nie powiodła się. Spróbuj ponownie.",
 			"expired": "Weryfikacja wygasła. Spróbuj ponownie.",
 			"load": "Nie udało się załadować Cloudflare Turnstile. Sprawdź połączenie z internetem oraz ustawienia blokowania treści i spróbuj ponownie.",
