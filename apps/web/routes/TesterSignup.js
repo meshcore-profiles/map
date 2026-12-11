@@ -21,7 +21,7 @@ router.use('/tester-signup', (req, res, next) => {
 
 // Signups for the closed alpha of the MeshCore Flasher app, from this map and the forms of TESTER_SIGNUP_ORIGINS.
 router.post('/tester-signup', limiter.testerSignup, express.json({ limit: '4kb' }), async (req, res) => {
-	if (!req.site.testerSignup || !process.env.TURNSTILE_SITEKEY || !process.env.TURNSTILE_SECRET) {
+	if (!req.site.testerSignup || !process.env.TESTERS_TURNSTILE_SITEKEY || !process.env.TESTERS_TURNSTILE_SECRET) {
 		return fail(res, 503, req.t('map:testers.errors.unavailable'));
 	}
 
@@ -31,7 +31,7 @@ router.post('/tester-signup', limiter.testerSignup, express.json({ limit: '4kb' 
 		return fail(res, 400, req.t('map:testers.errors.invalidRequest'));
 	}
 
-	if (!(await verifyTurnstile(token, req.ip, formHostname(req), { action: 'tester-signup' }))) {
+	if (!(await verifyTurnstile(token, req.ip, formHostname(req), { secret: process.env.TESTERS_TURNSTILE_SECRET, action: 'tester-signup' }))) {
 		return fail(res, 400, req.t('map:testers.errors.captcha'));
 	}
 

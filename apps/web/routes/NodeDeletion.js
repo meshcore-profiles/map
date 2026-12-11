@@ -21,7 +21,7 @@ router.post('/node-deletion', limiter.nodeDeletionAttempts, limiter.nodeDeletion
 		return fail(res, 400, req.t('deletion:errors.invalidRequest'));
 	}
 
-	if (!(await verifyTurnstile(token, req.ip, req.hostname, { action: 'node-deletion', cdata: publicKey }))) {
+	if (!(await verifyTurnstile(token, req.ip, req.hostname, { secret: process.env.TURNSTILE_SECRET, action: 'node-deletion', cdata: publicKey }))) {
 		return fail(res, 400, req.t('deletion:errors.captcha'));
 	}
 

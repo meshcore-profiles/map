@@ -97,7 +97,7 @@ export const initTesterSignup = () => {
 		clearChallenge();
 		const attempt = generation;
 		submit.disabled = true;
-		if (!window.MAP_CONFIG.turnstileSitekey) {
+		if (!window.MAP_CONFIG.testerTurnstileSitekey) {
 			showError('unavailable');
 			return;
 		}
@@ -107,7 +107,7 @@ export const initTesterSignup = () => {
 			await loadTurnstile();
 			if (attempt !== generation) return;
 			widgetId = window.turnstile.render(captcha, {
-				sitekey: window.MAP_CONFIG.turnstileSitekey,
+				sitekey: window.MAP_CONFIG.testerTurnstileSitekey,
 				action: 'tester-signup',
 				language: window.MAP_CONFIG.languageCode,
 				theme: 'dark',
