@@ -54,11 +54,33 @@
 			"title": "Open in the MeshCore Map app?",
 			"text": "Keep a fast, interactive map handy. Browse saved map areas and node data even without an internet connection.",
 			"open": "Open in app"
+		}
+	},
+	"testers": {
+		"banner": {
+			"title": "MeshCore Flasher closed alpha",
+			"text": "We are looking for MeshCore Flasher testers on Android. Flash and update MeshCore firmware directly from your phone over USB-C, Bluetooth or Wi-Fi, even without internet access.",
+			"join": "Join the tests"
 		},
-		"telemavix": {
-			"title": "Telemavix GPS closed alpha",
-			"text": "Record your GPS track and phone sensor data, then add a map and speedometer to your video in Telemavix Studio. Have a compatible DJI Osmo Action camera? Telemavix GPS for Android can also act as a Bluetooth GPS remote.",
-			"join": "Sign up for testing"
+		"title": "Become a MeshCore Flasher tester",
+		"intro": "MeshCore Flasher is an Android app for flashing and updating MeshCore firmware on devices based on ESP32 and nRF52 chips. The app supports flashing firmware over USB-C and wireless updates (OTA) over Bluetooth Low Energy for nRF52 and Wi-Fi for ESP32. Downloaded firmware files are stored locally on your phone, so you can use them even without an internet connection. The app is currently in alpha. To publish it on Google Play, we need to run a 14-day closed test with at least 12 testers.",
+		"howTitle": "How to join the tests?",
+		"how": "Enter the email address of the Google account you use in the Google Play Store. We will add you to the tester list and send you a link to install the app. All you need to do is take part in the tests for 14 days and use the app from time to time. We especially want to check how it works on different device models. Every piece of feedback is valuable to us. If you run into a problem or have an idea for improving the app, let us know.",
+		"emailLabel": "Google account email",
+		"emailPlaceholder": "your.address@gmail.com",
+		"consent": "I consent to the processing of my email address to allow me to take part in the closed tests and to contact me about them. My email address will be deleted once the tests end. I can withdraw my consent and ask for my address to be deleted at any time.",
+		"submit": "Sign up for the tests",
+		"sending": "Saving your sign-up...",
+		"success": "Thank you for signing up! Your email address has been saved. You will soon receive a message with details about taking part in the tests.",
+		"errors": {
+			"unavailable": "Sign-ups are temporarily unavailable. Please try again later.",
+			"invalidRequest": "Enter a valid email address and tick the required consent box.",
+			"invalidDomain": "The domain of this email address does not accept incoming mail. Check that the address is correct.",
+			"captcha": "Cloudflare Turnstile verification failed. Please try again.",
+			"expired": "Verification expired. Please try again.",
+			"load": "Could not load Cloudflare Turnstile. Check your internet connection and content blocker settings, then try again.",
+			"request": "Could not save your sign-up. Please try again.",
+			"rateLimited": "Too many attempts. Please try again later."
 		}
 	}
 }

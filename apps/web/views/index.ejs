@@ -249,17 +249,45 @@ const seo = buildSeo(locals); %>
 	</div>
 </div>
 
-<% if (site.telemavixPromo) { %>
-<aside id="telemavix-banner" aria-label="<%= t('map:banners.telemavix.title') %>" hidden>
+<% if (site.testerSignup) { %>
+<aside id="tester-banner" aria-label="<%= t('map:testers.banner.title') %>" hidden>
 	<div class="app-banner-text">
-		<strong><%= t('map:banners.telemavix.title') %></strong>
-		<span><%= t('map:banners.telemavix.text') %></span>
+		<strong><%= t('map:testers.banner.title') %></strong>
+		<span><%= t('map:testers.banner.text') %></span>
 	</div>
 	<div class="app-banner-actions">
 		<button type="button" class="app-banner-dismiss"><%= t('common:notNow') %></button>
-		<a class="app-banner-open" href="https://sefinek.net<%= languageCode === 'pl' ? '/pl' : '' %>/projects/telemavix/closed-alpha-testing" target="_blank" rel="noopener"><%= t('map:banners.telemavix.join') %></a>
+		<button type="button" class="app-banner-open" id="tester-join"><%= t('map:testers.banner.join') %></button>
 	</div>
 </aside>
+
+<div class="modal-overlay" id="tester-overlay" hidden>
+	<div class="settings-panel" id="tester-panel" role="dialog" aria-modal="true" aria-labelledby="tester-title">
+		<button type="button" class="modal-close-btn" id="tester-close" aria-label="<%= t('common:close') %>">
+			<svg class="icon" aria-hidden="true"><use href="/icons/icons.svg#close"></use></svg>
+		</button>
+		<h2 class="tester-title" id="tester-title"><%= t('map:testers.title') %></h2>
+		<p class="tester-text"><%= t('map:testers.intro') %></p>
+		<h3 class="tester-heading"><%= t('map:testers.howTitle') %></h3>
+		<p class="tester-text"><%= t('map:testers.how') %></p>
+		<form id="tester-form" novalidate>
+			<div id="tester-fields">
+				<label class="tester-label" for="tester-email"><%= t('map:testers.emailLabel') %></label>
+				<input type="email" id="tester-email" name="email" autocomplete="email" maxlength="254" required placeholder="<%= t('map:testers.emailPlaceholder') %>">
+				<label class="checkbox-label" id="tester-consent-label" for="tester-consent">
+					<input type="checkbox" id="tester-consent" required>
+					<span><%= t('map:testers.consent') %></span>
+				</label>
+			</div>
+			<div id="tester-captcha" hidden></div>
+			<p id="tester-status" role="status" aria-live="polite" hidden></p>
+			<div id="tester-actions">
+				<button type="button" class="region-warning-btn" id="tester-done" hidden><%= t('common:close') %></button>
+				<button type="submit" class="region-warning-btn" id="tester-submit"><%= t('map:testers.submit') %></button>
+			</div>
+		</form>
+	</div>
+</div>
 <% } %>
 
 <div class="modal-overlay" id="settings-overlay" hidden>
@@ -693,6 +721,7 @@ const seo = buildSeo(locals); %>
 		maptilerHybridMapId: <%- JSON.stringify(site.maptilerHybridMapId) %>,
 		turnstileSitekey: <%- JSON.stringify(process.env.TURNSTILE_SECRET ? process.env.TURNSTILE_SITEKEY || null : null) %>,
 		nodeDeletionUrl: <%- JSON.stringify(lp('/api/v1/node-deletion')) %>,
+		testerSignupUrl: <%- JSON.stringify(site.testerSignup ? lp('/api/v1/tester-signup') : null) %>,
 		nodeDeletionEmail: <%- JSON.stringify(site.deletionEmail) %>,
 		features: <%- JSON.stringify(features) %>,
 

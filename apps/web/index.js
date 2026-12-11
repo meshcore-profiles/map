@@ -23,11 +23,13 @@ import buildSeo from './utils/seo.js';
 import noindex from '../../global/middlewares/noindex.js';
 import features from './config/features.js';
 import { PROFILES_ORIGIN, FLASHER_ORIGIN } from './config/profiles.js';
+import { TESTER_SIGNUP_ORIGINS } from './config/testerSignup.js';
 import AppLinksRouter from './routes/AppLinks.js';
 import * as SITES from './config/sites.js';
 import IndexRouter from './routes/Index.js';
 import APIRouter from './routes/Api.js';
 import NodeDeletionRouter from './routes/NodeDeletion.js';
+import TesterSignupRouter from './routes/TesterSignup.js';
 import EmbedRouter from './routes/Embed.js';
 
 const { version } = pkg;
@@ -57,10 +59,11 @@ app.locals.toolForms = { BANDWIDTHS, COVERAGE_DEFAULTS, RESOLUTION_LABEL_KEYS, D
 app.locals.buildSeo = buildSeo;
 
 // Safe origins allowed to read this app's resources cross-origin (e.g. the flasher app loading static JS)
-const SAFE_ORIGINS = [
+const SAFE_ORIGINS = [...new Set([
 	'https://flasher.meshcorepolska.org',
 	...(isProd ? [] : ['http://127.0.0.1:4101', 'http://localhost:4101']),
-];
+	...TESTER_SIGNUP_ORIGINS,
+])];
 
 // External hosts the frontend actually loads resources from (tiles, elevation lookups, etc.)
 const TILE_HOSTS = [
@@ -144,6 +147,7 @@ app.use(IndexRouter);
 app.use(EmbedRouter);
 app.use('/api/v1', APIRouter);
 app.use('/api/v1', NodeDeletionRouter);
+app.use('/api/v1', TesterSignupRouter);
 
 
 // Error handling

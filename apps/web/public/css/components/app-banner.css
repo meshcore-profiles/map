@@ -1,5 +1,5 @@
 #app-banner,
-#telemavix-banner:not([hidden]) {
+#tester-banner:not([hidden]) {
 	position: fixed;
 	right: 12px;
 	bottom: calc(12px + env(safe-area-inset-bottom));
@@ -20,8 +20,8 @@
 	animation: app-banner-in 0.3s var(--ease);
 }
 
-#telemavix-banner:not([hidden]) {
-	max-width: 900px;
+#tester-banner:not([hidden]) {
+	max-width: 660px;
 }
 
 @keyframes app-banner-in {
@@ -48,12 +48,12 @@
 	color: var(--text-muted);
 }
 
-#telemavix-banner .app-banner-text {
+#tester-banner .app-banner-text {
 	gap: 0;
 	font-size: 16px;
 }
 
-#telemavix-banner .app-banner-text strong {
+#tester-banner .app-banner-text strong {
 	font-size: 20px;
 	line-height: 1.25;
 }

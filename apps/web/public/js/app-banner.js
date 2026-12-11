@@ -5,7 +5,6 @@ import { readStored, writeStored } from './storage.js';
 
 const MCMAP_DISMISSED_KEY = 'appBannerDismissedAt';
 const MCMAP_DISMISS_FOR_MS = 14 * 24 * 60 * 60 * 1000;
-const TELEMAVIX_DISMISSED_KEY = 'telemavixBannerDismissedAt';
 
 const saveDismissedAt = key => writeStored(key, String(Date.now()));
 
@@ -50,19 +49,4 @@ export const initMeshCoreMapBanner = () => {
 
 	banner.append(text, actions);
 	document.body.append(banner);
-};
-
-export const initTelemavixBanner = () => {
-	const banner = document.getElementById('telemavix-banner');
-	if (!banner || document.getElementById('app-banner')) return;
-	if (readStored(TELEMAVIX_DISMISSED_KEY) !== null) return;
-
-	const dismiss = () => {
-		saveDismissedAt(TELEMAVIX_DISMISSED_KEY);
-		banner.hidden = true;
-	};
-
-	banner.querySelector('.app-banner-dismiss').addEventListener('click', dismiss);
-	banner.querySelector('.app-banner-open').addEventListener('click', dismiss);
-	banner.hidden = false;
 };

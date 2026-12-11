@@ -24,6 +24,14 @@ export const nodeDeletion = createRateLimit({
 	handler: deletionLimitHandler,
 });
 
+export const testerSignup = createRateLimit({
+	windowMs: 60 * 60 * 1000,
+	limit: 5,
+	requestPropertyName: 'testerSignupLimit',
+	prefix: 'mcprof-map:ratelimit:testers:',
+	handler: (req, res) => fail(res, 429, req.t('map:testers.errors.rateLimited')),
+});
+
 export const nodeProfile = createRateLimit({ windowMs: 60 * 1000, limit: 60, prefix: 'mcprof-map:ratelimit:node-profile:', handler: apiLimitHandler });
 
 export const statsHistory = createRateLimit({ windowMs: 60 * 1000, limit: 30, prefix: 'mcprof-map:ratelimit:stats-history:', handler: apiLimitHandler });
