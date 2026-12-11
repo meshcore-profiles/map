@@ -8,7 +8,7 @@ export const useStyleEpoch = mapStyle => {
 	mapStyleRef.current = mapStyle;
 
 	// The layers belong to the style that loaded last. Once the style prop changes they are unmounted in that same render, before the native side swaps styles;
-	// removing their images from the new style afterwards only logs warnings.
+	// removing their images from the new style afterward only logs warnings.
 	const styleEpoch = loaded.style === mapStyle ? loaded.epoch : 0;
 	const handleStyleLoaded = useCallback(() => setLoaded(current => ({ style: mapStyleRef.current, epoch: current.epoch + 1 })), []);
 
