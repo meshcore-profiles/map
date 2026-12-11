@@ -94,7 +94,7 @@
 	},
 	"consent": {
 		"text": "Allow the app to send error reports to Bugsnag? These reports help us identify and fix bugs in the app.",
-		"note": "Reports are sent only with your consent. You can change your preference in Settings.",
+		"note": "Reporting is optional. Bugsnag receives your IP address when a report is sent. You can change your preference in Settings.",
 		"sent": {
 			"title": "Data included in reports",
 			"info": "Error details, app and operating system versions, and the device manufacturer and model."

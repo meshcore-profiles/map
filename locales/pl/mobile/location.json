@@ -22,7 +22,7 @@
 	"pickTitle": "Wskaż swoją lokalizację",
 	"pickHint": "Przesuń mapę, aż czubek znacznika wskaże Twoją pozycję. Przybliż widok, jeśli chcesz wskazać ją dokładniej.",
 	"confirm": "Ustaw lokalizację",
-	"privacy": "Aplikacja zapisuje Twoją lokalizację na urządzeniu. Gdy przeglądasz lub pobierasz mapę, jej dostawca otrzymuje zapytania o potrzebne fragmenty mapy.",
+	"privacy": "Aplikacja zapisuje Twoją lokalizację na urządzeniu. Gdy wyśrodkujesz mapę na swojej pozycji lub pobierzesz mapę okolicy, dostawca otrzyma zapytania o kafelki wskazujące ten obszar.",
 	"state": {
 		"none": "Nie ustawiono lokalizacji."
 	},

@@ -26,7 +26,7 @@
 	},
 	"errorConsent": {
 		"title": "Error reporting",
-		"message": "Allow the app to send error reports to Bugsnag? These reports help us identify and fix bugs in the app. You can change your preference in Settings.",
+		"message": "Allow error reports to be sent to Bugsnag to help fix bugs? Reports include error details, app and operating system versions, and the device manufacturer and model. Bugsnag receives your IP address when a report is sent. You can change your preference in Settings.",
 		"allow": "Allow",
 		"decline": "Don't allow"
 	},
@@ -39,7 +39,7 @@
 		"rotateTilt": "Map rotation and tilt",
 		"rotateTiltDesc": "Rotate and tilt the map using two-finger gestures.",
 		"errorReporting": "Error reporting",
-		"errorReportingDesc": "Send error reports to Bugsnag. Changes take effect immediately.",
+		"errorReportingDesc": "Send error reports to Bugsnag. Previously queued reports may still be sent after you turn this off.",
 		"data": "Nodes",
 		"replayGuide": "Restart setup guide",
 		"map": "Map",
@@ -162,6 +162,7 @@
 			"release": "Production",
 			"device": "Device model",
 			"copy": "Copy information",
+			"privacyPolicy": "Privacy policy",
 			"details": "Technical details"
 		},
 		"back": "Back"

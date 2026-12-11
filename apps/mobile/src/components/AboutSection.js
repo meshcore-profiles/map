@@ -7,6 +7,7 @@ import { spacing, typography } from '../theme';
 import { Button } from '../ui/Button';
 import { haptics } from '../ui/haptics';
 import { ValueRow } from '../ui/Layout';
+import { openLink } from '../ui/openLink';
 import { Collapsible, Group } from '../ui/Section';
 import { useToast } from '../ui/Toast';
 
@@ -33,6 +34,7 @@ const SYSTEM = Platform.OS === 'android'
 const REACT_NATIVE = (({ major, minor, patch }) => `${major}.${minor}.${patch}`)(Platform.constants.reactNativeVersion);
 
 const HERMES = globalThis.HermesInternal?.getRuntimeProperties?.()['OSS Release Version'] ?? null;
+const PRIVACY_POLICY_PATH = '/projects/meshcore/map/mobile-app/privacy-policy';
 
 const known = facts => facts.filter(([, value]) => value);
 
@@ -63,7 +65,7 @@ const rows = facts => facts.map(([name, value]) => <ValueRow key={name} label={n
 
 // For the information sheet: the version and the build in view, the rest folded away. All of it can be copied into a report of a problem.
 export const AboutSection = () => {
-	const { t } = useI18n();
+	const { language, t } = useI18n();
 	const showToast = useToast();
 	const { main, details } = useFacts();
 
@@ -81,6 +83,7 @@ export const AboutSection = () => {
 				<View style={styles.rows}>{rows(details)}</View>
 				<Button variant="secondary" icon="copy" label={t('mobile:info.app.copy')} onPress={copy} />
 			</Collapsible>
+			<Button key="privacy" variant="secondary" label={t('mobile:info.app.privacyPolicy')} onPress={() => openLink(`https://sefinek.net${language === 'pl' ? '/pl' : ''}${PRIVACY_POLICY_PATH}`)} />
 		</Group>
 	);
 };

@@ -22,7 +22,7 @@
 	"pickTitle": "Select your location",
 	"pickHint": "Move the map so that the tip of the marker points to your location. Zoom in for greater precision.",
 	"confirm": "Set location",
-	"privacy": "The app stores your location on your device. When you browse or download a map, the map provider receives requests for the map tiles needed to display or save the selected area.",
+	"privacy": "The app stores your location on your device. When you center the map on your location or download a map around it, the map provider receives tile requests that reveal the surrounding area.",
 	"state": {
 		"none": "No location set."
 	},

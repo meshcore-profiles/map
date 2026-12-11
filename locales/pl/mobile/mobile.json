@@ -28,7 +28,7 @@
 	},
 	"errorConsent": {
 		"title": "Raportowanie błędów",
-		"message": "Czy zezwalasz na wysyłanie raportów o błędach do Bugsnag? Pomagają nam wykrywać i naprawiać błędy w aplikacji. Decyzję możesz zmienić w ustawieniach.",
+		"message": "Czy zezwalasz na wysyłanie raportów do Bugsnag, aby ułatwić naprawę błędów? Raporty zawierają szczegóły błędu, wersję aplikacji i systemu oraz producenta i model urządzenia. Przy wysłaniu raportu Bugsnag otrzymuje Twój adres IP. Decyzję możesz zmienić w ustawieniach.",
 		"allow": "Zezwól",
 		"decline": "Nie zezwalaj"
 	},
@@ -41,7 +41,7 @@
 		"rotateTilt": "Obracanie i pochylanie mapy",
 		"rotateTiltDesc": "Umożliwia obracanie i pochylanie mapy za pomocą gestów dwoma palcami.",
 		"errorReporting": "Raportowanie błędów",
-		"errorReportingDesc": "Wysyłanie raportów o błędach do Bugsnag. Zmiana ustawienia obowiązuje natychmiast.",
+		"errorReportingDesc": "Wysyłanie raportów o błędach do Bugsnag. Raporty oczekujące na wysłanie mogą zostać wysłane również po wyłączeniu tej opcji.",
 		"data": "Węzły",
 		"replayGuide": "Uruchom ponownie przewodnik",
 		"map": "Mapa",
@@ -166,6 +166,7 @@
 			"release": "Produkcyjna",
 			"device": "Model urządzenia",
 			"copy": "Kopiuj informacje",
+			"privacyPolicy": "Polityka prywatności",
 			"details": "Szczegóły techniczne"
 		},
 		"back": "Wróć"

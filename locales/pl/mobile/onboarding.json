@@ -94,7 +94,7 @@
 	},
 	"consent": {
 		"text": "Czy zezwalasz na wysyłanie raportów o błędach do Bugsnag? Pomagają nam wykrywać i naprawiać błędy w aplikacji.",
-		"note": "Raporty są wysyłane tylko za Twoją zgodą. Decyzję możesz zmienić w ustawieniach.",
+		"note": "Raportowanie jest opcjonalne. Przy wysłaniu raportu Bugsnag otrzymuje Twój adres IP. Decyzję możesz zmienić w ustawieniach.",
 		"sent": {
 			"title": "Przesyłane dane",
 			"info": "Szczegóły błędu, wersja aplikacji i systemu operacyjnego oraz producent i model urządzenia."
