@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Linking, StyleSheet, Text, View } from 'react-native';
 import { buildDeletionMailUrl } from '@meshcore-map/core/deletion';
-import { API_BASE } from '../config';
+import { API_HOST } from '../config';
 import { useI18n } from '../i18n';
 import { card, spacing, typography } from '../theme';
 import { Dialog, DialogText } from '../ui/Dialog';
@@ -12,8 +12,6 @@ const styles = StyleSheet.create({
 	name: typography.label,
 	key: typography.mono,
 });
-
-const SITE_HOST = new URL(API_BASE).host;
 
 const STEP_TEXT = { question: 'deletion:ownerQuestion', ready: 'deletion:ready', ownerOnly: 'deletion:ownerOnly' };
 
@@ -33,7 +31,7 @@ export const NodeDeletionDialog = ({ node, visible, onClose }) => {
 
 	const openMail = async () => {
 		try {
-			await Linking.openURL(buildDeletionMailUrl(node.public_key, key => t(key), SITE_HOST));
+			await Linking.openURL(buildDeletionMailUrl(node.public_key, key => t(key), API_HOST));
 			setFailed(false);
 		} catch {
 			setFailed(true);

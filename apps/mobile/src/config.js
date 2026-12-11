@@ -5,6 +5,7 @@ const extra = Constants.expoConfig?.extra ?? {};
 
 export const APP_VERSION = Constants.expoConfig?.version ?? '0';
 export const API_BASE = extra.apiBase;
+export const API_HOST = new URL(API_BASE).host;
 export const SEFINEK_API = extra.sefinekApi ?? null;
 // SHA-1 of the release signing certificate (public); CARTO checks it for a key restricted to mobile apps.
 export const ANDROID_CERT_SHA1 = extra.androidCertSha1 ?? null;
