@@ -230,7 +230,8 @@
 			"time": "Czas",
 			"app": "Wersja aplikacji",
 			"system": "System",
-			"device": "Urządzenie"
+			"device": "Urządzenie",
+			"build": "Kompilacja"
 		},
 		"title": "Coś poszło nie tak",
 		"text": "Przepraszamy! W aplikacji wystąpił nieoczekiwany błąd. Poniżej znajdziesz szczegóły błędu i status wysyłki raportu.",

@@ -78,7 +78,7 @@ export const MapScreen = () => {
 	const config = useAppConfig();
 	const { region } = settings;
 
-	const { basemaps, mapStyle, attribution, logo, handleStyleFailed, selectBasemap, previewBasemap, basemapView } = useBasemap({ config, settings, update });
+	const { basemaps, mapStyle, attribution, logo, zoomLimits, handleStyleFailed, selectBasemap, previewBasemap, basemapView } = useBasemap({ config, settings, update });
 	const { styleEpoch, handleStyleLoaded } = useStyleEpoch(mapStyle);
 	const { savedCamera, handleRegionDidChange } = useSavedCamera();
 	// The map waits for the app config (it carries the basemap keys) and for a style that is known to load, so it never starts on an empty or the wrong one.
@@ -198,7 +198,7 @@ export const MapScreen = () => {
 	}, [setLinkFilters, update, settings.closeFiltersOnApply, closeSheet]);
 
 	const mapRef = useRef(null);
-	useMouseWheelZoom({ mapRef, cameraRef, enabled: mapReady });
+	useMouseWheelZoom({ mapRef, cameraRef, enabled: mapReady, ...zoomLimits });
 	const getBoundsWithin = useCallback(async ({ left, top, right, bottom }) => {
 		const map = mapRef.current;
 		if (!map) return null;
@@ -244,7 +244,7 @@ export const MapScreen = () => {
 		<View style={styles.root}>
 			{mapReady && (
 				<MapView ref={mapRef} style={styles.map} mapStyle={mapStyle} logo={false} attribution={false} compass={settings.rotateTilt} compassPosition={compassPosition} onWillStartLoadingMap={disableMapPrefetch} onDidFinishLoadingStyle={handleStyleLoaded} touchRotate={settings.rotateTilt} touchPitch={settings.rotateTilt} onPress={handleMapPress} onRegionDidChange={onRegionDidChange} onDidFailLoadingMap={handleStyleFailed}>
-					<Camera ref={cameraRef} initialViewState={launchView ?? { center: view.center, zoom: view.zoom }} />
+					<Camera ref={cameraRef} {...zoomLimits} initialViewState={launchView ?? { center: view.center, zoom: view.zoom }} />
 					{styleEpoch > 0 && <MarkerImages key={`images-${styleEpoch}`} />}
 					{styleEpoch > 0 && <NodeLayer key={`nodes-${nodeScope}`} scope={nodeScope} nodes={focused ?? filtered} selected={selected} clusteringZoom={filters.clusteringZoom} sourceRef={sourceRef} onPress={handleNodePress} />}
 					{styleEpoch > 0 && overlay && <OverlayLayer key={`overlay-${styleEpoch}`} scope={styleEpoch} features={overlay} />}

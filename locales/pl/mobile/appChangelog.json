@@ -11,6 +11,8 @@
 				"W informacjach o aplikacji dodano licencje i politykę prywatności.",
 				"Naprawiono błąd, przez który mapa Esri Hybrid nie działała.",
 				"Poprawiono i ulepszono niektóre wibracje przy różnych akcjach i powiadomieniach.",
+				"Naprawiono błąd, przez który mapę można było przybliżać aż do widocznych pikseli.",
+				"Raporty o błędach i ekran awarii zawierają teraz numer kompilacji i czas ze strefą czasową. W raportach jest też język aplikacji i adres serwera.",
 				"Pozostałe usprawnienia i poprawki."
 			]
 		},

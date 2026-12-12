@@ -7,7 +7,7 @@ const EASE_MS = 150;
 // While one roll of the wheel is eased, the next notch builds on where the camera is going, not on where it is; a pause drops that target.
 const TARGET_KEEP_MS = EASE_MS + 100;
 
-export const useMouseWheelZoom = ({ mapRef, cameraRef, enabled }) => {
+export const useMouseWheelZoom = ({ mapRef, cameraRef, enabled, minZoom, maxZoom }) => {
 	const { width, height } = useWindowDimensions();
 	const size = useRef({ width, height });
 	size.current = { width, height };
@@ -26,7 +26,7 @@ export const useMouseWheelZoom = ({ mapRef, cameraRef, enabled }) => {
 			const density = PixelRatio.get();
 			const flat = !base.pitch;
 			const pointer = flat ? { x: x / density - size.current.width / 2, y: y / density - size.current.height / 2 } : { x: 0, y: 0 };
-			const next = zoomAtPointer(base, notches, pointer);
+			const next = zoomAtPointer(base, notches, pointer, { minZoom, maxZoom });
 
 			target = { ...base, ...next };
 			clearTimeout(timer);
@@ -42,5 +42,5 @@ export const useMouseWheelZoom = ({ mapRef, cameraRef, enabled }) => {
 			clearTimeout(timer);
 			subscription.remove();
 		};
-	}, [mapRef, cameraRef, enabled]);
+	}, [mapRef, cameraRef, enabled, minZoom, maxZoom]);
 };

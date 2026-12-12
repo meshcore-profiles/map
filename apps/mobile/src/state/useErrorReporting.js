@@ -1,12 +1,11 @@
 import { useEffect, useRef } from 'react';
 import { syncBugsnag } from '../bugsnag';
+import { BUGSNAG_API_KEY } from '../config';
 import { useI18n } from '../i18n';
 import { useDialog } from '../ui/Dialog';
-import { useAppConfig } from './AppConfigContext';
 import { useSettings } from './SettingsContext';
 
 export const useErrorReporting = () => {
-	const apiKey = useAppConfig()?.bugsnagApiKey;
 	const { settings, update } = useSettings();
 	const { confirm } = useDialog();
 	const { t } = useI18n();
@@ -14,11 +13,11 @@ export const useErrorReporting = () => {
 	const asked = useRef(false);
 
 	useEffect(() => {
-		syncBugsnag(apiKey, consent === true);
-	}, [apiKey, consent]);
+		syncBugsnag(BUGSNAG_API_KEY, consent === true);
+	}, [consent]);
 
 	useEffect(() => {
-		if (!apiKey || consent !== null || asked.current) return;
+		if (!BUGSNAG_API_KEY || consent !== null || asked.current) return;
 
 		asked.current = true;
 		confirm({
@@ -27,5 +26,5 @@ export const useErrorReporting = () => {
 			confirmLabel: t('mobile:errorConsent.allow'),
 			cancelLabel: t('mobile:errorConsent.decline'),
 		}).then(accepted => update({ errorReportingConsent: accepted }));
-	}, [apiKey, consent, confirm, t, update]);
+	}, [consent, confirm, t, update]);
 };

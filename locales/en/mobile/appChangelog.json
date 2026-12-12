@@ -11,6 +11,8 @@
 				"Added licenses and the privacy policy to the app information.",
 				"Fixed an error that prevented the Esri Hybrid map from working.",
 				"Fixed and improved some vibrations for various actions and notifications.",
+				"Fixed an error that let the map be zoomed in until it turned into pixels.",
+				"Error reports and the crash screen now include the build number and the time with its time zone. Reports also include the app language and server address.",
 				"Other enhancements and fixes."
 			]
 		},

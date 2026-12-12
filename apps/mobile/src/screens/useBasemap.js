@@ -3,7 +3,7 @@ import { AppState } from 'react-native';
 import { basemapFailureKey, basemapRetryDelay, ESRI_HYBRID_NAME, failuresByName, mergeApiKeys, OPENFREEMAP_NAME, resolveBasemap, withBasemapFailure, withoutBasemapFailure } from '@meshcore-map/core/basemaps';
 import { localizeMapStyle } from '@meshcore-map/core/map-language';
 import { isRefusal, loadWithSavedCopy } from '@meshcore-map/core/saved-fallback';
-import { SITES } from '@meshcore-map/core/sites';
+import { SITES, toMaplibreZoomLimits } from '@meshcore-map/core/sites';
 import { ESRI_POWERED_BY, esriSourceCredits, tidyEsriStyle, toUnstoredStyle } from '@meshcore-map/core/vector-styles';
 import { createBasemaps, GLYPHS_URL } from '../data/basemaps';
 import { mapPrefetches } from '../data/mapOffline';
@@ -252,6 +252,7 @@ export const useBasemap = ({ config, settings, update, enabled = true }) => {
 
 		return credits.length ? `${ESRI_POWERED_BY} | ${credits.join(' | ')}` : attributions[shownName];
 	}, [shownName, style, attributions]);
+	const zoomLimits = toMaplibreZoomLimits(basemaps.byName(shownName)?.maxZoom);
 	// The native map takes the style as text. Given an object, it would write out the whole of it again on every render of the screen.
 	const mapStyle = useMemo(() => style && JSON.stringify(style), [style]);
 
@@ -269,5 +270,5 @@ export const useBasemap = ({ config, settings, update, enabled = true }) => {
 	const loading = !readyStyle;
 	const basemapView = useMemo(() => ({ wanted, active, own, loading, usingFallback, followsDefault, failures, describeFailure }), [wanted, active, own, loading, usingFallback, followsDefault, failures, describeFailure]);
 
-	return { basemaps, mapStyle, attribution, logo: basemaps.byName(shownName)?.logo, handleStyleFailed, selectBasemap, previewBasemap, basemapView };
+	return { basemaps, mapStyle, attribution, logo: basemaps.byName(shownName)?.logo, zoomLimits, handleStyleFailed, selectBasemap, previewBasemap, basemapView };
 };

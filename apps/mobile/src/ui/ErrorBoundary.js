@@ -1,7 +1,7 @@
 import { Component, useState, useSyncExternalStore } from 'react';
 import { Alert, Platform, StyleSheet, Text } from 'react-native';
-import { isReporting, notifyError, reportCrash, reportDelivery } from '../bugsnag';
-import { APP_VERSION, BUILD } from '../config';
+import { isReporting, notifyError, reportCrash, reportDelivery, timeZone, utcOffset } from '../bugsnag';
+import { APP_VERSION, BUILD, VERSION_CODE } from '../config';
 import { getFallbackI18n } from '../i18n';
 import { crashStore } from '../state/crashStore';
 import { resetSavedSettings } from '../storage/settings';
@@ -55,7 +55,10 @@ const confirmReset = (t, onReset) => {
 
 const Fallback = ({ error, fatal, componentStack, retriedAt, onRetry }) => {
 	const { language, t } = getFallbackI18n();
-	const [time] = useState(() => new Date().toLocaleString(language));
+	const [time] = useState(() => {
+		const now = new Date();
+		return `${now.toLocaleString(language)} (${timeZone()}, UTC${utcOffset(now)})`;
+	});
 	const [looping] = useState(() => retriedAt !== null && Date.now() - retriedAt < CRASH_LOOP_MS);
 	const delivery = useSyncExternalStore(reportDelivery.subscribe, reportDelivery.get);
 	const status = reportStatus(fatal, delivery);
@@ -75,6 +78,7 @@ const Fallback = ({ error, fatal, componentStack, retriedAt, onRetry }) => {
 				{ label: t('mobile:crash.info.kind'), value: fatal ? t('mobile:crash.info.fatal') : t('mobile:crash.info.render') },
 				{ label: t('mobile:crash.info.time'), value: time },
 				{ label: t('mobile:crash.info.app'), value: describeVersion() },
+				...VERSION_CODE ? [{ label: t('mobile:crash.info.build'), value: VERSION_CODE }] : [],
 				{ label: t('mobile:crash.info.system'), value: describeSystem() },
 				...model ? [{ label: t('mobile:crash.info.device'), value: `${manufacturer} ${model}` }] : [],
 			],

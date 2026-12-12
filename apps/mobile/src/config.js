@@ -4,6 +4,10 @@ import { SITES, toMaplibreView } from '@meshcore-map/core/sites';
 const extra = Constants.expoConfig?.extra ?? {};
 
 export const APP_VERSION = Constants.expoConfig?.version ?? '0';
+// Where the error reports the user allowed go; a build without it has no reporting and asks about none.
+export const BUGSNAG_API_KEY = extra.bugsnagApiKey ?? null;
+// The build number of a released package (release.yml); null in a local build.
+export const VERSION_CODE = extra.versionCode ?? null;
 export const APP_LICENSE = extra.appLicense;
 export const ICON_LICENSES = extra.iconLicenses;
 let apiRegion = 'all';

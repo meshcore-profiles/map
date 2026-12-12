@@ -25,8 +25,8 @@ const fromWorld = ([x, y], zoom) => {
 
 // pointer: the offset in screen pixels from the middle of the map, bearing: degrees the map is turned by.
 // Returns the same view when the wheel has nothing to change (the zoom is already at its limit).
-export const zoomAtPointer = ({ center, zoom, bearing = 0 }, notches, pointer) => {
-	const next = clamp(zoom + notches * WHEEL_ZOOM_PER_NOTCH, MIN_ZOOM, MAX_ZOOM);
+export const zoomAtPointer = ({ center, zoom, bearing = 0 }, notches, pointer, { minZoom = MIN_ZOOM, maxZoom = MAX_ZOOM } = {}) => {
+	const next = clamp(zoom + notches * WHEEL_ZOOM_PER_NOTCH, minZoom, maxZoom);
 	if (next === zoom) return { center, zoom };
 
 	const radians = bearing * Math.PI / 180;

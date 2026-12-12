@@ -2,7 +2,7 @@ import { MAP_LANGUAGES } from '@meshcore-map/core/map-language';
 import { useI18n } from '../i18n';
 import { LANGUAGE_NAMES, languageOptions } from '../i18n/languages';
 import { LocationSettings } from '../location/LocationSettings';
-import { useAppConfig } from '../state/AppConfigContext';
+import { BUGSNAG_API_KEY } from '../config';
 import { useSettings } from '../state/SettingsContext';
 import { Button } from '../ui/Button';
 import { SegmentedControl, SwitchRow } from '../ui/Choice';
@@ -18,7 +18,6 @@ import { NodeDataSettings } from './NodeDataSettings';
 export const SettingsSheet = ({ position, onClose, onPickLocation }) => {
 	const { t } = useI18n();
 	const { settings, update, setGuideOpen } = useSettings();
-	const config = useAppConfig();
 	const ownKeys = Object.keys(settings.apiKeys).length;
 	const toggle = (key, label, description) => <SwitchRow key={key} label={label} description={description} value={settings[key] === true} onValueChange={value => update({ [key]: value })} />;
 
@@ -79,7 +78,7 @@ export const SettingsSheet = ({ position, onClose, onPickLocation }) => {
 				<Collapsible key="keys" id="settings.keys" title={t('settings:apiKeys.label')} summary={ownKeys ? t('mobile:settings.ownKeys', { count: ownKeys }) : t('mobile:settings.builtInKeys')}>
 					<ApiKeysSection />
 				</Collapsible>
-				{config?.bugsnagApiKey ? toggle('errorReportingConsent', t('mobile:settings.errorReporting'), t('mobile:settings.errorReportingDesc')) : null}
+				{BUGSNAG_API_KEY ? toggle('errorReportingConsent', t('mobile:settings.errorReporting'), t('mobile:settings.errorReportingDesc')) : null}
 			</Group>
 
 			{settings.developer && <DeveloperSection />}

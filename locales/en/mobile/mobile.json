@@ -226,7 +226,8 @@
 			"time": "Time",
 			"app": "App version",
 			"system": "System",
-			"device": "Device"
+			"device": "Device",
+			"build": "Build number"
 		},
 		"title": "Something went wrong",
 		"text": "Sorry! An unexpected error occurred. You can check the error details and report status below.",

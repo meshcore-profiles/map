@@ -130,6 +130,9 @@ jobs:
           fi
 
       - name: Generate the native project
+        env:
+          ANDROID_VERSION_CODE: ${{ needs.prepare.outputs.build-number }}
+          BUGSNAG_API_KEY: ${{ secrets.BUGSNAG_API_KEY }}
         run: npm exec -w apps/mobile -- expo prebuild --platform android --no-install
 
       - uses: gradle/actions/setup-gradle@v6
@@ -138,6 +141,7 @@ jobs:
         working-directory: apps/mobile/android
         env:
           ANDROID_VERSION_CODE: ${{ needs.prepare.outputs.build-number }}
+          BUGSNAG_API_KEY: ${{ secrets.BUGSNAG_API_KEY }}
           ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
           ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
           ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
@@ -147,6 +151,24 @@ jobs:
           -Dorg.gradle.jvmargs="-Xmx4g -XX:MaxMetaspaceSize=1g"
           -PreactNativeArchitectures=armeabi-v7a,arm64-v8a,x86_64
           assembleRelease bundleRelease
+
+      # Without the map the stacks of the released app cannot be read in Bugsnag; a failed upload does not stop the release.
+      - name: Upload the source map to Bugsnag
+        continue-on-error: true
+        env:
+          BUGSNAG_API_KEY: ${{ secrets.BUGSNAG_API_KEY }}
+          VERSION: ${{ needs.prepare.outputs.version }}
+          BUILD_NUMBER: ${{ needs.prepare.outputs.build-number }}
+        run: |
+          if [ -z "$BUGSNAG_API_KEY" ]; then
+            echo "::warning::No BUGSNAG_API_KEY secret: the app is built without error reporting"
+            exit 0
+          fi
+          bundle=$(find apps/mobile/android/app/build/generated -name index.android.bundle | head -n 1)
+          map=$(find apps/mobile/android/app/build/generated/sourcemaps -name index.android.bundle.map | grep -i release | head -n 1)
+          node node_modules/@bugsnag/cli/postinstall.js
+          npx --no-install bugsnag-cli upload react-native-android --api-key="$BUGSNAG_API_KEY" --bundle="$bundle" --source-map="$map" \
+            --version-name="$VERSION" --version-code="$BUILD_NUMBER" --project-root="$GITHUB_WORKSPACE" apps/mobile
 
       - name: Name the packages
         env:
@@ -198,6 +220,9 @@ jobs:
       - run: npm ci
 
       - name: Generate the native project
+        env:
+          BUILD_NUMBER: ${{ needs.prepare.outputs.build-number }}
+          BUGSNAG_API_KEY: ${{ secrets.BUGSNAG_API_KEY }}
         run: npm exec -w apps/mobile -- expo prebuild --platform ios --no-install
 
       - name: Set the build number
@@ -212,6 +237,9 @@ jobs:
 
       - name: Build the unsigned app
         working-directory: apps/mobile/ios
+        env:
+          BUILD_NUMBER: ${{ needs.prepare.outputs.build-number }}
+          BUGSNAG_API_KEY: ${{ secrets.BUGSNAG_API_KEY }}
         run: |
           workspace=$(ls -d *.xcworkspace)
           xcodebuild -quiet \

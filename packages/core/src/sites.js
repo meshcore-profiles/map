@@ -42,6 +42,9 @@ export const SITES = {
 // Leaflet counts zoom levels for 256 px tiles and MapLibre for 512 px ones, so the same view is one level lower there.
 export const toMaplibreView = ({ lat, lon, zoom }) => ({ center: [lon, lat], zoom: zoom - 1 });
 
+// The website's zoom limits in MapLibre's levels; basemapMaxZoom is the deepest level the basemap has tiles for.
+export const toMaplibreZoomLimits = (basemapMaxZoom = 20) => ({ minZoom: 1, maxZoom: basemapMaxZoom - 1 });
+
 // How far out of the region's default view still counts as looking at it (a narrow screen shows the whole country at a lower zoom).
 const REGION_ZOOM_SLACK = 1.5;
 

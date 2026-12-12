@@ -1,9 +1,12 @@
 import Bugsnag from '@bugsnag/expo';
+import { BUILD, getApiBase } from './config';
+import { getFallbackI18n } from './i18n';
 
-// Only the exception, the app version and the OS/runtime are sent: no sessions, breadcrumbs (console, network URLs), user id or device id.
+// Only the exception, the app's version and build, the OS/runtime, the app's language and server, and the time are sent: no sessions, breadcrumbs (console, network URLs), user id or device id.
 // The device block is cut down to a whitelist, everything else the notifier collects is dropped.
-const DEVICE_FIELDS = ['osName', 'osVersion', 'runtimeVersions', 'manufacturer', 'model'];
-const APP_FIELDS = ['version', 'releaseStage', 'type'];
+// runtimeVersions holds the Android API level; versionCode (bundleVersion on iOS) is the build number of the package.
+const DEVICE_FIELDS = ['osName', 'osVersion', 'runtimeVersions', 'manufacturer', 'model', 'time'];
+const APP_FIELDS = ['version', 'versionCode', 'bundleVersion', 'releaseStage', 'type'];
 
 let started = false;
 let enabled = false;
@@ -30,6 +33,19 @@ const logger = {
 
 const pick = (source, fields) => Object.fromEntries(fields.filter(key => source?.[key] !== undefined).map(key => [key, source[key]]));
 
+const pad = value => String(value).padStart(2, '0');
+
+// The offset of the phone's clock at that moment, e.g. +01:00.
+export const utcOffset = date => {
+	const offset = -date.getTimezoneOffset();
+	return `${offset < 0 ? '-' : '+'}${pad(Math.floor(Math.abs(offset) / 60))}:${pad(Math.abs(offset) % 60)}`;
+};
+
+export const timeZone = () => Intl.DateTimeFormat().resolvedOptions().timeZone;
+
+// The time on the phone's clock with its offset, e.g. 2026-12-13T00:41:07.512+01:00.
+const localTime = date => `${new Date(date.getTime() - date.getTimezoneOffset() * 60000).toISOString().slice(0, -1)}${utcOffset(date)}`;
+
 const scrub = event => {
 	if (!enabled) return false;
 
@@ -38,6 +54,9 @@ const scrub = event => {
 	event.setUser(undefined, undefined, undefined);
 	event.clearMetadata('device');
 	event.breadcrumbs = [];
+	event.addMetadata('build', { commit: BUILD.commit, date: BUILD.time?.toISOString() });
+	event.addMetadata('time', { local: localTime(new Date()), timeZone: timeZone() });
+	event.addMetadata('settings', { language: getFallbackI18n().language, server: getApiBase() });
 	return true;
 };
 

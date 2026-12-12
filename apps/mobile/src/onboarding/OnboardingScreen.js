@@ -24,6 +24,7 @@ import { OfflineStep } from './OfflineStep';
 import { PresetsStep } from './PresetsStep';
 import { BackdropContext, SetupBackground } from './SetupBackground';
 import { SetupMap } from './SetupMap';
+import { BUGSNAG_API_KEY } from '../config';
 import { OverMapContext } from './StepLayout';
 import { WelcomeStep } from './WelcomeStep';
 
@@ -52,14 +53,12 @@ export const OnboardingScreen = () => {
 	const { position } = useLiveLocation();
 
 	const offerRegion = useRegionChoice();
-	// The number of steps must not change on the way, so nothing here depends on what the user does. The consent step is left out only once the server has
-	// said that it takes no reports: while it has not answered, or cannot, the question is asked, and nothing is sent without a key anyway.
+	// The number of steps must not change on the way, so nothing here depends on what the user does. A build without a key has nothing to ask about.
 	const included = {
 		offline: canDownloadAreas,
-		consent: config === null || config.isFallback === true || Boolean(config.bugsnagApiKey),
+		consent: Boolean(BUGSNAG_API_KEY),
 	};
-	// A step on screen stays, should such an answer arrive while it is shown.
-	const steps = Object.keys(STEPS).filter(id => id === step || included[id] !== false);
+	const steps = Object.keys(STEPS).filter(id => included[id] !== false);
 	const index = steps.indexOf(step);
 	const last = index === steps.length - 1;
 
