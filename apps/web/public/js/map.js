@@ -224,6 +224,7 @@ const changelogModal = initChangelogModal({
 document.getElementById('settings-version').addEventListener('click', () => {
 	afterChangelog = () => settingsModal.open();
 	settingsModal.close();
+	settingsModal.toggle.classList.add('active');
 	changelogModal.open();
 });
 const measureTool = initMeasureTool({ map, setPicker, escapeHtml, getNodes: () => state.nodes, showToast, onChange: () => syncUrlParams() });
@@ -240,6 +241,8 @@ for (const a of closableTools) {
 		if (a !== b) a.toggle.addEventListener('click', () => b.close());
 	}
 }
+// Registered after the loop above, which has just closed the legend: its button stays lit while its changelog is open.
+changelogModal.toggle.addEventListener('click', () => legendPanelUi.toggle.classList.add('active'));
 
 document.getElementById('settings-close-btn').addEventListener('click', () => settingsModal.close());
 document.getElementById('legend-close-btn').addEventListener('click', () => legendPanelUi.close());
