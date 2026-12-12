@@ -14,6 +14,7 @@ import { useRegionChoice } from '../state/useRegionChoice';
 import { useSettings } from '../state/SettingsContext';
 import { ThemeProvider } from '../state/ThemeContext';
 import { colors, spacing } from '../theme';
+import { PanelNavigationBarHider } from '../ui/NavigationBarHider';
 import { ToastViewport } from '../ui/Toast';
 import { useHardwareBack } from '../ui/useHardwareBack';
 import { ConsentStep } from './ConsentStep';
@@ -104,6 +105,7 @@ export const OnboardingScreen = () => {
 	return (
 		<ThemeProvider region="all">
 			<View style={styles.root}>
+				<PanelNavigationBarHider />
 				{overMap
 					? <SetupMap basemap={basemap} position={position} area={area} covered={covered} picking={picking} onPick={place} onCancelPick={() => setPicking(false)} />
 					: <SetupBackground targetRef={backdropRef} />}

@@ -25,7 +25,12 @@ const subscribe = listener => {
 
 const hasOpenPanel = () => openPanels > 0;
 
-const useHiding = () => useSettings().settings.hideNavigationBar && canHideNavigationBar;
+// The setup guide hides the bar whatever the setting says.
+const useHiding = () => {
+	const { settings, guideOpen } = useSettings();
+
+	return canHideNavigationBar && (settings.hideNavigationBar || !settings.onboardingDone || guideOpen);
+};
 
 // For a panel that slides up from the bottom: the room it leaves for the navigation bar.
 export const usePanelBottomInset = () => {

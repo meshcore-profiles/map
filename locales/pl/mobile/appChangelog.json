@@ -6,6 +6,7 @@
 			"changes": [
 				"Po awarii aplikacja pokazuje teraz szczegóły błędu i pozwala spróbować ponownie.",
 				"Dodano ustawienie, które pozwala ukryć pasek nawigacji Androida.",
+				"Przewodnik ukrywa teraz dolny pasek nawigacji Androida.",
 				"Panele pamiętają rozwinięte sekcje i miejsce przewinięcia.",
 				"W informacjach o aplikacji dodano licencje i politykę prywatności.",
 				"Naprawiono błąd, przez który mapa Esri Hybrid nie działała.",
