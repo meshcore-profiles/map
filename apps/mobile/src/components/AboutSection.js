@@ -3,7 +3,7 @@ import { useRef } from 'react';
 import { Platform, StyleSheet, Text, View } from 'react-native';
 import * as Clipboard from 'expo-clipboard';
 import { GITHUB_URL } from '@meshcore-map/core/sites';
-import { APP_LICENSE, APP_VERSION, BUILD, MAPLIBRE_VERSION, SDK_VERSION } from '../config';
+import { APP_LICENSE, APP_VERSION, BUILD, ICON_LICENSES, MAPLIBRE_VERSION, SDK_VERSION } from '../config';
 import { useI18n } from '../i18n';
 import { useSettings } from '../state/SettingsContext';
 import { spacing, typography } from '../theme';
@@ -90,6 +90,9 @@ export const AboutSection = () => {
 			<Button key="github" variant="ghost" icon="github" label={t('common:githubTooltip')} onPress={() => openLink(GITHUB_URL)} />
 			<Collapsible key="license" title={t('mobile:info.app.license')}>
 				<Text selectable style={typography.body}>{APP_LICENSE}</Text>
+			</Collapsible>
+			<Collapsible key="iconLicenses" title={t('legend:iconLicenses')}>
+				<Text selectable style={typography.body}>{ICON_LICENSES}</Text>
 			</Collapsible>
 			<Button key="privacy" variant="secondary" label={t('mobile:info.app.privacyPolicy')} onPress={() => openLink(`https://sefinek.net${language === 'pl' ? '/pl' : ''}${PRIVACY_POLICY_PATH}`)} />
 		</Group>

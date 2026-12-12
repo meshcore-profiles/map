@@ -13,5 +13,6 @@
 	},
 	"siteVersion": "Wersja witryny: v{{version}}",
 	"dataUpdated": "Aktualizacja danych:",
+	"iconLicenses": "Licencje ikon",
 	"changelog": "Lista zmian"
 }

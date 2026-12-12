@@ -5,6 +5,7 @@ const extra = Constants.expoConfig?.extra ?? {};
 
 export const APP_VERSION = Constants.expoConfig?.version ?? '0';
 export const APP_LICENSE = extra.appLicense;
+export const ICON_LICENSES = extra.iconLicenses;
 export const API_BASE = extra.apiBase;
 export const API_HOST = new URL(API_BASE).host;
 export const SEFINEK_API = extra.sefinekApi ?? null;

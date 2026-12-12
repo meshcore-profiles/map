@@ -1,10 +1,11 @@
 import { useCallback, useState } from 'react';
-import { FlatList, Keyboard, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
+import { FlatList, Keyboard, StyleSheet, Text, TextInput, View } from 'react-native';
 import { useI18n } from '../i18n';
 import { useTheme } from '../state/ThemeContext';
 import { haptics } from '../ui/haptics';
 import { Icon } from '../ui/Icon';
 import { Spinner } from '../ui/Spinner';
+import { Touchable } from '../ui/Touchable';
 import { colors, MIN_TOUCH, radius, SEARCH_BAR_HEIGHT, spacing, surface, typography } from '../theme';
 import { NodeResult } from './NodeResult';
 import { useNodeSearch } from './useNodeSearch';
@@ -55,9 +56,9 @@ export const SearchBar = ({ nodes, onSelect, leading, below, children }) => {
 					accessibilityLabel={t('map:search.placeholder')}
 				/>
 				{query.length > 0 && (
-					<Pressable onPress={() => setQuery('')} hitSlop={8} style={styles.clear} accessibilityRole="button" accessibilityLabel={t('common:clear')}>
+					<Touchable haptic={null} onPress={() => setQuery('')} hitSlop={8} style={styles.clear} accessibilityLabel={t('common:clear')}>
 						<Icon name="close" size={18} color={colors.textMuted} />
-					</Pressable>
+					</Touchable>
 				)}
 				<View style={styles.actions}>{children}</View>
 			</View>

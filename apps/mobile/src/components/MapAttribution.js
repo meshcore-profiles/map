@@ -1,10 +1,11 @@
 import { memo, useMemo } from 'react';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { SvgXml } from 'react-native-svg';
 import { useTheme } from '../state/ThemeContext';
 import { colors, radius, spacing } from '../theme';
 import { openLink } from '../ui/openLink';
+import { Touchable } from '../ui/Touchable';
 import { MAP_LOGOS } from './mapLogos';
 
 const CONTROLS_WIDTH = 72;
@@ -48,9 +49,9 @@ export const MapAttribution = memo(({ html, logo, offset = 0, right = CONTROLS_W
 	return (
 		<View style={inline ? [styles.inline, centered && styles.inlineCentered] : [styles.root, centered && styles.rootCentered, { right, bottom: offset ? offset + spacing.sm : insets.bottom + spacing.sm }]} pointerEvents="box-none">
 			{logo && (
-				<Pressable style={styles.logo} onPress={() => openLink(logo.url)} accessibilityRole="link" accessibilityLabel={logo.alt}>
+				<Touchable haptic={null} style={styles.logo} onPress={() => openLink(logo.url)} accessibilityRole="link" accessibilityLabel={logo.alt}>
 					<SvgXml xml={MAP_LOGOS[logo.id]} width={logo.width} height={logo.height} />
-				</Pressable>
+				</Touchable>
 			)}
 			<View style={styles.box} pointerEvents="box-none">
 				<Text style={[styles.text, centered && styles.textCentered]}>

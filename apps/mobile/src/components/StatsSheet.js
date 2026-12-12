@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, Text, View } from 'react-native';
 import { formatTimeAgo, localDayRange, MS_PER_DAY, nodesInsertedBetween, nodesInsertedSince, STATS_PERIOD_DAYS } from '@meshcore-map/core/nodes';
 import { useI18n } from '../i18n';
 import { useTheme } from '../state/ThemeContext';
@@ -9,6 +9,7 @@ import { Chip, ChipRow } from '../ui/Chip';
 import { Field } from '../ui/Field';
 import { Icon } from '../ui/Icon';
 import { Sheet } from '../ui/Sheet';
+import { Touchable } from '../ui/Touchable';
 
 const LIST_CHUNK = 30;
 
@@ -45,16 +46,16 @@ export const StatsSheet = ({ onClose, nodes, repeaters, onSelectNode, onShowOnMa
 		<Sheet title={t('stats:title')} onClose={onClose} footer={<Button variant="secondary" label={t('stats:showOnMap')} disabled={!recent.length} onPress={() => onShowOnMap(recent)} />}>
 			<View style={styles.chips}>
 				{Object.keys(STATS_PERIOD_DAYS).map(key => (
-					<Pressable
+					<Touchable
+						haptic={null}
 						key={key}
 						style={[styles.chip, period === key && tint(accentBright)]}
 						onPress={() => setPeriod(key)}
-						accessibilityRole="button"
 						accessibilityState={{ selected: period === key }}
 					>
 						<Text style={styles.chipLabel}>{key}</Text>
 						<Text style={[styles.chipValue, { color: accentBright }]}>{formatNumber(counts[key] ?? 0)}</Text>
-					</Pressable>
+					</Touchable>
 				))}
 			</View>
 			<ChipRow>
@@ -68,13 +69,13 @@ export const StatsSheet = ({ onClose, nodes, repeaters, onSelectNode, onShowOnMa
 			)}
 			{recent.length === 0 && <Text style={styles.empty}>{t('stats:noRepeatersInPeriod')}</Text>}
 			{recent.slice(0, shown).map(node => (
-				<Pressable key={node.public_key} style={styles.row} onPress={() => onSelectNode(node)} accessibilityRole="button">
+				<Touchable haptic={null} key={node.public_key} style={styles.row} onPress={() => onSelectNode(node)}>
 					<Icon name="repeater-plain" size={26} color={colors.textMuted} />
 					<View style={styles.rowText}>
 						<Text style={styles.name} numberOfLines={1}>{node.adv_name}</Text>
 						<Text style={styles.ago}>{ago(node.insertDate)}</Text>
 					</View>
-				</Pressable>
+				</Touchable>
 			))}
 			{recent.length > shown && <Button variant="secondary" label={t('stats:showMore', { count: Math.min(LIST_CHUNK, recent.length - shown) })} onPress={() => setPaging({ list: recent, count: shown + LIST_CHUNK })} />}
 		</Sheet>

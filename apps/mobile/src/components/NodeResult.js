@@ -1,10 +1,11 @@
 import { memo } from 'react';
-import { Image, Pressable, StyleSheet, Text, View } from 'react-native';
+import { Image, StyleSheet, Text, View } from 'react-native';
 import { discColor, discHue } from '@meshcore-map/core/client-discs';
 import { NODE_TYPE_ICON_NAMES } from '@meshcore-map/core/colors';
 import { getNameIconLabel } from '@meshcore-map/core/node-utils';
 import { useI18n } from '../i18n';
 import { Icon } from '../ui/Icon';
+import { Touchable } from '../ui/Touchable';
 import { colors, MIN_TOUCH, NODE_TYPE_ICONS, radius, spacing, typography } from '../theme';
 import { NODE_IMAGES } from './nodeImages';
 
@@ -43,12 +44,12 @@ export const NodeResult = memo(({ node, onPress }) => {
 	const state = node.type === 1 ? t('node:types.client') : t(`node:status.${node.status}`);
 
 	return (
-		<Pressable style={({ pressed }) => [styles.item, pressed && styles.pressed]} onPress={() => onPress(node)} accessibilityRole="button" accessibilityLabel={`${node.adv_name}, ${state}`}>
+		<Touchable haptic={null} style={({ pressed }) => [styles.item, pressed && styles.pressed]} onPress={() => onPress(node)} accessibilityLabel={`${node.adv_name}, ${state}`}>
 			<Marker node={node} />
 			<View style={styles.text}>
 				<Text style={styles.name} numberOfLines={1}>{node.adv_name}</Text>
 				<Text style={styles.key} numberOfLines={1} ellipsizeMode="middle">{node.public_key}</Text>
 			</View>
-		</Pressable>
+		</Touchable>
 	);
 });

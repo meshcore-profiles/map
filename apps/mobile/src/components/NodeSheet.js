@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Linking, Pressable, Share, StyleSheet, Text, View } from 'react-native';
+import { Linking, Share, StyleSheet, Text, View } from 'react-native';
 import * as Clipboard from 'expo-clipboard';
 import { NODE_TYPE_COLORS, STATUS_COLORS } from '@meshcore-map/core/colors';
 import { buildContactUrl } from '@meshcore-map/core/contact';
@@ -22,6 +22,7 @@ import { ActionRow } from '../ui/Layout';
 import { QrCode } from '../ui/QrCode';
 import { Tooltip } from '../ui/Tooltip';
 import { DockedSheet } from '../ui/Sheet';
+import { Touchable } from '../ui/Touchable';
 
 const styles = StyleSheet.create({
 	meta: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm, flexWrap: 'wrap' },
@@ -159,9 +160,9 @@ const NodePanel = ({ node, visible, onClose, onExited }) => {
 						<Icon name="copy" size={18} color={accentBright} />
 					</View>
 				</Tooltip>
-				<Pressable style={styles.report} onPress={() => setDeleting(true)} accessibilityRole="button" accessibilityHint={t('deletion:actionTooltip')}>
+				<Touchable haptic={null} style={styles.report} onPress={() => setDeleting(true)} accessibilityHint={t('deletion:actionTooltip')}>
 					<Text style={styles.reportText}>{t('deletion:action')}</Text>
-				</Pressable>
+				</Touchable>
 			</DockedSheet>
 			<NodeDeletionDialog node={node} visible={deleting} onClose={() => setDeleting(false)} />
 		</>

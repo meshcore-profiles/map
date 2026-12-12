@@ -9,6 +9,7 @@ import { SegmentedControl, SwitchRow } from '../ui/Choice';
 import { Dropdown } from '../ui/Dropdown';
 import { Hint } from '../ui/Field';
 import { Collapsible, Group, Setting } from '../ui/Section';
+import { canHideNavigationBar } from '../ui/NavigationBarHider';
 import { Sheet } from '../ui/Sheet';
 import { VersionFooter } from './AboutSection';
 import { ApiKeysSection } from './ApiKeysSection';
@@ -34,6 +35,7 @@ export const SettingsSheet = ({ position, onClose, onPickLocation }) => {
 					/>
 				</Setting>
 				{toggle('haptics', t('mobile:settings.haptics'), t('mobile:settings.hapticsDesc'))}
+				{canHideNavigationBar && toggle('hideNavigationBar', t('mobile:settings.hideNavigationBar'), t('mobile:settings.hideNavigationBarDesc'))}
 			</Group>
 
 			<Group title={t('mobile:settings.map')}>

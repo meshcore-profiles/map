@@ -4,7 +4,7 @@ const { withAppBuildGradle } = require('expo/config-plugins');
 // outside of it, so without this an APK can silently keep their old versions.
 const SNIPPET = `
 tasks.matching { it.name.startsWith('createBundle') && it.name.endsWith('JsAndAssets') }.configureEach {
-    ['packages/core/src', 'locales'].each { folder ->
+    ['packages/core/src', 'locales', 'apps/web/public/icons'].each { folder ->
         inputs.dir(new File(rootDir, "../../../\${folder}")).withPathSensitivity(PathSensitivity.RELATIVE)
     }
 }

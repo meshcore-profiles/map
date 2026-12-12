@@ -7,6 +7,7 @@ import { Button } from '../ui/Button';
 import { ErrorText, Field, Hint } from '../ui/Field';
 import { Setting } from '../ui/Section';
 import { haptics } from '../ui/haptics';
+import { Touchable } from '../ui/Touchable';
 import { useToast } from '../ui/Toast';
 import { openLink } from '../ui/openLink';
 import { colors, spacing, typography } from '../theme';
@@ -72,7 +73,9 @@ export const ApiKeysSection = () => {
 					{invalid[id]
 						? <ErrorText>{t('settings:apiKeys.invalid')}</ErrorText>
 						: settings.apiKeys[id] && drafts[id].trim() === settings.apiKeys[id] ? <Hint>{t('settings:apiKeys.active')}</Hint> : null}
-					<Text style={styles.getKey} onPress={() => openLink(url)} accessibilityRole="link">{t('settings:apiKeys.get')}</Text>
+					<Touchable haptic={null} onPress={() => openLink(url)} accessibilityRole="link">
+						<Text style={styles.getKey}>{t('settings:apiKeys.get')}</Text>
+					</Touchable>
 				</Setting>
 			))}
 			<Button variant="secondary" label={t('settings:apiKeys.save')} disabled={!changed} onPress={save} />

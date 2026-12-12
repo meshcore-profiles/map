@@ -3,6 +3,7 @@ import { Animated, ScrollView, StyleSheet, useWindowDimensions, View } from 'rea
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { DOCKED_MAX_HEIGHT, expandedPanelHeight, SHEET_BLEED, sheetEdges } from './Sheet';
 import { SHEET_HEADER_HEIGHT, SheetHeader } from './SheetHeader';
+import { PanelNavigationBarHider, usePanelBottomInset } from './NavigationBarHider';
 import { useHardwareBack } from './useHardwareBack';
 import { useKeyboardHeight } from './useKeyboardHeight';
 import { useSheetMotion } from './useSheetMotion';
@@ -19,10 +20,11 @@ const styles = StyleSheet.create({
 
 export const ToolPanel = ({ title, icon, onClose, children, footer }) => {
 	const insets = useSafeAreaInsets();
+	const navigationInset = usePanelBottomInset();
 	const { height } = useWindowDimensions();
 	// With the keyboard open the panel sits on top of it (the keyboard covers the window, it does not resize it) and never grows past the space left above it.
 	const keyboard = useKeyboardHeight();
-	const bottomInset = (keyboard > 0 ? 0 : insets.bottom) + SHEET_BLEED;
+	const bottomInset = (keyboard > 0 ? 0 : navigationInset) + SHEET_BLEED;
 	const available = height - keyboard - insets.top - spacing.lg;
 	const { translateY, maxHeight, panHandlers, snapTo } = useSheetMotion({
 		visible: true,
@@ -46,6 +48,7 @@ export const ToolPanel = ({ title, icon, onClose, children, footer }) => {
 		// Two nodes: the slide-in (transform) is native-driven, the resize (maxHeight, a layout property) is not, and one Animated node cannot mix drivers.
 		<Animated.View style={[styles.root, { bottom: keyboard, transform: [{ translateY }] }]}>
 			<Animated.View style={[styles.panel, { paddingBottom: bottomInset, maxHeight }]}>
+				<PanelNavigationBarHider />
 				<SheetHeader title={title} icon={icon} onClose={onClose} panHandlers={panHandlers} />
 				<View style={styles.body}>
 					<ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">{children}</ScrollView>

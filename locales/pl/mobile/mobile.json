@@ -33,6 +33,8 @@
 		"decline": "Nie zezwalaj"
 	},
 	"settings": {
+		"hideNavigationBar": "Ukrywaj pasek nawigacji",
+		"hideNavigationBarDesc": "Po otwarciu panelu wysuwanego od dołu chowa dolny pasek systemowy. Przesunięcie od krawędzi pokazuje go na chwilę.",
 		"mapLanguageAuto": "Domyślny dla regionu",
 		"mapLanguageDesc": "Dotyczy map OpenFreeMap i MapTiler.",
 		"languageAuto": "Systemowy",

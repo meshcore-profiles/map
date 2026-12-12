@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, Text, View } from 'react-native';
 import { NODE_TYPE_COLORS } from '@meshcore-map/core/colors';
 import { buildFilterParams } from '@meshcore-map/core/filter-share';
 import { CLUSTERING_ZOOM, collectFilteredNodes, createDefaultFilters, MS_PER_DAY, NODE_TYPES, NODE_TYPE_KEYS, parseDay } from '@meshcore-map/core/nodes';
@@ -17,6 +17,7 @@ import { ActionRow } from '../ui/Layout';
 import { Collapsible, Divider, Heading } from '../ui/Section';
 import { Icon } from '../ui/Icon';
 import { Sheet } from '../ui/Sheet';
+import { Touchable } from '../ui/Touchable';
 
 const styles = StyleSheet.create({
 	top: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: spacing.md },
@@ -71,12 +72,12 @@ const RadioGroup = ({ title, values, shown, selection, search, hint, onToggle, o
 	return (
 		<Collapsible title={title} summary={summary}>
 			<View style={styles.bulk}>
-				<Pressable onPress={onSelectAll} disabled={selected === values.length} hitSlop={6} accessibilityRole="button">
+				<Touchable haptic={null} onPress={onSelectAll} disabled={selected === values.length} hitSlop={6}>
 					<Text style={[styles.bulkText, { color: accentBright, opacity: selected === values.length ? 0.4 : 1 }]}>{t('filters:radio.selectAll')}</Text>
-				</Pressable>
-				<Pressable onPress={onSelectNone} disabled={selected === 0} hitSlop={6} accessibilityRole="button">
+				</Touchable>
+				<Touchable haptic={null} onPress={onSelectNone} disabled={selected === 0} hitSlop={6}>
 					<Text style={[styles.bulkText, { color: accentBright, opacity: selected === 0 ? 0.4 : 1 }]}>{t('filters:radio.selectNone')}</Text>
-				</Pressable>
+				</Touchable>
 			</View>
 			{search}
 			{shown.length === 0 && values.length > 0 ? <Hint>{t('filters:radio.noFrequencies')}</Hint> : (
@@ -136,10 +137,10 @@ export const FiltersSheet = ({ filters, byType, radioOptions, total, onApply, on
 		>
 			<View style={styles.top}>
 				<Text style={styles.summary}>{t('filters:summary', { count: total, matching: formatNumber(matching), total: formatNumber(total) })}</Text>
-				<Pressable style={styles.link} onPress={copyLink} hitSlop={8} accessibilityRole="button" accessibilityLabel={t('filters:share.tooltip')}>
+				<Touchable haptic={null} style={styles.link} onPress={copyLink} hitSlop={8} accessibilityLabel={t('filters:share.tooltip')}>
 					<Icon name="share" size={16} color={accentBright} />
 					<Text style={[styles.linkText, { color: accentBright }]}>{t('common:share')}</Text>
-				</Pressable>
+				</Touchable>
 			</View>
 
 			<View style={styles.section}>

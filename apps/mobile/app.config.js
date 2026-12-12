@@ -19,5 +19,6 @@ module.exports = ({ config }) => ({
 		commit: gitCommit(),
 		mapLibreVersion: require('@maplibre/maplibre-react-native/package.json').version,
 		appLicense: readFileSync(join(__dirname, 'LICENSE'), 'utf8').trim(),
+		iconLicenses: readFileSync(join(__dirname, '../web/public/icons/THIRD_PARTY_LICENSES.txt'), 'utf8').trim(),
 	},
 });

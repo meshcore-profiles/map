@@ -1,6 +1,7 @@
 import { Animated, Modal, Pressable, StyleSheet } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { colors, spacing } from '../theme';
+import { OverlayNavigationBarHider } from './NavigationBarHider';
 import { ToastViewport } from './Toast';
 
 const styles = StyleSheet.create({
@@ -14,6 +15,7 @@ export const OverlayModal = ({ visible = true, animationType = 'none', onRequest
 	return (
 		<Modal visible={visible} transparent animationType={animationType} onRequestClose={onRequestClose} statusBarTranslucent navigationBarTranslucent>
 			{children}
+			<OverlayNavigationBarHider />
 			<ToastViewport top={insets.top + spacing.sm} />
 		</Modal>
 	);

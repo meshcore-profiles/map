@@ -31,6 +31,8 @@
 		"decline": "Don't allow"
 	},
 	"settings": {
+		"hideNavigationBar": "Hide navigation bar",
+		"hideNavigationBarDesc": "Hides the bottom system bar while a panel that slides up from the bottom is open. Swipe from the edge to show it for a moment.",
 		"mapLanguageAuto": "Regional default",
 		"mapLanguageDesc": "Applies to OpenFreeMap and MapTiler maps.",
 		"languageAuto": "System default",

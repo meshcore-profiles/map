@@ -1,8 +1,9 @@
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, Text, View } from 'react-native';
 import { useI18n } from '../i18n';
 import { useTheme } from '../state/ThemeContext';
 import { colors, MIN_TOUCH, spacing, typography } from '../theme';
 import { Icon } from './Icon';
+import { Touchable } from './Touchable';
 
 const GRIP_HEIGHT = spacing.sm + 4;
 export const SHEET_HEADER_HEIGHT = GRIP_HEIGHT + MIN_TOUCH;
@@ -25,9 +26,9 @@ export const SheetHeader = ({ title, icon, onClose, panHandlers }) => {
 			<View style={styles.header}>
 				{icon && <Icon name={icon} size={24} color={accentBright} />}
 				<Text style={styles.title} numberOfLines={2} accessibilityRole="header">{title}</Text>
-				<Pressable onPress={onClose} style={styles.close} hitSlop={8} accessibilityRole="button" accessibilityLabel={t('close')}>
+				<Touchable haptic={null} onPress={onClose} style={styles.close} hitSlop={8} accessibilityLabel={t('close')}>
 					<Icon name="close" size={20} color={colors.textMuted} />
-				</Pressable>
+				</Touchable>
 			</View>
 		</View>
 	);
