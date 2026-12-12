@@ -34,11 +34,9 @@ const styles = StyleSheet.create({
 
 const STEPS = { welcome: WelcomeStep, location: LocationStep, nodes: NodesStep, presets: PresetsStep, offline: OfflineStep, consent: ConsentStep };
 
-// Save choices as the user makes them and mark onboarding complete at the end.
 export const OnboardingScreen = () => {
 	const { t } = useI18n();
 	const { settings, update, guideOpen, setGuideOpen } = useSettings();
-	// The region the guide was opened with.
 	const [startRegion] = useState(settings.region);
 	const config = useAppConfig();
 	const nodesStatus = useNodesStatus();

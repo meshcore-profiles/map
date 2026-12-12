@@ -1,5 +1,3 @@
-// How a cluster of nodes looks on the website and in the app: a flat disc in one color that grows with the count.
-
 // From the smallest. "min": the count a size starts at; "size": the diameter of the disc, in CSS pixels / dp.
 export const CLUSTER_TIERS = [
 	{ name: 'small', min: 0, size: 28, fontSize: 12 },

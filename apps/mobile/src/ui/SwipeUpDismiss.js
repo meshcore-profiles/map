@@ -3,10 +3,8 @@ import { Animated, Easing, PanResponder, StyleSheet } from 'react-native';
 import { useI18n } from '../i18n';
 import { haptics } from './haptics';
 
-// A flick upward, or a drag this far, dismisses; anything less springs back.
 const DISMISS_DISTANCE = 36;
 const DISMISS_VELOCITY = 0.5;
-// Where a dismissed message ends up, and how far it travels before it is fully faded out.
 const EXIT_OFFSET = -180;
 const FADE_DISTANCE = 120;
 const EXIT_MS = 180;
@@ -20,7 +18,6 @@ const styles = StyleSheet.create({
 	root: { width: '100%', alignItems: 'center' },
 });
 
-// A message that slides in, follows the finger and is thrown away upward, like a notification of Android.
 // onDismissed runs once it is gone; onHold / onRelease tell when a finger rests on it and lets it stay.
 // leaving: the caller wants it gone (its time is up), so it fades out and then reports onDismissed as well.
 export const SwipeUpDismiss = ({ children, leaving, onDismissed, onHold, onRelease }) => {

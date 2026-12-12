@@ -16,13 +16,11 @@ const MAX_HEIGHT = 0.74;
 const SHORT_WINDOW = 500;
 const BADGE_SIZE = 80;
 const BADGE_ICON_SIZE = 46;
-// The badge beside the heading of a step with much to show.
 const SIDE_BADGE_SIZE = 56;
 const SIDE_BADGE_ICON_SIZE = 32;
 const ENTER_MS = 220;
 const ENTER_SHIFT = 16;
 
-// Steps over the map use a bottom panel. Other steps fill the screen.
 export const OverMapContext = createContext(false);
 
 const styles = StyleSheet.create({
@@ -36,7 +34,6 @@ const styles = StyleSheet.create({
 	pageScroll: { flexGrow: 1, justifyContent: 'center' },
 	content: { paddingHorizontal: spacing.lg, paddingBottom: spacing.md, gap: spacing.md },
 	badge: { width: BADGE_SIZE, height: BADGE_SIZE, borderRadius: radius.full, borderWidth: 1, overflow: 'hidden', alignSelf: 'center', alignItems: 'center', justifyContent: 'center' },
-	// The title and its description read as one; what follows them stands a little further off.
 	heading: { gap: spacing.xs, marginBottom: spacing.sm },
 	title: { ...typography.display, textAlign: 'center' },
 	text: { ...typography.body, color: colors.textMuted, textAlign: 'center' },
@@ -47,7 +44,6 @@ const styles = StyleSheet.create({
 	footer: { paddingHorizontal: spacing.lg, paddingTop: spacing.sm, gap: spacing.md },
 });
 
-// iconBeside puts a smaller icon to the left of the title and the text, which saves height. A null onBack hides the Back button; onClose, given in a guide opened again, adds one that leaves it. Custom media replaces the default icon, which is left out over the map to save room.
 export const StepLayout = ({ progress: { index, count, onBack, onClose }, icon, iconBeside, media, title, text, children, footer }) => {
 	const { t } = useI18n();
 	const { accent, accentBright } = useTheme();

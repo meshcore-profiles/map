@@ -23,7 +23,7 @@ const styles = StyleSheet.create({
 	label: { ...typography.caption, lineHeight: 16, includeFontPadding: false },
 });
 
-// A number with what it counts, a few of them side by side. A faint light layer, neither the accent (that marks a selected choice) nor a dark track.
+// A faint light layer: neither the accent (it marks a selected choice) nor a dark track.
 const Tile = ({ icon, color, value, label }) => (
 	<View style={styles.tile} accessible>
 		{icon && <Icon name={icon} size={22} color={color} />}
@@ -34,7 +34,6 @@ const Tile = ({ icon, color, value, label }) => (
 	</View>
 );
 
-// What has just been downloaded: the nodes by type and, with a known location, the repeaters around the user.
 export const NodeSummary = ({ byType, location }) => {
 	const { formatNumber, t } = useI18n();
 	const { counts, total, nearby, nearest } = useMemo(() => summarizeNodes(byType, location), [byType, location]);

@@ -1,5 +1,3 @@
-// Language of the place names on the vector maps, shared by the website and the app.
-
 // 'local': the names as written where they are. A choice of null follows the site's (app: the region's) language.
 export const MAP_LANGUAGES = ['local', 'pl', 'en'];
 export const normalizeMapLanguage = value => MAP_LANGUAGES.includes(value) ? value : null;

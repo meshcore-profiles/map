@@ -8,7 +8,6 @@ const TOOLS = ['measure', 'route', 'terrain', 'coverage'];
 
 let initialTaken = false;
 
-// The links the app is opened with (initial URL and later ones): a map link is parsed and handed to onLink.
 const useIncomingLink = onLink => {
 	useEffect(() => {
 		const handle = url => {

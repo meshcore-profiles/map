@@ -19,7 +19,6 @@ const styles = StyleSheet.create({
 
 const COLUMNS = ['max', 'avg', 'min'];
 
-// The ranges of both criteria in one small table. rows: [{ id, stats, color }], color marking the outline of the criterion on the map, if it has one.
 export const CoverageResults = ({ rows }) => {
 	const { t } = useI18n();
 

@@ -16,8 +16,6 @@ const styles = StyleSheet.create({
 	pick: { ...control, width: CONTROL_HEIGHT + spacing.sm, backgroundColor: colors.chip, alignItems: 'center', justifyContent: 'center' },
 });
 
-// A point of a tool: typed as a node name or coordinates, chosen from the nodes suggested while typing, or picked on the map with the button beside the
-// field. input: the state from usePointInput; exclude(node) leaves nodes out of the suggestions.
 export const PointField = ({ input, nodes, exclude, label, placeholder, picking, pickLabel, onSelect, onTogglePick }) => {
 	const { t } = useI18n();
 	const { accentBright } = useTheme();

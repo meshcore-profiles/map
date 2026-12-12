@@ -4,8 +4,6 @@ import { followedLocation, isWorthSaving } from '@meshcore-map/core/home-locatio
 import { useSettings } from '../state/SettingsContext';
 import { watchDevice } from './device';
 
-// Use live updates in the foreground when following the device and fall back to the saved location.
-// unavailable indicates that the app could not start location updates.
 export const useLiveLocation = () => {
 	const { settings, update } = useSettings();
 	const saved = settings.location;

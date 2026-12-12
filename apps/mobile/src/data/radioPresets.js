@@ -6,7 +6,6 @@ import { getJson } from './http';
 
 const FILE = 'radio-presets.json';
 
-// The rules of the saved copy: packages/core/src/radio-presets.js.
 const store = createRadioPresetsStore({
 	readSaved: () => readJson(FILE),
 	save: copy => writeJson(FILE, copy),

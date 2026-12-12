@@ -53,7 +53,6 @@
 	background: var(--bg-panel-hover);
 }
 
-/* Above the modal of a tool. */
 .node-suggestions {
 	z-index: 1060;
 	max-width: none;

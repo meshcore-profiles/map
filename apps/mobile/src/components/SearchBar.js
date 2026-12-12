@@ -23,7 +23,6 @@ const styles = StyleSheet.create({
 
 const keyOf = node => node.public_key;
 
-// below: what shows under the bar while nothing is searched; the results take its place.
 export const SearchBar = ({ nodes, onSelect, leading, below, children }) => {
 	const { t } = useI18n();
 	const { accentBright } = useTheme();

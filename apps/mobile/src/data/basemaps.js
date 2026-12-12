@@ -20,10 +20,8 @@ const rasterStyle = ({ url, maxZoom, tileSize = 256, subdomains, onlineOnly }, a
 	};
 };
 
-// The catalog (names, URLs, key requirements, default and fallback order) is shared with the website; here each entry only gets a MapLibre style.
 // keys: the user's own basemap API keys (none means only the maps that need no key). The native map caches tiles on disk: maps whose data may not stay there
 // are shown without storing (raster styles here, vector ones when they are loaded: useBasemap.js).
-// attributions: credits per map name (the website's "basemap:attribution"); the map's attribution button shows them, which the tile providers require.
 export const createBasemaps = (keys, region, mapLanguage, attributions = {}, prefetches = false) => {
 	const site = SITES[region];
 	const catalog = createBasemapCatalog({ ...keys, maptilerHybridMapId: site.maptilerHybridMapId, mapLanguage, cachesTiles: true, prefetches });

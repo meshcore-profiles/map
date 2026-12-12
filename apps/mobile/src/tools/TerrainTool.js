@@ -107,7 +107,6 @@ export const TerrainTool = ({ ctx }) => {
 		setOverlay(buildPathFeatures(list, { color: COLOR, labelFor: p => p.label, segmentLabels: false }));
 	}, [a, b, setOverlay]);
 
-	// Both points as the fields say now, or null with an explanation shown.
 	const resolvePoints = () => {
 		const resolved = [points.a.resolve(), points.b.resolve()];
 		if (resolved.every(Boolean)) return resolved;

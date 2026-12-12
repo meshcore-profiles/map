@@ -6,7 +6,6 @@ import { haptics } from './haptics';
 import { Icon } from './Icon';
 import { Touchable } from './Touchable';
 
-// The gap between a segmented control and its segments.
 const SEGMENT_INSET = 3;
 
 const styles = StyleSheet.create({

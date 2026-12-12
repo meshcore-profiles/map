@@ -18,7 +18,6 @@ export const CLIENT_LABEL_DP = CLIENT_CIRCLE_DP * CLIENT_ICON.fontSize / CLIENT_
 const BATCH_SIZE = 24;
 const SETTLE_MS = 60;
 
-// The scale that shows a disc image CLIENT_CIRCLE_DP wide.
 export const CLIENT_ICON_SIZE = CLIENT_CIRCLE_DP / IMAGE_SIZE;
 
 // Names of the images already tried; a failed one is not retried.
@@ -44,7 +43,6 @@ const subscribe = listener => {
 export const useGlyphBatches = () => useSyncExternalStore(subscribe, () => batches);
 const useAttempted = () => useSyncExternalStore(subscribe, () => attempted);
 
-// The markers drawn in earlier launches, read once.
 let restoring = null;
 const restore = () => restoring ??= readGlyphBatches()
 	.then(saved => publish(saved.flatMap(images => Object.keys(images)), saved))
@@ -54,7 +52,6 @@ const styles = StyleSheet.create({
 	offscreen: { position: 'absolute', left: -VIEW_SIZE * 2, top: 0, width: VIEW_SIZE, opacity: 0 },
 });
 
-// Resolves with a PNG data URI, or null when the SVG cannot be drawn.
 const toDataUri = svg => new Promise(resolve => {
 	if (!svg) return resolve(null);
 
@@ -109,7 +106,6 @@ const Rasterizer = ({ markers }) => {
 	);
 };
 
-// Rasterizes the client markers whose labels the map font cannot draw (emoji and the like) as SVG (like the site's client markers), a few at a time.
 // A component of its own: every batch renders it again, and nothing else but the map images (useGlyphBatches).
 export const ClientGlyphRasterizer = memo(({ nodes }) => {
 	const tried = useAttempted();

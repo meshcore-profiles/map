@@ -1,4 +1,3 @@
-// Labels of the points of a distance measurement, shared by the website and the app.
 import { truncateKey } from './node-utils.js';
 
 // How a node's point is labeled: its name, the first 1-3 bytes of its public key (as in repeater path hashes), or a short key.

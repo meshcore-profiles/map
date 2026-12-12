@@ -44,7 +44,6 @@ const styles = StyleSheet.create({
 	points: { paddingVertical: spacing.xs },
 	point: { minHeight: POINT_ROW_HEIGHT, flexDirection: 'row', alignItems: 'center', gap: spacing.sm, paddingLeft: spacing.md },
 	marker: { width: MARKER_SIZE, alignSelf: 'stretch', alignItems: 'center', justifyContent: 'center' },
-	// The line joining a point with its neighbors, from the edge of the row to the number.
 	link: { position: 'absolute', width: 2, height: (POINT_ROW_HEIGHT - MARKER_SIZE) / 2, backgroundColor: `${colors.blue}80` },
 	linkUp: { top: 0 },
 	linkDown: { bottom: 0 },

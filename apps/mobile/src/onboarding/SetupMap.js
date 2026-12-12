@@ -18,7 +18,6 @@ import { useTheme } from '../state/ThemeContext';
 import { colors, spacing } from '../theme';
 import { areaFeatures } from '../tools/pathFeatures';
 
-// Leave room to see the surrounding area when centering on the user's location.
 const PLACE_ZOOM = 12;
 const MOVE_MS = 900;
 // The map credits sit right above the panel; the fitted area has to end above them.
@@ -30,7 +29,6 @@ const styles = StyleSheet.create({
 	curtain: { ...StyleSheet.absoluteFill, backgroundColor: colors.bg },
 });
 
-// Fit the offline area or the user's location in the part of the map above the setup panel.
 // covered is the height of the bottom panel. position is the place as followed right now: the marker shows it, while the camera moves only for the saved one.
 export const SetupMap = ({ basemap: { mapStyle, attribution, logo, handleStyleFailed }, position, area, covered, picking, onPick, onCancelPick }) => {
 	const { settings } = useSettings();
@@ -70,7 +68,6 @@ export const SetupMap = ({ basemap: { mapStyle, attribution, logo, handleStyleFa
 	useEffect(() => {
 		if (!loaded || !picking) return;
 
-		// Leaving the picking fits the target again.
 		framed.current = null;
 		centerForPicking();
 	}, [loaded, picking]);

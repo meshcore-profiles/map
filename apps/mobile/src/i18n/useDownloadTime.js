@@ -1,7 +1,6 @@
 import { useCallback } from 'react';
 import { useI18n } from './index';
 
-// When something was downloaded, as the clock of today or the date with the clock.
 export const useDownloadTime = () => {
 	const { formatDate, formatTime, t } = useI18n();
 

@@ -7,7 +7,6 @@ import { readMapLanguage } from './preferences.js';
 import { t, tRaw } from './i18n.js';
 import { escapeHtml } from './pathtools.js';
 
-// Language of the labels on the vector maps: the visitor's choice, else the site's.
 const mapLanguage = readMapLanguage() || window.MAP_CONFIG.mapLanguage || 'local';
 
 // Names, URLs, default and fallback order are shared with the mobile app (packages/core/src/basemaps.js). Keys the visitor entered replace the server's.

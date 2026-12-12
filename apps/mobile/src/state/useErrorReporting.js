@@ -5,7 +5,6 @@ import { useDialog } from '../ui/Dialog';
 import { useAppConfig } from './AppConfigContext';
 import { useSettings } from './SettingsContext';
 
-// Error reporting runs only with the user's consent: they are asked once, when the server offers reporting, and can change the answer in the settings.
 export const useErrorReporting = () => {
 	const apiKey = useAppConfig()?.bugsnagApiKey;
 	const { settings, update } = useSettings();

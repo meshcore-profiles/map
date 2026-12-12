@@ -21,7 +21,6 @@ export const initRouteTool = ({ map, getNodes, escapeHtml, showToast, onChange }
 
 	const path = createPathLayer({ map, color: PALETTE.green });
 
-	// The part of the address that brings the drawn route back; empty while nothing is drawn.
 	let linkQuery = '';
 
 	// route: the result of buildRoute, or null to empty the list.

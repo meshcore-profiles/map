@@ -9,8 +9,7 @@ const USES = [
 	{ id: 'coverage', icon: 'coverage' },
 ];
 
-// The radio presets come by themselves, being small; this step tells whether they are on the phone and offers another try if they did not arrive. The
-// user is never held here: the app keeps trying after the setup.
+// The user is never held here: the app keeps trying after the setup.
 export const PresetsStep = ({ progress, nextLabel, onNext }) => {
 	const { formatNumber, t } = useI18n();
 	const { presets, syncing } = useRadioPresetsState();

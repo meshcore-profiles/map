@@ -50,7 +50,7 @@ const app = express();
 if (isProd) app.set('trust proxy', 1);
 app.set('views', path.join(import.meta.dirname, 'views'));
 app.set('view engine', 'ejs');
-app.locals.domain = `${process.env.DOMAIN}${isProd ? '' : `:${process.env.PORT}`}`;
+app.locals.domain = `${DOMAIN}${isProd ? '' : `:${PORT}`}`;
 const release = parseAppVersion(version);
 app.locals.v = release.version;
 app.locals.releaseDate = release.date;
@@ -65,7 +65,6 @@ const SAFE_ORIGINS = [...new Set([
 	...TESTER_SIGNUP_ORIGINS,
 ])];
 
-// External hosts the frontend actually loads resources from (tiles, elevation lookups, etc.)
 const TILE_HOSTS = [
 	'https://tile.openstreetmap.org',
 	'https://*.tile.opentopomap.org',
@@ -80,7 +79,6 @@ const TILE_HOSTS = [
 	'https://tiles.openfreemap.org',
 ];
 
-// Generate a per-request CSP nonce for the inline <script>/<style> tags in views/*.ejs
 app.use((req, res, next) => {
 	res.locals.cspNonce = crypto.randomBytes(16).toString('base64');
 	next();

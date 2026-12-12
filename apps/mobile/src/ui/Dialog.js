@@ -18,8 +18,6 @@ const styles = StyleSheet.create({
 	column: { gap: spacing.sm, marginTop: spacing.sm },
 });
 
-// A centered dialog over a dimmed screen. actions: [{ label, onPress, variant }] in reading order, the last one is the main action;
-// they sit side by side when the labels are short and stacked (main one on top) otherwise.
 export const Dialog = ({ visible, title, onClose, children, actions = [] }) => {
 	const { t } = useI18n();
 	const { height } = useWindowDimensions();
@@ -48,8 +46,6 @@ export const DialogText = ({ children }) => <Text style={styles.message}>{childr
 
 const DialogContext = createContext(null);
 
-// Replacement for Alert.alert in the app's own look: confirm() resolves true/false, notify() shows a message with a single close button.
-// One dialog is shown at a time; the ones asked for meanwhile follow in order.
 export const DialogProvider = ({ children }) => {
 	const { t } = useI18n();
 	const [queue, setQueue] = useState([]);

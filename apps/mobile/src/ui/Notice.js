@@ -25,8 +25,6 @@ const styles = StyleSheet.create({
 	bar: { height: '100%' },
 });
 
-// The one look of every message over the map: toasts, the loading status and banners.
-// loading replaces the status icon with a spinner; progress (0-100) adds a bar; action: { label, onPress }.
 export const Notice = ({ message, status = 'info', loading, progress, action }) => {
 	const { accent, accentBright } = useTheme();
 	const { icon, color } = STATUSES[status] ?? STATUSES.info;

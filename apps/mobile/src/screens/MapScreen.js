@@ -84,7 +84,6 @@ export const MapScreen = () => {
 	// The map waits for the app config (it carries the basemap keys) and for a style that is known to load, so it never starts on an empty or the wrong one.
 	const mapReady = savedCamera !== undefined && config !== null && mapStyle !== null;
 
-	// If there is no saved camera view, center the map once on the user's location at launch.
 	const [homeView] = useState(() => settings.location ? toMaplibreView({ ...settings.location, zoom: HOME_ZOOM }) : null);
 	const launchView = savedCamera ?? homeView;
 
@@ -200,7 +199,6 @@ export const MapScreen = () => {
 
 	const mapRef = useRef(null);
 	useMouseWheelZoom({ mapRef, cameraRef, enabled: mapReady });
-	// The geographic box under a rectangle of the screen, [west, south, east, north].
 	const getBoundsWithin = useCallback(async ({ left, top, right, bottom }) => {
 		const map = mapRef.current;
 		if (!map) return null;

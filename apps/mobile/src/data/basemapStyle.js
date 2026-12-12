@@ -3,7 +3,7 @@ import { apiFetch, withTimeout } from './http';
 
 const TIMEOUT_MS = 10000;
 
-// A style document or TileJSON of a basemap provider. The keys are restricted to the site's origin, hence the Referer.
+// The keys are restricted to the site's origin, hence the Referer.
 // A failure carries the HTTP status, 0 when the request got no answer (offline, timeout). noStore: the answer may not stay in the HTTP cache either.
 export const fetchMapDocument = async (url, { noStore = false } = {}) => {
 	try {

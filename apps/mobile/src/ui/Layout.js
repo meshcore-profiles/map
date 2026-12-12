@@ -9,7 +9,6 @@ const styles = StyleSheet.create({
 	error: { color: colors.redBright },
 });
 
-// Buttons side by side; give each of them "grow" to share the width.
 export const ActionRow = ({ children }) => <View style={styles.actions}>{children}</View>;
 
 export const ValueRow = ({ label, value, error }) => (

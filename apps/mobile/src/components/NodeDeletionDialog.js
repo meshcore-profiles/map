@@ -15,8 +15,7 @@ const styles = StyleSheet.create({
 
 const STEP_TEXT = { question: 'deletion:ownerQuestion', ready: 'deletion:ready', ownerOnly: 'deletion:ownerOnly' };
 
-// The website's deletion dialog without the captcha (which only guards the server call): ask about ownership, then hand over the prepared e-mail.
-// Steps: question -> ready | ownerOnly.
+// No captcha, unlike the website: it only guards the server call.
 export const NodeDeletionDialog = ({ node, visible, onClose }) => {
 	const { t } = useI18n();
 	const [step, setStep] = useState('question');

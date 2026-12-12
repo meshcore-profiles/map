@@ -10,7 +10,6 @@ const styles = StyleSheet.create({
 	version: typography.label,
 	date: typography.caption,
 	change: { flexDirection: 'row', gap: spacing.sm },
-	// Centered on the first line of the text beside it.
 	bullet: { width: BULLET_SIZE, height: BULLET_SIZE, borderRadius: radius.full, backgroundColor: colors.textMuted, marginTop: (typography.secondary.lineHeight - BULLET_SIZE) / 2 },
 	text: { ...typography.secondary, color: colors.text, flex: 1 },
 });

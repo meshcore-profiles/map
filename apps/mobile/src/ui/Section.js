@@ -32,7 +32,6 @@ export const Section = ({ title, children }) => (
 	</View>
 );
 
-// Related settings on one card under a heading, divided from each other.
 export const Group = ({ title, children }) => (
 	<View style={styles.titled}>
 		<Heading>{title}</Heading>
@@ -47,7 +46,6 @@ export const Group = ({ title, children }) => (
 	</View>
 );
 
-// A named setting with its control and what belongs to it.
 export const Setting = ({ label, children }) => (
 	<View style={styles.setting}>
 		<Text style={styles.settingLabel}>{label}</Text>
@@ -55,7 +53,6 @@ export const Setting = ({ label, children }) => (
 	</View>
 );
 
-// tone: 'good' | 'bad' colors the value.
 export const Stat = ({ label, value, tone }) => (
 	<View style={styles.stat}>
 		<Text style={styles.statLabel}>{label}</Text>

@@ -5,7 +5,6 @@ import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg';
 import { colors, spacing } from '../theme';
 
 const OPACITY = 0.75;
-// How far the shade of the status bar reaches into the map, so the bar blends into it.
 const TOP_FADE = spacing.md;
 
 const styles = StyleSheet.create({
@@ -14,7 +13,6 @@ const styles = StyleSheet.create({
 	bottom: { bottom: 0 },
 });
 
-// Strongest at the screen edge, where the white icons of the system bar are. fade extends it past the bar into the map.
 const Shade = ({ edge, inset, fade = 0 }) => {
 	const height = inset + fade;
 	const id = `shade-${edge}`;

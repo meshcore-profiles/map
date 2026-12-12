@@ -19,7 +19,6 @@ export const OverlayModal = ({ visible = true, animationType = 'none', onRequest
 	);
 };
 
-// Fills the overlay and closes it on tap. dimmed darkens the screen behind (sheets and dialogs); menus and tooltips keep it clear.
 // opacity: an Animated value when the caller fades the dim itself (the sheets slide in).
 export const Backdrop = ({ onPress, label, dimmed = true, opacity }) => (
 	<Animated.View style={[StyleSheet.absoluteFill, dimmed && styles.dim, opacity && { opacity }]}>

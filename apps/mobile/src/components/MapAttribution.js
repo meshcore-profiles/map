@@ -7,7 +7,6 @@ import { colors, radius, spacing } from '../theme';
 import { openLink } from '../ui/openLink';
 import { MAP_LOGOS } from './mapLogos';
 
-// Room left for the buttons in the bottom right corner of the map screen.
 const CONTROLS_WIDTH = 72;
 
 const styles = StyleSheet.create({
@@ -38,9 +37,7 @@ const parse = html => {
 	return parts.map(part => ({ ...part, text: part.text.replaceAll('&copy;', '©') }));
 };
 
-// Always visible credits of the active basemap, as the website shows them (the licenses of the tile providers require them); the links open the providers' terms.
-// Pass the bottom panel height as offset and reserve space for map controls with right. inline: placed by the parent instead of at the bottom, where a panel
-// of unknown height would hide it. centered: in the middle of the width left, where no buttons lie on the map (inline: of the parent).
+// The licenses of the tile providers require the credits to stay visible.
 export const MapAttribution = memo(({ html, logo, offset = 0, right = CONTROLS_WIDTH, inline = false, centered = false }) => {
 	const { accentBright } = useTheme();
 	const insets = useSafeAreaInsets();

@@ -24,7 +24,6 @@ const styles = StyleSheet.create({
 	warning: { color: colors.amber },
 });
 
-// What is saved of each region, read again whenever a synchronization moves on.
 const useSavedCopies = (fetchedAt, phase) => {
 	const [copies, setCopies] = useState({});
 
@@ -42,8 +41,6 @@ const useSavedCopies = (fetchedAt, phase) => {
 	return copies;
 };
 
-// The two node sets, each saved on its own: what is in them, and which one the map shows. A failure is told here, next to the button
-// that tries again.
 export const NodeDataSettings = () => {
 	const { formatNumber, t } = useI18n();
 	const formatDownload = useDownloadTime();

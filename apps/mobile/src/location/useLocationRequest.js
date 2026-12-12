@@ -3,13 +3,11 @@ import { useSettings } from '../state/SettingsContext';
 import { haptics } from '../ui/haptics';
 import { locateDevice } from './device';
 
-// A search for the device location started by the user. What it finds is saved as the place of the user, followed from then on.
 // It may take a while, so it can be canceled, and leaving the screen cancels it: a late result never replaces what the user did meanwhile.
 export const useLocationRequest = () => {
 	const { update } = useSettings();
 	const [busy, setBusy] = useState(false);
 	const [problem, setProblem] = useState(null);
-	// The best position found while the search goes on.
 	const [fix, setFix] = useState(null);
 	const running = useRef(null);
 

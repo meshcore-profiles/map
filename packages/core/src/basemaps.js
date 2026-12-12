@@ -21,7 +21,6 @@ export const basemapFailureReason = (status, { requiresKey = false } = {}) => {
 	return status === undefined && requiresKey ? 'keyRejected' : 'unknown';
 };
 
-// The translation key explaining why a map of the catalog failed.
 export const basemapFailureKey = (catalog, name, status) => `basemap:failure.${basemapFailureReason(status, { requiresKey: Boolean(catalog.byName(name)?.requires) })}`;
 
 // How a switcher marks one map. current: the user's own choice (following the default has its own entry); shownInstead: drawn because the wanted
@@ -44,7 +43,6 @@ export const sanitizeCustomApiKeys = raw => Object.fromEntries(API_KEY_PROVIDERS
 	.map(({ id }) => [id, sanitizeApiKey(raw?.[id])])
 	.filter(([, key]) => key));
 
-// The visitor's own keys win over the server's.
 export const mergeApiKeys = (serverKeys, customKeys) => ({ ...serverKeys, ...sanitizeCustomApiKeys(customKeys) });
 
 // options: { esriApiKey, cartoApiKey, maptilerApiKey, maptilerHybridMapId, mapLanguage, cachesTiles, prefetches }. prefetches: the client fetches tiles
@@ -61,7 +59,6 @@ export const createBasemapCatalog = (options = {}) => {
 	const keyOf = definition => providerOf(definition).apiKey?.id;
 	const isOnlineOnly = definition => Boolean(options.cachesTiles && !providerOf(definition).permanentCache);
 	const isAvailable = definition => !keyOf(definition) || Boolean(keys[keyOf(definition)]);
-	// Only a client that keeps tiles can offer a map offline.
 	const isOffline = definition => Boolean(options.cachesTiles && providerOf(definition).offline);
 	const definitions = BASEMAP_DEFINITIONS.filter(definition => !(options.prefetches && providerOf(definition).forbidsPrefetch));
 	const basemaps = definitions.filter(isAvailable).map(definition => ({ ...definition, requires: keyOf(definition), logo: providerOf(definition).logo, offline: isOffline(definition), onlineOnly: isOnlineOnly(definition), url: definition.url(keys) }));
@@ -91,7 +88,6 @@ export const createBasemapCatalog = (options = {}) => {
 		defaultName,
 		fallbackChain,
 		byName: name => basemaps.find(basemap => basemap.name === name),
-		// A known map that exists only with an API key the server did not provide.
 		isMissingKey: name => BASEMAP_DEFINITIONS.some(definition => definition.name === name && !isAvailable(definition)),
 	};
 };
@@ -100,7 +96,6 @@ export const createBasemapCatalog = (options = {}) => {
 const BASEMAP_RETRY_MS = 60 * 1000;
 const BASEMAP_RETRY_MAX_MS = 15 * BASEMAP_RETRY_MS;
 
-// attempts: how many retries there have been.
 export const basemapRetryDelay = attempts => Math.min(BASEMAP_RETRY_MS * 2 ** attempts, BASEMAP_RETRY_MAX_MS);
 
 export const withoutBasemapFailure = (failures, name) => Object.fromEntries(Object.entries(failures).filter(([failed]) => failed !== name));

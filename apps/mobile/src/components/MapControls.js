@@ -9,7 +9,6 @@ import { openLink } from '../ui/openLink';
 
 const OPEN_MS = 160;
 const OPEN_SHIFT = 16;
-// The buttons of the stack besides the tools.
 const BASE_FABS = 4;
 
 const styles = StyleSheet.create({
@@ -26,7 +25,6 @@ const TOOL_FABS = [
 	{ id: 'measure', icon: 'ruler', title: 'measure:toggleTooltip' },
 ];
 
-// The tools slide out of the button that opens them. compact: two columns, for a window too low for one.
 const Tools = ({ tools, compact, onOpenTool }) => {
 	const { t } = useI18n();
 	const [shown] = useState(() => new Animated.Value(0));
@@ -51,7 +49,6 @@ export const MapControls = ({ region, features, showAddButton, toolsOpen, onTogg
 	const bottom = insets.bottom + spacing.md;
 	const tools = TOOL_FABS.filter(tool => features?.[tool.id] !== false);
 	const fabs = tools.length + BASE_FABS + (showAddButton ? 1 : 0);
-	// Whether one column of all the buttons fits under the search bar.
 	const compact = fabs * (FAB_SIZE + spacing.sm) > height - insets.top - TOP_BAR_HEIGHT - bottom;
 
 	return (

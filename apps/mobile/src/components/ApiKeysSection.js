@@ -19,7 +19,6 @@ const styles = StyleSheet.create({
 
 const fromSettings = apiKeys => Object.fromEntries(API_KEY_PROVIDERS.map(({ id }) => [id, apiKeys[id] ?? '']));
 
-// Own keys for the maps that need one. They replace the keys the server hands out (a shared key can run out of its quota) and stay on the device.
 export const ApiKeysSection = () => {
 	const { t } = useI18n();
 	const showToast = useToast();

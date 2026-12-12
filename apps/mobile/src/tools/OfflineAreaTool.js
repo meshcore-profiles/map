@@ -27,8 +27,7 @@ const styles = StyleSheet.create({
 
 const ignoreTap = () => undefined;
 
-// Picking a new offline area: whatever the frame covers gets downloaded. Areas saved before are drawn on the map. Only OpenFreeMap can be saved, so it
-// is shown while picking, whatever map the user has; theirs comes back on closing.
+// Only OpenFreeMap can be saved, so it is shown while picking; the user's own map comes back on closing.
 export const OfflineAreaTool = ({ ctx }) => {
 	const { t } = useI18n();
 	const { accentBright } = useTheme();
@@ -40,7 +39,6 @@ export const OfflineAreaTool = ({ ctx }) => {
 	const [bounds, setBounds] = useState(undefined);
 	const [name, setName] = useState('');
 
-	// Between the search bar and the panel.
 	const frame = useMemo(() => {
 		const top = insets.top + TOP_BAR_HEIGHT + spacing.sm;
 

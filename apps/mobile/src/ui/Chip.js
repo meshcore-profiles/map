@@ -11,7 +11,6 @@ const styles = StyleSheet.create({
 	row: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm },
 });
 
-// A toggle chip; color overrides the theme accent (e.g. a node type's color).
 export const Chip = ({ label, selected, onPress, color, icon }) => {
 	const { accent, accentBright } = useTheme();
 	const fill = color ?? accent;

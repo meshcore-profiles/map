@@ -34,13 +34,10 @@ const styles = StyleSheet.create({
 
 const COLOR_OPTICAL = colors.blue;
 const COLOR_FRESNEL = colors.green;
-// The inputs hold text.
 const DEFAULTS = Object.fromEntries(Object.entries(COVERAGE_DEFAULTS).map(([key, value]) => [key, String(value)]));
 
-// The form with the radio settings of a node or a preset; the values it lacks are kept.
 const withRadio = (form, radio) => radio?.freq ? { ...form, freq: String(radio.freq), sf: String(radio.sf ?? form.sf), bw: String(radio.bw ?? form.bw) } : form;
 
-// The form a shared link asks for, on top of the radio settings of the node at its point.
 const linkedForm = (point, form) => {
 	const merged = { ...withRadio(DEFAULTS, point.radio), ...form };
 	return Object.hasOwn(RESOLUTION_LABEL_KEYS, merged.resolution) ? merged : { ...merged, resolution: DEFAULTS.resolution };

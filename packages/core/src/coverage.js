@@ -52,7 +52,6 @@ export const parseCoverageForm = form => ({
 	bwKHz: Number(form.bw) || COVERAGE_DEFAULTS.bw,
 });
 
-// What a computation with this form involves: the link budget range, how far the rays reach and how densely they are sampled.
 export const planCoverage = form => {
 	const { erpDbm, freqMHz, sf, bwKHz } = parseCoverageForm(form);
 	const linkBudgetRangeM = computeLinkBudgetRangeM(erpDbm, freqMHz || COVERAGE_DEFAULTS.freq, sf, bwKHz);
@@ -138,7 +137,6 @@ export const computeCoverage = ({ origin, elevations, bearings, samplesPerRay, s
 	return rayResults;
 };
 
-// Maximum, average and minimum of the ranges of all directions, and how many reach the cap.
 export const summarizeRanges = (ranges, capM) => ({
 	max: Math.max(...ranges),
 	avg: ranges.reduce((sum, range) => sum + range, 0) / ranges.length,
@@ -147,7 +145,6 @@ export const summarizeRanges = (ranges, capM) => ({
 	count: ranges.length,
 });
 
-// The edges of the square the coverage grid covers.
 export const coverageBounds = (origin, capM) => ({
 	north: destinationPoint(origin, 0, capM).lat,
 	south: destinationPoint(origin, 180, capM).lat,

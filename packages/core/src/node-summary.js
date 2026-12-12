@@ -1,4 +1,3 @@
-// What a node set holds, for showing it in a few numbers.
 import { haversineDistance } from './geo.js';
 import { NODE_TYPES } from './nodes.js';
 

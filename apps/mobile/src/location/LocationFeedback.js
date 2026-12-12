@@ -5,7 +5,6 @@ import { spacing } from '../theme';
 import { Button } from '../ui/Button';
 import { ErrorText, Hint } from '../ui/Field';
 
-// The problems only the app settings can solve.
 const NEEDS_SETTINGS = ['blocked', 'approximateOnly'];
 
 const styles = StyleSheet.create({
@@ -14,7 +13,6 @@ const styles = StyleSheet.create({
 
 const openSystemSettings = () => Linking.openSettings().catch(err => console.warn('System settings not opened:', err.message));
 
-// How a search for the device location is going, or why it did not give what was asked for.
 export const LocationFeedback = ({ busy, fix, problem }) => {
 	const { t } = useI18n();
 

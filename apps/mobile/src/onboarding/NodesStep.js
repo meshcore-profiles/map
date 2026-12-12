@@ -23,7 +23,6 @@ const styles = StyleSheet.create({
 	source: { ...typography.caption, textAlign: 'center' },
 });
 
-// The user can continue without nodes after a failed or canceled download.
 export const NodesStep = ({ progress, offerRegion, nextLabel, onNext }) => {
 	const { t } = useI18n();
 	const { settings, update } = useSettings();

@@ -11,7 +11,6 @@ const VELOCITY_PROJECTION = 150;
 
 const clamp = (value, min, max) => Math.min(Math.max(value, min), max);
 
-// Slide-in / slide-out and the swipe gestures shared by the modal sheet, the docked sheet and the tool panel.
 // `translateY` equals the window height while hidden, so the sheet is always off-screen before it appears.
 // animateOut: slide out when `visible` turns false (the docked sheet is closed by its parent too, e.g. a tap on the map); onExited then fires once it is off-screen.
 // snaps (ascending heights, optional): the handle also resizes the sheet. `maxHeight` follows the finger and settles on the nearest snap, a tap on the handle

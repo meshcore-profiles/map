@@ -2,7 +2,7 @@
 // A fix is { lat, lon, accuracy }: accuracy is the radius in meters, absent when the system does not tell.
 
 // Good enough to stop looking: what GPS gives under an open sky.
-export const PRECISE_ACCURACY_M = 30;
+const PRECISE_ACCURACY_M = 30;
 // How long a better fix is waited for once there is any. Indoors this ends the search with a rough position.
 export const SETTLE_MS = 15_000;
 // How long a first fix is waited for: without a network GPS may take this long to start.

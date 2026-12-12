@@ -4,8 +4,6 @@ import { useNodes, useNodesStatus } from '../state/NodesContext';
 import { haptics } from '../ui/haptics';
 import { useToastControls } from '../ui/Toast';
 
-// The toasts of a node synchronization: the progress of a download, followed in place, and how it ended. A refresh the app started by itself runs
-// silently behind the shown nodes. It stays mounted for the whole screen.
 export const NodesNotice = () => {
 	const { t } = useI18n();
 	const { region, nodes } = useNodes();

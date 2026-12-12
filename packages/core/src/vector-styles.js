@@ -1,5 +1,3 @@
-// Changes to vector style documents, without DOM or renderer dependencies.
-
 const ESRI_ROADS_MIN_ZOOM = 12;
 const ESRI_ROAD_LAYER = (/^Road(?:[ /]|$)|^Exit$/);
 const PATTERNS = ['background-pattern', 'fill-pattern', 'fill-extrusion-pattern', 'line-pattern'];

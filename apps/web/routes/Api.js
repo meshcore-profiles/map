@@ -46,7 +46,6 @@ const getBasemapConfig = () => ({
 	maptilerApiKey: process.env.MAPTILER_API_KEY_MOBILE || null,
 });
 
-// Config for the mobile client (the same data the site gets in window.MAP_CONFIG).
 router.get('/app-config', (req, res) => {
 	res.set('Cache-Control', 'public, max-age=300');
 	res.json({ success: true, status: 200, message: 'OK', data: { features, sefinekApi: process.env.SEFINEK_API || null, bugsnagApiKey: process.env.BUGSNAG_API_KEY || null, basemaps: getBasemapConfig() } });

@@ -10,7 +10,6 @@ import { CLIENT_CIRCLE_DP, CLIENT_ICON_SIZE, CLIENT_LABEL_DP } from './clientGly
 // so never further out than this.
 const MIN_SORTED_ZOOM = 11;
 
-// A value of the cluster's size, picked by its count.
 const byTier = value => ['step', ['get', 'point_count'], value(CLUSTER_TIERS[0]), ...CLUSTER_TIERS.slice(1).flatMap(tier => [tier.min, value(tier)])];
 
 const createCirclePaint = accent => ({
@@ -52,7 +51,6 @@ const PENDING_DISC_PAINT = {
 	'circle-radius': CLIENT_CIRCLE_DP / 2,
 };
 
-// A marker is one symbol (its image and, for a client with letters, the text on it).
 const MARKER_LAYOUT = {
 	'icon-image': ['get', 'icon'],
 	'icon-size': ['case', IS_CLIENT, CLIENT_ICON_SIZE, 0.34],

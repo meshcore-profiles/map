@@ -5,7 +5,6 @@ import { normalizeMapLanguage } from '@meshcore-map/core/map-language';
 import { CLUSTERING_ZOOM, createDefaultFilters } from '@meshcore-map/core/nodes';
 import { regionForLocale } from '@meshcore-map/core/sites';
 
-// What the app keeps in its settings and how a saved copy is read back. locale: the phone's BCP 47 tag.
 export const createDefaultSettings = locale => ({
 	onboardingDone: false,
 	location: null,
@@ -19,15 +18,12 @@ export const createDefaultSettings = locale => ({
 	rotateTilt: false,
 	haptics: true,
 	showAddButton: false,
-	// The badge on the map telling where the shown position of the user comes from.
 	showLocationBadge: false,
 	closeFiltersOnApply: true,
 	// Whether error reports may be sent; null until the user has answered, and nothing is sent until then.
 	errorReportingConsent: null,
-	// The developer tools of the settings, unlocked by tapping the version seven times.
 	developer: false,
 	coverageStyle: 'tiles',
-	// How the distance measurement labels its points, and the hash size of the MeshCore path it builds.
 	measureLabelMode: 'name',
 	measureHashSize: DEFAULT_PATH_HASH_SIZE,
 	filters: createDefaultFilters(),

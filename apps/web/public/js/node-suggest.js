@@ -6,8 +6,6 @@ import { t } from './i18n.js';
 
 const GAP = 6;
 
-// A list of matching nodes under a tool's field. getText(value) gives the part of the field that names a node; onSelect(node) takes the picked one,
-// and exclude(node) leaves out those the field cannot take.
 export const initNodeSuggestions = ({ input, anchor = input, getNodes, getText = value => value, exclude = () => false, onSelect }) => {
 	const list = document.createElement('ul');
 	list.className = 'node-results node-suggestions';

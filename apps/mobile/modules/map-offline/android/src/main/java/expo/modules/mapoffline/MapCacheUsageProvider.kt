@@ -63,7 +63,6 @@ class MapCacheUsageProvider : ContentProvider() {
 		const val BYTES = "bytes"
 		const val ERROR = "error"
 
-		// MapLibre's default database, in the app's files directory.
 		private const val DATABASE = "mbgl-offline.db"
 		private const val QUERY = """
 			SELECT url_template, EXISTS (SELECT 1 FROM region_tiles WHERE tile_id = tiles.id) AS saved, TOTAL(LENGTH(data))

@@ -6,10 +6,8 @@ import { Platform } from 'react-native';
 import { ANDROID_CERT_SHA1, API_BASE } from '../config';
 import { getUserAgent } from './http';
 
-// A pattern matching the hosts themselves and their subdomains.
 const hostPattern = hosts => String.raw`^https://([^/]+\.)?(${hosts.map(host => host.replaceAll('.', String.raw`\.`)).join('|')})/`;
 
-// The providers of the maps the app offers.
 const APP_PROVIDERS = new Set(BASEMAP_DEFINITIONS.map(definition => definition.provider));
 const MAP_HOSTS = hostPattern([...APP_PROVIDERS].flatMap(id => MAP_PROVIDERS[id].hosts));
 const CARTO_HOSTS = hostPattern(MAP_PROVIDERS.carto.hosts);

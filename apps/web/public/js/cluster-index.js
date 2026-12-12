@@ -1,7 +1,5 @@
 import Supercluster from '../vendor/supercluster/supercluster.mjs';
 
-// Clustering of the nodes, without anything of the map that draws them.
-
 const CLUSTER_RADIUS_PX = 80;
 // The size of a Leaflet tile, so the radius is counted in screen pixels.
 const TILE_SIZE = 256;
@@ -45,7 +43,6 @@ export const createClusterIndex = (nodes, clusteringZoom) => {
 		? { cluster: { id: properties.cluster_id, count: properties.point_count, lat, lon } }
 		: { node: properties };
 
-	// Puts one cluster in place of the nodes of each spot.
 	const joinSpots = items => {
 		const joined = new Map();
 		for (const item of items) {
@@ -71,7 +68,6 @@ export const createClusterIndex = (nodes, clusteringZoom) => {
 		nodesOf,
 		// The cluster of the spot a node shares with others, null for a node alone at its position.
 		spotOf: node => spotOf.get(node) ?? null,
-		// Whether all nodes of the cluster share one spot.
 		staysTogether(id) {
 			if (spots.has(id)) return true;
 
@@ -79,7 +75,6 @@ export const createClusterIndex = (nodes, clusteringZoom) => {
 			const spot = spotOf.get(first);
 			return spot !== undefined && rest.every(node => spotOf.get(node) === spot);
 		},
-		// Which of the wanted keys the cluster splits into, at most `levels` zoom levels closer.
 		partsOf(id, wanted, levels) {
 			const found = new Set();
 			const visit = (clusterId, left) => {
@@ -96,7 +91,6 @@ export const createClusterIndex = (nodes, clusteringZoom) => {
 	};
 };
 
-// Up to this many nodes are spread on a circle, more on a spiral.
 const CIRCLE_LIMIT = 8;
 const FOOT_SEPARATION_PX = 28;
 const MIN_LEG_PX = 35;

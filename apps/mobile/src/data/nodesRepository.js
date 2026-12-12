@@ -7,7 +7,6 @@ import { fileOf, readJson, writeJson } from '../storage/files';
 import { apiFetch, apiHeaders, withTimeout } from './http';
 import { featureText } from './nodeFeatures';
 
-// A download is given up when nothing arrives for this long.
 const STALL_TIMEOUT_MS = 30000;
 
 const nodesUrl = (apiBase, region) => `${apiBase}/api/v1/nodes?region=${region}`;
@@ -56,7 +55,6 @@ const decode = async (file, onProgress) => decodeNodesAsync(await file.bytes(), 
 	onProgress: onProgress && ((done, total) => onProgress(done / total)),
 });
 
-// What is saved, and what may replace it: packages/core/src/nodes-store.js.
 const store = createNodesStore({ fileOf, readJson, writeJson, fetchFile, decode });
 
 export const { has: hasCachedRegion, readInfo: readCachedInfo, read: readCachedRegion } = store;

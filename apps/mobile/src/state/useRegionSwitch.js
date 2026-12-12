@@ -8,7 +8,6 @@ import { useDialog } from '../ui/Dialog';
 import { useNodes } from './NodesContext';
 import { useSettings } from './SettingsContext';
 
-// How long the question about a large download waits for its size.
 const SIZE_TIMEOUT_MS = 3000;
 
 // The answer being waited for, shared by every place that switches the region, so repeated taps ask only once.

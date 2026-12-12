@@ -18,7 +18,6 @@ const MAX_ANIMATED_STEPS = 4;
 // The nodes on the map, clustered. Markers exist only for what is in view, so the number of nodes does not decide how many objects the map holds.
 export const createNodeLayer = ({ map, clusterLabel }) => {
 	const group = L.layerGroup().addTo(map);
-	// What is drawn now: a node or a cluster id to its marker.
 	const drawn = new Map();
 	let index = createClusterIndex([], 1);
 	let clusteringZoom = 1;
@@ -57,7 +56,6 @@ export const createNodeLayer = ({ map, clusterLabel }) => {
 		return true;
 	};
 
-	// A new marker comes out of the cluster it was part of.
 	const emerge = (marker, from) => {
 		const target = marker.getLatLng();
 		marker.setLatLng(from);
@@ -72,7 +70,6 @@ export const createNodeLayer = ({ map, clusterLabel }) => {
 		}
 	};
 
-	// A marker on its way out goes into the cluster that takes it in.
 	const merge = (marker, into) => {
 		const moved = slide(marker, () => {
 			marker.setLatLng(into);
@@ -122,7 +119,6 @@ export const createNodeLayer = ({ map, clusterLabel }) => {
 		cluster.getElement()?.setAttribute('aria-expanded', 'false');
 	};
 
-	// Shows the nodes no zoom would pull apart, each at the end of a line from their cluster.
 	const spreadOut = (id, cluster) => {
 		const nodes = index.nodesOf(id);
 		const center = cluster.getLatLng();
@@ -146,7 +142,6 @@ export const createNodeLayer = ({ map, clusterLabel }) => {
 
 	const zoomInto = id => {
 		const bounds = L.latLngBounds(index.nodesOf(id).map(node => [node.lat, node.lon]));
-		// At least one level closer, and no further than where the nodes stand by themselves.
 		const fitting = map.getBoundsZoom(bounds, false, L.point(CLUSTER_ZOOM_PADDING));
 		map.setView(bounds.getCenter(), Math.min(Math.max(fitting, Math.floor(map.getZoom()) + 1), clusteringZoom));
 	};
@@ -248,7 +243,6 @@ export const createNodeLayer = ({ map, clusterLabel }) => {
 		},
 		// The marker of one node, drawn if it is not, to open a popup at. It is kept while that popup stays open.
 		reveal(node) {
-			// A node sharing its spot is picked out of the others first.
 			const spot = index.spotOf(node);
 			if (!spread?.parts.has(node) && drawn.has(spot)) {
 				unspread();

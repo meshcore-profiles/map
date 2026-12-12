@@ -17,7 +17,6 @@ const styles = StyleSheet.create({
 	ghostText: { color: colors.text },
 });
 
-// variant: primary (theme accent), danger, secondary, ghost. grow: takes an equal share of a row. fit: shares the width of a row by the length of the labels.
 export const Button = ({ label, onPress, variant = 'primary', disabled, grow, fit, icon }) => {
 	const { accent } = useTheme();
 	const filled = variant === 'primary' || variant === 'danger';

@@ -8,7 +8,6 @@ const DISMISSED_KEY = 'flasherTesterBannerDismissedAt';
 const SIGNED_UP_KEY = 'flasherTesterSignedUp';
 const DISMISS_FOR_MS = 7 * 24 * 60 * 60 * 1000;
 
-// Signup for the closed alpha of the MeshCore Flasher app: a dismissible banner that opens a dialog with an email form.
 export const initTesterSignup = () => {
 	const el = name => document.getElementById(`tester-${name}`);
 	const banner = el('banner');

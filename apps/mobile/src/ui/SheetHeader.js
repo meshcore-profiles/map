@@ -5,7 +5,6 @@ import { colors, MIN_TOUCH, spacing, typography } from '../theme';
 import { Icon } from './Icon';
 
 const GRIP_HEIGHT = spacing.sm + 4;
-// The part of a sheet that stays visible when it is collapsed to its header.
 export const SHEET_HEADER_HEIGHT = GRIP_HEIGHT + MIN_TOUCH;
 
 const styles = StyleSheet.create({
@@ -16,7 +15,6 @@ const styles = StyleSheet.create({
 	close: { width: MIN_TOUCH, height: MIN_TOUCH, alignItems: 'center', justifyContent: 'center' },
 });
 
-// Grip, optional icon, title and close button; panHandlers make the whole header draggable.
 export const SheetHeader = ({ title, icon, onClose, panHandlers }) => {
 	const { t } = useI18n();
 	const { accentBright } = useTheme();

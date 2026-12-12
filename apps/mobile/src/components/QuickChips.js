@@ -16,7 +16,6 @@ const styles = StyleSheet.create({
 	text: typography.action,
 });
 
-// tooltip: the text of the bubble on a long press, the accessibility label by default.
 const Chip = ({ icon, label, onPress, accessibilityLabel, tooltip, accent }) => {
 	const { accentBright } = useTheme();
 
@@ -28,10 +27,8 @@ const Chip = ({ icon, label, onPress, accessibilityLabel, tooltip, accent }) => 
 	);
 };
 
-// Whether the row has anything to show: the region switch or the counts of the shown nodes.
 export const useQuickChipsShown = nodes => useRegionChoice() || nodes.length > 0;
 
-// Centered under the search bar; a row wider than the screen scrolls from its start.
 export const QuickChips = memo(({ nodes, onStats }) => {
 	const { formatNumber, t } = useI18n();
 	const { settings } = useSettings();

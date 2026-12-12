@@ -24,11 +24,9 @@ const styles = StyleSheet.create({
 	info: { ...typography.secondary, lineHeight: 18 },
 });
 
-// A control's track that keeps its outline and shows the surface through a darker, translucent background.
 export const translucent = { backgroundColor: `${colors.bg}66` };
 
 // A box that blurs the backdrop of the setup behind it on supported devices. Over the map there is no backdrop, so it is a plain View with the fallback style.
-// The shape (radius, overflow) comes from the style.
 export const Blur = ({ style, fallback, children }) => {
 	const backdrop = useContext(BackdropContext);
 
@@ -37,12 +35,10 @@ export const Blur = ({ style, fallback, children }) => {
 	return <BlurView style={style} tint="systemChromeMaterialDark" intensity={BLUR_INTENSITY} blurReductionFactor={BLUR_REDUCTION} blurMethod="dimezisBlurViewSdk31Plus" blurTarget={backdrop}>{children}</BlurView>;
 };
 
-// Cards over the map use an opaque background. Other cards use a black tint and blur the backdrop on supported devices.
 export const Surface = ({ children }) => <Blur style={styles.surface} fallback={styles.solid}>{children}</Blur>;
 
 export const InfoCard = ({ children }) => <Surface><View style={styles.content}>{children}</View></Surface>;
 
-// image: shown as it is in place of the icon, such as the marker of a node.
 export const InfoRow = ({ icon, image, title, info }) => {
 	const { accent, accentBright } = useTheme();
 
@@ -59,7 +55,6 @@ export const InfoRow = ({ icon, image, title, info }) => {
 	);
 };
 
-// Facts as label and value pairs: [[label, value], ...]; a pair without a value is left out.
 export const Facts = ({ rows }) => (
 	<InfoCard>
 		{rows.filter(([, value]) => value != null).map(([label, value]) => <ValueRow key={label} label={label} value={value} />)}

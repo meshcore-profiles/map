@@ -15,7 +15,6 @@ import expo.modules.kotlin.modules.ModuleDefinition
 
 private const val EVENT = "onChange"
 private const val INTERVAL_MS = 1000L
-// A GPS position older than this no longer counts as a current fix.
 private const val FIX_MAX_AGE_MS = 10_000L
 
 private val SYSTEMS = mapOf(
@@ -28,7 +27,7 @@ private val SYSTEMS = mapOf(
 	GnssStatus.CONSTELLATION_IRNSS to "NavIC"
 )
 
-// What the satellite receiver sees, which the location library does not tell. It listens only while JS does, and keeps nothing.
+// It listens only while JS does, and keeps nothing.
 class GnssStatusModule : Module() {
 	private var lastFixAt: Long? = null
 	private var listening = false
@@ -60,7 +59,6 @@ class GnssStatusModule : Module() {
 			val seen = (0 until status.satelliteCount).groupBy { status.getConstellationType(it) to status.getSvid(it) }
 			val used = seen.mapValues { (_, signals) -> signals.filter { status.usedInFix(it) } }.filterValues { it.isNotEmpty() }
 			val systems = used.keys.groupingBy { (constellation, _) -> SYSTEMS[constellation] ?: "?" }.eachCount()
-			// The strongest signal in use stands for its satellite.
 			val strongest = used.values.map { signals -> signals.maxOf { status.getCn0DbHz(it).toDouble() } }
 			val signal = if (strongest.isEmpty()) null else strongest.average()
 

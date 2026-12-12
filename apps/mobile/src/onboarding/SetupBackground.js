@@ -28,7 +28,6 @@ export const SetupBackground = memo(({ targetRef }) => {
 						<Stop offset="0" stopColor={accent} stopOpacity="0.32" />
 						<Stop offset="1" stopColor={accent} stopOpacity="0" />
 					</RadialGradient>
-					{/* Fades the network out behind the footer buttons. */}
 					<LinearGradient id="setup-fade" x1="0" y1="0" x2="0" y2="1">
 						<Stop offset="0" stopColor={colors.bg} stopOpacity="0" />
 						<Stop offset="0.6" stopColor={colors.bg} stopOpacity="1" />

@@ -7,7 +7,6 @@ const STROKE = 3;
 const VIEW = 24;
 const RADIUS = (VIEW - STROKE) / 2;
 const CIRCUMFERENCE = 2 * Math.PI * RADIUS;
-// The share of the ring the moving arc covers.
 const ARC = 0.3;
 
 const useReduceMotion = () => {

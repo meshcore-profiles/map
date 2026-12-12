@@ -9,7 +9,6 @@ import { Touchable } from './Touchable';
 
 const ARROW_WIDTH = 14;
 const ARROW_HEIGHT = 7;
-// Between the element and the bubble: the arrow and a little air before its tip.
 const GAP = ARROW_HEIGHT + 2;
 const MIN_ROOM_ABOVE = 56;
 const HIDE_AFTER_MS = 3000;
@@ -33,7 +32,6 @@ const Arrow = ({ up, left }) => (
 	</Svg>
 );
 
-// Above the element, below it when there is no room, with the arrow at its middle even when the screen edge pushes the bubble aside.
 // Mounted only while shown; it stays invisible until its width is measured.
 const Bubble = ({ text, anchor, onClose }) => {
 	const insets = useSafeAreaInsets();
@@ -62,8 +60,6 @@ const Bubble = ({ text, anchor, onClose }) => {
 	);
 };
 
-// The touch counterpart of a browser's "title" tooltip. Without onPress a tap shows it (an element that does nothing on its own, like a radio parameter chip);
-// with onPress the action stays on tap and the tooltip moves to a long press. Style may be a function, like on Pressable.
 export const Tooltip = ({ text, onPress, children, ...props }) => {
 	const ref = useRef(null);
 	const [anchor, setAnchor] = useState(null);

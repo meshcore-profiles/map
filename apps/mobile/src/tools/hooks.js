@@ -29,7 +29,6 @@ export const useTask = () => {
 		setError(null);
 	}, []);
 
-	// job(signal) does the work; failureMessage is shown if it throws.
 	const run = useCallback(async (job, failureMessage) => {
 		controllerRef.current?.abort();
 		const controller = new AbortController();
@@ -56,7 +55,6 @@ const EMPTY = { point: null, text: '' };
 
 const toState = point => point ? { point, text: describePoint(point) } : EMPTY;
 
-// A point of a tool, picked on the map or typed as a node name, key or coordinates. onChange(point) runs whenever the point changes.
 export const usePointInput = (nodes, onChange, initialPoint = null) => {
 	const [state, setState] = useState(() => toState(initialPoint));
 	const { point, text } = state;

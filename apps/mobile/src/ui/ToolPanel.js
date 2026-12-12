@@ -17,7 +17,6 @@ const styles = StyleSheet.create({
 	footer: { paddingHorizontal: spacing.lg, paddingVertical: spacing.sm, gap: spacing.sm, borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: colors.border },
 });
 
-// footer: stays in view below the scrolled content, for the main action of a tool.
 export const ToolPanel = ({ title, icon, onClose, children, footer }) => {
 	const insets = useSafeAreaInsets();
 	const { height } = useWindowDimensions();

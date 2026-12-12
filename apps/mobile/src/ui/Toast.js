@@ -6,7 +6,6 @@ import { Notice } from './Notice';
 import { SwipeUpDismiss } from './SwipeUpDismiss';
 
 const MAX_VISIBLE = 3;
-// The least time a toast stays after the finger that held it lets go.
 const AFTER_HOLD_MS = 2000;
 
 const styles = StyleSheet.create({
@@ -51,7 +50,6 @@ export const ToastProvider = ({ children }) => {
 
 	// A toast with the same `group` replaces the previous one, so a chain of related events (basemaps failing one after another) shows a single message.
 	// Without "duration" the time follows the length of the message; Infinity keeps it until it is dismissed. loading, progress and action are those of Notice.
-	// Returns the id for `update` and `dismiss`.
 	const show = useCallback((message, { status = 'success', duration = toastDuration(message), group = null, ...content } = {}) => {
 		const toast = { ...content, id: ++lastId, message, status, group, expiresAt: Date.now() + duration };
 		setToasts(current => [...current.filter(item => !group || item.group !== group), toast].slice(-MAX_VISIBLE));
@@ -65,7 +63,6 @@ export const ToastProvider = ({ children }) => {
 	}, []);
 
 	const remove = useCallback(id => {
-		// The messages below slide into the freed place instead of jumping there.
 		LayoutAnimation.configureNext(LayoutAnimation.Presets.easeInEaseOut);
 		setToasts(current => current.filter(toast => toast.id !== id));
 	}, []);
@@ -96,5 +93,4 @@ export const ToastViewport = ({ top, children }) => {
 
 export const useToast = () => useContext(ApiContext).show;
 
-// { show, update, dismiss }, for a toast that follows something running.
 export const useToastControls = () => useContext(ApiContext);

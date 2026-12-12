@@ -8,8 +8,7 @@ import expo.modules.kotlin.modules.ModuleDefinition
 
 private const val EVENT = "onWheel"
 
-// The wheel of a mouse, which emulators and Android devices with a mouse send as scroll events. Native views get them first; what none of them takes
-// (the map takes none) arrives here and goes to JS in pixels of the window, with the notches turned so that a positive value means rolling the wheel up.
+// Scroll events no native view took (the map takes none), sent to JS in window pixels; a positive value means rolling the wheel up.
 class MouseWheelModule : Module() {
 	private val listener = View.OnGenericMotionListener { _, event ->
 		if (event.action != MotionEvent.ACTION_SCROLL || !event.isFromSource(InputDevice.SOURCE_CLASS_POINTER)) return@OnGenericMotionListener false

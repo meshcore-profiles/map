@@ -21,19 +21,18 @@ const styles = StyleSheet.create({
 const ICON_NAMES = Object.keys(ICONS);
 const TOASTS = [['Success', 'success', 'The node list was saved.'], ['Info', 'info', 'The map style changed.'], ['Warning', 'warning', 'No connection. The kept data is used.'], ['Error', 'error', 'The area could not be downloaded.']];
 
-// Renders a component that fails on purpose, for the error boundary to catch.
 const Bomb = () => {
 	throw new Error('Test: an error while rendering');
 };
 
-// What the crash tests will do, from the build and the reporting settings: reports leave the phone only from a release build, with the user's consent and the server's key.
+// Reports leave the phone only from a release build, with the user's consent and the server's key.
 const describeReporting = (hasKey, consent) => {
 	if (__DEV__) return 'development build: nothing is sent';
 	if (!hasKey) return 'the server gave no key: nothing is sent';
 	return consent === true ? 'on: test crashes are sent' : 'off: no consent given, nothing is sent';
 };
 
-// The developer tools of the settings, shown once developer mode is on (the version at the bottom of the settings, tapped seven times). Plain English on purpose: not for users.
+// Plain English on purpose: not for users.
 export const DeveloperSection = () => {
 	const { settings, update } = useSettings();
 	const config = useAppConfig();

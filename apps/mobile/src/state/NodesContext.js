@@ -14,7 +14,6 @@ const NodesStatusContext = createContext(null);
 
 const createSync = () => createNodesSync({ readCached: readCachedRegion, download: (region, options) => downloadRegion(API_BASE, region, options) });
 
-// The nodes on the map and their synchronization (packages/core/src/nodes-sync.js).
 // The data and the status live in separate contexts: the download progress ticks many times, and only its indicators have to follow it.
 export const NodesProvider = ({ children }) => {
 	const { settings, guideOpen } = useSettings();
@@ -62,7 +61,6 @@ export const NodesProvider = ({ children }) => {
 	const { nodeFilter, radioFilters, fromDate, fromInsertDate } = filters;
 	const filtered = useMemo(() => collectFilteredNodes({ nodeFilter, radioFilters, fromDate, fromInsertDate }, data.byType), [nodeFilter, radioFilters, fromDate, fromInsertDate, data.byType]);
 
-	// The nodes of the current region are as complete as they get for now.
 	const settled = !isSyncing(status) && (data.region === region || status.phase === 'failed');
 	const value = useMemo(() => ({ ...data, filters, filtered, linkFilters: linkFilters !== null, setLinkFilters, settled, sync, refresh, refreshForLink }), [data, filters, filtered, linkFilters, settled, sync, refresh, refreshForLink]);
 

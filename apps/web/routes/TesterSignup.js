@@ -22,7 +22,6 @@ router.use('/tester-signup', (req, res, next) => {
 	next();
 });
 
-// Signups for the closed alpha of the MeshCore Flasher app, from this map and the forms of TESTER_SIGNUP_ORIGINS.
 router.post('/tester-signup', limiter.testerSignup, express.json({ limit: '4kb' }), async (req, res) => {
 	if (!req.site.testerSignup || !process.env.TESTERS_TURNSTILE_SITEKEY || !process.env.TESTERS_TURNSTILE_SECRET || !tcpClient) {
 		return fail(res, 503, req.t('map:testers.errors.unavailable'));

@@ -528,7 +528,6 @@ closeFiltersOnApplyCheckbox.addEventListener('change', () => {
 
 const scaleControl = L.control.scale({ imperial: false, position: 'bottomleft' });
 
-// A checkbox stored as a flag in localStorage; onChange also receives the initial value.
 const bindFlagSetting = (id, key, fallback, onChange) => {
 	const input = document.getElementById(id);
 	input.checked = readFlag(key, fallback);

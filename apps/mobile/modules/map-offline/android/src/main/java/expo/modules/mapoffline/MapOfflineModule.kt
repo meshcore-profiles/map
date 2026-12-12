@@ -13,7 +13,6 @@ import org.maplibre.android.module.http.HttpRequestUtil
 import org.maplibre.android.offline.OfflineManager
 import org.maplibre.reactnative.modules.TransformRequestInterceptor
 
-// What offline downloads and the terms of the tile providers need and the React Native binding of MapLibre does not offer.
 class MapOfflineModule : Module() {
 	private val dispatcher = Dispatcher()
 
@@ -46,7 +45,7 @@ class MapOfflineModule : Module() {
 			mapViews(activity.window.decorView).forEach { view -> view.getMapAsync { map -> map.setPrefetchZoomDelta(0) } }
 		}.runOnQueue(Queues.MAIN)
 
-		// The stored tiles by address: [{ template, saved, bytes }]. Reading the database takes a while, so it stays off the queue the Expo modules share.
+		// [{ template, saved, bytes }]. Reading the database takes a while, so it stays off the queue the Expo modules share.
 		AsyncFunction("cacheUsage") {
 			val context = requireNotNull(appContext.reactContext) { "No React context." }
 			val uri = Uri.parse("content://${context.packageName}${MapCacheUsageProvider.AUTHORITY_SUFFIX}")
@@ -59,7 +58,7 @@ class MapOfflineModule : Module() {
 			templates.indices.map { mapOf("template" to templates[it], "saved" to saved[it], "bytes" to bytes[it].toDouble()) }
 		}.runOnQueue(appContext.backgroundCoroutineScope)
 
-		// Puts a document into the map's database. A download uses what is already there instead of requesting it.
+		// A download uses what is already in the database instead of requesting it.
 		AsyncFunction("putResource") { url: String, body: String, maxAgeSeconds: Int ->
 			val context = requireNotNull(appContext.reactContext) { "No React context." }
 			val now = System.currentTimeMillis() / 1000

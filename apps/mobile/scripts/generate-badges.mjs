@@ -1,5 +1,4 @@
-// Renders the map marker badges (src/components/nodeImages.js + assets/nodes/*.png) from the website's node-types.svg,
-// one per node type and update status, and the colored discs of the client markers. MapLibre needs raster images, Metro needs static require() paths, hence the generated module.
+// MapLibre needs raster images and Metro static require() paths, hence the generated module.
 // Usage: npm run badges (from apps/mobile).
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
@@ -45,7 +44,6 @@ const disc = (color, content = '') => new Resvg(`<svg xmlns="http://www.w3.org/2
 
 for (let hue = 0; hue < 360; hue += DISC_HUE_STEP) write(discImageName(hue), disc(discColor(hue)));
 
-// The marker of a client without a name: a white person on the disc that an empty name gets.
 const person = symbolBody(`${NODE_TYPE_ICON_NAMES[1]}-plain`);
 const inset = SIZE * 0.13;
 write('client-glyph', disc(discColor(discHue('')), `<svg x="${inset}" y="${inset}" width="${SIZE - 2 * inset}" height="${SIZE - 2 * inset}" viewBox="${person.viewBox}">${person.body.replaceAll('currentColor', '#fff')}</svg>`));

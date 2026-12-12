@@ -125,7 +125,6 @@ export const initTerrainTool = ({ map, setPicker, getNodes, showToast }) => {
 
 	const warnTooClose = () => showToast(t('terrain:errors.pointsTooClose'), { status: 'warning' });
 
-	// Refuses a point standing where the other one already is.
 	const setPoint = (key, point) => {
 		if (tooCloseForSight(point, otherPoint(key))) return false;
 

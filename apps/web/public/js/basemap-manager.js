@@ -67,7 +67,6 @@ const waitForLoad = (layer, name) => new Promise((resolve, reject) => {
 	return undefined;
 });
 
-// Owns the base map: which one is wanted (the visitor's choice, else the default), which one is shown, what failed and how the list explains it.
 export const initBasemapManager = ({ map, toggle, menu, onOpenKeys }) => {
 	let selected = normalizeBasemapSelection(readStored(STORAGE_KEY));
 	let failures = {};
@@ -183,13 +182,10 @@ export const initBasemapManager = ({ map, toggle, menu, onOpenKeys }) => {
 		if (name !== null && shown === name) saveSelection(name);
 	};
 
-	// Raster tiles are ready-made images, a vector map is drawn by the device: the difference shows in sharpness, weight and WebGL support.
 	const typeBadge = group => `<small class="basemap-badge basemap-badge-type" title="${escapeHtml(t(`basemap:typeInfo.${group}`))}">${escapeHtml(t(`basemap:types.${group}`))}</small>`;
 
-	// The first entry: no choice of one's own, so whichever map is the default now (it can change, e.g. once a key works).
 	const defaultEntryHtml = () => {
 		const { followsDefault } = state();
-		// What the default comes to right now, after the fallbacks: the name in the parentheses is the map it would show.
 		const { active: name } = resolveBasemap({ catalog, selected: null, failures });
 		const selectedNow = followsDefault;
 

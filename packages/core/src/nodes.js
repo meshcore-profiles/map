@@ -271,7 +271,6 @@ export const timeAgoParts = (msec, now = Date.now()) => {
 	return null;
 };
 
-// "3 hours ago"; t comes from the caller (the website and the app each have their own).
 export const formatTimeAgo = (msec, t) => {
 	const ago = timeAgoParts(msec);
 

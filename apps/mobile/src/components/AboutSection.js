@@ -41,7 +41,7 @@ const PRIVACY_POLICY_PATH = '/projects/meshcore/map/mobile-app/privacy-policy';
 
 const known = facts => facts.filter(([, value]) => value);
 
-// What the app is built of and runs on, as [label, value] pairs; one without a value is left out. Names of products are not translated.
+// [label, value] pairs. Names of products are not translated.
 const useFacts = () => {
 	const { t } = useI18n();
 	const label = key => t(`mobile:info.app.${key}`);
@@ -66,7 +66,6 @@ const useFacts = () => {
 
 const rows = facts => facts.map(([name, value]) => <ValueRow key={name} label={name} value={value} />);
 
-// For the information sheet: the version and the build in view, the rest folded away. All of it can be copied into a report of a problem.
 export const AboutSection = () => {
 	const { language, t } = useI18n();
 	const showToast = useToast();
@@ -92,11 +91,8 @@ export const AboutSection = () => {
 };
 
 const UNLOCK_TAPS = 7;
-// Taps further apart than this start over.
 const UNLOCK_GAP_MS = 1500;
 
-// The last lines of the settings: the version, and below it when and from which commit the app was built.
-// Tapping it seven times in a row unlocks the developer tools, as on Android's own build number.
 export const VersionFooter = () => {
 	const { t } = useI18n();
 	const showToast = useToast();

@@ -2,7 +2,6 @@ const searchForm = document.getElementById('search-form');
 const searchResults = document.getElementById('search-results');
 const filterMenu = document.getElementById('node-filter');
 
-// Places a dropdown under its anchor; the search results and the filters hang under the search field.
 export const positionDropdown = (el, anchor = searchForm, { fullWidthOnMobile = true } = {}) => {
 	const rect = anchor.getBoundingClientRect();
 	el.style.top = `${rect.bottom + 10}px`;

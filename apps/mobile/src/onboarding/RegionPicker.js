@@ -10,7 +10,6 @@ const styles = StyleSheet.create({
 	info: typography.secondary,
 });
 
-// The choice between the node sets side by side, with what the chosen one means below it.
 export const RegionPicker = ({ region, disabled, onChange }) => {
 	const { t } = useI18n();
 

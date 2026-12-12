@@ -2,9 +2,7 @@ import { Platform } from 'react-native';
 import * as Location from 'expo-location';
 import { searchPosition } from '@meshcore-map/core/location-search';
 
-// Fall back to a recent cached position if the device provides no new fix.
 const LAST_KNOWN_MAX_AGE_MS = 10 * 60 * 1000;
-// Request high accuracy and let the OS choose the available location sources.
 const SEARCH_OPTIONS = { accuracy: Location.Accuracy.High, timeInterval: 1000, distanceInterval: 0, mayShowUserSettingsDialog: false };
 const WATCH_OPTIONS = { accuracy: Location.Accuracy.High, timeInterval: 2000, distanceInterval: 5, mayShowUserSettingsDialog: false };
 
@@ -28,7 +26,6 @@ const readLastKnown = async () => {
 	return last && toPosition(last);
 };
 
-// Request foreground location and report the best fix so far through onFix.
 // approximateOnly reflects the OS permission. It is independent of the accuracy of the fix.
 export const locateDevice = async ({ signal, onFix } = {}) => {
 	try {
@@ -51,7 +48,6 @@ export const locateDevice = async ({ signal, onFix } = {}) => {
 	}
 };
 
-// Starts location updates only if permission is already granted and location services are enabled.
 export const watchDevice = async onPosition => {
 	if (!(await Location.getForegroundPermissionsAsync()).granted || !await Location.hasServicesEnabledAsync()) return null;
 

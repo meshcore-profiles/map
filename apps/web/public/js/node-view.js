@@ -39,8 +39,6 @@ const waitForOwner = node => {
 	return Promise.race([loadOwner(node.public_key), new Promise(resolve => setTimeout(resolve, OWNER_PRELOAD_MS))]);
 };
 
-// The details of one node: a popup at its marker, or a panel on narrow screens. onChange(node) runs when the open node changes (null once closed);
-// getMarker(node) gives the marker the popup of a node opens at.
 export const initNodeView = ({ map, getMarker, onChange }) => {
 	const statsBar = document.getElementById('stats-bar');
 	const panelContent = document.getElementById('node-panel-content');
@@ -57,7 +55,6 @@ export const initNodeView = ({ map, getMarker, onChange }) => {
 	map.on('zoomend', () => popupPane.classList.remove('leaflet-zoom-anim'));
 
 	let openedNode = null;
-	// The popup of the open node, once it is open.
 	let openedPopup = null;
 	let openToken = 0;
 	let centerNextPopup = false;

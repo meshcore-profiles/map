@@ -9,11 +9,9 @@ import { useI18n } from '../i18n';
 
 // Share of the window height the docked panel may take; the camera padding in MapScreen relies on it.
 export const DOCKED_MAX_HEIGHT = 0.5;
-export const DOCKED_EXPANDED_MAX_HEIGHT = 0.88;
-// Room under the search bar for the map credits, which move there while a panel is docked.
+const DOCKED_EXPANDED_MAX_HEIGHT = 0.88;
 const CREDITS_ROOM = 56;
 
-// The height an expanded docked panel may reach in a window of this height: under the search bar and the credits, but never less than half the window.
 export const expandedPanelHeight = (height, topInset) => Math.max(height * DOCKED_MAX_HEIGHT, Math.min(height * DOCKED_EXPANDED_MAX_HEIGHT, height - topInset - TOP_BAR_HEIGHT - CREDITS_ROOM));
 // Bottom sheets reach this far past the sides and the bottom of the screen: their outermost pixels would otherwise let the map show through as a thin gap.
 export const SHEET_BLEED = 1;
@@ -28,7 +26,6 @@ const styles = StyleSheet.create({
 	footer: { padding: spacing.lg, paddingTop: spacing.sm, borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: colors.border },
 });
 
-// For a sheet with more than one view: onBack takes over the Android back button, and a new scrollKey starts the content from the top.
 export const Sheet = ({ visible = true, title, onClose, onBack, scrollKey, children, footer }) => {
 	const { t } = useI18n();
 	const insets = useSafeAreaInsets();

@@ -3,7 +3,6 @@ import { boundsOf } from '../tools/pathFeatures';
 import { haptics } from '../ui/haptics';
 import { NO_PADDING } from './useMapCamera';
 
-// Which node is open and which set of nodes is shown instead of the filtered map ("Show on map" in the statistics), plus the map's tap handling.
 // A tool that picks points registers its handlers with setPicker; while it is set, taps go to it instead of selecting nodes.
 export const useNodeSelection = ({ cameraRef, byKey, camera }) => {
 	const { flyToNode, easeToNode, fitTo } = camera;

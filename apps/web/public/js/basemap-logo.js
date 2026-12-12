@@ -1,7 +1,6 @@
 /* global L */
 import { catalog } from './basemaps.js';
 
-// The logo some providers require on their maps. The returned function shows the one of the named map, or none.
 export const createBasemapLogo = (map, position = 'bottomleft') => {
 	const control = L.control({ position });
 	const link = L.DomUtil.create('a', 'basemap-logo');

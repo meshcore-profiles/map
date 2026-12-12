@@ -47,7 +47,6 @@ const Content = ({ label, color, icon }) => (
 	</>
 );
 
-// In panels and in the welcome setup.
 export const LocationBadge = ({ position }) => {
 	const badge = useBadge(position);
 
@@ -58,7 +57,6 @@ export const LocationBadge = ({ position }) => {
 	);
 };
 
-// At the head of the location panel: the same facts, with the coordinates, which can be selected and copied.
 export const LocationSummary = ({ position }) => {
 	const { label, color, icon } = useBadge(position);
 
@@ -73,7 +71,6 @@ export const LocationSummary = ({ position }) => {
 	);
 };
 
-// On the map, looking like the chips above it; a tap opens the location panel.
 export const FloatingLocationBadge = ({ position, onPress }) => {
 	const badge = useBadge(position);
 

@@ -21,7 +21,6 @@ const styles = StyleSheet.create({
 	pin: { position: 'absolute', width: PIN_SIZE, height: PIN_SIZE },
 });
 
-// The pin tip stays at the center of the map while the user moves the map beneath it.
 // Place the panel at the top to keep the map credits visible.
 export const LocationPickOverlay = ({ mapRef, ready = true, onConfirm, onCancel }) => {
 	const { t } = useI18n();

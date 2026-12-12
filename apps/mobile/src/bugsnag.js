@@ -21,7 +21,6 @@ const scrub = event => {
 	return true;
 };
 
-// Starts error reporting once the server's key (from /api/v1/app-config) and the user's choice are known; without a key it stays off.
 // Turning it off later keeps the notifier loaded but drops every report until it is turned on again. Only production builds report.
 export const syncBugsnag = (apiKey, allowed) => {
 	enabled = allowed;

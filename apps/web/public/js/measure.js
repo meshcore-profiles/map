@@ -214,7 +214,6 @@ export const initMeasureTool = ({ map, setPicker, escapeHtml, getNodes, showToas
 		toggle,
 		close: () => setActive(false),
 		loadFromUrlPoints,
-		// The part of the address that brings the shown measurement back; empty while the tool is closed.
 		getLinkQuery: () => active && path.getPoints().length ? buildMeasureQuery(path.getPoints()) : '',
 	};
 };

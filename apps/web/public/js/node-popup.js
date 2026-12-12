@@ -8,7 +8,7 @@ import { escapeHtml } from './pathtools.js';
 import { getPresetLabel } from './radio-presets.js';
 import { ownerCardPlaceholder, spotlightPlaceholder } from './owner-card.js';
 
-// The HTML of a node's popup (and the mobile node panel): header with QR code, info table, actions. Copy buttons carry data-copy-value and are handled by node-actions.js.
+// Copy buttons carry data-copy-value and are handled by node-actions.js.
 
 const typeName = type => t(`node:types.${NODE_TYPE_KEYS[type]}`);
 const statusDesc = status => t(`node:status.${status}`);

@@ -14,7 +14,7 @@ const OfflineDownloadContext = createContext(null);
 
 const refreshTileVersion = pin => followCurrentTiles(pin).catch(err => console.warn('Current tile version unknown:', err.message));
 
-// The saved areas and the one download that can run. It lives above the screen, so closing the panel does not stop a download.
+// It lives above the screen, so closing the panel does not stop a download.
 // The progress has its own context: it ticks every second, and only the offline panel has to follow it.
 export const OfflineAreasProvider = ({ children }) => {
 	const { t } = useI18n();
@@ -200,7 +200,6 @@ export const OfflineAreasProvider = ({ children }) => {
 		}
 	}, [activeId, finish, dropUnusedPin, report, t]);
 
-	// The OpenFreeMap style the saved areas are drawn with; null without any.
 	const style = useMemo(() => (pin ? pinStyle(pin.style, pin.tileJson) : null), [pin]);
 
 	const value = useMemo(() => ({ areas, loaded: pin !== undefined, style, savedAt: pin?.createdAt ?? null, start, resume, pause, remove, reload }), [areas, pin, style, start, resume, pause, remove, reload]);
@@ -214,5 +213,4 @@ export const OfflineAreasProvider = ({ children }) => {
 
 export const useOfflineAreas = () => useContext(OfflineAreasContext);
 
-// The running download: { id, name, bounds, percent, bytes, stalled }, null without one.
 export const useOfflineDownload = () => useContext(OfflineDownloadContext);

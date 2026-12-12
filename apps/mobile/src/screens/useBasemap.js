@@ -14,9 +14,7 @@ import { useOnResume } from '../state/useOnResume';
 import { readJson, writeJson } from '../storage/files';
 import { useToast } from '../ui/Toast';
 
-// How long a slow connection may keep the map from showing the style it already has.
 const SAVED_STYLE_GRACE_MS = 2000;
-// How often it is looked whether a failed map is due for another try.
 const RECOVERY_CHECK_MS = 15000;
 
 const styleFile = name => `basemap-style-${name.toLowerCase().replace(/[^a-z0-9]+/g, '-')}.json`;
@@ -32,7 +30,6 @@ const fetchStyle = async (url, options) => {
 	return style;
 };
 
-// A map whose data may not stay on the device: nothing is saved, so it needs a connection every time.
 const loadUnstoredStyle = async ({ provider, url }) => {
 	const style = await fetchStyle(url, { noStore: true });
 
@@ -73,7 +70,6 @@ export const useBasemap = ({ config, settings, update, enabled = true }) => {
 	const showToast = useToast();
 
 	const attributions = useMemo(() => tRaw('basemap:attribution') ?? {}, [tRaw]);
-	// The app's own keys from the server, replaced by the ones the user entered.
 	const language = settings.mapLanguage ?? SITES[settings.region].mapLanguage;
 	const basemaps = useMemo(() => createBasemaps(mergeApiKeys(config?.basemaps, settings.apiKeys), settings.region, language, attributions, mapPrefetches), [config, settings.apiKeys, settings.region, language, attributions]);
 	// Addresses that failed to load in this session. The wanted map is replaced only for the session: saving the fallback would keep the app on it for good, even after the keys are fixed or the network is back.
@@ -89,7 +85,6 @@ export const useBasemap = ({ config, settings, update, enabled = true }) => {
 		setFailureLog(log);
 	}, []);
 	const failures = useMemo(() => failuresByName(basemaps, failureLog), [basemaps, failureLog]);
-	// The styles loaded in this session, by address.
 	const [fetched, setFetched] = useState({});
 	// Addresses refused only after their saved style was already in use: asking for such a map again has to fetch it again.
 	const refused = useRef(new Set());
@@ -112,7 +107,6 @@ export const useBasemap = ({ config, settings, update, enabled = true }) => {
 	const [preview, setPreview] = useState(null);
 	const selected = preview ?? chosen;
 	const { wanted, active, usingFallback, followsDefault } = useMemo(() => resolveBasemap({ catalog: basemaps, selected, failures }), [basemaps, selected, failures]);
-	// The user's own map, which a preview does not change.
 	const own = useMemo(() => resolveBasemap({ catalog: basemaps, selected: chosen, failures }).active, [basemaps, chosen, failures]);
 	const activeBasemap = basemaps.byName(active);
 	// With saved areas OpenFreeMap is drawn with the style they were saved with, which needs no request.
@@ -245,7 +239,6 @@ export const useBasemap = ({ config, settings, update, enabled = true }) => {
 		setChoice(undefined);
 	}, [choice, active, readyStyle, update]);
 
-	// Vector maps get their labels in the chosen language (raster tiles come with the names drawn in).
 	const translated = Boolean(savedStyle) || (typeof activeBasemap.style === 'string' && !activeBasemap.localizedByUrl);
 	const localizedStyle = useMemo(() => readyStyle && translated ? localizeMapStyle(readyStyle, language) : readyStyle, [readyStyle, translated, language]);
 

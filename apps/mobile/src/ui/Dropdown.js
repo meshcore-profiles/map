@@ -20,8 +20,6 @@ const styles = StyleSheet.create({
 	itemText: { ...typography.body, flex: 1 },
 });
 
-// A menu that floats over the screen under the field (above it when there is no room below), like a browser's select; it does not push the content.
-// Value null shows the placeholder.
 export const Dropdown = ({ options, value, onChange, placeholder, accessibilityLabel }) => {
 	const { accentBright } = useTheme();
 	const insets = useSafeAreaInsets();
@@ -33,7 +31,6 @@ export const Dropdown = ({ options, value, onChange, placeholder, accessibilityL
 	const open = () => headRef.current?.measureInWindow((x, y, width, height) => setAnchor({ x, y, width, height }));
 	const close = () => setAnchor(null);
 
-	// The menu is as tall as its rows (up to the cap) and opens on the side with more room.
 	const menuStyle = () => {
 		const wanted = Math.min(MENU_MAX_HEIGHT, options.length * MIN_TOUCH);
 		const below = windowHeight - insets.bottom - (anchor.y + anchor.height) - MENU_GAP - spacing.sm;

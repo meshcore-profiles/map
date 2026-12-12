@@ -73,7 +73,6 @@ const LocationDot = ({ color }) => (
 	</View>
 );
 
-// How current what the map shows is: when each kind of data came, what it covers and how often it is refreshed, and what the device holds for use without a connection.
 const DataGroup = () => {
 	const { formatNumber, t } = useI18n();
 	const formatDownload = useDownloadTime();

@@ -71,7 +71,6 @@
 	margin: 0;
 }
 
-/* Both are .modal-close-btn, which is placed in the corner of a modal; here they stay in their row. */
 #measure-close-btn, .measure-remove {
 	position: static;
 	flex-shrink: 0;
@@ -123,7 +122,6 @@
 	gap: 2px 12px;
 	padding: 12px 14px;
 	background: linear-gradient(120deg, var(--red-glow), transparent 75%), var(--measure-card-bg);
-	/* Drawn under the border too: sized to the padding box, the gradient repeats and its red start shows in the right edge. */
 	background-origin: border-box;
 }
 
@@ -201,7 +199,6 @@
 	background: var(--chip-bg);
 }
 
-/* The line joining the numbers of two neighboring points. */
 #measure-list li:not(:last-child)::after {
 	position: absolute;
 	top: calc(50% + 12px);
@@ -394,7 +391,6 @@
 	max-width: max-content;
 }
 
-/* A gradient cannot be animated, so the button brightens and dims with a filter. */
 #measure-share-btn {
 	margin-left: auto;
 	background: var(--brand-gradient, var(--red));

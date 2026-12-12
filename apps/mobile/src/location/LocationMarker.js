@@ -10,7 +10,6 @@ const CIRCLE_STEPS = 64;
 const haloPaint = color => ({ 'circle-color': color, 'circle-opacity': 0.22, 'circle-radius': 18 });
 const dotPaint = color => ({ 'circle-color': color, 'circle-radius': 7, 'circle-stroke-width': 3, 'circle-stroke-color': colors.onAccent });
 
-// The area a rough position may be anywhere in.
 const accuracyArea = ({ lat, lon, accuracy }) => {
 	const ring = Array.from({ length: CIRCLE_STEPS + 1 }, (_, step) => {
 		const point = destinationPoint({ lat, lng: lon }, 360 / CIRCLE_STEPS * (step % CIRCLE_STEPS), accuracy);

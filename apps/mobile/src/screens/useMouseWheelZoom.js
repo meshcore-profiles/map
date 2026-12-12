@@ -7,7 +7,6 @@ const EASE_MS = 150;
 // While one roll of the wheel is eased, the next notch builds on where the camera is going, not on where it is; a pause drops that target.
 const TARGET_KEEP_MS = EASE_MS + 100;
 
-// The mouse wheel zooms the map where the pointer is, which is what an emulator or a device with a mouse expects. Only where the native module is built in.
 export const useMouseWheelZoom = ({ mapRef, cameraRef, enabled }) => {
 	const { width, height } = useWindowDimensions();
 	const size = useRef({ width, height });

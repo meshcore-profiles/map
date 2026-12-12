@@ -10,7 +10,6 @@ const styles = StyleSheet.create({
 
 const TONES = { good: colors.green, warn: colors.amber };
 
-// A small mark next to a label. tone: 'good', 'warn', or 'neutral' for a plain fact.
 export const Badge = ({ label, tone = 'good' }) => {
 	const color = TONES[tone];
 

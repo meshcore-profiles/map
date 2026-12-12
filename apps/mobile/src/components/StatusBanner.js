@@ -4,7 +4,6 @@ import { useRegionSwitch } from '../state/useRegionSwitch';
 import { Notice } from '../ui/Notice';
 import { SwipeUpDismiss } from '../ui/SwipeUpDismiss';
 
-// What the node synchronization has to say for as long as it lasts, apart from the progress of a download (NodesNotice).
 export const StatusBanner = () => {
 	const { t } = useI18n();
 	const { nodes, sync, refresh } = useNodes();

@@ -3,7 +3,6 @@ import { initModal } from './modal.js';
 import { dismissToast, showToast } from './toast.js';
 import { t } from './i18n.js';
 
-// An icon button shows a check mark for a moment after copying, then goes back to the copy icon.
 const markCopied = button => {
 	const use = button.querySelector('use');
 	if (!use) return;
@@ -17,7 +16,6 @@ const markCopied = button => {
 	}, COPY_FEEDBACK_MS);
 };
 
-// The buttons of node details: copying, and adding the contact in the MeshCore app.
 export const initNodeActions = () => {
 	const errorText = document.getElementById('contact-error-text');
 	const errorModal = initModal(null, 'contact-error-overlay', { closeOnOutsideClick: true });

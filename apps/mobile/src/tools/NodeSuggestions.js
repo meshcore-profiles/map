@@ -13,7 +13,6 @@ const styles = StyleSheet.create({
 	empty: { ...typography.secondary, padding: spacing.md },
 });
 
-// The nodes matching what is typed into a tool's field; nothing for an empty query. exclude(node) leaves out those the field cannot take.
 export const NodeSuggestions = ({ nodes, query, exclude, onSelect }) => {
 	const { t } = useI18n();
 	const found = useNodeSearch(nodes, query);

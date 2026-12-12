@@ -25,10 +25,9 @@ export const BasemapSheet = ({ onClose, basemaps, view, onSelect, onOpenOffline,
 	const { areas } = useOfflineAreas();
 	const areaBytes = areas.reduce((sum, area) => sum + area.bytes, 0);
 
-	// A map that only lacks a key stays tappable: it leads to the place where one is entered.
 	const needsKey = item => item.disabled;
 
-	// Every map says whether it is for use with a connection only or without one too. Only the latter may be advertised as offline (basemap-config.js).
+	// Only maps whose terms allow it may be advertised as offline (basemap-config.js).
 	const offlineBadge = item => item.offline ? <Badge label={t('mobile:basemap.offline')} /> : <Badge tone="neutral" label={t('mobile:basemap.online')} />;
 
 	const problemBadge = (item, failed) => {
@@ -37,7 +36,6 @@ export const BasemapSheet = ({ onClose, basemaps, view, onSelect, onOpenOffline,
 		return failed ? <Badge tone="warn" label={t('basemap:unavailable')} /> : null;
 	};
 
-	// Picking the default map goes back to following the default.
 	const choose = name => {
 		onSelect(name === basemaps.defaultName ? null : name);
 		onClose();
@@ -45,7 +43,6 @@ export const BasemapSheet = ({ onClose, basemaps, view, onSelect, onOpenOffline,
 
 	const option = item => {
 		const { failed, shownInstead } = basemapItemState(item.name, view, view.failures);
-		// Following the default, the default map is the selected one.
 		const selected = item.name === view.wanted;
 		// Why the wanted map was replaced is already said above the list.
 		const description = failed && !(view.usingFallback && selected) ? view.describeFailure(item.name) : info?.[item.name];

@@ -21,7 +21,6 @@ const styles = StyleSheet.create({
 	key: { ...typography.mono, lineHeight: 17 },
 });
 
-// The node's marker as the map draws it: a companion's disc takes its color and letters from the name, any other node shows how recently it was updated.
 const Marker = ({ node }) => {
 	if (node.type !== 1) {
 		const image = NODE_IMAGES[`${NODE_TYPE_ICON_NAMES[node.type]}-${node.status}`];
@@ -38,7 +37,7 @@ const Marker = ({ node }) => {
 	);
 };
 
-// A found node in a list of search results. onPress gets the node, so one function serves the whole list.
+// onPress gets the node, so one function serves the whole list.
 export const NodeResult = memo(({ node, onPress }) => {
 	const { t } = useI18n();
 	const state = node.type === 1 ? t('node:types.client') : t(`node:status.${node.status}`);

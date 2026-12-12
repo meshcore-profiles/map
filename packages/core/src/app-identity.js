@@ -1,4 +1,3 @@
-// SHA-1 of an Android signing certificate as providers expect it in "X-Android-Cert": 40 hex digits, written with or without colons.
 const SHA1_PATTERN = /^[0-9a-f]{2}(?::?[0-9a-f]{2}){19}$/i;
 
 // Lower-case hex without colons, or null when the value is not a SHA-1 fingerprint.
