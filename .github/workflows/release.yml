@@ -70,7 +70,7 @@ jobs:
           name: release-notes
           path: ${{ runner.temp }}/release-notes.md
           if-no-files-found: error
-          retention-days: 1
+          retention-days: 2
 
       - run: npm ci
 
@@ -159,7 +159,7 @@ jobs:
           name: android-${{ needs.prepare.outputs.version }}-${{ needs.prepare.outputs.sha }}
           path: dist/*
           if-no-files-found: error
-          retention-days: 1
+          retention-days: 2
 
       - name: Remove the keystore
         if: always()
@@ -225,7 +225,7 @@ jobs:
           name: ios-${{ needs.prepare.outputs.version }}-${{ needs.prepare.outputs.sha }}
           path: dist/*
           if-no-files-found: error
-          retention-days: 1
+          retention-days: 2
 
   publish:
     name: Create draft release
