@@ -518,10 +518,11 @@ const seo = buildSeo(locals); %>
 </div>
 
 <div class="modal-overlay" id="changelog-overlay" hidden>
-	<div class="settings-panel" id="changelog-panel" role="dialog" aria-modal="true" aria-label="<%= t('legend:changelog') %>">
+	<div class="settings-panel" id="changelog-panel" role="dialog" aria-modal="true" aria-labelledby="changelog-title">
 		<button type="button" class="modal-close-btn" id="changelog-close-btn" aria-label="<%= t('common:close') %>">
 			<svg class="icon" aria-hidden="true"><use href="/icons/icons.svg#close"></use></svg>
 		</button>
+		<h2 class="modal-title" id="changelog-title"><%= t('legend:changelog') %></h2>
 		<ul id="changelog-list"></ul>
 	</div>
 </div>

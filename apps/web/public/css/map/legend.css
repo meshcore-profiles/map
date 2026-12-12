@@ -4,7 +4,9 @@
 }
 
 .settings-panel#changelog-panel {
-	max-width: 920px;
+	overflow: hidden;
+	gap: 12px;
+	max-width: 800px;
 	max-height: 65dvh;
 }
 
@@ -136,13 +138,25 @@
 	flex-shrink: 0;
 }
 
+#changelog-title {
+	margin: 0;
+}
+
 #changelog-list {
 	display: flex;
+	overflow-y: auto;
 	flex-direction: column;
 	gap: 16px;
+	min-height: 0;
 	margin: 0;
-	padding: 0;
+	padding: 0 8px 0 0;
+	overscroll-behavior: contain;
 	list-style: none;
+}
+
+.changelog-version {
+	padding-top: 14px;
+	border-top: 1px solid var(--border);
 }
 
 .changelog-version-title {
@@ -151,13 +165,13 @@
 	gap: 8px;
 	margin-bottom: 6px;
 	color: var(--text);
-	font-size: 17px;
+	font-size: 20px;
 	font-weight: 700;
 }
 
 .changelog-version-date {
 	color: var(--text-muted);
-	font-size: 13px;
+	font-size: 15px;
 	font-weight: 400;
 	text-decoration: none;
 	cursor: default;

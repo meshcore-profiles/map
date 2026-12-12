@@ -6,10 +6,10 @@
 			"changes": [
 				"Punkt na liście pomiaru odległości można teraz kliknąć, aby <a href='/videos/measure-tool.mp4' target='_blank' rel='noopener'>przejść do niego na mapie</a>.",
 				"Wyniki wyszukiwania pokazują te same znaczniki co mapa, z kolorem zależnym od aktywności węzła.",
-				"W oknie informacji dodano odnośnik do aplikacji w Google Play i datę wydania strony.",
+				"Dodano odnośniki do aplikacji w Google Play i datę wydania strony.",
 				"Poprawiono ikonę ustawień i wygląd panelu pomiaru.",
 				"Naprawiono problemy z Esri Hybrid, które występowały w niektórych przypadkach.",
-				"Na globalnej mapie pojawiła się informacja o aplikacji w Google Play.",
+				"Poprawiono nieco wygląd okna „Lista zmian”.",
 				"Inne poprawki jakościowe."
 			]
 		},
@@ -19,7 +19,7 @@
 			"changes": [
 				"Endpointy API przeniesiono pod /api/v1.",
 				"Link kontaktu, kod QR i przycisk „Dodaj kontakt” są teraz tworzone w przeglądarce, dzięki czemu pobierana lista węzłów jest mniejsza.",
-				"Na polskiej mapie można zapisać się do zamkniętych testów alpha MeshCore Flashera.",
+				"Na polskiej mapie można zapisać się do zamkniętych testów alpha <a href='https://flasher.meshcorepolska.org' target='_blank' rel='noopener'>MeshCore Flashera</a>.",
 				"Inne poprawki jakościowe."
 			]
 		},

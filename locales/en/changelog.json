@@ -6,10 +6,10 @@
 			"changes": [
 				"A point on the distance measurement list can now be clicked to <a href='/videos/measure-tool.mp4' target='_blank' rel='noopener'>jump to it on the map</a>.",
 				"Search results show the same markers as the map, colored by how active the node is.",
-				"The info window now links to the app on Google Play and shows the release date of the site.",
+				"Added links to the app on Google Play and the release date of the site.",
 				"Improved the settings icon and the look of the measurement panel.",
 				"Fixed problems with Esri Hybrid that occurred in some cases.",
-				"The global map now points to the app on Google Play.",
+				"Slightly improved the look of the \"Changelog\" window.",
 				"Other quality improvements."
 			]
 		},
@@ -19,7 +19,7 @@
 			"changes": [
 				"The API endpoints moved under /api/v1.",
 				"The contact link, the QR code and the \"Add contact\" button are now built in the browser, which makes the downloaded node list smaller.",
-				"The Polish map offers signing up for the closed alpha tests of MeshCore Flasher.",
+				"The Polish map offers signing up for the closed alpha tests of <a href='https://flasher.meshcoreprofiles.com' target='_blank' rel='noopener'>MeshCore Flasher</a>.",
 				"Other quality improvements."
 			]
 		},
