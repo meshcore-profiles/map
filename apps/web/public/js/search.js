@@ -1,5 +1,4 @@
 import { searchNodes } from '/core/nodes.js';
-import { NODE_TYPE_ICON_NAMES } from '/core/colors.js';
 import * as ntools from './node-utils.js';
 import { positionDropdown } from './dropdown-position.js';
 import { escapeHtml } from './pathtools.js';
@@ -18,7 +17,7 @@ const highlightString = (source, toHighlight) => {
 
 export const nodeResultItems = (nodes, query) => nodes.map((node, index) => `
 	<li data-index="${index}">
-		<svg width="22" height="22"><use href="/icons/node-types.svg#${NODE_TYPE_ICON_NAMES[node.type]}-plain"></use></svg>
+		<span class="node-result-icon update-${node.status}" aria-hidden="true">${ntools.nodeIconSvg(node)}</span>
 		<div class="search-text">
 			<h6>${highlightString(node.adv_name, query)}</h6>
 			<div class="search-pkey">${highlightString(ntools.truncateKey(node.public_key), query)}</div>

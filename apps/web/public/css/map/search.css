@@ -44,9 +44,16 @@
 	cursor: pointer;
 }
 
-.node-results li svg {
+.node-result-icon {
 	flex-shrink: 0;
-	color: var(--red-bright);
+	width: 28px;
+	height: 28px;
+}
+
+.node-result-icon svg {
+	display: block;
+	width: 100%;
+	height: 100%;
 }
 
 .node-results li:hover, .node-results li.active {

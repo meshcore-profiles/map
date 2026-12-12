@@ -1,4 +1,4 @@
-import { SITES, GITHUB_URL } from '@meshcore-map/core/sites';
+import { SITES, GITHUB_URL, PLAY_URL } from '@meshcore-map/core/sites';
 import { DELETION_EMAIL } from '@meshcore-map/core/deletion';
 import { ORGANIZATIONS } from '../../../global/utils/seo.js';
 const DISCORD_URL = 'https://meshcorepolska.org/discord';
@@ -7,6 +7,7 @@ const DISCORD_URL = 'https://meshcorepolska.org/discord';
 const withBrand = shared => ({
 	...shared,
 	githubUrl: GITHUB_URL,
+	playUrl: PLAY_URL,
 	discordUrl: DISCORD_URL,
 	brandNameHtml: shared.brandAccent ? shared.brandName.replace(shared.brandAccent, `<strong>${shared.brandAccent}</strong>`) : shared.brandName,
 });
@@ -21,6 +22,7 @@ const poland = {
 	showRegionToggle: true,
 	domain: new URL(SITES.pl.origin).host,
 	testerSignup: true,
+	playBanner: false,
 	deletionEmail: DELETION_EMAIL,
 	organization: ORGANIZATIONS.pl,
 	currency: 'PLN',
@@ -39,6 +41,7 @@ const global = {
 	showRegionToggle: false,
 	domain: new URL(SITES.all.origin).host,
 	testerSignup: false,
+	playBanner: true,
 	deletionEmail: DELETION_EMAIL,
 	crossLinks: { pl: SITES.pl.origin },
 	shortName: 'MeshCore',

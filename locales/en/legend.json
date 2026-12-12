@@ -14,5 +14,6 @@
 	"siteVersion": "Site version: v{{version}}",
 	"dataUpdated": "Data updated:",
 	"iconLicenses": "Icon licenses",
-	"changelog": "Changelog"
+	"changelog": "Changelog",
+	"getApp": "Get MeshCore Map on Google Play"
 }

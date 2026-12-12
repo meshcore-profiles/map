@@ -1,6 +1,7 @@
 // Data of the two public sites that the website, its server config (apps/web/config/sites.js) and the mobile app all need.
 // Keyed by region: 'pl' is the Polish site, 'all' the global one.
 export const GITHUB_URL = 'https://github.com/meshcore-profiles/map';
+export const PLAY_URL = 'https://play.google.com/store/apps/details?id=com.sefinek.meshcoremap';
 
 export const SITES = {
 	pl: {

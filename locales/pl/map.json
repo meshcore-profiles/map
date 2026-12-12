@@ -54,6 +54,10 @@
 		"unknown": "nieznany rozmiar"
 	},
 	"banners": {
+		"play": {
+			"title": "MeshCore Map na Androida",
+			"text": "Miej mapę węzłów zawsze przy sobie. Zapisz wybrane obszary i przeglądaj je bez internetu, w terenie i w sytuacjach kryzysowych."
+		},
 		"app": {
 			"title": "Otworzyć w aplikacji MeshCore Map?",
 			"text": "Interaktywna i wydajna mapa zawsze pod ręką. Przeglądaj zapisane obszary i dane węzłów także bez dostępu do internetu.",

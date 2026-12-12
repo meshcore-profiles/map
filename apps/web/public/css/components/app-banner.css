@@ -1,5 +1,5 @@
 #app-banner,
-#tester-banner:not([hidden]) {
+.promo-banner:not([hidden]) {
 	position: fixed;
 	right: 12px;
 	bottom: calc(12px + env(safe-area-inset-bottom));
@@ -20,7 +20,7 @@
 	animation: app-banner-in 0.3s var(--ease);
 }
 
-#tester-banner:not([hidden]) {
+.promo-banner:not([hidden]) {
 	max-width: 660px;
 }
 
@@ -48,12 +48,12 @@
 	color: var(--text-muted);
 }
 
-#tester-banner .app-banner-text {
+.promo-banner .app-banner-text {
 	gap: 0;
 	font-size: 16px;
 }
 
-#tester-banner .app-banner-text strong {
+.promo-banner .app-banner-text strong {
 	font-size: 20px;
 	line-height: 1.25;
 }
@@ -62,6 +62,10 @@
 	display: flex;
 	justify-content: flex-end;
 	gap: 8px;
+}
+
+#play-banner .app-banner-actions {
+	justify-content: space-between;
 }
 
 .app-banner-actions > * {
@@ -77,7 +81,18 @@
 	cursor: pointer;
 }
 
+.app-banner-actions > .play-badge {
+	min-height: 0;
+	padding: 0;
+	border: 0;
+}
+
+.play-badge img {
+	display: block;
+}
+
 .app-banner-dismiss {
+	align-self: center;
 	background: transparent;
 	color: var(--text-muted);
 }

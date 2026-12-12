@@ -6,15 +6,21 @@ import { readStored, writeStored } from './storage.js';
 const MCMAP_DISMISSED_KEY = 'appBannerDismissedAt';
 const MCMAP_DISMISS_FOR_MS = 14 * 24 * 60 * 60 * 1000;
 
+const PLAY_DISMISSED_KEY = 'playBannerDismissedAt';
+const PLAY_DISMISS_FOR_MS = 30 * 24 * 60 * 60 * 1000;
+
 const saveDismissedAt = key => writeStored(key, String(Date.now()));
+const isDismissed = (key, duration) => {
+	const dismissedAt = readStored(key);
+	return dismissedAt !== null && Date.now() - Number(dismissedAt) < duration;
+};
 
 // Offers to open a shared link (a node or a map view) in the app; Android only, and not inside an installed PWA.
 export const initMeshCoreMapBanner = () => {
 	const standalone = matchMedia('(display-mode: standalone)').matches;
 	if (!isAndroid(navigator.userAgent) || standalone || !isMapLink(location.search)) return;
 
-	const dismissedAt = readStored(MCMAP_DISMISSED_KEY);
-	if (dismissedAt !== null && Date.now() - Number(dismissedAt) < MCMAP_DISMISS_FOR_MS) return;
+	if (isDismissed(MCMAP_DISMISSED_KEY, MCMAP_DISMISS_FOR_MS)) return;
 
 	const banner = document.createElement('aside');
 	banner.id = 'app-banner';
@@ -49,4 +55,21 @@ export const initMeshCoreMapBanner = () => {
 
 	banner.append(text, actions);
 	document.body.append(banner);
+};
+
+// Advertises the app on the sites whose page carries the banner. It is for Android only, so iOS is left alone, and so is an installed PWA.
+export const initPlayBanner = () => {
+	const banner = document.getElementById('play-banner');
+	const ios = (/iPad|iPhone|iPod/).test(navigator.userAgent);
+	// One banner at a time: the offer to open a shared link in the app goes first.
+	if (!banner || ios || matchMedia('(display-mode: standalone)').matches || document.getElementById('app-banner')) return;
+	if (isDismissed(PLAY_DISMISSED_KEY, PLAY_DISMISS_FOR_MS)) return;
+
+	const close = () => {
+		saveDismissedAt(PLAY_DISMISSED_KEY);
+		banner.remove();
+	};
+	banner.querySelector('.app-banner-dismiss').addEventListener('click', close);
+	banner.querySelector('.play-badge').addEventListener('click', close);
+	banner.hidden = false;
 };

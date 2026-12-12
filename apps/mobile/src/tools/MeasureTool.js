@@ -30,6 +30,8 @@ const MARKER_SIZE = 24;
 // A row of the points is only as tall as it looks; the remove button reaches the touch size with its hit slop, not with its box.
 const POINT_ROW_HEIGHT = 36;
 const LABEL_MENU_WIDTH = 170;
+// Degrees shown around a point the map is moved to: a few hundred meters each way.
+const POINT_MARGIN = 0.003;
 
 const styles = StyleSheet.create({
 	summary: { ...card, borderWidth: 1, gap: 2 },
@@ -49,6 +51,7 @@ const styles = StyleSheet.create({
 	linkDown: { bottom: 0 },
 	number: { width: MARKER_SIZE, height: MARKER_SIZE, borderRadius: radius.full, borderWidth: 2, borderColor: colors.blue, backgroundColor: `${colors.blue}40`, alignItems: 'center', justifyContent: 'center' },
 	numberText: { ...typography.small, color: colors.text, fontWeight: '700' },
+	goto: { flex: 1, alignSelf: 'stretch', flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
 	name: { ...typography.body, flex: 1 },
 	distance: { ...typography.mono, color: colors.text, fontWeight: '700', backgroundColor: colors.chip, borderRadius: radius.full, paddingHorizontal: spacing.sm, paddingVertical: 2 },
 	remove: { width: POINT_ROW_HEIGHT, height: POINT_ROW_HEIGHT, alignItems: 'center', justifyContent: 'center' },
@@ -90,6 +93,8 @@ export const MeasureTool = ({ ctx }) => {
 
 	const segments = useMemo(() => pathSegments(points), [points]);
 	const total = totalDistance(segments);
+	// Fitted rather than flown to, so the point lands above the panel.
+	const showPoint = ({ lat, lng }) => fitTo(boundsOf([{ lat: lat - POINT_MARGIN, lng: lng - POINT_MARGIN }, { lat: lat + POINT_MARGIN, lng: lng + POINT_MARGIN }]));
 	const nameOf = (p, i) => labelMode === 'name' && !p.label && p.key ? truncateKey(p.key) : labelOf(p, i);
 	const meshPath = buildMeshCorePath(points, hashSize);
 
@@ -132,13 +137,15 @@ export const MeasureTool = ({ ctx }) => {
 						<View style={styles.points}>
 							{points.map((point, i) => (
 								<View key={i} style={styles.point}>
-									<View style={styles.marker}>
-										{i > 0 && <View style={[styles.link, styles.linkUp]} />}
-										{i < points.length - 1 && <View style={[styles.link, styles.linkDown]} />}
-										<View style={styles.number}><Text style={styles.numberText}>{i + 1}</Text></View>
-									</View>
-									<Text style={styles.name} numberOfLines={1}>{nameOf(point, i)}</Text>
-									{i > 0 && <Text style={styles.distance}>+{formatDistance(segments[i - 1].distance)}</Text>}
+									<Touchable style={styles.goto} onPress={() => showPoint(point)}>
+										<View style={styles.marker}>
+											{i > 0 && <View style={[styles.link, styles.linkUp]} />}
+											{i < points.length - 1 && <View style={[styles.link, styles.linkDown]} />}
+											<View style={styles.number}><Text style={styles.numberText}>{i + 1}</Text></View>
+										</View>
+										<Text style={styles.name} numberOfLines={1}>{nameOf(point, i)}</Text>
+										{i > 0 && <Text style={styles.distance}>+{formatDistance(segments[i - 1].distance)}</Text>}
+									</Touchable>
 									<Touchable style={styles.remove} hitSlop={(MIN_TOUCH - POINT_ROW_HEIGHT) / 2} onPress={() => setPoints(current => current.filter((_, index) => index !== i))} accessibilityLabel={t('measure:removePoint', { n: i + 1 })}>
 										<Icon name="close" size={16} color={colors.textMuted} />
 									</Touchable>

@@ -10,6 +10,7 @@ const STORAGE_KEY = 'measureToolPoints';
 const LABEL_MODE_STORAGE_KEY = 'measureLabelMode';
 const HASH_SIZE_STORAGE_KEY = 'measurePathHashSize';
 const POINT_HIT_RADIUS_PX = 14;
+const POINT_ZOOM = 16;
 
 const loadSavedPoints = () => {
 	const raw = readStoredJson(STORAGE_KEY);
@@ -82,9 +83,11 @@ export const initMeasureTool = ({ map, setPicker, escapeHtml, getNodes, showToas
 
 			return `
 				<li>
-					<span class="measure-number">${i + 1}</span>
-					<span class="measure-name" title="${label}">${label}</span>
-					${i ? `<span class="measure-distance">+${formatDistance(segments[i - 1].distance)}</span>` : ''}
+					<button type="button" class="measure-goto" data-goto="${i}">
+						<span class="measure-number">${i + 1}</span>
+						<span class="measure-name" title="${label}">${label}</span>
+						${i ? `<span class="measure-distance">+${formatDistance(segments[i - 1].distance)}</span>` : ''}
+					</button>
 					<button type="button" class="modal-close-btn measure-remove" data-index="${i}" title="${remove}" aria-label="${remove}"><svg class="icon" aria-hidden="true"><use href="/icons/icons.svg#close"></use></svg></button>
 				</li>
 			`;
@@ -180,6 +183,13 @@ export const initMeasureTool = ({ map, setPicker, escapeHtml, getNodes, showToas
 	});
 
 	listEl.addEventListener('click', e => {
+		const goto = e.target.closest('[data-goto]')?.dataset.goto;
+		if (goto !== undefined) {
+			const { lat, lng } = path.getPoints()[Number(goto)];
+			map.flyTo([lat, lng], Math.max(map.getZoom(), POINT_ZOOM));
+			return;
+		}
+
 		const index = e.target.closest('[data-index]')?.dataset.index;
 		if (index === undefined) return;
 

@@ -1,7 +1,6 @@
 /* global L */
 import * as ntools from './node-utils.js';
 import { NODE_STATUSES } from '/core/nodes.js';
-import { NODE_TYPE_ICON_NAMES } from '/core/colors.js';
 
 const createIcon = (html, className) => L.divIcon({ html, className, iconSize: [32, 32], iconAnchor: [17, 17], popupAnchor: [0, -16] });
 
@@ -19,7 +18,7 @@ const getClientIcon = (text, color) => {
 
 const typeIcons = Object.fromEntries(NODE_STATUSES.map(status => [status,
 	Object.fromEntries([2, 3, 4].map(type => [type,
-		createIcon(`<svg width="32" height="32"><use href="/icons/node-types.svg#${NODE_TYPE_ICON_NAMES[type]}"></use></svg>`, `svg-node-icon update-${status}`),
+		createIcon(ntools.nodeIconSvg({ type }, 'width="32" height="32"'), `svg-node-icon update-${status}`),
 	])),
 ]));
 

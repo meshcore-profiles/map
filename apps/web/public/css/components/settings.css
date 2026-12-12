@@ -35,11 +35,6 @@
 	background: var(--bg-panel-hover);
 }
 
-.settings-version time {
-	text-decoration: none;
-	cursor: inherit;
-}
-
 .settings-version span {
 	color: var(--text);
 	font-weight: 500;

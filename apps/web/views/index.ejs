@@ -1,3 +1,4 @@
+<% const releaseDateText = releaseDate && new Intl.DateTimeFormat(languageCode, { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(releaseDate)); -%>
 <!DOCTYPE html>
 <% const _curMeta = languages.find(l => l.code === languageCode) || languages[0];
 const _titleBrand = site.shortName || site.brandName;
@@ -249,8 +250,24 @@ const seo = buildSeo(locals); %>
 	</div>
 </div>
 
+<% const playBadge = `/images/google-play-badge-${languageCode === 'pl' ? 'pl' : 'en'}.png`; %>
+<% if (site.playBanner) { %>
+<aside id="play-banner" class="promo-banner" aria-label="<%= t('map:banners.play.title') %>" hidden>
+	<div class="app-banner-text">
+		<strong><%= t('map:banners.play.title') %></strong>
+		<span><%= t('map:banners.play.text') %></span>
+	</div>
+	<div class="app-banner-actions">
+		<button type="button" class="app-banner-dismiss"><%= t('common:notNow') %></button>
+		<a class="play-badge" href="<%= site.playUrl %>" target="_blank" rel="noopener">
+			<img src="<%= playBadge %>" alt="<%= t('legend:getApp') %>" width="128" height="38">
+		</a>
+	</div>
+</aside>
+<% } %>
+
 <% if (site.testerSignup) { %>
-<aside id="tester-banner" aria-label="<%= t('map:testers.banner.title') %>" hidden>
+<aside id="tester-banner" class="promo-banner" aria-label="<%= t('map:testers.banner.title') %>" hidden>
 	<div class="app-banner-text">
 		<strong><%= t('map:testers.banner.title') %></strong>
 		<span><%= t('map:testers.banner.text') %></span>
@@ -308,7 +325,7 @@ const seo = buildSeo(locals); %>
 			</div>
 			<button type="button" class="settings-version" id="settings-version" title="<%= t('settings:release.openChangelog') %>">
 				<span><%= t('settings:release.version', { version: v }) %></span>
-				<% if (releaseDate) { %><time datetime="<%= releaseDate %>"><%= t('settings:release.date', { date: languageCode === 'pl' ? releaseDate.split('-').reverse().join('.') : releaseDate }) %></time><% } %>
+				<% if (releaseDate) { %><time datetime="<%= releaseDate %>"><%= t('settings:release.date', { date: releaseDateText }) %></time><% } %>
 			</button>
 		</aside>
 
@@ -483,13 +500,19 @@ const seo = buildSeo(locals); %>
 			</div>
 		</div>
 
+		<a id="legend-app" href="<%= site.playUrl %>" target="_blank" rel="noopener">
+			<img src="<%= playBadge %>" alt="<%= t('legend:getApp') %>" width="148" height="44" loading="lazy">
+		</a>
+
 		<div id="legend-footer">
 			<div id="legend-footer-meta">
-				<div><%= t('legend:siteVersion', { version: v }) %></div>
+				<div><%= t('legend:siteVersion', { version: v }) %><% if (releaseDate) { %> (<time datetime="<%= releaseDate %>"><%= releaseDateText %></time>)<% } %></div>
 				<div><%= t('legend:dataUpdated') %> <span id="legend-updated-at">-</span></div>
-				<a href="/icons/THIRD_PARTY_LICENSES.txt" target="_blank" rel="noopener"><%= t('legend:iconLicenses') %></a>
 			</div>
-			<button type="button" class="btn btn-outline" id="changelog-toggle"><%= t('legend:changelog') %></button>
+			<div id="legend-footer-actions">
+				<a class="btn btn-outline" href="/icons/THIRD_PARTY_LICENSES.txt" target="_blank" rel="noopener"><%= t('legend:iconLicenses') %></a>
+				<button type="button" class="btn btn-outline" id="changelog-toggle"><%= t('legend:changelog') %></button>
+			</div>
 		</div>
 	</div>
 </div>

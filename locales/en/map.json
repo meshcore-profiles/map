@@ -50,6 +50,10 @@
 		"unknown": "unknown size"
 	},
 	"banners": {
+		"play": {
+			"title": "MeshCore Map for Android",
+			"text": "Take the node map with you. Save the areas you need and browse them without internet access, in the field and in emergencies."
+		},
 		"app": {
 			"title": "Open in the MeshCore Map app?",
 			"text": "Keep a fast, interactive map handy. Browse saved map areas and node data even without an internet connection.",
