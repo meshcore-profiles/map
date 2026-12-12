@@ -1,9 +1,6 @@
 name: Release (Android)
 
 on:
-  push:
-    branches: [main]
-    paths: [apps/mobile/app.json]
   workflow_dispatch:
     inputs:
       release:
@@ -30,7 +27,7 @@ jobs:
           submodules: true
           fetch-depth: 0
 
-      # A push to main that sets a version without a release yet publishes it, tagging that commit as mobile-vX.Y.Z; a manual run publishes it only when asked to, otherwise it just builds the artifact.
+      # A run publishes the release only when asked to and the version has none yet, tagging the commit as mobile-vX.Y.Z; otherwise it just builds the artifact.
       - name: Decide whether this version is released
         id: plan
         env:
@@ -38,7 +35,7 @@ jobs:
         run: |
           version=$(node -p "require('./apps/mobile/app.json').expo.version")
           release=false
-          if { [ "$GITHUB_EVENT_NAME" = push ] || [ "$MANUAL_RELEASE" = true ]; } && ! git rev-parse -q --verify "refs/tags/mobile-v$version" > /dev/null; then
+          if [ "$MANUAL_RELEASE" = true ] && ! git rev-parse -q --verify "refs/tags/mobile-v$version" > /dev/null; then
             node global/tools/github-release-notes.js "$version" > /dev/null
             release=true
           fi
@@ -47,7 +44,6 @@ jobs:
 
   android:
     needs: plan
-    if: github.event_name == 'workflow_dispatch' || needs.plan.outputs.release == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 60
     permissions:

@@ -121,7 +121,7 @@ GET /api/v1/nodes?region=all
 ## Credits and sources
 This project is based on [map.meshcore.io](https://github.com/meshcore-dev/map.meshcore.io) by [recrof](https://github.com/recrof) (Rastislav Vysoký).
 
-The website and mobile app use icons from Material Symbols, Feather, Gravity UI, and Qlementine Icons. See the [icon credits and licenses](apps/web/public/icons/THIRD_PARTY_LICENSES.txt).
+The website and mobile app use icons from Feather, Gravity UI, and Qlementine Icons. See the [icon credits and licenses](apps/web/public/icons/THIRD_PARTY_LICENSES.txt).
 
 The Sefinek API provides elevation data from the [GEDTM30](https://codeberg.org/openlandmap/GEDTM30) dataset developed by OpenLandMap (Ho and Hengl, [doi:10.5281/zenodo.14900181](https://doi.org/10.5281/zenodo.14900181)). The dataset is available under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
