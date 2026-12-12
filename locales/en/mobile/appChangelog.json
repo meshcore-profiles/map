@@ -1,6 +1,18 @@
 {
 	"entries": [
 		{
+			"version": "0.1.4",
+			"date": "2026-12-12",
+			"changes": [
+				"After a crash, the app now shows the error details and lets you try again.",
+				"Added a setting that lets you hide the Android navigation bar.",
+				"Panels remember expanded sections and scroll position.",
+				"Added licenses and the privacy policy to the app information.",
+				"Fixed an error that prevented the Esri Hybrid map from working.",
+				"Other enhancements and fixes."
+			]
+		},
+		{
 			"version": "0.1.3",
 			"date": "2026-12-11",
 			"changes": [

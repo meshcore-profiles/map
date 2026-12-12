@@ -1,5 +1,4 @@
 import { Component, useState, useSyncExternalStore } from 'react';
-import Constants from 'expo-constants';
 import { Alert, Platform, StyleSheet, Text } from 'react-native';
 import { isReporting, notifyError, reportCrash, reportDelivery } from '../bugsnag';
 import { APP_VERSION, BUILD } from '../config';
@@ -26,10 +25,7 @@ const describeError = error => {
 
 const describeSystem = () => Platform.OS === 'android' ? `Android ${Platform.constants.Release} (API ${Platform.Version})` : `iOS ${Platform.Version}`;
 
-const describeVersion = () => [`v${APP_VERSION}`, Constants.expoConfig.android?.versionCode, BUILD.commit]
-	.filter(Boolean)
-	.map((part, index) => index ? `(${part})` : part)
-	.join(' ');
+const describeVersion = () => [`v${APP_VERSION}`, BUILD.commit && `(${BUILD.commit})`].filter(Boolean).join(' ');
 
 const reportStatus = (fatal, delivery) => {
 	if (!isReporting()) return 'off';

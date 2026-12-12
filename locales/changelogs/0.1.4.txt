@@ -1,0 +1,16 @@
+<en-US>
+• After a crash, the app now shows the error details and lets you try again.
+• Added a setting that lets you hide the Android navigation bar.
+• Panels remember expanded sections and scroll position.
+• Added licenses and the privacy policy to the app information.
+• Fixed an error that prevented the Esri Hybrid map from working.
+• Other enhancements and fixes.
+</en-US>
+<pl-PL>
+• Po awarii aplikacja pokazuje teraz szczegóły błędu i pozwala spróbować ponownie.
+• Dodano ustawienie, które pozwala ukryć pasek nawigacji Androida.
+• Panele pamiętają rozwinięte sekcje i miejsce przewinięcia.
+• W informacjach o aplikacji dodano licencje i politykę prywatności.
+• Naprawiono błąd, przez który mapa Esri Hybrid nie działała.
+• Pozostałe usprawnienia i poprawki.
+</pl-PL>

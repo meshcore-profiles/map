@@ -229,8 +229,8 @@
 			"device": "Device"
 		},
 		"title": "Something went wrong",
-		"text": "An unexpected error occurred. You can check the error details and report status below.",
-		"retry": "Try again",
+		"text": "Sorry! An unexpected error occurred. You can check the error details and report status below.",
+		"retry": "Reload app",
 		"details": "Technical details",
 		"expand": "Show all",
 		"collapse": "Show less",

@@ -16,7 +16,7 @@ const PINNED_FOOTER_MIN_HEIGHT = 500;
 const styles = StyleSheet.create({
 	root: { flex: 1, backgroundColor: colors.crashBg },
 	content: { flexGrow: 1, justifyContent: 'center', gap: spacing.lg, padding: spacing.lg },
-	head: { flexDirection: 'row', alignItems: 'flex-start', gap: spacing.lg },
+	head: { flexDirection: 'row', alignItems: 'center', gap: spacing.lg },
 	headText: { flex: 1 },
 	title: { ...typography.title, fontSize: 20, lineHeight: 24, color: colors.onAccent },
 	message: { ...typography.body, color: colors.onAccent },

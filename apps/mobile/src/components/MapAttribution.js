@@ -5,6 +5,7 @@ import { SvgXml } from 'react-native-svg';
 import { useTheme } from '../state/ThemeContext';
 import { colors, radius, spacing } from '../theme';
 import { openLink } from '../ui/openLink';
+import { TextLink } from '../ui/TextLink';
 import { Touchable } from '../ui/Touchable';
 import { MAP_LOGOS } from './mapLogos';
 
@@ -56,7 +57,7 @@ export const MapAttribution = memo(({ html, logo, offset = 0, right = CONTROLS_W
 			<View style={styles.box} pointerEvents="box-none">
 				<Text style={[styles.text, centered && styles.textCentered]}>
 					{parts.map((part, index) => (part.url
-						? <Text key={index} style={{ color: accentBright }} onPress={() => openLink(part.url)}>{part.text}</Text>
+						? <TextLink key={index} url={part.url} color={accentBright}>{part.text}</TextLink>
 						: part.text))}
 				</Text>
 			</View>

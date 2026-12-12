@@ -1,6 +1,18 @@
 {
 	"entries": [
 		{
+			"version": "0.1.4",
+			"date": "2026-12-12",
+			"changes": [
+				"Po awarii aplikacja pokazuje teraz szczegóły błędu i pozwala spróbować ponownie.",
+				"Dodano ustawienie, które pozwala ukryć pasek nawigacji Androida.",
+				"Panele pamiętają rozwinięte sekcje i miejsce przewinięcia.",
+				"W informacjach o aplikacji dodano licencje i politykę prywatności.",
+				"Naprawiono błąd, przez który mapa Esri Hybrid nie działała.",
+				"Pozostałe usprawnienia i poprawki."
+			]
+		},
+		{
 			"version": "0.1.3",
 			"date": "2026-12-11",
 			"changes": [

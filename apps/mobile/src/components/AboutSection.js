@@ -1,5 +1,5 @@
 import { useRef, version as reactVersion } from 'react';
-import { Platform, StyleSheet, Text, View } from 'react-native';
+import { Platform, StyleSheet, View } from 'react-native';
 import * as Clipboard from 'expo-clipboard';
 import { GITHUB_URL } from '@meshcore-map/core/sites';
 import { APP_VERSION, BUILD, MAPLIBRE_VERSION, SDK_VERSION } from '../config';
@@ -12,11 +12,11 @@ import { haptics } from '../ui/haptics';
 import { ValueRow } from '../ui/Layout';
 import { openLink } from '../ui/openLink';
 import { Collapsible, Group } from '../ui/Section';
+import { TextLink } from '../ui/TextLink';
 import { useToast } from '../ui/Toast';
 
 const styles = StyleSheet.create({
 	rows: { gap: spacing.sm },
-	link: { color: colors.blue, textDecorationLine: 'underline' },
 });
 
 const pad = value => String(value).padStart(2, '0');
@@ -110,7 +110,7 @@ export const AboutSection = ({ onOpenPage }) => {
 	return (
 		<Group title={t('mobile:info.app.title')}>
 			<View key="main" style={styles.rows}>
-				<ValueRow label={author[0]} value={<Text style={styles.link} accessibilityRole="link" onPress={() => openLink('https://sefinek.net')}>{author[1]}</Text>} />
+				<ValueRow label={author[0]} value={<TextLink url="https://sefinek.net" color={colors.blue}>{author[1]}</TextLink>} />
 				<VersionRow label={version[0]} value={version[1]} />
 				{rows(main)}
 			</View>
