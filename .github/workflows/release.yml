@@ -22,7 +22,6 @@ jobs:
     outputs:
       version: ${{ steps.version.outputs.version }}
       tag: ${{ steps.version.outputs.tag }}
-      sha: ${{ steps.version.outputs.sha }}
       previous: ${{ steps.version.outputs.previous }}
       build-number: ${{ steps.version.outputs.build-number }}
 
@@ -52,7 +51,6 @@ jobs:
           fi
           echo "version=$version" >> "$GITHUB_OUTPUT"
           echo "tag=$tag" >> "$GITHUB_OUTPUT"
-          echo "sha=${GITHUB_SHA::7}" >> "$GITHUB_OUTPUT"
           # Minutes since the epoch: always grows, also across workflow renames, and fits the Android versionCode limit.
           echo "build-number=$(($(date +%s) / 60))" >> "$GITHUB_OUTPUT"
           echo "previous=$(git tag --list 'mobile-v*' --sort=-v:refname | head -n 1)" >> "$GITHUB_OUTPUT"
@@ -132,7 +130,7 @@ jobs:
 
       - uses: gradle/actions/setup-gradle@v6
 
-      - name: Build the signed APK
+      - name: Build the signed APK and AAB
         working-directory: apps/mobile/android
         env:
           ANDROID_VERSION_CODE: ${{ needs.prepare.outputs.build-number }}
@@ -144,20 +142,30 @@ jobs:
           -I "$GITHUB_WORKSPACE/.github/android-release.init.gradle"
           -Dorg.gradle.jvmargs="-Xmx4g -XX:MaxMetaspaceSize=1g"
           -PreactNativeArchitectures=armeabi-v7a,arm64-v8a,x86_64
-          assembleRelease
+          assembleRelease bundleRelease
 
-      - name: Name the package
+      - name: Name the packages
         env:
           VERSION: ${{ needs.prepare.outputs.version }}
+          BUILD_NUMBER: ${{ needs.prepare.outputs.build-number }}
         run: |
-          mkdir dist
-          cp apps/mobile/android/app/build/outputs/apk/release/app-release.apk "dist/MeshCore-Map-$VERSION.apk"
+          mkdir dist play
+          cp apps/mobile/android/app/build/outputs/apk/release/app-release.apk "dist/mcmap-android-$VERSION-$BUILD_NUMBER.apk"
+          cp apps/mobile/android/app/build/outputs/bundle/release/app-release.aab "play/mcmap-aab-$VERSION-$BUILD_NUMBER.aab"
 
       - name: Upload the APK
         uses: actions/upload-artifact@v7
         with:
-          name: android-${{ needs.prepare.outputs.version }}-${{ needs.prepare.outputs.sha }}
           path: dist/*
+          archive: false
+          if-no-files-found: error
+          retention-days: 2
+
+      - name: Upload the AAB
+        uses: actions/upload-artifact@v7
+        with:
+          path: play/*
+          archive: false
           if-no-files-found: error
           retention-days: 2
 
@@ -214,16 +222,17 @@ jobs:
       - name: Package the IPA
         env:
           VERSION: ${{ needs.prepare.outputs.version }}
+          BUILD_NUMBER: ${{ needs.prepare.outputs.build-number }}
         run: |
           mkdir -p dist "$RUNNER_TEMP/ipa/Payload"
           cp -R apps/mobile/ios/build/Build/Products/Release-iphoneos/*.app "$RUNNER_TEMP/ipa/Payload/"
-          (cd "$RUNNER_TEMP/ipa" && zip -qry "$GITHUB_WORKSPACE/dist/MeshCore-Map-$VERSION-unsigned.ipa" Payload)
+          (cd "$RUNNER_TEMP/ipa" && zip -qry "$GITHUB_WORKSPACE/dist/mcmap-ios-$VERSION-$BUILD_NUMBER.ipa" Payload)
 
       - name: Upload the IPA
         uses: actions/upload-artifact@v7
         with:
-          name: ios-${{ needs.prepare.outputs.version }}-${{ needs.prepare.outputs.sha }}
           path: dist/*
+          archive: false
           if-no-files-found: error
           retention-days: 2
 
@@ -239,7 +248,7 @@ jobs:
       - name: Download packages
         uses: actions/download-artifact@v8
         with:
-          pattern: '{android,ios}-*'
+          pattern: 'mcmap-{android,ios}-*'
           path: packages
           merge-multiple: true
 
@@ -256,6 +265,8 @@ jobs:
           VERSION: ${{ needs.prepare.outputs.version }}
           PREVIOUS: ${{ needs.prepare.outputs.previous }}
         run: |
+          mv packages/*.apk "packages/MeshCore-Map-$VERSION.apk"
+          mv packages/*.ipa "packages/MeshCore-Map-$VERSION-unsigned.ipa"
           (cd packages && sha256sum * > SHA256SUMS.txt)
           args=(--target "$GITHUB_SHA" --title "MeshCore Map $VERSION" --notes-file release-notes.md --generate-notes)
           if [ -n "$PREVIOUS" ]; then args+=(--notes-start-tag "$PREVIOUS"); fi
