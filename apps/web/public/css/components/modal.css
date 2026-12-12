@@ -1,3 +1,25 @@
+#modal-backdrop {
+	position: fixed;
+	z-index: 1050;
+	visibility: hidden;
+	opacity: 0;
+	background: rgba(10, 12, 17, 0.55);
+	-webkit-backdrop-filter: blur(3px);
+	backdrop-filter: blur(3px);
+	transition: opacity 0.18s var(--ease), visibility 0.18s;
+	pointer-events: none;
+	inset: 0;
+}
+
+body:has(.modal-overlay:not([hidden])) #modal-backdrop {
+	visibility: visible;
+	opacity: 1;
+}
+
+body:has(.modal-stacked:not([hidden])) #modal-backdrop {
+	z-index: 1075;
+}
+
 .modal-overlay {
 	position: fixed;
 	z-index: 1050;
@@ -5,23 +27,22 @@
 	justify-content: center;
 	align-items: center;
 	padding: 20px;
-	background: rgba(10, 12, 17, 0.55);
-	-webkit-backdrop-filter: blur(3px);
-	backdrop-filter: blur(3px);
-	transition: opacity 0.18s var(--ease), display 0.18s;
+	transition: display 0.18s;
 	transition-behavior: allow-discrete;
 	inset: 0;
 }
 
 .modal-overlay[hidden] {
 	display: none;
-	opacity: 0;
+	pointer-events: none;
 }
 
-@starting-style {
-	.modal-overlay:not([hidden]) {
-		opacity: 0;
-	}
+body:has(.modal-overlay:not([hidden])) .modal-overlay[hidden]:not(.modal-stacked) {
+	transition: none;
+}
+
+.modal-stacked {
+	z-index: 1100;
 }
 
 .settings-panel {
@@ -53,11 +74,13 @@
 }
 
 .modal-overlay[hidden] .settings-panel {
+	opacity: 0;
 	transform: scale(0.96);
 }
 
 @starting-style {
 	.modal-overlay:not([hidden]) .settings-panel {
+		opacity: 0;
 		transform: scale(0.96);
 	}
 }

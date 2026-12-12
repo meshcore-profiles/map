@@ -1,7 +1,3 @@
-#node-deletion-overlay {
-	z-index: 1100;
-}
-
 #node-deletion-panel {
 	max-width: 535px;
 	gap: 16px;

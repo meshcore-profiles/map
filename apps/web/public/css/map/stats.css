@@ -1,32 +1,6 @@
 #stats-panel {
-	position: relative;
-	display: flex;
-	overflow-y: auto;
-	flex-direction: column;
 	gap: 4px;
-	width: 100%;
 	max-width: 640px;
-	max-height: calc(100dvh - 40px);
-	padding: 18px;
-	border: 1px solid var(--border);
-	border-radius: var(--radius);
-	background: var(--bg-panel);
-	box-shadow: var(--shadow-lg);
-	transform: scale(1);
-	-webkit-backdrop-filter: blur(6px);
-	backdrop-filter: blur(6px);
-	transition: opacity 0.18s var(--ease), transform 0.18s var(--ease);
-	overscroll-behavior: contain;
-}
-
-.modal-overlay[hidden] #stats-panel {
-	transform: scale(0.96);
-}
-
-@starting-style {
-	.modal-overlay:not([hidden]) #stats-panel {
-		transform: scale(0.96);
-	}
 }
 
 #stats-chips {

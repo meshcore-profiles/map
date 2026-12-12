@@ -198,6 +198,8 @@ const seo = buildSeo(locals); %>
 	</a>
 </div>
 
+<div id="modal-backdrop" aria-hidden="true"></div>
+
 <div class="modal-overlay" id="region-warning-overlay" hidden>
 	<div class="settings-panel" id="region-warning-panel" role="dialog" aria-modal="true" aria-labelledby="region-warning-title">
 		<div class="modal-warning-header">
@@ -214,7 +216,7 @@ const seo = buildSeo(locals); %>
 	</div>
 </div>
 
-<div class="modal-overlay" id="contact-error-overlay" hidden>
+<div class="modal-overlay modal-stacked" id="contact-error-overlay" hidden>
 	<div class="settings-panel" id="contact-error-panel" role="dialog" aria-modal="true" aria-labelledby="contact-error-title">
 		<button type="button" class="modal-close-btn" id="contact-error-close-btn" aria-label="<%= t('common:close') %>">
 			<svg class="icon" aria-hidden="true"><use href="/icons/icons.svg#close"></use></svg>
@@ -227,7 +229,7 @@ const seo = buildSeo(locals); %>
 	</div>
 </div>
 
-<div class="modal-overlay" id="node-deletion-overlay" hidden>
+<div class="modal-overlay modal-stacked" id="node-deletion-overlay" hidden>
 	<div class="settings-panel" id="node-deletion-panel" role="dialog" aria-modal="true" aria-labelledby="node-deletion-title" aria-describedby="node-deletion-text">
 		<button type="button" class="modal-close-btn" id="node-deletion-close" aria-label="<%= t('common:close') %>">
 			<svg class="icon" aria-hidden="true"><use href="/icons/icons.svg#close"></use></svg>
@@ -436,7 +438,7 @@ const seo = buildSeo(locals); %>
 </div>
 
 <div class="modal-overlay" id="stats-overlay" hidden>
-	<div id="stats-panel" role="dialog" aria-modal="true" aria-labelledby="stats-title">
+	<div class="settings-panel" id="stats-panel" role="dialog" aria-modal="true" aria-labelledby="stats-title">
 		<button type="button" class="modal-close-btn" id="stats-close-btn" aria-label="<%= t('stats:closeAriaLabel') %>">
 			<svg class="icon" aria-hidden="true"><use href="/icons/icons.svg#close"></use></svg>
 		</button>
