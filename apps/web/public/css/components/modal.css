@@ -47,7 +47,7 @@
 #settings-panel {
 	overflow: hidden;
 	flex-direction: row;
-	max-width: 860px;
+	max-width: 900px;
 	height: min(600px, calc(100dvh - 40px));
 	padding: 0;
 }

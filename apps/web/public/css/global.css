@@ -215,6 +215,7 @@ select.date-input option {
 
 .checkbox-label input[type="checkbox"] {
 	position: relative;
+	top: 1px;
 	flex-shrink: 0;
 	width: 19px;
 	height: 19px;
