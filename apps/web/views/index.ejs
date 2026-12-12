@@ -335,13 +335,8 @@ const seo = buildSeo(locals); %>
 			<section class="settings-pane" role="tabpanel" id="settings-pane-general" aria-labelledby="settings-tab-general">
 				<h2 class="settings-pane-title"><%= t('settings:tabs.general.label') %></h2>
 				<p class="settings-pane-desc"><%= t('settings:tabs.general.desc') %></p>
+				<div class="settings-group-title"><%= t('settings:groups.view') %></div>
 				<div class="settings-card">
-					<div class="settings-row">
-						<div class="settings-row-text">
-							<label class="checkbox-label"><input type="checkbox" id="setting-close-filters-on-apply" checked aria-describedby="setting-close-filters-desc"> <%= t('settings:closeFilters.label') %></label>
-							<p class="setting-desc" id="setting-close-filters-desc"><%= t('settings:closeFilters.desc') %></p>
-						</div>
-					</div>
 					<div class="settings-row">
 						<div class="settings-row-text">
 							<label class="checkbox-label"><input type="checkbox" id="setting-remember-view" aria-describedby="setting-remember-view-desc"> <%= t('settings:rememberView.label') %></label>
@@ -360,10 +355,28 @@ const seo = buildSeo(locals); %>
 							<p class="setting-desc" id="setting-show-add-button-desc"><%= t('settings:showAddButton.desc') %></p>
 						</div>
 					</div>
+				</div>
+				<div class="settings-group-title"><%= t('settings:groups.controls') %></div>
+				<div class="settings-card">
+					<div class="settings-row">
+						<div class="settings-row-text">
+							<label class="checkbox-label"><input type="checkbox" id="setting-close-filters-on-apply" checked aria-describedby="setting-close-filters-desc"> <%= t('settings:closeFilters.label') %></label>
+							<p class="setting-desc" id="setting-close-filters-desc"><%= t('settings:closeFilters.desc') %></p>
+						</div>
+					</div>
 					<div class="settings-row" id="setting-haptics-row">
 						<div class="settings-row-text">
 							<label class="checkbox-label"><input type="checkbox" id="setting-haptics" aria-describedby="setting-haptics-desc"> <%= t('settings:haptics.label') %></label>
 							<p class="setting-desc" id="setting-haptics-desc"><%= t('settings:haptics.desc') %></p>
+						</div>
+					</div>
+				</div>
+				<div class="settings-group-title"><%= t('settings:groups.performance') %></div>
+				<div class="settings-card">
+					<div class="settings-row">
+						<div class="settings-row-text">
+							<label class="checkbox-label"><input type="checkbox" id="setting-potato-mode" aria-describedby="setting-potato-mode-desc"> <%= t('settings:potatoMode.label') %></label>
+							<p class="setting-desc" id="setting-potato-mode-desc"><%= t('settings:potatoMode.desc') %></p>
 						</div>
 					</div>
 				</div>

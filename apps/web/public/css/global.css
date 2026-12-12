@@ -261,3 +261,28 @@ select.date-input option {
 .map-attribution-details summary::-webkit-details-marker {
 	display: none;
 }
+
+html.potato-mode {
+	--bg-panel: var(--bg-panel-solid);
+	--shadow: none;
+	--shadow-lg: none;
+}
+
+.potato-mode *,
+.potato-mode *::before,
+.potato-mode *::after {
+	-webkit-backdrop-filter: none !important;
+	backdrop-filter: none !important;
+}
+
+.potato-mode *:not(.leaflet-zoom-animated),
+.potato-mode *::before,
+.potato-mode *::after {
+	transition: none !important;
+}
+
+.potato-mode *:not(#spinner, .toast-spinner),
+.potato-mode *::before,
+.potato-mode *::after {
+	animation: none !important;
+}

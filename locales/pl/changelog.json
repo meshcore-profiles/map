@@ -1,10 +1,11 @@
 {
 	"entries": [
 		{
-			"version": "0.15.6",
+			"version": "0.16.0",
 			"date": "12.12.2026",
 			"changes": [
 				"Punkt na liście pomiaru odległości można teraz kliknąć, aby <a href='/videos/measure-tool.mp4' target='_blank' rel='noopener'>przejść do niego na mapie</a>.",
+				"Dodano tryb ziemniakowy dla słabszych urządzeń, który wyłącza m.in. animacje, rozmycia i cienie.",
 				"Wyniki wyszukiwania pokazują te same znaczniki co mapa, z kolorem zależnym od aktywności węzła.",
 				"Dodano odnośniki do aplikacji w Google Play i datę wydania strony.",
 				"Poprawiono ikonę ustawień i wygląd panelu pomiaru.",

@@ -16,7 +16,7 @@ const MOVE_MS = 250;
 const MAX_ANIMATED_STEPS = 4;
 
 // The nodes on the map, clustered. Markers exist only for what is in view, so the number of nodes does not decide how many objects the map holds.
-export const createNodeLayer = ({ map, clusterLabel }) => {
+export const createNodeLayer = ({ map, clusterLabel, animate = true }) => {
 	const group = L.layerGroup().addTo(map);
 	const drawn = new Map();
 	let index = createClusterIndex([], 1);
@@ -184,7 +184,7 @@ export const createNodeLayer = ({ map, clusterLabel }) => {
 		finishMoves();
 		if (spread && (zoom !== drawnZoom || !visible.has(spread.id))) unspread();
 		const steps = drawnZoom === null ? 0 : zoom - drawnZoom;
-		const animated = steps !== 0 && Math.abs(steps) <= MAX_ANIMATED_STEPS;
+		const animated = animate && steps !== 0 && Math.abs(steps) <= MAX_ANIMATED_STEPS;
 		drawnZoom = zoom;
 
 		const gone = new Set([...drawn.keys()].filter(key => !visible.has(key) && !(key === held && zoom >= clusteringZoom)));

@@ -20,6 +20,11 @@
 			"desc": "Dane mapy zapisane w przeglądarce oraz opcje ich usuwania."
 		}
 	},
+	"groups": {
+		"view": "Widok mapy",
+		"controls": "Obsługa",
+		"performance": "Wydajność"
+	},
 	"closeFilters": {
 		"label": "Zamykaj okno filtrów po zastosowaniu",
 		"desc": "Automatycznie zamyka panel po kliknięciu „Zastosuj filtry”."
@@ -39,6 +44,10 @@
 	"haptics": {
 		"label": "Wibracje przy dotknięciu",
 		"desc": "Krótka wibracja po naciśnięciu przycisku na urządzeniach, które obsługują tę funkcję."
+	},
+	"potatoMode": {
+		"label": "Tryb ziemniakowy",
+		"desc": "Tryb dla mniej wydajnych urządzeń. Wyłącza animacje interfejsu, efekty rozmycia oraz cienie, a także obniża rozdzielczość map wektorowych. Zmiana ustawienia spowoduje ponowne wczytanie strony."
 	},
 	"coverageStyle": {
 		"label": "Wygląd warstwy zasięgu",

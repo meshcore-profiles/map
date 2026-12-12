@@ -3,7 +3,7 @@ import { createBasemapCatalog, ESRI_HYBRID_NAME, mergeApiKeys } from '/core/base
 import { localizeMapStyle } from '/core/map-language.js';
 import { ESRI_POWERED_BY, esriSourceCredits, tidyEsriStyle } from '/core/vector-styles.js';
 import { loadCustomApiKeys } from './api-keys.js';
-import { readMapLanguage } from './preferences.js';
+import { potatoMode, readMapLanguage } from './preferences.js';
 import { t, tRaw } from './i18n.js';
 import { escapeHtml } from './pathtools.js';
 
@@ -101,7 +101,7 @@ const getMaplibreBaseMapLayer = async name => {
 			} else if (mapLanguage !== 'local') {
 				options.style = localizeMapStyle(await fetchStyleJson(options.style), mapLanguage);
 			}
-			const layer = L.maplibreGL({ attributionControl: false, transformRequest: url => ({ url, referrerPolicy: REFERRER_POLICY }), ...options });
+			const layer = L.maplibreGL({ attributionControl: false, transformRequest: url => ({ url, referrerPolicy: REFERRER_POLICY }), ...options, ...(potatoMode && { pixelRatio: 1 }) });
 			maplibreBaseMaps[name] = layer;
 			return layer;
 		})().finally(() => {

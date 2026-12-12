@@ -10,7 +10,7 @@ import { initMeshCoreMapBanner, initPlayBanner } from './app-banner.js';
 import { initTouchHints } from './touch-hints.js';
 import { initDataSettings } from './settings-data.js';
 import { initSettingsTabs } from './settings-tabs.js';
-import { initMapLanguageSetting, readFlag, readSavedView, saveView, writeFlag } from './preferences.js';
+import { initMapLanguageSetting, initPotatoModeSetting, potatoMode, readFlag, readSavedView, saveView, writeFlag } from './preferences.js';
 import { initNodeDeletionDialog } from './node-deletion.js';
 import { initTesterSignup } from './tester-signup.js';
 import { initRadioFilters } from './radio-filters.js';
@@ -57,6 +57,8 @@ const map = L.map('map', {
 		[90, 200],
 	],
 	zoomControl: false,
+	fadeAnimation: !potatoMode,
+	inertia: !potatoMode,
 }).setView([initialView.lat, initialView.lon], initialView.zoom);
 
 map.attributionControl.setPrefix(false);
@@ -273,7 +275,7 @@ function syncUrlParams() {
 	history.replaceState({}, '', `${location.pathname}?${[buildViewQuery({ withFilters: filtersFromLink }), toolQuery].filter(Boolean).join('&')}`);
 }
 
-const nodeLayer = createNodeLayer({ map, clusterLabel });
+const nodeLayer = createNodeLayer({ map, clusterLabel, animate: !potatoMode });
 
 const nodeView = initNodeView({
 	map,
@@ -556,6 +558,7 @@ bindFlagSetting('setting-haptics', 'haptics', true, enabled => {
 if (!navigator.vibrate) document.getElementById('setting-haptics-row').hidden = true;
 
 initMapLanguageSetting(document.getElementById('setting-map-language'));
+initPotatoModeSetting(document.getElementById('setting-potato-mode'));
 initDataSettings({
 	tab: document.getElementById('settings-tab-data'),
 	usage: document.getElementById('setting-storage-usage'),

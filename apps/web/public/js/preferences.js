@@ -5,7 +5,7 @@ const VIEW_KEY = 'lastView';
 const MAP_LANGUAGE_KEY = 'mapLanguage';
 
 // Keys restored by "Reset settings" (filters and tool data stay).
-export const SETTING_KEYS = ['closeFiltersOnApply', 'coverageStyle', 'customApiKeys', 'baseMapSelected', 'haptics', 'rememberView', 'showScale', 'showAddButton', MAP_LANGUAGE_KEY, VIEW_KEY];
+export const SETTING_KEYS = ['closeFiltersOnApply', 'coverageStyle', 'customApiKeys', 'baseMapSelected', 'haptics', 'rememberView', 'showScale', 'showAddButton', 'potatoMode', MAP_LANGUAGE_KEY, VIEW_KEY];
 
 export const readFlag = (key, fallback) => {
 	const value = readStored(key);
@@ -13,6 +13,18 @@ export const readFlag = (key, fallback) => {
 };
 
 export const writeFlag = (key, value) => writeStored(key, value ? '1' : '0');
+
+export const potatoMode = readFlag('potatoMode', false);
+
+// Leaflet and MapLibre read their animation options only when created, so the page reloads after a change.
+export const initPotatoModeSetting = input => {
+	document.documentElement.classList.toggle('potato-mode', potatoMode);
+	input.checked = potatoMode;
+	input.addEventListener('change', () => {
+		writeFlag('potatoMode', input.checked);
+		location.reload();
+	});
+};
 
 export const readSavedView = () => {
 	const view = readStoredJson(VIEW_KEY);

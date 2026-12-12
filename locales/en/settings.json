@@ -20,6 +20,11 @@
 			"desc": "What this browser stores for the map and how to reset it."
 		}
 	},
+	"groups": {
+		"view": "Map view",
+		"controls": "Controls",
+		"performance": "Performance"
+	},
 	"closeFilters": {
 		"label": "Close the filter panel after applying",
 		"desc": "Automatically closes the panel when you select \"Apply filters\"."
@@ -39,6 +44,10 @@
 	"haptics": {
 		"label": "Haptic feedback",
 		"desc": "A short vibration when you tap buttons, on devices that support it."
+	},
+	"potatoMode": {
+		"label": "Potato mode",
+		"desc": "Mode for lower-performance devices. Disables interface animations, blur effects, and shadows, and reduces vector map resolution. Changing this setting will reload the page."
 	},
 	"coverageStyle": {
 		"label": "Coverage layer style",

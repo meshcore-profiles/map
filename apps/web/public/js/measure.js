@@ -5,6 +5,7 @@ import { buildMeasureQuery } from '/core/links.js';
 import { PALETTE } from '/core/colors.js';
 import { pointFromCoords, pointFromLink, pointFromNode } from '/core/points.js';
 import { buildMeshCorePath, DEFAULT_PATH_HASH_SIZE, MEASURE_LABEL_MODES, measureLabelModeKey, measurePointLabel, PATH_HASH_SIZES } from '/core/measure.js';
+import { potatoMode } from './preferences.js';
 
 const STORAGE_KEY = 'measureToolPoints';
 const LABEL_MODE_STORAGE_KEY = 'measureLabelMode';
@@ -186,7 +187,7 @@ export const initMeasureTool = ({ map, setPicker, escapeHtml, getNodes, showToas
 		const goto = e.target.closest('[data-goto]')?.dataset.goto;
 		if (goto !== undefined) {
 			const { lat, lng } = path.getPoints()[Number(goto)];
-			map.flyTo([lat, lng], Math.max(map.getZoom(), POINT_ZOOM));
+			map.flyTo([lat, lng], Math.max(map.getZoom(), POINT_ZOOM), { animate: !potatoMode });
 			return;
 		}
 

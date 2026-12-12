@@ -1,12 +1,14 @@
 import { toastDuration } from '/core/toast.js';
 import { t } from './i18n.js';
+import { potatoMode } from './preferences.js';
 
 const getContainer = () => document.getElementById('toast-container');
 
 export const dismissToast = el => {
 	clearTimeout(el.dismissTimer);
 	el.classList.remove('toast-visible');
-	el.addEventListener('transitionend', () => el.remove(), { once: true });
+	if (potatoMode) el.remove();
+	else el.addEventListener('transitionend', () => el.remove(), { once: true });
 };
 
 const createCloseButton = el => {

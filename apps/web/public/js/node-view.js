@@ -3,6 +3,7 @@ import { renderSVG as renderQrSvg } from '../vendor/uqr/uqr.mjs';
 import { initModal } from './modal.js';
 import { getNodePopupHTML } from './node-popup.js';
 import { hydrateOwnerCard, loadOwner, peekOwner } from './owner-card.js';
+import { potatoMode } from './preferences.js';
 
 const POPUP_VIEW_PADDING = 10;
 const POPUP_MARKER_CLEARANCE = 40;
@@ -90,7 +91,7 @@ export const initNodeView = ({ map, getMarker, onChange }) => {
 			if (rect.top - dy < minTop) dy = rect.top - minTop;
 		}
 
-		if (dx || dy) map.panBy([dx, dy], { animate: !center });
+		if (dx || dy) map.panBy([dx, dy], { animate: !center && !potatoMode });
 	};
 
 	map.on('popupopen', e => {

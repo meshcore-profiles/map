@@ -1,10 +1,11 @@
 {
 	"entries": [
 		{
-			"version": "0.15.6",
+			"version": "0.16.0",
 			"date": "2026-12-12",
 			"changes": [
 				"A point on the distance measurement list can now be clicked to <a href='/videos/measure-tool.mp4' target='_blank' rel='noopener'>jump to it on the map</a>.",
+				"Added potato mode for slower devices, which turns off animations, blur and shadows, among other things.",
 				"Search results show the same markers as the map, colored by how active the node is.",
 				"Added links to the app on Google Play and the release date of the site.",
 				"Improved the settings icon and the look of the measurement panel.",
