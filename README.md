@@ -17,7 +17,7 @@ A separate service, `meshcore-profiles/cronjobs`, fetches node data from the pub
 
 If you like this project, give the repository a star! ⭐
 
-[MeshCore Polska community](https://meshcorepolska.org) | [Get in touch on the MeshCore Polska Discord server](https://meshcorepolska.org/discord)
+[MeshCore Poland community](https://meshcorepolska.org) | [Get in touch on the MeshCore Poland Discord server](https://meshcorepolska.org/discord)
 
 > [!TIP]
 > Have questions or want to hear about major changes and new features in my repositories?
@@ -43,7 +43,7 @@ The next step for the global node map (`map.meshcoreprofiles.com`) is to integra
 - The map will display selected profile details so you can easily see who owns a node.
 - Repeater owners will be able to share photos of their devices publicly on the site.
 
-The test version of the configurator is currently available only to members of the [MeshCore Polska Discord server](https://meshcorepolska.org/discord). To try it, use the `/konfigurator` command created by `Sefi#6347`. [View a sample profile](https://sefinek.net/meshcore-pl/kontakty/6a43efd454feb8be5679e0a6).
+The test version of the configurator is currently available only to members of the [MeshCore Poland Discord server](https://meshcorepolska.org/discord). To try it, use the `/konfigurator` command created by `Sefi#6347`. [View a sample profile](https://sefinek.net/meshcore-pl/kontakty/6a43efd454feb8be5679e0a6).
 
 ## Requirements
 - Node.js >= 26.0.0
