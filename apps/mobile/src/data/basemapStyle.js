@@ -1,4 +1,4 @@
-import { API_BASE } from '../config';
+import { getApiBase } from '../config';
 import { apiFetch, withTimeout } from './http';
 
 const TIMEOUT_MS = 10000;
@@ -8,7 +8,7 @@ const TIMEOUT_MS = 10000;
 export const fetchMapDocument = async (url, { noStore = false } = {}) => {
 	try {
 		return await withTimeout(async signal => {
-			const res = await apiFetch(url, { signal, headers: { Referer: `${API_BASE}/`, ...(noStore && { 'Cache-Control': 'no-store' }) } });
+			const res = await apiFetch(url, { signal, headers: { Referer: `${getApiBase()}/`, ...(noStore && { 'Cache-Control': 'no-store' }) } });
 			if (!res.ok) throw Object.assign(new Error(`Map request returned ${res.status}`), { status: res.status });
 
 			const body = await res.json();

@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react';
 import { formatBytes } from '@meshcore-map/core/node-utils';
-import { API_BASE } from '../config';
 import { fetchRegionInfo } from '../data/nodesRepository';
 import { useI18n } from '../i18n';
 
@@ -14,7 +13,7 @@ export const useRegionSizes = () => {
 
 	useEffect(() => {
 		let canceled = false;
-		REGIONS.forEach(region => fetchRegionInfo(API_BASE, region)
+		REGIONS.forEach(region => fetchRegionInfo(region)
 			.then(info => !canceled && setSizes(current => ({ ...current, [region]: info })))
 			.catch(err => console.warn('Size of the node set unknown:', err.message)));
 

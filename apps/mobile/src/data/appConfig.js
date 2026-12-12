@@ -1,6 +1,6 @@
 import { pack, unpack } from 'msgpackr';
 import { createElevationProvider, fetchElevationsChunked } from '@meshcore-map/core/elevation-providers';
-import { API_BASE, SEFINEK_API } from '../config';
+import { getApiBase, SEFINEK_API } from '../config';
 import { readJson, writeJson } from '../storage/files';
 import { apiFetch, getJson } from './http';
 
@@ -9,7 +9,7 @@ const CONFIG_FILE = 'app-config.json';
 
 // Only a usable answer replaces the saved copy, which is what the app starts with without a network.
 const fetchAndSaveConfig = async () => {
-	const data = await getJson(`${API_BASE}${CONFIG_PATH}`);
+	const data = await getJson(`${getApiBase()}${CONFIG_PATH}`);
 	if (!data || typeof data !== 'object') throw new Error('Unusable app config.');
 
 	writeJson(CONFIG_FILE, data).catch(err => console.warn('App config not saved:', err.message));

@@ -1,7 +1,6 @@
 import { useCallback } from 'react';
 import { formatBytes } from '@meshcore-map/core/node-utils';
 import { isSyncing } from '@meshcore-map/core/nodes-sync';
-import { API_BASE } from '../config';
 import { fetchRegionInfo, hasCachedRegion } from '../data/nodesRepository';
 import { useI18n } from '../i18n';
 import { useDialog } from '../ui/Dialog';
@@ -24,7 +23,7 @@ export const useRegionSwitch = () => {
 	const askToDownload = useCallback(async region => {
 		let size = t('map:size.unknown');
 		try {
-			const { bytes } = await fetchRegionInfo(API_BASE, region, { timeoutMs: SIZE_TIMEOUT_MS });
+			const { bytes } = await fetchRegionInfo(region, { timeoutMs: SIZE_TIMEOUT_MS });
 			if (bytes) size = t('map:size.about', { size: formatBytes(bytes) });
 		} catch { /* offline or too slow - show the unknown size */ }
 

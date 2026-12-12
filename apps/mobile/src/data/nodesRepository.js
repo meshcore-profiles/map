@@ -3,16 +3,17 @@ import { unpackMultiple } from 'msgpackr';
 import { runWithTimeout } from '@meshcore-map/core/abort';
 import { decodeNodesAsync } from '@meshcore-map/core/nodes';
 import { createNodesStore } from '@meshcore-map/core/nodes-store';
+import { getApiBase } from '../config';
 import { fileOf, readJson, writeJson } from '../storage/files';
 import { apiFetch, apiHeaders, withTimeout } from './http';
 import { featureText } from './nodeFeatures';
 
 const STALL_TIMEOUT_MS = 30000;
 
-const nodesUrl = (apiBase, region) => `${apiBase}/api/v1/nodes?region=${region}`;
+const nodesUrl = region => `${getApiBase()}/api/v1/nodes?region=${region}`;
 
-export const fetchRegionInfo = (apiBase, region, { timeoutMs } = {}) => withTimeout(async signal => {
-	const res = await apiFetch(nodesUrl(apiBase, region), { method: 'HEAD', signal });
+export const fetchRegionInfo = (region, { timeoutMs } = {}) => withTimeout(async signal => {
+	const res = await apiFetch(nodesUrl(region), { method: 'HEAD', signal });
 	if (!res.ok) throw new Error(`Nodes API returned ${res.status}`);
 
 	// bytes: what is transferred (compressed); dataBytes: the size of the saved file. Either is 0 when unknown.
@@ -23,9 +24,9 @@ export const fetchRegionInfo = (apiBase, region, { timeoutMs } = {}) => withTime
 
 // The native download counts decompressed bytes, but knows no total for a compressed response, so the server is asked for the size. Until it answers,
 // the saved copy is the measure.
-const trackProgress = (apiBase, region, savedBytes, onProgress) => {
+const trackProgress = (region, savedBytes, onProgress) => {
 	let dataBytes = savedBytes;
-	fetchRegionInfo(apiBase, region)
+	fetchRegionInfo(region)
 		.then(info => { dataBytes = info.dataBytes || dataBytes; })
 		.catch(err => console.warn('Size of the node set unknown:', err.message));
 
@@ -35,10 +36,10 @@ const trackProgress = (apiBase, region, savedBytes, onProgress) => {
 	};
 };
 
-const fetchFile = (region, file, { apiBase, savedBytes, onProgress, signal }) => {
-	const report = onProgress && trackProgress(apiBase, region, savedBytes, onProgress);
+const fetchFile = (region, file, { savedBytes, onProgress, signal }) => {
+	const report = onProgress && trackProgress(region, savedBytes, onProgress);
 
-	return runWithTimeout((downloadSignal, keepAlive) => File.downloadFileAsync(nodesUrl(apiBase, region), file, {
+	return runWithTimeout((downloadSignal, keepAlive) => File.downloadFileAsync(nodesUrl(region), file, {
 		idempotent: true,
 		headers: apiHeaders(),
 		signal: downloadSignal,
@@ -59,4 +60,4 @@ const store = createNodesStore({ fileOf, readJson, writeJson, fetchFile, decode 
 
 export const { has: hasCachedRegion, readInfo: readCachedInfo, read: readCachedRegion } = store;
 
-export const downloadRegion = (apiBase, region, options) => store.download(region, { ...options, apiBase });
+export const downloadRegion = store.download;

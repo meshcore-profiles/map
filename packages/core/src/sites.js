@@ -6,6 +6,7 @@ export const SITES = {
 	pl: {
 		region: 'pl',
 		defaultRegion: 'pl',
+		origin: 'https://mapa.meshcorepolska.org',
 		defaultRadio: 'EU/UK (Narrow)',
 		defaultView: { lat: 52.1537, lon: 19.3250, zoom: 7 },
 		// [west, south, east, north] of the area the region covers; the global one has none.
@@ -23,6 +24,7 @@ export const SITES = {
 	all: {
 		region: 'all',
 		defaultRegion: 'all',
+		origin: 'https://map.meshcoreprofiles.com',
 		defaultRadio: 'USA/Canada (Recommended)',
 		defaultView: { lat: 29.9836, lon: 7.0313, zoom: 3 },
 		mapLanguage: 'local',

@@ -58,6 +58,7 @@ Shared verbatim by every MeshCore backend repo (`cronjobs`, `meshcoreprofiles.co
 - The app reads the device's location only in the foreground and keeps the coordinates on the device (`settings.location`).
 - The app works from its saved copy of the nodes and downloads again by age (`packages/core/src/nodes-refresh.js`); it keeps the copy when a set it fetched on its own is far smaller. Synchronization is `packages/core/src/nodes-sync.js` (one run at a time; a region without a saved copy becomes current only once its nodes are here), saving and replacing the copy `packages/core/src/nodes-store.js`.
 - The app builds the node deletion `mailto:` itself (`packages/core/src/deletion.js`), without the Turnstile captcha used on the web. The recipient is re-checked in `public/js/node-deletion.js`.
+- The app talks to the site of its region (`origin` in `packages/core/src/sites.js`): API, map Referer and shared links, so a key restricted by referrer must allow both.
 - The app gets only `ESRI_API_KEY_MOBILE`, `MAPTILER_API_KEY_MOBILE` and `CARTO_API_KEY_MOBILE` from `/api/v1/app-config`, with no fallback to the site's referrer-restricted keys. A domain-restricted key is refused on localhost.
 - `modules/gnss-status` (local Expo module, Android only) listens only while a location panel is shown in the foreground and keeps nothing.
 - `modules/mouse-wheel` (local Expo module, Android only) passes on the scroll events no native view took, for zooming the map under the pointer (`packages/core/src/wheel-zoom.js`).

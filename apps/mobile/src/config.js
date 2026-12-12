@@ -6,8 +6,15 @@ const extra = Constants.expoConfig?.extra ?? {};
 export const APP_VERSION = Constants.expoConfig?.version ?? '0';
 export const APP_LICENSE = extra.appLicense;
 export const ICON_LICENSES = extra.iconLicenses;
-export const API_BASE = extra.apiBase;
-export const API_HOST = new URL(API_BASE).host;
+let apiRegion = 'all';
+
+export const setApiRegion = region => {
+	apiRegion = region;
+};
+
+// Each region talks to its own site: the API, the Referer of the map requests and the links the app hands out.
+export const getApiBase = () => (SITES[apiRegion] ?? SITES.all).origin;
+export const getApiHost = () => new URL(getApiBase()).host;
 export const SEFINEK_API = extra.sefinekApi ?? null;
 // SHA-1 of the release signing certificate (public); CARTO checks it for a key restricted to mobile apps.
 export const ANDROID_CERT_SHA1 = extra.androidCertSha1 ?? null;

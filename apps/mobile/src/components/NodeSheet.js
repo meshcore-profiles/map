@@ -7,7 +7,7 @@ import { CONTACT_ADDABLE_TYPES, NODE_TYPE_KEYS, formatTimeAgo } from '@meshcore-
 import { truncateKey } from '@meshcore-map/core/node-utils';
 import { radioPresetName } from '@meshcore-map/core/presets';
 import { formatRadioValue, RADIO_DISPLAY_ORDER } from '@meshcore-map/core/radio-filter-utils';
-import { API_BASE } from '../config';
+import { getApiBase } from '../config';
 import { useRadioPresets } from '../data/radioPresets';
 import { useI18n } from '../i18n';
 import { NodeDeletionDialog } from './NodeDeletionDialog';
@@ -113,7 +113,7 @@ const NodePanel = ({ node, visible, onClose, onExited }) => {
 		showToast(t('common:clipboard.copied'));
 	};
 
-	const share = () => Share.share({ message: `${node.adv_name}\n${API_BASE}/?node=${node.public_key}` }).catch(err => console.warn('Share failed:', err.message));
+	const share = () => Share.share({ message: `${node.adv_name}\n${getApiBase()}/?node=${node.public_key}` }).catch(err => console.warn('Share failed:', err.message));
 
 	const addContact = async () => {
 		try {

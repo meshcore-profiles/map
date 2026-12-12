@@ -6,7 +6,7 @@ import { toMegabytes } from '@meshcore-map/core/map-cache';
 import { NODE_STATUSES, NODE_TYPE_KEYS, NODE_TYPES, STATUS_AGE_DAYS } from '@meshcore-map/core/nodes';
 import { NODES_MAX_AGE_MS } from '@meshcore-map/core/nodes-refresh';
 import { isSyncing } from '@meshcore-map/core/nodes-sync';
-import { API_HOST, APP_LICENSE, ICON_LICENSES } from '../config';
+import { getApiHost, APP_LICENSE, ICON_LICENSES } from '../config';
 import { useRadioPresetsState } from '../data/radioPresets';
 import { useI18n } from '../i18n';
 import { useDownloadTime } from '../i18n/useDownloadTime';
@@ -95,7 +95,7 @@ const DataGroup = () => {
 			{(isSyncing(status) || failed) && <ValueRow key="state" label={t('mobile:info.data.state')} value={t(failed ? 'mobile:info.data.failed' : 'mobile:info.data.updating')} error={failed} />}
 			<ValueRow key="presets" label={t('mobile:info.data.presets')} value={presets()} />
 			<ValueRow key="maps" label={t('mobile:info.data.maps')} value={areas.length ? t('mobile:info.data.areas', { count: areas.length, areas: formatNumber(areas.length), size: toMegabytes(areaBytes) }) : t('mobile:info.data.none')} />
-			<ValueRow key="source" label={t('mobile:info.data.source')} value={API_HOST} />
+			<ValueRow key="source" label={t('mobile:info.data.source')} value={getApiHost()} />
 		</Group>
 	);
 };

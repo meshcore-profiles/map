@@ -4,7 +4,6 @@ import { collectFilteredNodes } from '@meshcore-map/core/nodes';
 import { NODES_CHECK_INTERVAL_MS, NODES_LINK_MAX_AGE_MS } from '@meshcore-map/core/nodes-refresh';
 import { createNodesSync, isSyncing } from '@meshcore-map/core/nodes-sync';
 import { loadRadioFilters } from '@meshcore-map/core/radio-filter-utils';
-import { API_BASE } from '../config';
 import { downloadRegion, readCachedRegion } from '../data/nodesRepository';
 import { useSettings } from './SettingsContext';
 import { useOnResume } from './useOnResume';
@@ -12,7 +11,7 @@ import { useOnResume } from './useOnResume';
 const NodesContext = createContext(null);
 const NodesStatusContext = createContext(null);
 
-const createSync = () => createNodesSync({ readCached: readCachedRegion, download: (region, options) => downloadRegion(API_BASE, region, options) });
+const createSync = () => createNodesSync({ readCached: readCachedRegion, download: downloadRegion });
 
 // The data and the status live in separate contexts: the download progress ticks many times, and only its indicators have to follow it.
 export const NodesProvider = ({ children }) => {

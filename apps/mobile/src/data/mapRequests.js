@@ -3,7 +3,7 @@ import { appIdentityHeaders } from '@meshcore-map/core/app-identity';
 import { BASEMAP_DEFINITIONS, MAP_PROVIDERS } from '@meshcore-map/core/basemap-config';
 import Constants from 'expo-constants';
 import { Platform } from 'react-native';
-import { ANDROID_CERT_SHA1, API_BASE } from '../config';
+import { ANDROID_CERT_SHA1, getApiBase } from '../config';
 import { getUserAgent } from './http';
 
 const hostPattern = hosts => String.raw`^https://([^/]+\.)?(${hosts.map(host => host.replaceAll('.', String.raw`\.`)).join('|')})/`;
@@ -14,11 +14,17 @@ const CARTO_HOSTS = hostPattern(MAP_PROVIDERS.carto.hosts);
 
 let installed = false;
 
-// Re-adding the same id updates the header in place.
+// Re-adding the same id updates a header in place.
 const addUserAgentHeader = () => TransformRequestManager.addHeader({ id: 'map-user-agent', name: 'User-Agent', value: getUserAgent(), match: MAP_HOSTS });
 
-export const updateMapUserAgent = () => {
-	if (installed) addUserAgentHeader();
+const addRefererHeader = () => TransformRequestManager.addHeader({ id: 'map-referer', name: 'Referer', value: `${getApiBase()}/`, match: MAP_HOSTS });
+
+// The User-Agent and the Referer follow the region.
+export const updateMapHeaders = () => {
+	if (!installed) return;
+
+	addUserAgentHeader();
+	addRefererHeader();
 };
 
 // The map servers answer 403 to MapLibre Native's default requests: the API keys are restricted to the site's origin (the website sends it as the Referer)
@@ -28,7 +34,7 @@ export const installMapRequestHeaders = () => {
 
 	installed = true;
 	addUserAgentHeader();
-	TransformRequestManager.addHeader({ id: 'map-referer', name: 'Referer', value: `${API_BASE}/`, match: MAP_HOSTS });
+	addRefererHeader();
 
 	// A CARTO key can be restricted to this app: the tile server then expects the app's identity, which a request from the native map does not carry by itself.
 	const identity = appIdentityHeaders({
