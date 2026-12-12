@@ -3,7 +3,6 @@ import { AppState } from 'react-native';
 import { pinStyle, reachesSizeLimit } from '@meshcore-map/core/offline-areas';
 import { areaStatus, createArea, deleteArea, dropPin, followCurrentTiles, limitRequests, listAreas, pauseArea, readPin, resumeArea } from '../data/offlineAreas';
 import { useI18n } from '../i18n';
-import { haptics } from '../ui/haptics';
 import { useToast } from '../ui/Toast';
 import { useOnResume } from './useOnResume';
 
@@ -71,7 +70,6 @@ export const OfflineAreasProvider = ({ children }) => {
 
 	const report = useCallback((message, err) => {
 		console.error(message, err);
-		haptics.error();
 		showToast(message, { status: 'error', group: 'offline-areas' });
 	}, [showToast]);
 
@@ -90,7 +88,6 @@ export const OfflineAreasProvider = ({ children }) => {
 
 			if (status.state === 'complete') {
 				stopped = true;
-				haptics.success();
 				showToast(t('offlineAreas:done'), { group: 'offline-areas' });
 				// Refresh the area list before clearing the active download so the UI can show the completed area immediately.
 				await reload().catch(err => console.warn('Saved areas not read:', err.message));

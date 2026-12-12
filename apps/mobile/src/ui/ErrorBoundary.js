@@ -7,6 +7,7 @@ import { crashStore } from '../state/crashStore';
 import { resetSavedSettings } from '../storage/settings';
 import { colors, spacing, typography } from '../theme';
 import { ErrorState } from './ErrorState';
+import { haptics } from './haptics';
 
 const STACK_LIMIT = 4000;
 // A crash this soon after a retry means that retrying does not help.
@@ -124,6 +125,7 @@ class Boundary extends Component {
 
 	componentDidCatch(error, info) {
 		console.error('Unhandled render error:', error?.message, error?.stack, info?.componentStack);
+		haptics.crash();
 		this.setState({ componentStack: info?.componentStack });
 		reportCrash(error, event => event.addMetadata('react', { componentStack: info?.componentStack }));
 	}

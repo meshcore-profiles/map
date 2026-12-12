@@ -5,7 +5,7 @@
 • Panels remember expanded sections and scroll position.
 • Added licenses and the privacy policy to the app information.
 • Fixed an error that prevented the Esri Hybrid map from working.
-• Other enhancements and fixes.
+[...] Full list in the app.
 </en-US>
 <pl-PL>
 • Po awarii aplikacja pokazuje teraz szczegóły błędu i pozwala spróbować ponownie.
@@ -14,5 +14,5 @@
 • Panele pamiętają rozwinięte sekcje i miejsce przewinięcia.
 • W informacjach o aplikacji dodano licencje i politykę prywatności.
 • Naprawiono błąd, przez który mapa Esri Hybrid nie działała.
-• Pozostałe usprawnienia i poprawki.
+[...] Pełna lista w aplikacji.
 </pl-PL>

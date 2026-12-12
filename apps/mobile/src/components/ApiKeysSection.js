@@ -51,7 +51,6 @@ export const ApiKeysSection = () => {
 		}
 
 		update({ apiKeys: next });
-		haptics.success();
 		showToast(t('settings:apiKeys.saved'), { status: 'success' });
 	};
 

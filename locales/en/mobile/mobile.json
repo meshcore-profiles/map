@@ -37,7 +37,7 @@
 		"mapLanguageDesc": "Applies to OpenFreeMap and MapTiler maps.",
 		"languageAuto": "System default",
 		"haptics": "Haptic feedback",
-		"hapticsDesc": "Vibrations when tapping buttons and selecting points on the map.",
+		"hapticsDesc": "Vibrations for buttons, notifications and selecting points on the map.",
 		"rotateTilt": "Map rotation and tilt",
 		"rotateTiltDesc": "Rotate and tilt the map using two-finger gestures.",
 		"errorReporting": "Error reporting",

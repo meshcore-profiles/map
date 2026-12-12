@@ -84,8 +84,8 @@ const VersionRow = ({ label, value }) => {
 			return;
 		}
 		update({ developer: true });
-		haptics.success();
-		showToast('Developer mode is on', { status: 'info' });
+		haptics.developer();
+		showToast('Developer mode is on', { status: 'info', haptic: false });
 	};
 
 	return (
@@ -103,7 +103,6 @@ export const AboutSection = ({ onOpenPage }) => {
 	const copy = async () => {
 		const lines = [author, version, ...main, ...details].map(([name, value]) => `${name}: ${value}`);
 		await Clipboard.setStringAsync(['MeshCore Map', ...lines].join('\n'));
-		haptics.success();
 		showToast(t('common:clipboard.copied'));
 	};
 

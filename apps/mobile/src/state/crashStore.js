@@ -1,3 +1,5 @@
+import { haptics } from '../ui/haptics';
+
 const listeners = new Set();
 let fatal = null;
 
@@ -20,7 +22,10 @@ export const installErrorHandlers = () => {
 	const previous = globalThis.ErrorUtils?.getGlobalHandler?.();
 	globalThis.ErrorUtils?.setGlobalHandler?.((error, isFatal) => {
 		console.error('Uncaught error:', error?.message, error?.stack);
-		if (isFatal) setFatal(error instanceof Error ? error : new Error(String(error)));
+		if (isFatal) {
+			haptics.crash();
+			setFatal(error instanceof Error ? error : new Error(String(error)));
+		}
 		if (__DEV__) previous?.(error, isFatal);
 	});
 };

@@ -35,7 +35,6 @@ export const NodesNotice = () => {
 		}
 
 		if (status.loaded !== undefined) {
-			haptics.success();
 			show(t(status.update ? 'mobile:loading.updated' : 'mobile:loading.downloaded'), { group: 'nodes' });
 		} else if (status.phase === 'failed' && status.canceled) {
 			show(t('mobile:loading.canceled'), { status: 'info', group: 'nodes' });

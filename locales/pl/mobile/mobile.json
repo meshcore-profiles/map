@@ -39,7 +39,7 @@
 		"mapLanguageDesc": "Dotyczy map OpenFreeMap i MapTiler.",
 		"languageAuto": "Systemowy",
 		"haptics": "Wibracje",
-		"hapticsDesc": "Wibracje podczas naciskania przycisków i wskazywania punktów na mapie.",
+		"hapticsDesc": "Wibracje przy przyciskach, powiadomieniach i wskazywaniu punktów na mapie.",
 		"rotateTilt": "Obracanie i pochylanie mapy",
 		"rotateTiltDesc": "Umożliwia obracanie i pochylanie mapy za pomocą gestów dwoma palcami.",
 		"errorReporting": "Raportowanie błędów",

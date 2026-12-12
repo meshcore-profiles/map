@@ -8,7 +8,7 @@ import { Touchable } from './Touchable';
 const MAX_WIDTH = 480;
 const ICON_SIZE = 20;
 
-const STATUSES = {
+export const STATUSES = {
 	success: { icon: 'check', color: colors.green },
 	error: { icon: 'warning', color: colors.redBright },
 	warning: { icon: 'warning', color: colors.amber },

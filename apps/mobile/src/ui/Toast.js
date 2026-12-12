@@ -2,11 +2,13 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useRef, use
 import { LayoutAnimation, StyleSheet, View } from 'react-native';
 import { toastDuration } from '@meshcore-map/core/toast';
 import { spacing } from '../theme';
+import { haptics } from './haptics';
 import { Notice } from './Notice';
 import { SwipeUpDismiss } from './SwipeUpDismiss';
 
 const MAX_VISIBLE = 3;
 const AFTER_HOLD_MS = 2000;
+const HAPTICS = { success: 'success', info: 'info', warning: 'warning', error: 'error' };
 
 const styles = StyleSheet.create({
 	viewport: { position: 'absolute', left: spacing.md, right: spacing.md, alignItems: 'center', gap: spacing.sm },
@@ -49,8 +51,10 @@ export const ToastProvider = ({ children }) => {
 	const [toasts, setToasts] = useState([]);
 
 	// A toast with the same `group` replaces the previous one, so a chain of related events (basemaps failing one after another) shows a single message.
+	// A toast vibrates by its status, unless it shows loading or `haptic` is false.
 	// Without "duration" the time follows the length of the message; Infinity keeps it until it is dismissed. loading, progress and action are those of Notice.
-	const show = useCallback((message, { status = 'success', duration = toastDuration(message), group = null, ...content } = {}) => {
+	const show = useCallback((message, { status = 'success', duration = toastDuration(message), group = null, haptic = true, ...content } = {}) => {
+		if (haptic && !content.loading) haptics[HAPTICS[status]]?.();
 		const toast = { ...content, id: ++lastId, message, status, group, expiresAt: Date.now() + duration };
 		setToasts(current => [...current.filter(item => !group || item.group !== group), toast].slice(-MAX_VISIBLE));
 

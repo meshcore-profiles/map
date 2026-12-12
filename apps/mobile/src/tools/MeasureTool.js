@@ -14,7 +14,6 @@ import { Button } from '../ui/Button';
 import { ErrorText, Hint } from '../ui/Field';
 import { SegmentedControl } from '../ui/Choice';
 import { Dropdown } from '../ui/Dropdown';
-import { haptics } from '../ui/haptics';
 import { Icon } from '../ui/Icon';
 import { ActionRow } from '../ui/Layout';
 import { Heading } from '../ui/Section';
@@ -100,7 +99,6 @@ export const MeasureTool = ({ ctx }) => {
 
 	const copyPath = async () => {
 		await Clipboard.setStringAsync(meshPath.text);
-		haptics.success();
 		showToast(t('measure:path.copied'));
 	};
 

@@ -16,7 +16,6 @@ import { card, colors, MIN_TOUCH, NODE_TYPE_ICONS, radius, spacing, typography }
 import { Button } from '../ui/Button';
 import { useDialog } from '../ui/Dialog';
 import { useToast } from '../ui/Toast';
-import { haptics } from '../ui/haptics';
 import { Icon } from '../ui/Icon';
 import { ActionRow } from '../ui/Layout';
 import { QrCode } from '../ui/QrCode';
@@ -109,7 +108,6 @@ const NodePanel = ({ node, visible, onClose, onExited }) => {
 
 	const copyKey = async () => {
 		await Clipboard.setStringAsync(node.public_key);
-		haptics.success();
 		showToast(t('common:clipboard.copied'));
 	};
 
