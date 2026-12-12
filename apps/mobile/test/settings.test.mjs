@@ -32,3 +32,9 @@ test('onboarding runs on first launch and while setup is unfinished', () => {
 	assert.equal(sanitizeSettings({ region: 'pl' }, 'pl-PL').onboardingDone, true);
 	assert.equal(sanitizeSettings({ onboardingDone: false }, 'pl-PL').onboardingDone, false);
 });
+
+test('developer mode is off until it was unlocked', () => {
+	assert.equal(sanitizeSettings(null, 'en-US').developer, false);
+	assert.equal(sanitizeSettings({ developer: 'yes' }, 'en-US').developer, false);
+	assert.equal(sanitizeSettings({ developer: true }, 'en-US').developer, true);
+});

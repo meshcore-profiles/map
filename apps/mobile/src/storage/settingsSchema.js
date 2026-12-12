@@ -24,6 +24,8 @@ export const createDefaultSettings = locale => ({
 	closeFiltersOnApply: true,
 	// Whether error reports may be sent; null until the user has answered, and nothing is sent until then.
 	errorReportingConsent: null,
+	// The developer tools of the settings, unlocked by tapping the version seven times.
+	developer: false,
 	coverageStyle: 'tiles',
 	// How the distance measurement labels its points, and the hash size of the MeshCore path it builds.
 	measureLabelMode: 'name',
@@ -58,6 +60,7 @@ export const sanitizeSettings = (saved, locale) => {
 		showLocationBadge: saved?.showLocationBadge === true,
 		closeFiltersOnApply: saved?.closeFiltersOnApply !== false,
 		errorReportingConsent: readConsent(saved),
+		developer: saved?.developer === true,
 		coverageStyle: saved?.coverageStyle === 'lines' ? 'lines' : 'tiles',
 		measureLabelMode: MEASURE_LABEL_MODES.includes(saved?.measureLabelMode) ? saved.measureLabelMode : defaults.measureLabelMode,
 		measureHashSize: PATH_HASH_SIZES.includes(saved?.measureHashSize) ? saved.measureHashSize : defaults.measureHashSize,

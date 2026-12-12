@@ -12,6 +12,7 @@ import { Collapsible, Group, Setting } from '../ui/Section';
 import { Sheet } from '../ui/Sheet';
 import { VersionFooter } from './AboutSection';
 import { ApiKeysSection } from './ApiKeysSection';
+import { DeveloperSection } from './DeveloperSection';
 import { NodeDataSettings } from './NodeDataSettings';
 
 export const SettingsSheet = ({ position, onClose, onPickLocation }) => {
@@ -79,6 +80,8 @@ export const SettingsSheet = ({ position, onClose, onPickLocation }) => {
 				</Collapsible>
 				{config?.bugsnagApiKey ? toggle('errorReportingConsent', t('mobile:settings.errorReporting'), t('mobile:settings.errorReportingDesc')) : null}
 			</Group>
+
+			{settings.developer && <DeveloperSection />}
 
 			<Button variant="secondary" icon="book" label={t('mobile:settings.replayGuide')} onPress={() => setGuideOpen(true)} />
 			<VersionFooter />
