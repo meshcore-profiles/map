@@ -53,8 +53,8 @@ The test version of the configurator is currently available only to members of t
 
 ## Installation
 ```bash
-git clone --recurse-submodules https://github.com/meshcore-profiles/map.git mapa.meshcorepolska.org
-cd mapa.meshcorepolska.org
+git clone --recurse-submodules https://github.com/meshcore-profiles/map.git meshcore-map
+cd meshcore-map
 npm install
 cp .env.example .env
 ```
