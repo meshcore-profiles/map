@@ -22,6 +22,7 @@ jobs:
     outputs:
       version: ${{ steps.version.outputs.version }}
       tag: ${{ steps.version.outputs.tag }}
+      sha: ${{ steps.version.outputs.sha }}
       previous: ${{ steps.version.outputs.previous }}
       build-number: ${{ steps.version.outputs.build-number }}
 
@@ -51,6 +52,7 @@ jobs:
           fi
           echo "version=$version" >> "$GITHUB_OUTPUT"
           echo "tag=$tag" >> "$GITHUB_OUTPUT"
+          echo "sha=${GITHUB_SHA::7}" >> "$GITHUB_OUTPUT"
           # Minutes since the epoch: always grows, also across workflow renames, and fits the Android versionCode limit.
           echo "build-number=$(($(date +%s) / 60))" >> "$GITHUB_OUTPUT"
           echo "previous=$(git tag --list 'mobile-v*' --sort=-v:refname | head -n 1)" >> "$GITHUB_OUTPUT"
@@ -154,7 +156,7 @@ jobs:
       - name: Upload the APK
         uses: actions/upload-artifact@v7
         with:
-          name: package-android
+          name: android-${{ needs.prepare.outputs.version }}-${{ needs.prepare.outputs.sha }}
           path: dist/*
           if-no-files-found: error
           retention-days: 1
@@ -220,7 +222,7 @@ jobs:
       - name: Upload the IPA
         uses: actions/upload-artifact@v7
         with:
-          name: package-ios
+          name: ios-${{ needs.prepare.outputs.version }}-${{ needs.prepare.outputs.sha }}
           path: dist/*
           if-no-files-found: error
           retention-days: 1
@@ -237,7 +239,7 @@ jobs:
       - name: Download packages
         uses: actions/download-artifact@v8
         with:
-          pattern: package-*
+          pattern: '{android,ios}-*'
           path: packages
           merge-multiple: true
 
