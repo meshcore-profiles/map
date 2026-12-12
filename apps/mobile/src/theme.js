@@ -3,6 +3,7 @@ import { NEUTRALS, NODE_TYPE_ICON_NAMES, PALETTE } from '@meshcore-map/core/colo
 // The colors that do not depend on the theme; the neutrals are the website's. Accent colors: see state/ThemeContext.js.
 export const colors = {
 	bg: '#12151c',
+	crashBg: '#a50f26',
 	...NEUTRALS,
 	onAccent: '#ffffff',
 	mapHalo: '#000000',

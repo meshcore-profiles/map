@@ -162,6 +162,8 @@
 			"release": "Production",
 			"device": "Device model",
 			"copy": "Copy information",
+			"author": "Author",
+			"license": "App license",
 			"privacyPolicy": "Privacy policy",
 			"details": "Technical details"
 		},
@@ -194,10 +196,42 @@
 		}
 	},
 	"crash": {
+		"reset": {
+			"button": "Restore default settings",
+			"title": "Restore default settings?",
+			"message": "The app settings will go back to their defaults. Saved maps, nodes and your own API keys will be kept.",
+			"confirm": "Restore",
+			"failed": "Could not restore the settings."
+		},
+		"report": {
+			"title": "Error report",
+			"reporting": "Reporting (Bugsnag)",
+			"active": "Enabled",
+			"inactive": "Disabled",
+			"status": "Report",
+			"sending": "Sending…",
+			"sent": "Sent",
+			"queued": "Queued for sending",
+			"failed": "Could not be sent",
+			"off": "Not sent",
+			"development": "Not sent (development build)"
+		},
+		"info": {
+			"title": "Information",
+			"kind": "Error type",
+			"render": "Display error",
+			"fatal": "Fatal error",
+			"time": "Time",
+			"app": "App version",
+			"system": "System",
+			"device": "Device"
+		},
 		"title": "Something went wrong",
-		"text": "The app ran into an unexpected error. If it keeps happening, report it and include the technical details below.",
+		"text": "The app ran into an unexpected error. Below you will find information about it and the status of the error report.",
 		"retry": "Try again",
 		"details": "Technical details",
+		"expand": "Show all",
+		"collapse": "Show less",
 		"copy": "Copy details",
 		"copied": "Copied",
 		"copyFailed": "Could not copy"

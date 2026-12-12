@@ -1,12 +1,17 @@
-import { Component, useSyncExternalStore } from 'react';
-import { StyleSheet, Text } from 'react-native';
-import { notifyError } from '../bugsnag';
+import { Component, useState, useSyncExternalStore } from 'react';
+import Constants from 'expo-constants';
+import { Alert, Platform, StyleSheet, Text } from 'react-native';
+import { isReporting, notifyError, reportCrash, reportDelivery } from '../bugsnag';
+import { APP_VERSION, BUILD } from '../config';
 import { getFallbackI18n } from '../i18n';
 import { crashStore } from '../state/crashStore';
+import { resetSavedSettings } from '../storage/settings';
 import { colors, spacing, typography } from '../theme';
 import { ErrorState } from './ErrorState';
 
-const STACK_LIMIT = 1500;
+const STACK_LIMIT = 4000;
+// A crash this soon after a retry means that retrying does not help.
+const CRASH_LOOP_MS = 60_000;
 
 const styles = StyleSheet.create({
 	lastResort: { ...typography.mono, flex: 1, padding: spacing.xl, paddingTop: spacing.xl * 2, color: colors.text, backgroundColor: colors.bg },
@@ -19,10 +24,83 @@ const describeError = error => {
 	return stack.includes(message) ? stack : [message, stack].filter(Boolean).join('\n');
 };
 
-const Fallback = ({ error, onRetry }) => {
-	const { t } = getFallbackI18n();
+const describeSystem = () => Platform.OS === 'android' ? `Android ${Platform.constants.Release} (API ${Platform.Version})` : `iOS ${Platform.Version}`;
 
-	return <ErrorState title={t('mobile:crash.title')} message={t('mobile:crash.text')} detailsTitle={t('mobile:crash.details')} details={describeError(error)} copyLabels={{ copy: t('mobile:crash.copy'), copied: t('mobile:crash.copied'), copyFailed: t('mobile:crash.copyFailed') }} action={{ label: t('mobile:crash.retry'), onPress: onRetry }} />;
+const describeVersion = () => [`v${APP_VERSION}`, Constants.expoConfig.android?.versionCode, BUILD.commit]
+	.filter(Boolean)
+	.map((part, index) => index ? `(${part})` : part)
+	.join(' ');
+
+const reportStatus = (fatal, delivery) => {
+	if (!isReporting()) return 'off';
+	if (__DEV__) return 'development';
+	// Bugsnag's own handler takes fatal errors and always queues them.
+	if (fatal) return 'queued';
+	return delivery ?? 'sending';
+};
+
+const confirmReset = (t, onReset) => {
+	const reset = async () => {
+		try {
+			await resetSavedSettings();
+			onReset();
+		} catch (err) {
+			console.error('Settings not reset:', err.message);
+			Alert.alert(t('mobile:crash.reset.failed'));
+		}
+	};
+
+	Alert.alert(t('mobile:crash.reset.title'), t('mobile:crash.reset.message'), [
+		{ text: t('common:cancel'), style: 'cancel' },
+		{ text: t('mobile:crash.reset.confirm'), style: 'destructive', onPress: reset },
+	]);
+};
+
+const Fallback = ({ error, fatal, componentStack, retriedAt, onRetry }) => {
+	const { language, t } = getFallbackI18n();
+	const [time] = useState(() => new Date().toLocaleString(language));
+	const [looping] = useState(() => retriedAt !== null && Date.now() - retriedAt < CRASH_LOOP_MS);
+	const delivery = useSyncExternalStore(reportDelivery.subscribe, reportDelivery.get);
+	const status = reportStatus(fatal, delivery);
+	const { Manufacturer: manufacturer, Model: model } = Platform.constants;
+
+	const sections = [
+		{
+			title: t('mobile:crash.report.title'),
+			rows: [
+				{ label: t('mobile:crash.report.reporting'), value: isReporting() ? t('mobile:crash.report.active') : t('mobile:crash.report.inactive') },
+				{ label: t('mobile:crash.report.status'), value: t(`mobile:crash.report.${status}`) },
+			],
+		},
+		{
+			title: t('mobile:crash.info.title'),
+			rows: [
+				{ label: t('mobile:crash.info.kind'), value: fatal ? t('mobile:crash.info.fatal') : t('mobile:crash.info.render') },
+				{ label: t('mobile:crash.info.time'), value: time },
+				{ label: t('mobile:crash.info.app'), value: describeVersion() },
+				{ label: t('mobile:crash.info.system'), value: describeSystem() },
+				...model ? [{ label: t('mobile:crash.info.device'), value: `${manufacturer} ${model}` }] : [],
+			],
+		},
+	];
+
+	const details = [describeError(error), componentStack?.trim().slice(0, STACK_LIMIT)].filter(Boolean).join('\n\n');
+	const copyText = [...sections.flatMap(section => section.rows.map(row => `${row.label}: ${row.value}`)), '', details].join('\n');
+
+	return (
+		<ErrorState
+			title={t('mobile:crash.title')}
+			message={t('mobile:crash.text')}
+			sections={sections}
+			detailsTitle={t('mobile:crash.details')}
+			details={details}
+			copyText={copyText}
+			toggleLabels={{ expand: t('mobile:crash.expand'), collapse: t('mobile:crash.collapse') }}
+			copyLabels={{ copy: t('mobile:crash.copy'), copied: t('mobile:crash.copied'), copyFailed: t('mobile:crash.copyFailed') }}
+			secondaryAction={looping ? { label: t('mobile:crash.reset.button'), onPress: () => confirmReset(t, onRetry) } : null}
+			action={{ label: t('mobile:crash.retry'), onPress: onRetry }}
+		/>
+	);
 };
 
 // Without this, a failing crash screen would leave the app blank.
@@ -42,18 +120,24 @@ class CrashScreenGuard extends Component {
 }
 
 class Boundary extends Component {
-	state = { error: null };
+	state = { error: null, componentStack: null };
+	retries = 0;
+	retriedAt = null;
 
 	static getDerivedStateFromError = error => ({ error });
 
 	componentDidCatch(error, info) {
 		console.error('Unhandled render error:', error?.message, error?.stack, info?.componentStack);
-		notifyError(error, event => event.addMetadata('react', { componentStack: info?.componentStack }));
+		this.setState({ componentStack: info?.componentStack });
+		reportCrash(error, event => event.addMetadata('react', { componentStack: info?.componentStack }));
 	}
 
 	retry = () => {
+		this.retries += 1;
+		this.retriedAt = Date.now();
 		crashStore.clearFatal();
-		this.setState({ error: null });
+		reportDelivery.reset();
+		this.setState({ error: null, componentStack: null });
 	};
 
 	render() {
@@ -63,7 +147,7 @@ class Boundary extends Component {
 
 		return (
 			<CrashScreenGuard error={error}>
-				<Fallback error={error} onRetry={this.retry} />
+				<Fallback key={this.retries} retriedAt={this.retriedAt} error={error} fatal={!this.state.error} componentStack={this.state.componentStack} onRetry={this.retry} />
 			</CrashScreenGuard>
 		);
 	}

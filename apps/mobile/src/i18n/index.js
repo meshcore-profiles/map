@@ -57,7 +57,11 @@ const createTranslator = language => createI18n({ getBundle: () => BUNDLES[langu
 // For the crash screen, which is outside the providers.
 let shownLanguage = null;
 
-export const getFallbackI18n = () => createTranslator(shownLanguage ?? resolveLanguage());
+export const getFallbackI18n = () => {
+	const language = shownLanguage ?? resolveLanguage();
+
+	return { language, ...createTranslator(language) };
+};
 
 const I18nContext = createContext(null);
 

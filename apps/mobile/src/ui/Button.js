@@ -9,17 +9,21 @@ const styles = StyleSheet.create({
 	secondary: { backgroundColor: colors.chip, borderColor: colors.border },
 	ghost: { backgroundColor: 'transparent', borderColor: colors.borderStrong },
 	danger: { backgroundColor: colors.red },
+	inverse: { backgroundColor: colors.onAccent },
+	inverseGhost: { borderColor: `${colors.onAccent}99` },
 	grow: { flex: 1, paddingHorizontal: spacing.sm },
 	fit: { flexGrow: 1, flexShrink: 1, paddingHorizontal: spacing.sm },
 	pressed: { opacity: 0.8 },
 	disabled: { opacity: 0.45 },
 	text: { ...typography.body, color: colors.onAccent, fontWeight: '700', textAlign: 'center', flexShrink: 1 },
 	ghostText: { color: colors.text },
+	inverseText: { color: colors.red },
 });
 
 export const Button = ({ label, onPress, variant = 'primary', disabled, grow, fit, icon }) => {
 	const { accent } = useTheme();
 	const filled = variant === 'primary' || variant === 'danger';
+	const contentColor = variant === 'inverse' ? colors.red : filled ? colors.onAccent : colors.text;
 
 	return (
 		<Touchable
@@ -29,8 +33,8 @@ export const Button = ({ label, onPress, variant = 'primary', disabled, grow, fi
 			accessibilityState={{ disabled }}
 			style={({ pressed }) => [styles.button, styles[variant], variant === 'primary' && { backgroundColor: accent }, pressed && styles.pressed, disabled && styles.disabled, grow && styles.grow, fit && styles.fit]}
 		>
-			{icon && <Icon name={icon} size={18} color={filled ? colors.onAccent : colors.text} />}
-			<Text style={[styles.text, !filled && styles.ghostText]}>{label}</Text>
+			{icon && <Icon name={icon} size={18} color={contentColor} />}
+			<Text style={[styles.text, !filled && styles.ghostText, variant === 'inverse' && styles.inverseText]}>{label}</Text>
 		</Touchable>
 	);
 };

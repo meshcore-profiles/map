@@ -6,7 +6,6 @@ import { toMegabytes } from '@meshcore-map/core/map-cache';
 import { NODE_STATUSES, NODE_TYPE_KEYS, NODE_TYPES, STATUS_AGE_DAYS } from '@meshcore-map/core/nodes';
 import { NODES_MAX_AGE_MS } from '@meshcore-map/core/nodes-refresh';
 import { isSyncing } from '@meshcore-map/core/nodes-sync';
-import { GITHUB_URL } from '@meshcore-map/core/sites';
 import { API_HOST } from '../config';
 import { useRadioPresetsState } from '../data/radioPresets';
 import { useI18n } from '../i18n';
@@ -21,7 +20,6 @@ import { Icon } from '../ui/Icon';
 import { ValueRow } from '../ui/Layout';
 import { Group, Section } from '../ui/Section';
 import { Sheet } from '../ui/Sheet';
-import { openLink } from '../ui/openLink';
 import { AboutSection } from './AboutSection';
 import { Changelog } from './Changelog';
 import { NODE_IMAGES } from './nodeImages';
@@ -51,7 +49,6 @@ const styles = StyleSheet.create({
 	text: { flex: 1 },
 	title: typography.label,
 	info: typography.caption,
-	actions: { gap: spacing.sm },
 });
 
 const Row = ({ symbol, title, info }) => (
@@ -169,10 +166,7 @@ export const InfoSheet = ({ onClose }) => {
 					<NodeTypes />
 					<Markers />
 					<AboutSection />
-					<View style={styles.actions}>
-						<Button variant="secondary" label={t('legend:changelog')} onPress={() => setChangelog(true)} />
-						<Button variant="ghost" icon="github" label={t('common:githubTooltip')} onPress={() => openLink(GITHUB_URL)} />
-					</View>
+					<Button variant="secondary" label={t('legend:changelog')} onPress={() => setChangelog(true)} />
 				</>
 			)}
 		</Sheet>

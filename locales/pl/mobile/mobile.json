@@ -166,6 +166,8 @@
 			"release": "Produkcyjna",
 			"device": "Model urządzenia",
 			"copy": "Kopiuj informacje",
+			"author": "Autor",
+			"license": "Licencja aplikacji",
 			"privacyPolicy": "Polityka prywatności",
 			"details": "Szczegóły techniczne"
 		},
@@ -198,10 +200,42 @@
 		}
 	},
 	"crash": {
+		"reset": {
+			"button": "Przywróć ustawienia domyślne",
+			"title": "Przywrócić ustawienia domyślne?",
+			"message": "Ustawienia aplikacji wrócą do domyślnych. Zapisane mapy, węzły i własne klucze API zostaną.",
+			"confirm": "Przywróć",
+			"failed": "Nie udało się przywrócić ustawień."
+		},
+		"report": {
+			"title": "Raport o błędzie",
+			"reporting": "Raportowanie (Bugsnag)",
+			"active": "Włączone",
+			"inactive": "Wyłączone",
+			"status": "Raport",
+			"sending": "Wysyłanie…",
+			"sent": "Wysłany",
+			"queued": "W kolejce do wysłania",
+			"failed": "Nie udało się wysłać",
+			"off": "Nie wysłano",
+			"development": "Nie wysłano (wersja deweloperska)"
+		},
+		"info": {
+			"title": "Informacje",
+			"kind": "Rodzaj błędu",
+			"render": "Błąd wyświetlania",
+			"fatal": "Błąd krytyczny",
+			"time": "Czas",
+			"app": "Wersja aplikacji",
+			"system": "System",
+			"device": "Urządzenie"
+		},
 		"title": "Coś poszło nie tak",
-		"text": "Aplikacja napotkała nieoczekiwany błąd. Jeśli będzie się powtarzał, zgłoś go i dołącz poniższe szczegóły techniczne.",
+		"text": "Aplikacja napotkała nieoczekiwany błąd. Poniżej znajdziesz informacje o nim i status wysłania raportu.",
 		"retry": "Spróbuj ponownie",
 		"details": "Szczegóły techniczne",
+		"expand": "Pokaż całość",
+		"collapse": "Zwiń",
 		"copy": "Kopiuj szczegóły",
 		"copied": "Skopiowano",
 		"copyFailed": "Nie udało się skopiować"

@@ -2,7 +2,8 @@ import { version as reactVersion } from 'react';
 import { useRef } from 'react';
 import { Platform, StyleSheet, Text, View } from 'react-native';
 import * as Clipboard from 'expo-clipboard';
-import { APP_VERSION, BUILD, MAPLIBRE_VERSION, SDK_VERSION } from '../config';
+import { GITHUB_URL } from '@meshcore-map/core/sites';
+import { APP_LICENSE, APP_VERSION, BUILD, MAPLIBRE_VERSION, SDK_VERSION } from '../config';
 import { useI18n } from '../i18n';
 import { useSettings } from '../state/SettingsContext';
 import { spacing, typography } from '../theme';
@@ -48,6 +49,7 @@ const useFacts = () => {
 
 	return {
 		main: known([
+			[label('author'), 'Sefinek'],
 			[label('version'), APP_VERSION],
 			[label('built'), BUILT],
 			[label('commit'), BUILD.commit],
@@ -84,6 +86,10 @@ export const AboutSection = () => {
 			<Collapsible key="details" title={t('mobile:info.app.details')}>
 				<View style={styles.rows}>{rows(details)}</View>
 				<Button variant="secondary" icon="copy" label={t('mobile:info.app.copy')} onPress={copy} />
+			</Collapsible>
+			<Button key="github" variant="ghost" icon="github" label={t('common:githubTooltip')} onPress={() => openLink(GITHUB_URL)} />
+			<Collapsible key="license" title={t('mobile:info.app.license')}>
+				<Text selectable style={typography.body}>{APP_LICENSE}</Text>
 			</Collapsible>
 			<Button key="privacy" variant="secondary" label={t('mobile:info.app.privacyPolicy')} onPress={() => openLink(`https://sefinek.net${language === 'pl' ? '/pl' : ''}${PRIVACY_POLICY_PATH}`)} />
 		</Group>

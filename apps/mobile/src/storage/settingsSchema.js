@@ -29,6 +29,9 @@ export const createDefaultSettings = locale => ({
 	filters: createDefaultFilters(),
 });
 
+// The way out of a crash loop: what the user decided or typed in stays.
+export const resetSettings = ({ onboardingDone, errorReportingConsent, apiKeys }, locale) => ({ ...createDefaultSettings(locale), onboardingDone, errorReportingConsent, apiKeys });
+
 // Earlier versions saved "errorReporting", on by default: its true is nobody's consent, its false was the user's refusal.
 const readConsent = saved => {
 	if (typeof saved?.errorReportingConsent === 'boolean') return saved.errorReportingConsent;

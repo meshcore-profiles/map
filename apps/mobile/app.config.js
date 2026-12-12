@@ -1,4 +1,6 @@
 const { execFileSync } = require('node:child_process');
+const { readFileSync } = require('node:fs');
+const { join } = require('node:path');
 
 // app.json stays the single static source for the rest, since the web server also reads it (routes/AppLinks.js).
 const gitCommit = () => {
@@ -11,5 +13,11 @@ const gitCommit = () => {
 
 module.exports = ({ config }) => ({
 	...config,
-	extra: { ...config.extra, buildTime: new Date().toISOString(), commit: gitCommit(), mapLibreVersion: require('@maplibre/maplibre-react-native/package.json').version },
+	extra: {
+		...config.extra,
+		buildTime: new Date().toISOString(),
+		commit: gitCommit(),
+		mapLibreVersion: require('@maplibre/maplibre-react-native/package.json').version,
+		appLicense: readFileSync(join(__dirname, 'LICENSE'), 'utf8').trim(),
+	},
 });

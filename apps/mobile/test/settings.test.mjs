@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { createDefaultSettings, sanitizeSettings } from '../src/storage/settingsSchema.js';
+import { createDefaultSettings, resetSettings, sanitizeSettings } from '../src/storage/settingsSchema.js';
 
 test('a first launch has the defaults of the device region', () => {
 	assert.deepEqual(sanitizeSettings(null, 'pl-PL'), createDefaultSettings('pl-PL'));
@@ -37,4 +37,11 @@ test('developer mode is off until it was unlocked', () => {
 	assert.equal(sanitizeSettings(null, 'en-US').developer, false);
 	assert.equal(sanitizeSettings({ developer: 'yes' }, 'en-US').developer, false);
 	assert.equal(sanitizeSettings({ developer: true }, 'en-US').developer, true);
+});
+
+test('a reset keeps the finished setup, the consent and the own API keys', () => {
+	const saved = sanitizeSettings({ onboardingDone: true, errorReportingConsent: false, region: 'pl', haptics: false }, 'en-US');
+	const reset = resetSettings({ ...saved, apiKeys: { esri: 'key' } }, 'en-US');
+
+	assert.deepEqual(reset, { ...createDefaultSettings('en-US'), onboardingDone: true, errorReportingConsent: false, apiKeys: { esri: 'key' } });
 });

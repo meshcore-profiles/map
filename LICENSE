@@ -1,6 +1,14 @@
+Scope
+
+The MIT License below applies to this project's original material outside
+apps/mobile/, including apps/web/ and packages/core/. The mobile application
+has separate terms in apps/mobile/LICENSE. Third-party material retains its
+own license. This notice does not change rights granted in earlier releases.
+
 MIT License
 
 Copyright (c) 2026 Sefinek
+Copyright (c) 2025 Rastislav Vysoky (original map.meshcore.io code)
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal

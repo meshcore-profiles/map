@@ -1,0 +1,188 @@
+MeshCore Map Non-Commercial License 1.0
+Copyright (c) 2026 Sefinek
+
+1. Scope
+
+This license covers the original MeshCore Map mobile application in
+apps/mobile/, including its code and assets, and contributions made under
+these terms (the "App"). The official project is maintained by Sefinek at
+https://github.com/meshcore-profiles/map (the "Project").
+
+The website, shared core, and other material outside apps/mobile/ are
+separately licensed. Third-party components and material copied or generated
+from separately licensed sources retain their own terms, including the
+website icons embedded in src/ui/iconData.js. This license does not limit
+rights granted under other licenses or for earlier versions of the App.
+
+Each copyright holder grants you a worldwide, nonexclusive, royalty-free
+license to exercise the rights below, subject to these conditions and the
+duration set out in section 7. All other rights are reserved.
+
+Version 1.0 applies to copies offered under these terms. Publishing a later
+license does not change the terms for those copies or earlier contributions.
+You may copy and distribute this license verbatim with the App and its source.
+
+2. Official releases
+
+Anyone, including businesses and public institutions, may download, install,
+store, display, and run unmodified official releases free of charge, including
+at work. Ordinary use at work does not by itself constitute monetization.
+You may direct others to the official download. This grant does not authorize
+reposting or repackaging official releases.
+
+3. Development and education
+
+Anyone may read the public source and report issues. Individuals acting on
+their own behalf may copy, compile, run, study, test, translate, adapt, and
+modify the App for private, noncommercial purposes, including preparing
+contributions and the free releases allowed below.
+
+Among organizations, only schools, universities, and other educational
+institutions may exercise these development rights, solely for noncommercial
+teaching, learning, and educational experiments. Staff and students may
+exercise those rights on the institution's behalf. Other organizations may
+not commission or direct individuals to exercise these rights for them.
+
+Private changes need not be published. Eligible educational institutions
+may share modified source and builds internally with their own staff and
+students free of charge, solely for the educational purposes above. They
+must restrict access to those participants, include this license, preserve
+attribution and third-party notices, and identify modified copies as
+unofficial. This internal sharing does not require public release of source
+or rebranding under section 4. It does not authorize redistribution outside
+the institution or distribution through app stores or catalogs.
+
+For private and internal educational builds, do not extract, copy, relay,
+or repurpose the Project's credentials. This restriction does not cover
+automatic retrieval, local storage, and use by the App's unmodified service
+integrations during ordinary private or classroom testing, subject to the
+provider's terms. If you modify an integration, replace the Project's
+credentials with your own authorized credentials or disable that integration.
+Section 4(f) applies to public builds.
+
+You may submit patches and pull requests to the Project without distributing
+a complete copy of the App or changing its name, icons, or identifiers.
+Section 6 covers those submissions.
+
+4. Sharing source and modified builds
+
+If eligible under section 3, you may reproduce, distribute, and make the
+source or modified builds available to the public online under these rules.
+The internal educational sharing described in section 3 is exempt from
+this section. Anyone publishing a version based on classroom work must
+have the necessary rights and follow all the rules below.
+
+  a. Provide free public access to the complete corresponding source at or
+     before distribution and for as long as you distribute the version.
+     Include your changes, build scripts, dependency versions, and instructions
+     needed to build it. Identify separately licensed dependencies and how to
+     obtain them. Do not publish private signing keys, credentials, or secrets.
+     A public source fork with the complete version satisfies this requirement.
+
+  b. License the App and your modifications under this exact license. Include
+     this text, preserve all applicable notices, identify your changes, and
+     impose no additional restrictions on recipients. Each recipient receives
+     these rights directly from the respective copyright holders.
+
+  c. You may offer modified builds only as free direct downloads, for example
+     on a public project release page. Include a direct public link to the
+     matching source revision with each download. Never submit, list, or
+     distribute the App or a modified build through an app store, marketplace,
+     or app catalog, including Google Play, the App Store, and F-Droid.
+
+  d. Clearly label public forks as unofficial. For every distributed build,
+     use a distinct display name, different launcher icons, and your own
+     Android application ID or iOS bundle identifier, as applicable. Do not
+     imply endorsement or present a fork as official in a domain name,
+     account, description, screenshot, or promotional material. You may
+     identify the original App for attribution or factual comparison.
+     Private builds and source-only forks may retain the original build
+     settings.
+
+  e. In the About screen of every distributed build, visibly credit Sefinek
+     as the original author, link to https://github.com/meshcore-profiles/map,
+     identify the build as unofficial, and provide this license and a link
+     to the matching source. Preserve required third-party attribution.
+
+  f. Configure distributed builds to use only credentials authorized for
+     that fork by the relevant provider, including users' own authorized
+     keys. Otherwise, disable the affected integration. Do not fetch, embed,
+     reuse, or relay the Project's API keys or service credentials in a
+     distributed build, even if an official endpoint supplies them. Do not
+     represent a fork to a service as the official App.
+
+5. No monetization
+
+You may not monetize the App or a fork, directly or through another party.
+Do not charge for copies, access, features, development, distribution, or
+support, or bundle the App with paid goods or services. Do not use the App
+or its distribution to generate advertising, affiliate, or sponsorship
+revenue. These restrictions apply even if the download is free or proceeds
+go to someone else.
+
+Do not solicit or accept donations, tips, crowdfunding, reimbursements, or
+other benefits specifically for the App or a fork, including hosting costs.
+General support for a person's work is allowed only if it is independent of
+the App and no App-related benefit is offered in return.
+
+Ordinary compensation for internal IT assistance with official releases or
+for teaching under section 3 is allowed. Independent reviews, reporting,
+and tutorials may earn revenue, including advertising revenue, provided
+they do not sell access to the App, act as paid promotion for a fork, or
+serve as a monetized download channel. These clarifications do not expand
+the development or distribution rights in sections 3 and 4.
+
+6. Contributions to the official Project
+
+By intentionally submitting a contribution for inclusion in the App, you
+confirm that you have the right to do so and license it under these terms.
+You retain your copyright. You also grant Sefinek a worldwide, nonexclusive,
+royalty-free license under section 7 to reproduce, compile, translate,
+modify, integrate, display, distribute, and make your contribution publicly
+available as part of the free official App, including through app stores
+under its original branding, and to authorize distribution platforms to
+perform the acts necessary to deliver it. This grant permits official
+distribution without the fork restrictions in sections 3 and 4. It does
+not permit monetization of your contribution.
+
+7. Duration, termination, and reinstatement
+
+Unless terminated for breach as described below, the grants in sections
+1 and 6 last for the duration of the applicable copyrights. To the extent
+permitted by law, neither party may terminate them at will. Mandatory
+rights of termination remain unaffected.
+
+If you breach these terms, your permissions under this license automatically
+end. Stop the violation immediately and suspend distribution until your
+permissions are restored. You may take the steps necessary to cure the
+breach, including publishing missing source or correcting notices.
+
+For your first breach only, your permissions are automatically reinstated
+when you fully cure the breach within 30 days after first learning of it,
+whether on your own or by notice. Related violations arising from the same
+incident count as one breach. If you miss that deadline or breach these
+terms again after reinstatement, you must fully cure the breach and obtain
+express written confirmation of reinstatement from the affected copyright
+holders before resuming the licensed activities. Reinstatement does not
+waive claims for past violations.
+
+Termination affects only the party in breach. It does not revoke rights
+already granted to compliant recipients, including rights you granted to
+Sefinek for contributions under section 6, provided Sefinek complies
+with those terms.
+
+8. Legal safeguards
+
+Nothing here limits rights that applicable law makes mandatory, including
+rights to necessary backups, observation, study, testing, and decompilation
+for interoperability where legally protected. Independent rights to view
+and fork a public repository under the hosting platform's terms remain
+unaffected. No rights to third-party services, credentials, or trademarks
+are granted by this license.
+
+If a provision is invalid or unenforceable, the remaining provisions
+continue to apply to the fullest extent permitted by law.
+
+To the extent permitted by applicable law, the App is provided as is,
+without warranty. Nothing here excludes mandatory consumer protections
+or liability that cannot lawfully be excluded or limited.
