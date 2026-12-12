@@ -1,12 +1,11 @@
-import { version as reactVersion } from 'react';
-import { useRef } from 'react';
+import { useRef, version as reactVersion } from 'react';
 import { Platform, StyleSheet, Text, View } from 'react-native';
 import * as Clipboard from 'expo-clipboard';
 import { GITHUB_URL } from '@meshcore-map/core/sites';
-import { APP_LICENSE, APP_VERSION, BUILD, ICON_LICENSES, MAPLIBRE_VERSION, SDK_VERSION } from '../config';
+import { APP_VERSION, BUILD, MAPLIBRE_VERSION, SDK_VERSION } from '../config';
 import { useI18n } from '../i18n';
 import { useSettings } from '../state/SettingsContext';
-import { spacing, typography } from '../theme';
+import { colors, spacing } from '../theme';
 import { Button } from '../ui/Button';
 import { Touchable } from '../ui/Touchable';
 import { haptics } from '../ui/haptics';
@@ -17,9 +16,7 @@ import { useToast } from '../ui/Toast';
 
 const styles = StyleSheet.create({
 	rows: { gap: spacing.sm },
-	footer: { alignItems: 'center', gap: 2, paddingVertical: spacing.sm },
-	footerVersion: typography.secondary,
-	footerBuild: typography.caption,
+	link: { color: colors.blue, textDecorationLine: 'underline' },
 });
 
 const pad = value => String(value).padStart(2, '0');
@@ -48,9 +45,9 @@ const useFacts = () => {
 	const label = key => t(`mobile:info.app.${key}`);
 
 	return {
+		author: [label('author'), 'Sefinek'],
+		version: [label('version'), APP_VERSION],
 		main: known([
-			[label('author'), 'Sefinek'],
-			[label('version'), APP_VERSION],
 			[label('built'), BUILT],
 			[label('commit'), BUILD.commit],
 		]),
@@ -68,46 +65,13 @@ const useFacts = () => {
 
 const rows = facts => facts.map(([name, value]) => <ValueRow key={name} label={name} value={value} />);
 
-export const AboutSection = () => {
-	const { language, t } = useI18n();
-	const showToast = useToast();
-	const { main, details } = useFacts();
-
-	const copy = async () => {
-		const lines = [...main, ...details].map(([name, value]) => `${name}: ${value}`);
-		await Clipboard.setStringAsync(['MeshCore Map', ...lines].join('\n'));
-		haptics.success();
-		showToast(t('common:clipboard.copied'));
-	};
-
-	return (
-		<Group title={t('mobile:info.app.title')}>
-			<View key="main" style={styles.rows}>{rows(main)}</View>
-			<Collapsible key="details" title={t('mobile:info.app.details')}>
-				<View style={styles.rows}>{rows(details)}</View>
-				<Button variant="secondary" icon="copy" label={t('mobile:info.app.copy')} onPress={copy} />
-			</Collapsible>
-			<Button key="github" variant="ghost" icon="github" label={t('common:githubTooltip')} onPress={() => openLink(GITHUB_URL)} />
-			<Collapsible key="license" title={t('mobile:info.app.license')}>
-				<Text selectable style={typography.body}>{APP_LICENSE}</Text>
-			</Collapsible>
-			<Collapsible key="iconLicenses" title={t('legend:iconLicenses')}>
-				<Text selectable style={typography.body}>{ICON_LICENSES}</Text>
-			</Collapsible>
-			<Button key="privacy" variant="secondary" label={t('mobile:info.app.privacyPolicy')} onPress={() => openLink(`https://sefinek.net${language === 'pl' ? '/pl' : ''}${PRIVACY_POLICY_PATH}`)} />
-		</Group>
-	);
-};
-
 const UNLOCK_TAPS = 7;
 const UNLOCK_GAP_MS = 1500;
 
-export const VersionFooter = () => {
-	const { t } = useI18n();
+const VersionRow = ({ label, value }) => {
 	const showToast = useToast();
 	const { settings, update } = useSettings();
 	const taps = useRef({ count: 0, last: 0 });
-	const build = [BUILT, BUILD.commit].filter(Boolean).join(' · ');
 
 	const tap = () => {
 		const now = Date.now();
@@ -125,9 +89,41 @@ export const VersionFooter = () => {
 	};
 
 	return (
-		<Touchable style={styles.footer} onPress={tap} haptic={null} accessibilityRole="text">
-			<Text style={styles.footerVersion}>{`${t('mobile:info.app.version')} ${APP_VERSION}`}</Text>
-			{build ? <Text style={styles.footerBuild}>{build}</Text> : null}
+		<Touchable onPress={tap} haptic={null} accessibilityRole="text">
+			<ValueRow label={label} value={value} />
 		</Touchable>
+	);
+};
+
+export const AboutSection = ({ onOpenPage }) => {
+	const { language, t } = useI18n();
+	const showToast = useToast();
+	const { author, version, main, details } = useFacts();
+
+	const copy = async () => {
+		const lines = [author, version, ...main, ...details].map(([name, value]) => `${name}: ${value}`);
+		await Clipboard.setStringAsync(['MeshCore Map', ...lines].join('\n'));
+		haptics.success();
+		showToast(t('common:clipboard.copied'));
+	};
+
+	return (
+		<Group title={t('mobile:info.app.title')}>
+			<View key="main" style={styles.rows}>
+				<ValueRow label={author[0]} value={<Text style={styles.link} accessibilityRole="link" onPress={() => openLink('https://sefinek.net')}>{author[1]}</Text>} />
+				<VersionRow label={version[0]} value={version[1]} />
+				{rows(main)}
+			</View>
+			<Collapsible key="details" id="info.details" title={t('mobile:info.app.details')}>
+				<View style={styles.rows}>{rows(details)}</View>
+				<Button variant="secondary" icon="copy" label={t('mobile:info.app.copy')} onPress={copy} />
+			</Collapsible>
+			<View key="links" style={styles.rows}>
+				<Button variant="secondary" label={t('mobile:info.app.license')} onPress={() => onOpenPage('license')} />
+				<Button variant="secondary" label={t('legend:iconLicenses')} onPress={() => onOpenPage('iconLicenses')} />
+				<Button variant="secondary" label={t('mobile:info.app.privacyPolicy')} onPress={() => openLink(`https://sefinek.net${language === 'pl' ? '/pl' : ''}${PRIVACY_POLICY_PATH}`)} />
+				<Button variant="ghost" icon="github" label={t('common:githubTooltip')} onPress={() => openLink(GITHUB_URL)} />
+			</View>
+		</Group>
 	);
 };

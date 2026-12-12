@@ -74,7 +74,7 @@ export const BasemapSheet = ({ onClose, basemaps, view, onSelect, onOpenOffline,
 	);
 
 	return (
-		<Sheet title={t('basemap:change')} onClose={onClose} footer={footer}>
+		<Sheet memoryKey="basemap" title={t('basemap:change')} onClose={onClose} footer={footer}>
 			<Hint>{t('mobile:basemap.legend')}</Hint>
 			{view.usingFallback && <Hint>{t('basemap:using', { active: view.active, failed: view.wanted, reason: view.describeFailure(view.wanted) })}</Hint>}
 			{BASEMAP_CATEGORIES.map(category => {

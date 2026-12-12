@@ -32,7 +32,7 @@
 	},
 	"settings": {
 		"hideNavigationBar": "Hide navigation bar",
-		"hideNavigationBarDesc": "Hides the bottom system bar while a panel that slides up from the bottom is open. Swipe from the edge to show it for a moment.",
+		"hideNavigationBarDesc": "The navigation bar will disappear when a bottom panel opens. Swipe inward from the edge of the screen to show it briefly.",
 		"mapLanguageAuto": "Regional default",
 		"mapLanguageDesc": "Applies to OpenFreeMap and MapTiler maps.",
 		"languageAuto": "System default",
@@ -201,7 +201,7 @@
 		"reset": {
 			"button": "Restore default settings",
 			"title": "Restore default settings?",
-			"message": "The app settings will go back to their defaults. Saved maps, nodes and your own API keys will be kept.",
+			"message": "Restoring the default settings won't delete your saved maps, node data, or API keys.",
 			"confirm": "Restore",
 			"failed": "Could not restore the settings."
 		},
@@ -210,11 +210,11 @@
 			"reporting": "Reporting (Bugsnag)",
 			"active": "Enabled",
 			"inactive": "Disabled",
-			"status": "Report",
+			"status": "Delivery status",
 			"sending": "Sending…",
 			"sent": "Sent",
-			"queued": "Queued for sending",
-			"failed": "Could not be sent",
+			"queued": "Queued",
+			"failed": "Failed to send",
 			"off": "Not sent",
 			"development": "Not sent (development build)"
 		},
@@ -229,7 +229,7 @@
 			"device": "Device"
 		},
 		"title": "Something went wrong",
-		"text": "The app ran into an unexpected error. Below you will find information about it and the status of the error report.",
+		"text": "An unexpected error occurred. You can check the error details and report status below.",
 		"retry": "Try again",
 		"details": "Technical details",
 		"expand": "Show all",

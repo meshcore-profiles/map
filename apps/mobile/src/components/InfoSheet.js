@@ -6,7 +6,7 @@ import { toMegabytes } from '@meshcore-map/core/map-cache';
 import { NODE_STATUSES, NODE_TYPE_KEYS, NODE_TYPES, STATUS_AGE_DAYS } from '@meshcore-map/core/nodes';
 import { NODES_MAX_AGE_MS } from '@meshcore-map/core/nodes-refresh';
 import { isSyncing } from '@meshcore-map/core/nodes-sync';
-import { API_HOST } from '../config';
+import { API_HOST, APP_LICENSE, ICON_LICENSES } from '../config';
 import { useRadioPresetsState } from '../data/radioPresets';
 import { useI18n } from '../i18n';
 import { useDownloadTime } from '../i18n/useDownloadTime';
@@ -148,25 +148,34 @@ const Markers = () => {
 
 export const InfoSheet = ({ onClose }) => {
 	const { t } = useI18n();
-	const [changelog, setChangelog] = useState(false);
-
-	const back = () => setChangelog(false);
+	const [page, setPage] = useState('info');
+	const back = () => setPage('info');
+	const titles = {
+		info: t('mobile:info.title'),
+		changelog: t('legend:changelog'),
+		license: t('mobile:info.app.license'),
+		iconLicenses: t('legend:iconLicenses'),
+	};
 
 	return (
 		<Sheet
-			title={changelog ? t('legend:changelog') : t('mobile:info.title')}
+			title={titles[page]}
 			onClose={onClose}
-			onBack={changelog ? back : undefined}
-			scrollKey={changelog ? 'changelog' : 'info'}
-			footer={changelog ? <Button variant="secondary" icon="chevron-left" label={t('mobile:info.back')} onPress={back} /> : null}
+			onBack={page === 'info' ? undefined : back}
+			scrollKey={page}
+			memoryKey={page === 'info' ? 'info' : undefined}
+			footer={page !== 'info' && <Button variant="secondary" icon="chevron-left" label={t('mobile:info.back')} onPress={back} />}
 		>
-			{changelog ? <Changelog /> : (
+			{page === 'changelog' && <Changelog />}
+			{page === 'license' && <Text selectable style={typography.body}>{APP_LICENSE}</Text>}
+			{page === 'iconLicenses' && <Text selectable style={typography.body}>{ICON_LICENSES}</Text>}
+			{page === 'info' && (
 				<>
 					<DataGroup />
 					<NodeTypes />
 					<Markers />
-					<AboutSection />
-					<Button variant="secondary" label={t('legend:changelog')} onPress={() => setChangelog(true)} />
+					<AboutSection onOpenPage={setPage} />
+					<Button variant="secondary" label={titles.changelog} onPress={() => setPage('changelog')} />
 				</>
 			)}
 		</Sheet>

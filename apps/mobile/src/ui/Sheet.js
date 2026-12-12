@@ -5,6 +5,7 @@ import { Backdrop, OverlayModal } from './Overlay';
 import { SheetHeader } from './SheetHeader';
 import { useHardwareBack } from './useHardwareBack';
 import { useSheetMotion } from './useSheetMotion';
+import { RememberedScrollView } from './viewMemory';
 import { colors, radius, spacing, surface, TOP_BAR_HEIGHT } from '../theme';
 import { useI18n } from '../i18n';
 
@@ -27,7 +28,7 @@ const styles = StyleSheet.create({
 	footer: { padding: spacing.lg, paddingTop: spacing.sm, borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: colors.border },
 });
 
-export const Sheet = ({ visible = true, title, onClose, onBack, scrollKey, children, footer }) => {
+export const Sheet = ({ visible = true, title, onClose, onBack, memoryKey, scrollKey = memoryKey, children, footer }) => {
 	const { t } = useI18n();
 	const bottomInset = usePanelBottomInset();
 	const { height } = useWindowDimensions();
@@ -40,7 +41,7 @@ export const Sheet = ({ visible = true, title, onClose, onBack, scrollKey, child
 				<Animated.View style={[styles.sheet, { maxHeight: height * 0.88, paddingBottom: bottomInset + SHEET_BLEED, transform: [{ translateY }] }]}>
 					<PanelNavigationBarHider />
 					<SheetHeader title={title} onClose={close} panHandlers={panHandlers} />
-					<ScrollView key={scrollKey} contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">{children}</ScrollView>
+					<RememberedScrollView key={scrollKey} memoryKey={memoryKey} contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">{children}</RememberedScrollView>
 					{footer && <View style={styles.footer}>{footer}</View>}
 				</Animated.View>
 			</KeyboardAvoidingView>
@@ -48,7 +49,7 @@ export const Sheet = ({ visible = true, title, onClose, onBack, scrollKey, child
 	);
 };
 
-export const DockedSheet = ({ title, visible = true, onClose, onExited, children, footer }) => {
+export const DockedSheet = ({ title, visible = true, onClose, onExited, scrollKey, children, footer }) => {
 	const insets = useSafeAreaInsets();
 	const bottomInset = usePanelBottomInset();
 	const { height } = useWindowDimensions();
@@ -62,7 +63,7 @@ export const DockedSheet = ({ title, visible = true, onClose, onExited, children
 			<Animated.View style={[styles.sheet, styles.dockedSheet, { maxHeight, paddingBottom: bottomInset + SHEET_BLEED }]}>
 				{visible && <PanelNavigationBarHider />}
 				<SheetHeader title={title} onClose={close} panHandlers={panHandlers} />
-				<ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled" bounces={false}>{children}</ScrollView>
+				<ScrollView key={scrollKey} contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled" bounces={false}>{children}</ScrollView>
 				{footer && <View style={styles.footer}>{footer}</View>}
 			</Animated.View>
 		</Animated.View>

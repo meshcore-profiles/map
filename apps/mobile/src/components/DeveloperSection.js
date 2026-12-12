@@ -74,7 +74,7 @@ export const DeveloperSection = () => {
 					<Text style={styles.title}>Toasts</Text>
 					<ButtonGrid buttons={TOASTS.map(([label, status, message]) => ({ label, onPress: () => toast(message, { status }) }))} />
 				</View>
-				<Collapsible key="icons" title="Icon gallery" summary={String(ICON_NAMES.length)}>
+				<Collapsible key="icons" id="developer.icons" title="Icon gallery" summary={String(ICON_NAMES.length)}>
 					<View style={styles.grid}>
 						{ICON_NAMES.map(name => (
 							<View key={name} style={styles.cell}>

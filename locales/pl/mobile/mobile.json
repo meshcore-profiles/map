@@ -34,7 +34,7 @@
 	},
 	"settings": {
 		"hideNavigationBar": "Ukrywaj pasek nawigacji",
-		"hideNavigationBarDesc": "Po otwarciu panelu wysuwanego od dołu chowa dolny pasek systemowy. Przesunięcie od krawędzi pokazuje go na chwilę.",
+		"hideNavigationBarDesc": "Pasek nawigacji zniknie, gdy otworzy się dolny panel. Aby go na chwilę wyświetlić, przesuń palcem od krawędzi ekranu w stronę środka.",
 		"mapLanguageAuto": "Domyślny dla regionu",
 		"mapLanguageDesc": "Dotyczy map OpenFreeMap i MapTiler.",
 		"languageAuto": "Systemowy",
@@ -205,7 +205,7 @@
 		"reset": {
 			"button": "Przywróć ustawienia domyślne",
 			"title": "Przywrócić ustawienia domyślne?",
-			"message": "Ustawienia aplikacji wrócą do domyślnych. Zapisane mapy, węzły i własne klucze API zostaną.",
+			"message": "Przywrócenie ustawień domyślnych nie usunie zapisanych map, danych o węzłach ani Twoich kluczy API.",
 			"confirm": "Przywróć",
 			"failed": "Nie udało się przywrócić ustawień."
 		},
@@ -214,7 +214,7 @@
 			"reporting": "Raportowanie (Bugsnag)",
 			"active": "Włączone",
 			"inactive": "Wyłączone",
-			"status": "Raport",
+			"status": "Status wysyłki",
 			"sending": "Wysyłanie…",
 			"sent": "Wysłany",
 			"queued": "W kolejce do wysłania",
@@ -233,7 +233,7 @@
 			"device": "Urządzenie"
 		},
 		"title": "Coś poszło nie tak",
-		"text": "Aplikacja napotkała nieoczekiwany błąd. Poniżej znajdziesz informacje o nim i status wysłania raportu.",
+		"text": "W aplikacji wystąpił nieoczekiwany błąd. Poniżej znajdziesz szczegóły błędu i status wysyłki raportu.",
 		"retry": "Spróbuj ponownie",
 		"details": "Szczegóły techniczne",
 		"expand": "Pokaż całość",

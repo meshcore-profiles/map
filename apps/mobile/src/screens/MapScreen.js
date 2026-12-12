@@ -217,6 +217,7 @@ export const MapScreen = () => {
 	}, [handleRegionDidChange, trackView, picking]);
 	const pickOfflineArea = useCallback(() => openTool('offlineArea'), [openTool]);
 	const openOfflineSheet = useCallback(() => openSheet('offline'), [openSheet]);
+	const openOfflineFromBasemaps = useCallback(() => openSheet('basemapOffline'), [openSheet]);
 	const openKeysSheet = useCallback(() => openSheet('keys'), [openSheet]);
 	// Saved areas are drawn on OpenFreeMap only, so showing them replaces the user's map, which is said out loud.
 	const switchToOfflineMap = useCallback(() => {
@@ -281,8 +282,8 @@ export const MapScreen = () => {
 				<FiltersSheet filters={filters} byType={byType} radioOptions={radioOptions} total={nodes.length} onApply={applyFilters} onClose={closeSheet} />
 			)}
 			{sheet === 'stats' && <StatsSheet onClose={closeSheet} nodes={nodes} repeaters={repeaters} onSelectNode={selectNodeFromStats} onShowOnMap={showRepeaters} />}
-			{sheet === 'basemap' && <BasemapSheet onClose={closeSheet} basemaps={basemaps} view={basemapView} onSelect={selectBasemap} onOpenOffline={openOfflineSheet} onOpenKeys={openKeysSheet} />}
-			{sheet === 'offline' && <OfflineSheet onClose={closeSheet} activeBasemap={basemapView.own} onPickArea={pickOfflineArea} onShowArea={showArea} onSwitchMap={switchToOfflineMap} />}
+			{sheet === 'basemap' && <BasemapSheet onClose={closeSheet} basemaps={basemaps} view={basemapView} onSelect={selectBasemap} onOpenOffline={openOfflineFromBasemaps} onOpenKeys={openKeysSheet} />}
+			{(sheet === 'offline' || sheet === 'basemapOffline') && <OfflineSheet onClose={sheet === 'basemapOffline' ? openBasemapSheet : closeSheet} activeBasemap={basemapView.own} onPickArea={pickOfflineArea} onShowArea={showArea} onSwitchMap={switchToOfflineMap} />}
 			{sheet === 'keys' && <ApiKeysSheet onClose={openBasemapSheet} />}
 			{sheet === 'info' && <InfoSheet onClose={closeSheet} />}
 			{sheet === 'settings' && <SettingsSheet position={location.position} onClose={closeSheet} onPickLocation={startPlacing} />}

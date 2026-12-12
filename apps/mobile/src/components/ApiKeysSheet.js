@@ -6,7 +6,7 @@ export const ApiKeysSheet = ({ onClose }) => {
 	const { t } = useI18n();
 
 	return (
-		<Sheet title={t('settings:apiKeys.label')} onClose={onClose}>
+		<Sheet memoryKey="keys" title={t('settings:apiKeys.label')} onClose={onClose}>
 			<ApiKeysSection />
 		</Sheet>
 	);

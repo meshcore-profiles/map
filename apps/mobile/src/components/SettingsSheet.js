@@ -11,7 +11,6 @@ import { Hint } from '../ui/Field';
 import { Collapsible, Group, Setting } from '../ui/Section';
 import { canHideNavigationBar } from '../ui/NavigationBarHider';
 import { Sheet } from '../ui/Sheet';
-import { VersionFooter } from './AboutSection';
 import { ApiKeysSection } from './ApiKeysSection';
 import { DeveloperSection } from './DeveloperSection';
 import { NodeDataSettings } from './NodeDataSettings';
@@ -24,7 +23,7 @@ export const SettingsSheet = ({ position, onClose, onPickLocation }) => {
 	const toggle = (key, label, description) => <SwitchRow key={key} label={label} description={description} value={settings[key] === true} onValueChange={value => update({ [key]: value })} />;
 
 	return (
-		<Sheet title={t('settings:title')} onClose={onClose}>
+		<Sheet memoryKey="settings" title={t('settings:title')} onClose={onClose}>
 			<Group title={t('mobile:settings.app')}>
 				<Setting key="language" label={t('common:language')}>
 					<Dropdown
@@ -77,7 +76,7 @@ export const SettingsSheet = ({ position, onClose, onPickLocation }) => {
 			</Group>
 
 			<Group title={t('mobile:settings.advanced')}>
-				<Collapsible key="keys" title={t('settings:apiKeys.label')} summary={ownKeys ? t('mobile:settings.ownKeys', { count: ownKeys }) : t('mobile:settings.builtInKeys')}>
+				<Collapsible key="keys" id="settings.keys" title={t('settings:apiKeys.label')} summary={ownKeys ? t('mobile:settings.ownKeys', { count: ownKeys }) : t('mobile:settings.builtInKeys')}>
 					<ApiKeysSection />
 				</Collapsible>
 				{config?.bugsnagApiKey ? toggle('errorReportingConsent', t('mobile:settings.errorReporting'), t('mobile:settings.errorReportingDesc')) : null}
@@ -86,7 +85,6 @@ export const SettingsSheet = ({ position, onClose, onPickLocation }) => {
 			{settings.developer && <DeveloperSection />}
 
 			<Button variant="secondary" icon="book" label={t('mobile:settings.replayGuide')} onPress={() => setGuideOpen(true)} />
-			<VersionFooter />
 		</Sheet>
 	);
 };

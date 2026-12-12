@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useMemo } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import { formatTimeAgo, localDayRange, MS_PER_DAY, nodesInsertedBetween, nodesInsertedSince, STATS_PERIOD_DAYS } from '@meshcore-map/core/nodes';
 import { useI18n } from '../i18n';
@@ -10,6 +10,7 @@ import { Field } from '../ui/Field';
 import { Icon } from '../ui/Icon';
 import { Sheet } from '../ui/Sheet';
 import { Touchable } from '../ui/Touchable';
+import { useRememberedState } from '../ui/viewMemory';
 
 const LIST_CHUNK = 30;
 
@@ -30,20 +31,21 @@ const styles = StyleSheet.create({
 export const StatsSheet = ({ onClose, nodes, repeaters, onSelectNode, onShowOnMap }) => {
 	const { formatNumber, t } = useI18n();
 	const { accentBright } = useTheme();
-	const [period, setPeriod] = useState('24h');
-	const [range, setRange] = useState({ from: '', to: '' });
-	const [paging, setPaging] = useState({ list: null, count: LIST_CHUNK });
+	const [period, setPeriod] = useRememberedState('stats.period', '24h');
+	const [range, setRange] = useRememberedState('stats.range', { from: '', to: '' });
+	const [paging, setPaging] = useRememberedState('stats.paging', { list: null, count: LIST_CHUNK });
 
 	const counts = useMemo(() => Object.fromEntries(Object.entries(STATS_PERIOD_DAYS).map(([key, days]) => [key, nodesInsertedSince(nodes, days).length])), [nodes]);
 	const recent = useMemo(() => nodesInsertedBetween(repeaters, period === 'custom' ? localDayRange(range.from, range.to) : { from: Date.now() - STATS_PERIOD_DAYS[period] * MS_PER_DAY }), [repeaters, period, range]);
 
-	// The count belongs to the list it was raised for: a new period or range starts from the first chunk again.
-	const shown = paging.list === recent ? paging.count : LIST_CHUNK;
+	// The count belongs to the period or range it was raised for: a new one starts from the first chunk again.
+	const list = period === 'custom' ? `${range.from}/${range.to}` : period;
+	const shown = paging.list === list ? paging.count : LIST_CHUNK;
 
 	const ago = date => formatTimeAgo(date.getTime(), t);
 
 	return (
-		<Sheet title={t('stats:title')} onClose={onClose} footer={<Button variant="secondary" label={t('stats:showOnMap')} disabled={!recent.length} onPress={() => onShowOnMap(recent)} />}>
+		<Sheet memoryKey="stats" title={t('stats:title')} onClose={onClose} footer={<Button variant="secondary" label={t('stats:showOnMap')} disabled={!recent.length} onPress={() => onShowOnMap(recent)} />}>
 			<View style={styles.chips}>
 				{Object.keys(STATS_PERIOD_DAYS).map(key => (
 					<Touchable
@@ -77,7 +79,7 @@ export const StatsSheet = ({ onClose, nodes, repeaters, onSelectNode, onShowOnMa
 					</View>
 				</Touchable>
 			))}
-			{recent.length > shown && <Button variant="secondary" label={t('stats:showMore', { count: Math.min(LIST_CHUNK, recent.length - shown) })} onPress={() => setPaging({ list: recent, count: shown + LIST_CHUNK })} />}
+			{recent.length > shown && <Button variant="secondary" label={t('stats:showMore', { count: Math.min(LIST_CHUNK, recent.length - shown) })} onPress={() => setPaging({ list, count: shown + LIST_CHUNK })} />}
 		</Sheet>
 	);
 };

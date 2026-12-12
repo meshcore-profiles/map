@@ -51,7 +51,7 @@ export const LocationSettings = ({ position, onPickOnMap, onLocated }) => {
 				<Button grow variant="secondary" icon="locate" label={t(busy ? 'location:searchingShort' : 'location:fromDevice')} disabled={busy} onPress={readDevice} />
 				<Button grow variant="secondary" icon="map-pin" label={t('location:onMap')} onPress={pickOnMap} />
 			</ActionRow>
-			<Collapsible title={t('location:about')}>
+			<Collapsible id="location.about" title={t('location:about')}>
 				<Hint>{t('location:privacy')}</Hint>
 				{Platform.OS === 'android' && <Hint>{t('location:gnss.note')}</Hint>}
 			</Collapsible>

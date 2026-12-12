@@ -78,7 +78,7 @@ export const OfflineSheet = ({ activeBasemap, onClose, onPickArea, onShowArea, o
 	) : <Hint>{t('offlineAreas:unsupported')}</Hint>;
 
 	return (
-		<Sheet title={t('offlineAreas:title')} onClose={onClose} footer={footer}>
+		<Sheet memoryKey="offline" title={t('offlineAreas:title')} onClose={onClose} footer={footer}>
 			<Hint>{t('offlineAreas:intro')}</Hint>
 			{areas.length > 0 && activeBasemap !== OPENFREEMAP_NAME && (
 				<View style={styles.card}>
@@ -94,7 +94,7 @@ export const OfflineSheet = ({ activeBasemap, onClose, onPickArea, onShowArea, o
 			</Section>
 
 			<View>
-				<Collapsible title={t('offlineAreas:storage')} summary={sizeOf(areaBytes + (usage?.browsed ?? 0))}>
+				<Collapsible id="offline.storage" title={t('offlineAreas:storage')} summary={sizeOf(areaBytes + (usage?.browsed ?? 0))}>
 					<View style={styles.card}>
 						<ValueRow label={t('offlineAreas:areasStorage')} value={sizeOf(areaBytes)} />
 						{usage && (
@@ -106,7 +106,7 @@ export const OfflineSheet = ({ activeBasemap, onClose, onPickArea, onShowArea, o
 					</View>
 					<Hint>{t('offlineAreas:autoHint')}</Hint>
 				</Collapsible>
-				<Collapsible title={t('mobile:basemap.whyOfflineTitle')}>
+				<Collapsible id="offline.why" title={t('mobile:basemap.whyOfflineTitle')}>
 					<View style={styles.card}>
 						{whyOffline.map(paragraph => <Hint key={paragraph}>{paragraph}</Hint>)}
 					</View>

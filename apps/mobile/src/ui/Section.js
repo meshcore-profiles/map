@@ -1,8 +1,9 @@
-import { Children, Fragment, useState } from 'react';
+import { Children, Fragment } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import { card, colors, MIN_TOUCH, spacing, typography } from '../theme';
 import { Chevron } from './Chevron';
 import { Touchable } from './Touchable';
+import { useRememberedState } from './viewMemory';
 
 const styles = StyleSheet.create({
 	section: { gap: spacing.md },
@@ -60,8 +61,8 @@ export const Stat = ({ label, value, tone }) => (
 	</View>
 );
 
-export const Collapsible = ({ title, summary, children }) => {
-	const [open, setOpen] = useState(false);
+export const Collapsible = ({ id, title, summary, children }) => {
+	const [open, setOpen] = useRememberedState(id && `open:${id}`, false);
 
 	return (
 		<View>

@@ -35,7 +35,7 @@ const DAY_PRESETS = [0, 1, 7, 30, 90];
 
 const toDateString = days => (days ? new Date(Date.now() - days * MS_PER_DAY).toISOString().slice(0, 10) : '');
 
-const DateFilter = ({ label, value, onChange }) => {
+const DateFilter = ({ id, label, value, onChange }) => {
 	const { t } = useI18n();
 	const [text, setText] = useState(value);
 
@@ -47,7 +47,7 @@ const DateFilter = ({ label, value, onChange }) => {
 	};
 
 	return (
-		<Collapsible title={label} summary={value || t('mobile:filters.anyTime')}>
+		<Collapsible id={id} title={label} summary={value || t('mobile:filters.anyTime')}>
 			<ChipRow>
 				{DAY_PRESETS.map(days => (
 					<Chip
@@ -63,14 +63,14 @@ const DateFilter = ({ label, value, onChange }) => {
 	);
 };
 
-const RadioGroup = ({ title, values, shown, selection, search, hint, onToggle, onSelectAll, onSelectNone }) => {
+const RadioGroup = ({ id, title, values, shown, selection, search, hint, onToggle, onSelectAll, onSelectNone }) => {
 	const { t } = useI18n();
 	const { accentBright } = useTheme();
 	const selected = values.filter(value => isRadioValueSelected(selection, value)).length;
 	const summary = selected === values.length ? t('filters:radio.selectAll') : selected === 0 ? t('filters:radio.selectNone') : `${selected}/${values.length}`;
 
 	return (
-		<Collapsible title={title} summary={summary}>
+		<Collapsible id={id} title={title} summary={summary}>
 			<View style={styles.bulk}>
 				<Touchable haptic={null} onPress={onSelectAll} disabled={selected === values.length} hitSlop={6}>
 					<Text style={[styles.bulkText, { color: accentBright, opacity: selected === values.length ? 0.4 : 1 }]}>{t('filters:radio.selectAll')}</Text>
@@ -126,6 +126,7 @@ export const FiltersSheet = ({ filters, byType, radioOptions, total, onApply, on
 
 	return (
 		<Sheet
+			memoryKey="filters"
 			title={t('filters:title')}
 			onClose={onClose}
 			footer={(
@@ -162,6 +163,7 @@ export const FiltersSheet = ({ filters, byType, radioOptions, total, onApply, on
 					return (
 						<RadioGroup
 							key={key}
+							id={`filters.radio.${key}`}
 							title={t(`filters:radio.${key}`)}
 							values={values}
 							shown={isFreq ? searchFrequencies(values) : values}
@@ -179,8 +181,8 @@ export const FiltersSheet = ({ filters, byType, radioOptions, total, onApply, on
 			<Divider />
 			<View style={styles.section}>
 				<Heading>{t('filters:dates.title')}</Heading>
-				<DateFilter label={t('filters:dates.updatedAfter')} value={draft.fromDate} onChange={fromDate => setDraft(current => ({ ...current, fromDate }))} />
-				<DateFilter label={t('filters:dates.addedAfter')} value={draft.fromInsertDate} onChange={fromInsertDate => setDraft(current => ({ ...current, fromInsertDate }))} />
+				<DateFilter id="filters.updatedAfter" label={t('filters:dates.updatedAfter')} value={draft.fromDate} onChange={fromDate => setDraft(current => ({ ...current, fromDate }))} />
+				<DateFilter id="filters.addedAfter" label={t('filters:dates.addedAfter')} value={draft.fromInsertDate} onChange={fromInsertDate => setDraft(current => ({ ...current, fromInsertDate }))} />
 			</View>
 
 			<Divider />

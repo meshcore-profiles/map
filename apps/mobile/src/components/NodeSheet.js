@@ -126,6 +126,7 @@ const NodePanel = ({ node, visible, onClose, onExited }) => {
 	return (
 		<>
 			<DockedSheet
+				scrollKey={node.public_key}
 				title={node.adv_name}
 				visible={visible}
 				onClose={onClose}
