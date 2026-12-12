@@ -30,8 +30,8 @@ const Root = () => {
 
 export default function App() {
 	return (
-		<ErrorBoundary>
-			<SafeAreaProvider>
+		<SafeAreaProvider>
+			<ErrorBoundary>
 				<SettingsProvider>
 					<ThemeProvider>
 						<I18nProvider>
@@ -50,7 +50,7 @@ export default function App() {
 						</I18nProvider>
 					</ThemeProvider>
 				</SettingsProvider>
-			</SafeAreaProvider>
-		</ErrorBoundary>
+			</ErrorBoundary>
+		</SafeAreaProvider>
 	);
 }

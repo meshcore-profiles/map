@@ -196,5 +196,14 @@
 			"title": "Wybrany punkt",
 			"info": "Lokalizacja wskazana ręcznie na mapie."
 		}
+	},
+	"crash": {
+		"title": "Coś poszło nie tak",
+		"text": "Aplikacja napotkała nieoczekiwany błąd. Jeśli będzie się powtarzał, zgłoś go i dołącz poniższe szczegóły techniczne.",
+		"retry": "Spróbuj ponownie",
+		"details": "Szczegóły techniczne",
+		"copy": "Kopiuj szczegóły",
+		"copied": "Skopiowano",
+		"copyFailed": "Nie udało się skopiować"
 	}
 }

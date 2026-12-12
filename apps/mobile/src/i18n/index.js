@@ -52,11 +52,19 @@ const resolveLanguage = preference => {
 	return deviceLocale().toLowerCase().startsWith('pl') ? 'pl' : 'en';
 };
 
+const createTranslator = language => createI18n({ getBundle: () => BUNDLES[language], getLanguage: () => language });
+
+// For the crash screen, which is outside the providers.
+let shownLanguage = null;
+
+export const getFallbackI18n = () => createTranslator(shownLanguage ?? resolveLanguage());
+
 const I18nContext = createContext(null);
 
 export const I18nProvider = ({ children }) => {
 	const { settings } = useSettings();
 	const language = resolveLanguage(settings.language);
+	shownLanguage = language;
 
 	const value = useMemo(() => ({
 		language,
@@ -65,7 +73,7 @@ export const I18nProvider = ({ children }) => {
 		formatDate: date => date.toLocaleDateString(language),
 		formatTime: date => date.toLocaleTimeString(language, { hour: '2-digit', minute: '2-digit' }),
 		formatDateTime: date => date.toLocaleString(language),
-		...createI18n({ getBundle: () => BUNDLES[language], getLanguage: () => language }),
+		...createTranslator(language),
 	}), [language]);
 
 	return <I18nContext.Provider value={value}>{children}</I18nContext.Provider>;

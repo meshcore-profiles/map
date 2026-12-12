@@ -192,5 +192,14 @@
 			"title": "Selected point",
 			"info": "Location manually selected on the map."
 		}
+	},
+	"crash": {
+		"title": "Something went wrong",
+		"text": "The app ran into an unexpected error. If it keeps happening, report it and include the technical details below.",
+		"retry": "Try again",
+		"details": "Technical details",
+		"copy": "Copy details",
+		"copied": "Copied",
+		"copyFailed": "Could not copy"
 	}
 }
