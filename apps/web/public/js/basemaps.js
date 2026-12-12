@@ -23,9 +23,12 @@ const maplibreBaseMapOptions = Object.fromEntries(catalog.basemaps
 	.filter(basemap => basemap.group === 'vector')
 	.map(basemap => [basemap.name, { style: basemap.url, maxZoom: basemap.maxZoom }]));
 
+// The keys are restricted by referrer, and the page's policy can be overridden on the way (a proxy setting same-origin), which would send none.
+const REFERRER_POLICY = 'strict-origin-when-cross-origin';
+
 const createTileLayer = ({ url, maxZoom, subdomains, tileSize }) => L.tileLayer(url, {
 	maxZoom,
-	referrerPolicy: 'strict-origin-when-cross-origin',
+	referrerPolicy: REFERRER_POLICY,
 	...(subdomains ? { subdomains } : {}),
 	...(tileSize === 512 ? { tileSize, zoomOffset: -1, minZoom: 1 } : {}),
 });
@@ -64,7 +67,7 @@ const loadMaplibreGL = () => {
 const fetchStyleJson = async url => {
 	let response;
 	try {
-		response = await fetch(url);
+		response = await fetch(url, { referrerPolicy: REFERRER_POLICY });
 	} catch {
 		throw Object.assign(new Error('Map style request failed (no connection)'), { status: 0 });
 	}
@@ -98,7 +101,7 @@ const getMaplibreBaseMapLayer = async name => {
 			} else if (mapLanguage !== 'local') {
 				options.style = localizeMapStyle(await fetchStyleJson(options.style), mapLanguage);
 			}
-			const layer = L.maplibreGL({ attributionControl: false, ...options });
+			const layer = L.maplibreGL({ attributionControl: false, transformRequest: url => ({ url, referrerPolicy: REFERRER_POLICY }), ...options });
 			maplibreBaseMaps[name] = layer;
 			return layer;
 		})().finally(() => {
