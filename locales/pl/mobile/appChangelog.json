@@ -1,6 +1,14 @@
 {
 	"entries": [
 		{
+			"version": "0.1.5",
+			"date": "2026-12-13",
+			"changes": [
+				"Aplikacja jest teraz budowana pod Androida 17 (SDK 37).",
+				"Drobne zmiany techniczne."
+			]
+		},
+		{
 			"version": "0.1.4",
 			"date": "2026-12-13",
 			"changes": [
