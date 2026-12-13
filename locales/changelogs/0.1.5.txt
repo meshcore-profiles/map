@@ -1,8 +1,8 @@
 <en-US>
-• The app is now built for Android 17 (SDK 37).
+• The app is now ready for Android 17 (SDK 37).
 • Minor technical changes.
 </en-US>
 <pl-PL>
-• Aplikacja jest teraz budowana pod Androida 17 (SDK 37).
+• Przystosowano aplikację do Androida 17 (SDK 37).
 • Drobne zmiany techniczne.
 </pl-PL>

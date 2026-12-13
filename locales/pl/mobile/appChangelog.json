@@ -4,7 +4,7 @@
 			"version": "0.1.5",
 			"date": "2026-12-13",
 			"changes": [
-				"Aplikacja jest teraz budowana pod Androida 17 (SDK 37).",
+				"Przystosowano aplikację do Androida 17 (SDK 37).",
 				"Drobne zmiany techniczne."
 			]
 		},
