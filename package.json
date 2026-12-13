@@ -24,25 +24,25 @@
     "indexnow": "cd apps/web && node ../../global/IndexNow.js map.meshcoreprofiles.com mapa.meshcorepolska.org",
     "lint": "eslint .",
     "m": "ncu -u --workspaces --root --reject \"react,react-native,react-native-svg,react-native-safe-area-context,expo,expo-*\" && npm install && npm update && npm run mobile:deps",
+    "mobile:bundle": "npm exec -w apps/mobile -- expo export --platform android",
+    "mobile:deps": "npm exec -w apps/mobile -- expo install --check",
     "mobile:dev": "node global/tools/adb-wifi.js --reverse && npm start -w apps/mobile",
     "mobile:install": "npm run android -w apps/mobile",
     "mobile:install:emulator": "npm run android -w apps/mobile -- --device main_emulator",
-    "mobile:deps": "npm exec -w apps/mobile -- expo install --check",
-    "mobile:bundle": "npm exec -w apps/mobile -- expo export --platform android",
     "mobile:ios": "npm run ios -w apps/mobile",
-    "mobile:wifi": "node global/tools/adb-wifi.js",
     "mobile:release-notes": "node global/tools/play-release-notes.js",
+    "mobile:wifi": "node global/tools/adb-wifi.js",
     "pull": "git pull origin main && git submodule update --init",
     "start": "npm start -w apps/web",
     "test": "npm test --workspaces --if-present",
     "update": "npm run pull && npm ci --omit=dev -w apps/web -w packages/core && pm2 restart mcmap"
   },
-  "overrides": {
-    "react": "19.3.0"
-  },
   "allowScripts": {
     "@bugsnag/cli@3.10.8": true,
     "msgpackr-extract@3.0.7": true
+  },
+  "overrides": {
+    "react": "19.3.0"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
