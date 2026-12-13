@@ -23,12 +23,6 @@
           "locationFullAccuracyPermission": false
         }
       ],
-      [
-        "expo-navigation-bar",
-        {
-          "enforceContrast": false
-        }
-      ],
       "./plugins/withWindowsCmake",
       "./plugins/withBundleInputs"
     ],

@@ -1,6 +1,6 @@
 import { Animated, KeyboardAvoidingView, Platform, ScrollView, StyleSheet, View, useWindowDimensions } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { PanelNavigationBarHider, usePanelBottomInset } from './NavigationBarHider';
+import { PanelNavigationBarHider } from './NavigationBarHider';
 import { Backdrop, OverlayModal } from './Overlay';
 import { SheetHeader } from './SheetHeader';
 import { useHardwareBack } from './useHardwareBack';
@@ -28,9 +28,15 @@ const styles = StyleSheet.create({
 	footer: { padding: spacing.lg, paddingTop: spacing.sm, borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: colors.border },
 });
 
+// The room for the navigation bar has to be measured in the sheet's own window: a bar swiped back there does not reach the activity's insets.
+const SheetSurface = ({ style, children }) => {
+	const insets = useSafeAreaInsets();
+
+	return <Animated.View style={[style, { paddingBottom: insets.bottom + SHEET_BLEED }]}>{children}</Animated.View>;
+};
+
 export const Sheet = ({ visible = true, title, onClose, onBack, memoryKey, scrollKey = memoryKey, children, footer }) => {
 	const { t } = useI18n();
-	const bottomInset = usePanelBottomInset();
 	const { height } = useWindowDimensions();
 	const { translateY, backdropOpacity, panHandlers, close } = useSheetMotion({ visible, onClose });
 
@@ -38,12 +44,12 @@ export const Sheet = ({ visible = true, title, onClose, onBack, memoryKey, scrol
 		<OverlayModal visible={visible} onRequestClose={onBack ?? close}>
 			<KeyboardAvoidingView style={styles.root} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
 				<Backdrop opacity={backdropOpacity} onPress={close} label={t('close')} />
-				<Animated.View style={[styles.sheet, { maxHeight: height * 0.88, paddingBottom: bottomInset + SHEET_BLEED, transform: [{ translateY }] }]}>
+				<SheetSurface style={[styles.sheet, { maxHeight: height * 0.88, transform: [{ translateY }] }]}>
 					<PanelNavigationBarHider />
 					<SheetHeader title={title} onClose={close} panHandlers={panHandlers} />
 					<RememberedScrollView key={scrollKey} memoryKey={memoryKey} contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">{children}</RememberedScrollView>
 					{footer && <View style={styles.footer}>{footer}</View>}
-				</Animated.View>
+				</SheetSurface>
 			</KeyboardAvoidingView>
 		</OverlayModal>
 	);
@@ -51,7 +57,6 @@ export const Sheet = ({ visible = true, title, onClose, onBack, memoryKey, scrol
 
 export const DockedSheet = ({ title, visible = true, onClose, onExited, scrollKey, children, footer }) => {
 	const insets = useSafeAreaInsets();
-	const bottomInset = usePanelBottomInset();
 	const { height } = useWindowDimensions();
 	const { translateY, maxHeight, panHandlers, close } = useSheetMotion({ visible, onClose, animateOut: true, onExited, snaps: [height * DOCKED_MAX_HEIGHT, expandedPanelHeight(height, insets.top)] });
 
@@ -60,7 +65,7 @@ export const DockedSheet = ({ title, visible = true, onClose, onExited, scrollKe
 	return (
 		// Two nodes: an Animated node cannot mix drivers, and the slide (transform) is native while the resize (maxHeight, a layout property) is not.
 		<Animated.View style={[styles.docked, { transform: [{ translateY }] }]}>
-			<Animated.View style={[styles.sheet, styles.dockedSheet, { maxHeight, paddingBottom: bottomInset + SHEET_BLEED }]}>
+			<Animated.View style={[styles.sheet, styles.dockedSheet, { maxHeight, paddingBottom: insets.bottom + SHEET_BLEED }]}>
 				{visible && <PanelNavigationBarHider />}
 				<SheetHeader title={title} onClose={close} panHandlers={panHandlers} />
 				<ScrollView key={scrollKey} contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled" bounces={false}>{children}</ScrollView>

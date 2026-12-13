@@ -1,14 +1,9 @@
 import { useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
-import { BUGSNAG_API_KEY } from '../config';
-import { useSettings } from '../state/SettingsContext';
 import { colors, control, MIN_TOUCH, spacing, typography } from '../theme';
-import { Button } from '../ui/Button';
-import { Hint } from '../ui/Field';
 import { haptics } from '../ui/haptics';
 import { Icon } from '../ui/Icon';
 import { ICONS } from '../ui/iconData';
-import { ValueRow } from '../ui/Layout';
 import { STATUSES } from '../ui/Notice';
 import { Collapsible, Group } from '../ui/Section';
 import { useToast } from '../ui/Toast';
@@ -33,13 +28,6 @@ const Bomb = () => {
 	throw new Error('Test: an error while rendering');
 };
 
-// Reports leave the phone only from a release build, with the user's consent and a build with the key.
-const describeReporting = (hasKey, consent) => {
-	if (__DEV__) return ['off', 'A development build never sends reports.'];
-	if (!hasKey) return ['off', 'This build has no key.'];
-	return consent === true ? ['on', 'Test crashes reach Bugsnag.'] : ['off', 'No consent was given.'];
-};
-
 const crash = message => {
 	throw new Error(message);
 };
@@ -60,20 +48,13 @@ const Tile = ({ icon, color, label, wide, onPress }) => (
 
 // Plain English on purpose: not for users.
 export const DeveloperSection = () => {
-	const { settings, update } = useSettings();
 	const toast = useToast();
 	const [bomb, setBomb] = useState(false);
-	const [reports, reason] = describeReporting(Boolean(BUGSNAG_API_KEY), settings.errorReportingConsent);
 
 	return (
 		<>
 			{bomb && <Bomb />}
 			<Group title="Developer">
-				<View key="status" style={styles.block}>
-					<ValueRow label="Build" value={__DEV__ ? 'debug' : 'release'} />
-					<ValueRow label="Error reports" value={reports} />
-					<Hint>{reason}</Hint>
-				</View>
 				<View key="crash" style={styles.block}>
 					<Text style={styles.title}>Crash tests</Text>
 					<View style={styles.tiles}>
@@ -104,7 +85,6 @@ export const DeveloperSection = () => {
 					</View>
 				</Collapsible>
 			</Group>
-			<Button variant="ghost" label="Turn developer mode off" onPress={() => update({ developer: false })} />
 		</>
 	);
 };

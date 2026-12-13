@@ -19,8 +19,8 @@ export const PresetsStep = ({ progress, nextLabel, onNext }) => {
 
 	const footer = count ? <Button label={nextLabel} onPress={onNext} /> : (
 		<>
-			<Button label={t(pending ? 'mobile:presets.downloading' : 'common:retry')} disabled={pending} onPress={() => void refreshRadioPresets()} />
 			<Button variant="ghost" label={t('onboarding:presets.later')} onPress={onNext} />
+			<Button label={t(pending ? 'mobile:presets.downloading' : 'common:retry')} disabled={pending} onPress={() => void refreshRadioPresets()} />
 		</>
 	);
 

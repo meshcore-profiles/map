@@ -1,23 +1,29 @@
-import { NavigationBar } from 'expo-navigation-bar';
-import { Platform } from 'react-native';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { useEffect } from 'react';
+import SystemBars from '../../modules/system-bars';
 import { useSettings } from '../state/SettingsContext';
 
-export const canHideNavigationBar = Platform.OS === 'android';
+export const canHideNavigationBar = SystemBars !== null;
 
-// The setup guide hides the bar whatever the setting says.
-const useHiding = () => {
+let hiders = 0;
+
+const hide = () => {
+	hiders++;
+	SystemBars.setNavigationBarHidden(true);
+
+	return () => {
+		hiders--;
+		// Deferred: one panel replacing another must not flash the bar.
+		setImmediate(() => hiders === 0 && SystemBars.setNavigationBarHidden(false));
+	};
+};
+
+// The bar stays hidden while any of these is mounted, and each new one hides it again after the user has swiped it back.
+export const PanelNavigationBarHider = () => {
 	const { settings, guideOpen } = useSettings();
+	// The setup guide hides the bar whatever the setting says.
+	const hiding = canHideNavigationBar && (settings.hideNavigationBar || !settings.onboardingDone || guideOpen);
 
-	return canHideNavigationBar && (settings.hideNavigationBar || !settings.onboardingDone || guideOpen);
+	useEffect(() => hiding ? hide() : undefined, [hiding]);
+
+	return null;
 };
-
-// For a panel that slides up from the bottom: the room it leaves for the navigation bar.
-export const usePanelBottomInset = () => {
-	const insets = useSafeAreaInsets();
-
-	return useHiding() ? 0 : insets.bottom;
-};
-
-// The bar stays hidden while any of these is mounted; windows opened over the panel (dropdowns, dialogs, tooltips) take that over.
-export const PanelNavigationBarHider = () => useHiding() ? <NavigationBar hidden /> : null;

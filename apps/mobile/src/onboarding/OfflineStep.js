@@ -52,8 +52,8 @@ export const OfflineStep = ({ progress, nextLabel, onNext, onPickOnMap, onPrevie
 		if (download) {
 			return (
 				<>
-					<Button label={nextLabel} disabled onPress={onNext} />
 					<Button variant="ghost" label={t('mobile:nodeData.cancel')} disabled={!download.id} onPress={() => remove(download.id)} />
+					<Button label={nextLabel} disabled onPress={onNext} />
 				</>
 			);
 		}
@@ -63,9 +63,9 @@ export const OfflineStep = ({ progress, nextLabel, onNext, onPickOnMap, onPrevie
 		if (unfinished) {
 			return (
 				<>
-					{!overLimit && <Button label={t('offlineAreas:resume')} onPress={() => resume(unfinished)} />}
-					<Button variant="secondary" label={t('offlineAreas:delete')} onPress={() => remove(unfinished.id)} />
 					<Button variant="ghost" label={t('onboarding:skip')} onPress={onNext} />
+					<Button variant="secondary" label={t('offlineAreas:delete')} onPress={() => remove(unfinished.id)} />
+					{!overLimit && <Button label={t('offlineAreas:resume')} onPress={() => resume(unfinished)} />}
 				</>
 			);
 		}
@@ -73,20 +73,20 @@ export const OfflineStep = ({ progress, nextLabel, onNext, onPickOnMap, onPrevie
 		if (needsLocation) {
 			return (
 				<>
-					<Button icon="locate" label={t(busy ? 'location:locating' : 'onboarding:location.allow')} disabled={busy} onPress={request} />
+					<Button variant="ghost" label={t('onboarding:skip')} onPress={onNext} />
 					<Button variant="secondary" icon="map-pin" label={t('location:pickOnMap')} onPress={() => {
 						cancel();
 						onPickOnMap();
 					}} />
-					<Button variant="ghost" label={t('onboarding:skip')} onPress={onNext} />
+					<Button icon="locate" label={t(busy ? 'location:locating' : 'onboarding:location.allow')} disabled={busy} onPress={request} />
 				</>
 			);
 		}
 
 		return (
 			<>
-				{plan && <Button label={t('onboarding:offline.download', { size: toMegabytes(plan.bytes) })} onPress={startDownload} />}
 				<Button variant="ghost" label={t('onboarding:skip')} onPress={onNext} />
+				{plan && <Button label={t('onboarding:offline.download', { size: toMegabytes(plan.bytes) })} onPress={startDownload} />}
 			</>
 		);
 	};

@@ -52,16 +52,16 @@ export const NodesStep = ({ progress, offerRegion, nextLabel, onNext }) => {
 		if (busy) {
 			return (
 				<>
-					<Button label={nextLabel} disabled onPress={onNext} />
 					<Button variant="ghost" label={t('mobile:nodeData.cancel')} onPress={cancel} />
+					<Button label={nextLabel} disabled onPress={onNext} />
 				</>
 			);
 		}
 
 		return (
 			<>
-				<Button label={t(failed ? 'common:retry' : 'onboarding:nodes.download')} onPress={download} />
 				{stopped && <Button variant="ghost" label={t('onboarding:nodes.later')} onPress={onNext} />}
+				<Button label={t(failed ? 'common:retry' : 'onboarding:nodes.download')} onPress={download} />
 			</>
 		);
 	};

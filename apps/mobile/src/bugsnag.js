@@ -36,12 +36,12 @@ const pick = (source, fields) => Object.fromEntries(fields.filter(key => source?
 const pad = value => String(value).padStart(2, '0');
 
 // The offset of the phone's clock at that moment, e.g. +01:00.
-export const utcOffset = date => {
+const utcOffset = date => {
 	const offset = -date.getTimezoneOffset();
 	return `${offset < 0 ? '-' : '+'}${pad(Math.floor(Math.abs(offset) / 60))}:${pad(Math.abs(offset) % 60)}`;
 };
 
-export const timeZone = () => Intl.DateTimeFormat().resolvedOptions().timeZone;
+const timeZone = () => Intl.DateTimeFormat().resolvedOptions().timeZone;
 
 // The time on the phone's clock with its offset, e.g. 2026-12-13T00:41:07.512+01:00.
 const localTime = date => `${new Date(date.getTime() - date.getTimezoneOffset() * 60000).toISOString().slice(0, -1)}${utcOffset(date)}`;

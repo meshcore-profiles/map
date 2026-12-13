@@ -41,15 +41,15 @@ export const LocationStep = ({ progress, position, nextLabel, onPickOnMap, onNex
 
 	const footer = location ? (
 		<>
-			<Button label={nextLabel} disabled={busy} onPress={onNext} />
-			{location.source === 'manual' && <Button variant="secondary" icon="locate" label={t(busy ? 'location:locating' : 'location:useDevice')} disabled={busy} onPress={request} />}
 			<Button variant="ghost" icon="map-pin" label={t('location:pickOnMap')} onPress={pickOnMap} />
+			{location.source === 'manual' && <Button variant="secondary" icon="locate" label={t(busy ? 'location:locating' : 'location:useDevice')} disabled={busy} onPress={request} />}
+			<Button label={nextLabel} disabled={busy} onPress={onNext} />
 		</>
 	) : (
 		<>
-			<Button icon="locate" label={deviceLabel()} disabled={busy} onPress={request} />
-			<Button variant="secondary" icon="map-pin" label={t('location:pickOnMap')} onPress={pickOnMap} />
 			<Button variant="ghost" label={t('onboarding:skip')} onPress={skip} />
+			<Button variant="secondary" icon="map-pin" label={t('location:pickOnMap')} onPress={pickOnMap} />
+			<Button icon="locate" label={deviceLabel()} disabled={busy} onPress={request} />
 		</>
 	);
 

@@ -1,5 +1,5 @@
 import { Animated, Modal, Pressable, StyleSheet } from 'react-native';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { SafeAreaProvider, useSafeAreaInsets } from 'react-native-safe-area-context';
 import { colors, spacing } from '../theme';
 import { ToastViewport } from './Toast';
 
@@ -13,8 +13,10 @@ export const OverlayModal = ({ visible = true, animationType = 'none', onRequest
 
 	return (
 		<Modal visible={visible} transparent animationType={animationType} onRequestClose={onRequestClose} statusBarTranslucent navigationBarTranslucent>
-			{children}
-			<ToastViewport top={insets.top + spacing.sm} />
+			<SafeAreaProvider>
+				{children}
+				<ToastViewport top={insets.top + spacing.sm} />
+			</SafeAreaProvider>
 		</Modal>
 	);
 };

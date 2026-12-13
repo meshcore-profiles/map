@@ -34,7 +34,6 @@ import { LocationSheet } from '../location/LocationSheet';
 import { useLiveLocation } from '../location/useLiveLocation';
 import { useAppConfig } from '../state/AppConfigContext';
 import { useNodes } from '../state/NodesContext';
-import { useErrorReporting } from '../state/useErrorReporting';
 import { useMapLink } from '../state/useMapLink';
 import { useRegionSwitch } from '../state/useRegionSwitch';
 import { useSettings } from '../state/SettingsContext';
@@ -147,7 +146,6 @@ export const MapScreen = () => {
 		configureMapCache();
 	}, []);
 
-	useErrorReporting();
 
 	const location = useLiveLocation();
 	const startPlacing = useCallback(() => {

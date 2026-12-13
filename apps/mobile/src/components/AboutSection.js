@@ -1,14 +1,11 @@
-import { useRef, version as reactVersion } from 'react';
+import { version as reactVersion } from 'react';
 import { Platform, StyleSheet, View } from 'react-native';
 import * as Clipboard from 'expo-clipboard';
 import { GITHUB_URL } from '@meshcore-map/core/sites';
 import { APP_VERSION, BUILD, MAPLIBRE_VERSION, SDK_VERSION } from '../config';
 import { useI18n } from '../i18n';
-import { useSettings } from '../state/SettingsContext';
 import { colors, spacing } from '../theme';
 import { Button } from '../ui/Button';
-import { Touchable } from '../ui/Touchable';
-import { haptics } from '../ui/haptics';
 import { ValueRow } from '../ui/Layout';
 import { openLink } from '../ui/openLink';
 import { Collapsible, Group } from '../ui/Section';
@@ -65,36 +62,6 @@ const useFacts = () => {
 
 const rows = facts => facts.map(([name, value]) => <ValueRow key={name} label={name} value={value} />);
 
-const UNLOCK_TAPS = 7;
-const UNLOCK_GAP_MS = 1500;
-
-const VersionRow = ({ label, value }) => {
-	const showToast = useToast();
-	const { settings, update } = useSettings();
-	const taps = useRef({ count: 0, last: 0 });
-
-	const tap = () => {
-		const now = Date.now();
-		taps.current = { count: now - taps.current.last > UNLOCK_GAP_MS ? 1 : taps.current.count + 1, last: now };
-		if (taps.current.count < UNLOCK_TAPS) return;
-
-		taps.current = { count: 0, last: 0 };
-		if (settings.developer) {
-			showToast('Developer mode is already on', { status: 'info' });
-			return;
-		}
-		update({ developer: true });
-		haptics.developer();
-		showToast('Developer mode is on', { status: 'info', haptic: false });
-	};
-
-	return (
-		<Touchable onPress={tap} haptic={null} accessibilityRole="text">
-			<ValueRow label={label} value={value} />
-		</Touchable>
-	);
-};
-
 export const AboutSection = ({ onOpenPage }) => {
 	const { language, t } = useI18n();
 	const showToast = useToast();
@@ -110,8 +77,7 @@ export const AboutSection = ({ onOpenPage }) => {
 		<Group title={t('mobile:info.app.title')}>
 			<View key="main" style={styles.rows}>
 				<ValueRow label={author[0]} value={<TextLink url="https://sefinek.net" color={colors.blue}>{author[1]}</TextLink>} />
-				<VersionRow label={version[0]} value={version[1]} />
-				{rows(main)}
+				{rows([version, ...main])}
 			</View>
 			<Collapsible key="details" id="info.details" title={t('mobile:info.app.details')}>
 				<View style={styles.rows}>{rows(details)}</View>

@@ -93,11 +93,14 @@
 		"received": "Zapisano {{size}}"
 	},
 	"consent": {
+		"title": "Raportowanie błędów",
+		"allow": "Zezwól",
+		"decline": "Nie zezwalaj",
 		"text": "Czy zezwalasz na wysyłanie raportów o błędach do Bugsnag? Pomagają nam wykrywać i naprawiać błędy w aplikacji.",
 		"note": "Raportowanie jest opcjonalne. Przy wysłaniu raportu Bugsnag otrzymuje Twój adres IP. Decyzję możesz zmienić w ustawieniach.",
 		"sent": {
 			"title": "Przesyłane dane",
-			"info": "Szczegóły błędu, wersja aplikacji i systemu operacyjnego oraz producent i model urządzenia."
+			"info": "Szczegóły błędu, wersja i numer kompilacji aplikacji, wersja systemu, producent i model urządzenia, czas ze strefą czasową, język aplikacji i adres serwera."
 		},
 		"notSent": {
 			"title": "Dane nieprzesyłane w raportach",

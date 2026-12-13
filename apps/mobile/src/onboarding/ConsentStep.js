@@ -17,13 +17,13 @@ export const ConsentStep = ({ progress, onNext }) => {
 
 	const footer = (
 		<>
-			<Button variant="secondary" label={t('mobile:errorConsent.allow')} onPress={() => answer(true)} />
-			<Button variant="secondary" label={t('mobile:errorConsent.decline')} onPress={() => answer(false)} />
+			<Button variant="secondary" label={t('onboarding:consent.decline')} onPress={() => answer(false)} />
+			<Button variant="secondary" label={t('onboarding:consent.allow')} onPress={() => answer(true)} />
 		</>
 	);
 
 	return (
-		<StepLayout progress={progress} icon="warning" title={t('mobile:errorConsent.title')} text={t('onboarding:consent.text')} footer={footer}>
+		<StepLayout progress={progress} icon="bug" title={t('onboarding:consent.title')} text={t('onboarding:consent.text')} footer={footer}>
 			<InfoCard>
 				<InfoRow icon="check" title={t('onboarding:consent.sent.title')} info={t('onboarding:consent.sent.info')} />
 				<InfoRow icon="close" title={t('onboarding:consent.notSent.title')} info={t('onboarding:consent.notSent.info')} />

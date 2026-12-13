@@ -93,11 +93,14 @@
 		"received": "Saved {{size}}"
 	},
 	"consent": {
+		"title": "Error reporting",
+		"allow": "Allow",
+		"decline": "Don't allow",
 		"text": "Allow the app to send error reports to Bugsnag? These reports help us identify and fix bugs in the app.",
 		"note": "Reporting is optional. Bugsnag receives your IP address when a report is sent. You can change your preference in Settings.",
 		"sent": {
 			"title": "Data included in reports",
-			"info": "Error details, app and operating system versions, and the device manufacturer and model."
+			"info": "Error details, app version and build number, system version, device manufacturer and model, time with its time zone, app language and server address."
 		},
 		"notSent": {
 			"title": "Data not included in reports",

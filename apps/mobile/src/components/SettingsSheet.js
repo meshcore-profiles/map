@@ -81,7 +81,7 @@ export const SettingsSheet = ({ position, onClose, onPickLocation }) => {
 				{BUGSNAG_API_KEY ? toggle('errorReportingConsent', t('mobile:settings.errorReporting'), t('mobile:settings.errorReportingDesc')) : null}
 			</Group>
 
-			{settings.developer && <DeveloperSection />}
+			{__DEV__ && <DeveloperSection />}
 
 			<Button variant="secondary" icon="book" label={t('mobile:settings.replayGuide')} onPress={() => setGuideOpen(true)} />
 		</Sheet>

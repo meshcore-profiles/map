@@ -10,6 +10,7 @@ import { NodesProvider } from './src/state/NodesContext';
 import { OfflineAreasProvider } from './src/state/OfflineAreasContext';
 import { SettingsProvider, useSettings } from './src/state/SettingsContext';
 import { useRadioPresetsRefresh } from './src/state/useRadioPresetsRefresh';
+import { useErrorReporting } from './src/state/useErrorReporting';
 import { ThemeProvider } from './src/state/ThemeContext';
 import { DialogProvider } from './src/ui/Dialog';
 import { ErrorBoundary } from './src/ui/ErrorBoundary';
@@ -22,6 +23,7 @@ LogBox.ignoreLogs(['loading style failed', 'Basemap "']);
 
 const Root = () => {
 	useRadioPresetsRefresh();
+	useErrorReporting();
 
 	const { settings, guideOpen } = useSettings();
 

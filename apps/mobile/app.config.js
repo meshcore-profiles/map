@@ -12,14 +12,16 @@ const gitCommit = () => {
 	}
 };
 
-// From the environment (the release workflow) or the .env of the repo root; only this value of it goes into the app.
+// From the .env of the repo root, else the environment (the release workflow); only this value of the file goes into the app.
+// The file comes first: a variable of the same name set for another project on the computer must not get into the app.
 const bugsnagApiKey = () => {
-	if (process.env.BUGSNAG_API_KEY) return process.env.BUGSNAG_API_KEY;
 	try {
-		return parseEnv(readFileSync(join(__dirname, '../../.env'), 'utf8')).BUGSNAG_API_KEY || null;
+		const value = parseEnv(readFileSync(join(__dirname, '../../.env'), 'utf8')).BUGSNAG_API_KEY;
+		if (value) return value;
 	} catch {
-		return null;
+		// No .env, as in the release workflow.
 	}
+	return process.env.BUGSNAG_API_KEY || null;
 };
 
 module.exports = ({ config }) => ({
