@@ -23,6 +23,6 @@ const typeIcons = Object.fromEntries(NODE_STATUSES.map(status => [status,
 ]));
 
 export const createNodeMarker = node => {
-	const icon = node.type === 1 ? getClientIcon(ntools.getNameIconLabel(node.adv_name), ntools.getColourForName(node.adv_name)) : typeIcons[node.status][node.type];
+	const icon = node.type === 1 ? getClientIcon(ntools.getNameIconLabel(node.adv_name), ntools.getColorForName(node.adv_name)) : typeIcons[node.status][node.type];
 	return L.marker([node.lat, node.lon], { icon, title: node.adv_name });
 };

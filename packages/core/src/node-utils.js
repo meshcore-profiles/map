@@ -19,7 +19,7 @@ const fnv1aHash = str => {
 
 export const getHueForName = name => fnv1aHash(name) % 360;
 
-export const getColourForName = (name, saturation = 60, lightness = 50) => `hsl(${getHueForName(name)}deg, ${saturation}%, ${lightness}%)`;
+export const getColorForName = (name, saturation = 60, lightness = 50) => `hsl(${getHueForName(name)}deg, ${saturation}%, ${lightness}%)`;
 
 // First code point, not UTF-16 unit: [0] or charAt(0) would cut a surrogate pair in half (e.g. 🛰, 𝗠) and produce invalid JSON/UTF-8.
 const firstChar = text => text ? String.fromCodePoint(text.codePointAt(0)) : '';

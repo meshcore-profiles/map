@@ -5,7 +5,7 @@ import { escapeHtml, truncateKey, formatBytes, resolveNodeByQuery, getNameIconLa
 import { radioValue, createRadioMatcher, updateRadioSelection } from '../src/radio-filter-utils.js';
 import { pack, unpack, unpackMultiple } from 'msgpackr';
 import { createDefaultFilters, collectFilteredNodes, formatCoords, parseDay, decodeNodesAsync, prepareNodes, prepareNodesAsync, searchNodes, timeAgoParts } from '../src/nodes.js';
-import { getColourForName } from '../src/node-utils.js';
+import { getColorForName } from '../src/node-utils.js';
 import { findPreset } from '../src/presets.js';
 import { createI18n, pluralCategory } from '../src/i18n.js';
 import { regionForLocale } from '../src/sites.js';
@@ -150,8 +150,8 @@ test('fetchElevationsChunked przekazuje sygnal i konczy po anulowaniu', async ()
 	assert.deepEqual(signals.map(signal => signal.aborted), [true]);
 });
 
-test('getColourForName: kolor wynika z nazwy i nie zmienia sie miedzy wersjami', () => {
-	assert.deepEqual(['', 'a', 'Repeater 🛰', 'Zażółć gęślą', 'Node 12345'].map(name => getColourForName(name)), [61, 340, 10, 212, 118].map(hue => `hsl(${hue}deg, 60%, 50%)`));
+test('getColorForName: kolor wynika z nazwy i nie zmienia sie miedzy wersjami', () => {
+	assert.deepEqual(['', 'a', 'Repeater 🛰', 'Zażółć gęślą', 'Node 12345'].map(name => getColorForName(name)), [61, 340, 10, 212, 118].map(hue => `hsl(${hue}deg, 60%, 50%)`));
 });
 
 test('searchNodes: klucz publiczny mozna wpisac wielkimi literami', () => {

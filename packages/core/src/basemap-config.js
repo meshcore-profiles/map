@@ -45,7 +45,7 @@ export const OPENFREEMAP_TILEJSON_URL = 'https://tiles.openfreemap.org/planet';
 export const OPENFREEMAP_TILE_SOURCE = 'openmaptiles';
 
 // group 'tiles': raster tiles (tileSize 512 means "@2x" tiles addressed one zoom level lower), group 'vector': a style document URL.
-// "localizedByUrl": the address asks for the label language, so the style is not translated afterwards.
+// "localizedByUrl": the address asks for the label language, so the style is not translated afterward.
 // A map of a provider with an apiKey needs that key among the catalog options. {r} is the optional retina suffix of Leaflet.
 export const BASEMAP_DEFINITIONS = [
 	{ name: CARTO_DARK_NAME, provider: 'carto', category: 'maps', group: 'tiles', maxZoom: 20, subdomains: 'abcd', url: ({ cartoApiKey }) => `https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png?key=${encodeURIComponent(cartoApiKey)}` },
