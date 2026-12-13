@@ -33,6 +33,8 @@ const REACT_NATIVE = (({ major, minor, patch }) => `${major}.${minor}.${patch}`)
 
 const HERMES = globalThis.HermesInternal?.getRuntimeProperties?.()['OSS Release Version'] ?? null;
 const PRIVACY_POLICY_PATH = '/projects/meshcore/map/mobile-app/privacy-policy';
+const AUTHOR_NAME = 'Sefinek';
+const AUTHOR_EMAIL = 'contact@sefinek.net';
 
 const known = facts => facts.filter(([, value]) => value);
 
@@ -42,7 +44,7 @@ const useFacts = () => {
 	const label = key => t(`mobile:info.app.${key}`);
 
 	return {
-		author: [label('author'), 'Sefinek'],
+		author: [label('author'), `${AUTHOR_NAME} (${AUTHOR_EMAIL})`],
 		version: [label('version'), APP_VERSION],
 		main: known([
 			[label('built'), BUILT],
@@ -76,7 +78,12 @@ export const AboutSection = ({ onOpenPage }) => {
 	return (
 		<Group title={t('mobile:info.app.title')}>
 			<View key="main" style={styles.rows}>
-				<ValueRow label={author[0]} value={<TextLink url="https://sefinek.net" color={colors.blue}>{author[1]}</TextLink>} />
+				<ValueRow label={author[0]} value={(
+					<>
+						<TextLink url="https://sefinek.net" color={colors.blue}>{AUTHOR_NAME}</TextLink>
+						{' ('}<TextLink url={`mailto:${AUTHOR_EMAIL}`} color={colors.blue}>{AUTHOR_EMAIL}</TextLink>{')'}
+					</>
+				)} />
 				{rows([version, ...main])}
 			</View>
 			<Collapsible key="details" id="info.details" title={t('mobile:info.app.details')}>
