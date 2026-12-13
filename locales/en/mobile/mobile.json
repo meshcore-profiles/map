@@ -26,7 +26,7 @@
 	},
 	"settings": {
 		"hideNavigationBar": "Hide navigation bar",
-		"hideNavigationBarDesc": "The navigation bar will disappear when a bottom panel opens. Swipe inward from the edge of the screen to show it briefly.",
+		"hideNavigationBarDesc": "The navigation bar will disappear when a bottom panel opens. To bring it back, swipe from the edge of the screen.",
 		"mapLanguageAuto": "Regional default",
 		"mapLanguageDesc": "Applies to OpenFreeMap and MapTiler maps.",
 		"languageAuto": "System default",

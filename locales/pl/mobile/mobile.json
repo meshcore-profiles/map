@@ -28,7 +28,7 @@
 	},
 	"settings": {
 		"hideNavigationBar": "Ukrywaj pasek nawigacji",
-		"hideNavigationBarDesc": "Pasek nawigacji zniknie, gdy otworzy się dolny panel. Aby go na chwilę wyświetlić, przesuń palcem od krawędzi ekranu w stronę środka.",
+		"hideNavigationBarDesc": "Pasek nawigacji zniknie, gdy otworzy się dolny panel. Aby go przywrócić, przesuń palcem od krawędzi ekranu.",
 		"mapLanguageAuto": "Domyślny dla regionu",
 		"mapLanguageDesc": "Dotyczy map OpenFreeMap i MapTiler.",
 		"languageAuto": "Systemowy",
