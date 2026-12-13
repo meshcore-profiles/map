@@ -7,11 +7,11 @@
 				"Po awarii aplikacja pokazuje teraz szczegóły błędu i pozwala spróbować ponownie.",
 				"Dodano ustawienie, które pozwala ukryć pasek nawigacji Androida.",
 				"Przewodnik ukrywa teraz dolny pasek nawigacji Androida.",
-				"Panele pamiętają rozwinięte sekcje i miejsce przewinięcia.",
+				"Od teraz panele zapamiętują rozwinięte sekcje i pozycję przewijania.",
 				"W informacjach o aplikacji dodano licencje i politykę prywatności.",
 				"Naprawiono błąd, przez który mapa Esri Hybrid nie działała.",
-				"Poprawiono i ulepszono niektóre wibracje przy różnych akcjach i powiadomieniach.",
-				"Naprawiono błąd, przez który mapę można było przybliżać aż do widocznych pikseli.",
+				"Ulepszono wibracje towarzyszące niektórym akcjom i powiadomieniom.",
+				"Naprawiono błąd, który pozwalał na zbyt duże przybliżenie map rastrowych.",
 				"Ekran awarii pokazuje teraz numer kompilacji. Raporty o błędach zawierają też numer kompilacji, czas ze strefą czasową, język aplikacji i adres serwera.",
 				"Pozostałe usprawnienia i poprawki."
 			]
