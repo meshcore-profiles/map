@@ -1,4 +1,4 @@
-import Bugsnag from '@bugsnag/expo';
+import BugSnag from '@bugsnag/expo';
 import { BUILD, getApiBase } from './config';
 import { getFallbackI18n } from './i18n';
 
@@ -61,12 +61,12 @@ const scrub = event => {
 };
 
 // Turning it off later keeps the notifier loaded but drops every report until it is turned on again. Only production builds report.
-export const syncBugsnag = (apiKey, allowed) => {
+export const syncBugSnag = (apiKey, allowed) => {
 	enabled = allowed;
 	if (started || !apiKey || !allowed) return;
 
 	started = true;
-	Bugsnag.start({
+	BugSnag.start({
 		apiKey,
 		autoTrackSessions: false,
 		enabledBreadcrumbTypes: [],
@@ -77,7 +77,7 @@ export const syncBugsnag = (apiKey, allowed) => {
 };
 
 export const notifyError = (error, onError) => {
-	if (started && enabled) Bugsnag.notify(error, onError);
+	if (started && enabled) BugSnag.notify(error, onError);
 };
 
 export const isReporting = () => started && enabled;
@@ -101,7 +101,7 @@ export const reportCrash = (error, onError) => {
 	reportDelivery.reset();
 	const id = reportId;
 	const queuedBefore = queuedPayloads;
-	Bugsnag.notify(error, onError, err => {
+	BugSnag.notify(error, onError, err => {
 		if (id !== reportId) return;
 
 		if (queuedPayloads > queuedBefore) setDelivery('queued');

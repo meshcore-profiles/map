@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { syncBugsnag } from '../bugsnag';
+import { syncBugSnag } from '../bugsnag';
 import { BUGSNAG_API_KEY } from '../config';
 import { useSettings } from './SettingsContext';
 
@@ -9,6 +9,6 @@ export const useErrorReporting = () => {
 	const consent = settings.errorReportingConsent;
 
 	useEffect(() => {
-		syncBugsnag(BUGSNAG_API_KEY, consent === true);
+		syncBugSnag(BUGSNAG_API_KEY, consent === true);
 	}, [consent]);
 };

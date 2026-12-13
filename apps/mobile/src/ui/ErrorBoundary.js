@@ -31,7 +31,7 @@ const describeVersion = () => [`v${APP_VERSION}`, BUILD.commit && `(${BUILD.comm
 const reportStatus = (fatal, delivery) => {
 	if (!isReporting()) return 'off';
 	if (__DEV__) return 'development';
-	// Bugsnag's own handler takes fatal errors and always queues them.
+	// BugSnag's own handler takes fatal errors and always queues them.
 	if (fatal) return 'queued';
 	return delivery ?? 'sending';
 };

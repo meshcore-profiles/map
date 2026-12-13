@@ -17,7 +17,7 @@ export const crashStore = {
 	clearFatal: () => setFatal(null),
 };
 
-// Fatal errors outside rendering would close the app. Bugsnag, started later, chains to this handler; the original one runs only in development, for the red screen.
+// Fatal errors outside rendering would close the app. BugSnag, started later, chains to this handler; the original one runs only in development, for the red screen.
 export const installErrorHandlers = () => {
 	const previous = globalThis.ErrorUtils?.getGlobalHandler?.();
 	globalThis.ErrorUtils?.setGlobalHandler?.((error, isFatal) => {
