@@ -2,7 +2,7 @@
 	"entries": [
 		{
 			"version": "0.1.4",
-			"date": "2026-12-12",
+			"date": "2026-12-13",
 			"changes": [
 				"After a crash, the app now shows the error details and lets you try again.",
 				"Added a setting that lets you hide the Android navigation bar.",

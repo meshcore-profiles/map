@@ -2,7 +2,7 @@
 	"entries": [
 		{
 			"version": "0.1.4",
-			"date": "2026-12-12",
+			"date": "2026-12-13",
 			"changes": [
 				"Po awarii aplikacja pokazuje teraz szczegóły błędu i pozwala spróbować ponownie.",
 				"Dodano ustawienie, które pozwala ukryć pasek nawigacji Androida.",
