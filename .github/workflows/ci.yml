@@ -15,10 +15,12 @@ concurrency:
 jobs:
   check:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v7
         with:
           submodules: true
+          persist-credentials: false
 
       - uses: actions/setup-node@v7
         with:
@@ -35,3 +37,79 @@ jobs:
         run: |
           npm run icons
           git diff --exit-code -- apps/mobile/src/ui/iconData.js
+
+  android:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      CI: 'true'
+
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          submodules: true
+          persist-credentials: false
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26
+          cache: npm
+
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - run: npm ci
+
+      - name: Generate the native project
+        run: npm exec -w apps/mobile -- expo prebuild --platform android --no-install
+
+      - uses: gradle/actions/setup-gradle@v6
+
+      # Signed with the debug key of the generated project, so no secrets are needed
+      - name: Build the APK
+        working-directory: apps/mobile/android
+        run: >
+          ./gradlew
+          -Dorg.gradle.jvmargs="-Xmx4g -XX:MaxMetaspaceSize=1g"
+          -PreactNativeArchitectures=arm64-v8a
+          assembleRelease
+
+  ios:
+    runs-on: macos-26
+    timeout-minutes: 90
+    env:
+      CI: 'true'
+
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          submodules: true
+          persist-credentials: false
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26
+          cache: npm
+
+      - run: npm ci
+
+      - name: Generate the native project
+        run: npm exec -w apps/mobile -- expo prebuild --platform ios --no-install
+
+      - name: Install the pods
+        working-directory: apps/mobile/ios
+        run: pod install
+
+      - name: Build the unsigned app
+        working-directory: apps/mobile/ios
+        run: |
+          workspace=$(ls -d *.xcworkspace)
+          xcodebuild -quiet \
+            -workspace "$workspace" \
+            -scheme "${workspace%.xcworkspace}" \
+            -configuration Release \
+            -destination 'generic/platform=iOS' \
+            CODE_SIGNING_ALLOWED=NO \
+            build
