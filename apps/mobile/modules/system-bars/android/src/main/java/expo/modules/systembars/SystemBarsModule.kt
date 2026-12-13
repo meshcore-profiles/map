@@ -40,16 +40,23 @@ class SystemBarsModule : Module(), ExtraWindowEventListener {
 	override fun definition() = ModuleDefinition {
 		Name("SystemBars")
 
-		OnCreate { reactContext?.addExtraWindowEventListener(this@SystemBarsModule) }
-		OnDestroy { reactContext?.removeExtraWindowEventListener(this@SystemBarsModule) }
-		OnActivityEntersForeground {
-			appContext.currentActivity?.let { activity -> activity.runOnUiThread { activity.window.styleNavigationBar() } }
+		// The module may be created with the activity already in the foreground, so neither event alone covers it.
+		OnCreate {
+			reactContext?.addExtraWindowEventListener(this@SystemBarsModule)
+			styleActivityWindow()
 		}
+		OnDestroy { reactContext?.removeExtraWindowEventListener(this@SystemBarsModule) }
+		OnActivityEntersForeground { styleActivityWindow() }
 
 		AsyncFunction("setNavigationBarHidden") { hidden: Boolean ->
 			activityWindow?.setNavigationBarHidden(hidden)
 			extraWindows.forEach { it.setNavigationBarHidden(hidden) }
 		}.runOnQueue(Queues.MAIN)
+	}
+
+	private fun styleActivityWindow() {
+		val activity = appContext.currentActivity ?: return
+		activity.runOnUiThread { activity.window.styleNavigationBar() }
 	}
 
 	// React Native has just copied the activity's bars onto the new window and may have made both transient.
