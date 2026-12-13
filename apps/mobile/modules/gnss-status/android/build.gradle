@@ -7,9 +7,9 @@ group = 'expo.modules.gnssstatus'
 version = '1.0.0'
 
 android {
-	namespace 'expo.modules.gnssstatus'
+	namespace = 'expo.modules.gnssstatus'
 	defaultConfig {
-		versionCode 1
-		versionName '1.0.0'
+		versionCode = 1
+		versionName = '1.0.0'
 	}
 }

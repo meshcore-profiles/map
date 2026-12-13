@@ -7,9 +7,9 @@ group = 'expo.modules.mousewheel'
 version = '1.0.0'
 
 android {
-	namespace 'expo.modules.mousewheel'
+	namespace = 'expo.modules.mousewheel'
 	defaultConfig {
-		versionCode 1
-		versionName '1.0.0'
+		versionCode = 1
+		versionName = '1.0.0'
 	}
 }

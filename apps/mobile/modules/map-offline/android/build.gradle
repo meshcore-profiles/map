@@ -7,10 +7,10 @@ group = 'expo.modules.mapoffline'
 version = '1.0.0'
 
 android {
-	namespace 'expo.modules.mapoffline'
+	namespace = 'expo.modules.mapoffline'
 	defaultConfig {
-		versionCode 1
-		versionName '1.0.0'
+		versionCode = 1
+		versionName = '1.0.0'
 	}
 }
 
