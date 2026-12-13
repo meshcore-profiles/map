@@ -65,19 +65,7 @@
 		"source": "Mapa korzysta z danych map.meshcore.io i wyświetla wyłącznie węzły udostępnione publicznie przez ich właścicieli. W Twojej okolicy może więc działać więcej węzłów, niż pokazuje mapa."
 	},
 	"presets": {
-		"text": "Aplikacja automatycznie pobiera gotowe konfiguracje radiowe MeshCore, dzięki czemu możesz z nich korzystać także offline.",
-		"failed": "Sprawdź połączenie z internetem. Możesz spróbować ponownie teraz lub poczekać na kolejną automatyczną próbę.",
-		"later": "Kontynuuj bez pobierania",
-		"uses": {
-			"node": {
-				"title": "Ustawienia węzłów",
-				"info": "Sprawdź, do której gotowej konfiguracji pasują parametry węzła."
-			},
-			"coverage": {
-				"title": "Analiza zasięgu",
-				"info": "Wybierz gotową konfigurację, aby automatycznie uzupełnić parametry radiowe."
-			}
-		}
+		"failed": "Sprawdź połączenie z internetem. Możesz spróbować ponownie teraz lub poczekać na kolejną automatyczną próbę."
 	},
 	"offline": {
 		"needsLocation": "Ustaw lokalizację, aby pobrać mapę okolicy.",
@@ -96,7 +84,7 @@
 		"title": "Raportowanie błędów",
 		"allow": "Zezwól",
 		"decline": "Nie zezwalaj",
-		"text": "Czy zezwalasz na wysyłanie raportów o błędach do Bugsnag? Pomagają nam wykrywać i naprawiać błędy w aplikacji.",
+		"text": "Czy zezwalasz na wysyłanie ewentualnych raportów o błędach do Bugsnag? Pomagają nam wykrywać i naprawiać błędy w aplikacji.",
 		"note": "Raportowanie jest opcjonalne. Przy wysłaniu raportu Bugsnag otrzymuje Twój adres IP. Decyzję możesz zmienić w ustawieniach.",
 		"sent": {
 			"title": "Przesyłane dane",

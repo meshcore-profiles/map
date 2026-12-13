@@ -26,7 +26,7 @@ const styles = StyleSheet.create({
 	optionText: { flex: 1, gap: 2 },
 	optionTitle: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: spacing.sm },
 	optionLabel: typography.body,
-	optionInfo: typography.caption,
+	optionInfo: typography.secondary,
 });
 
 export const SwitchRow = ({ label, value, onValueChange, description }) => {

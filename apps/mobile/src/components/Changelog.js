@@ -8,7 +8,7 @@ const styles = StyleSheet.create({
 	entry: { ...card, gap: spacing.sm },
 	head: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
 	version: typography.label,
-	date: typography.caption,
+	date: typography.secondary,
 	change: { flexDirection: 'row', gap: spacing.sm },
 	bullet: { width: BULLET_SIZE, height: BULLET_SIZE, borderRadius: radius.full, backgroundColor: colors.textMuted, marginTop: (typography.secondary.lineHeight - BULLET_SIZE) / 2 },
 	text: { ...typography.secondary, color: colors.text, flex: 1 },

@@ -48,7 +48,7 @@ const styles = StyleSheet.create({
 	dot: { width: 18, height: 18, borderRadius: radius.full, borderWidth: 3, borderColor: colors.onAccent },
 	text: { flex: 1 },
 	title: typography.label,
-	info: typography.caption,
+	info: typography.secondary,
 });
 
 const Row = ({ symbol, title, info }) => (

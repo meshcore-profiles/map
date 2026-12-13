@@ -21,7 +21,6 @@ import { ConsentStep } from './ConsentStep';
 import { LocationStep } from './LocationStep';
 import { NodesStep } from './NodesStep';
 import { OfflineStep } from './OfflineStep';
-import { PresetsStep } from './PresetsStep';
 import { BackdropContext, SetupBackground } from './SetupBackground';
 import { SetupMap } from './SetupMap';
 import { BUGSNAG_API_KEY } from '../config';
@@ -34,7 +33,7 @@ const styles = StyleSheet.create({
 	dock: { position: 'absolute', left: 0, right: 0, bottom: 0 },
 });
 
-const STEPS = { welcome: WelcomeStep, location: LocationStep, nodes: NodesStep, presets: PresetsStep, offline: OfflineStep, consent: ConsentStep };
+const STEPS = { welcome: WelcomeStep, consent: ConsentStep, location: LocationStep, nodes: NodesStep, offline: OfflineStep };
 
 export const OnboardingScreen = () => {
 	const { t } = useI18n();

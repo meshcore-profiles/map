@@ -12,8 +12,8 @@ const styles = StyleSheet.create({
 	title: { flexDirection: 'row', alignItems: 'center', gap: 6 },
 	dot: { width: DOT, height: DOT, borderRadius: radius.full },
 	label: { ...typography.action, flexShrink: 1 },
-	info: typography.caption,
-	head: { ...typography.caption, flex: 1, textAlign: 'right' },
+	info: typography.secondary,
+	head: { ...typography.secondary, flex: 1, textAlign: 'right' },
 	value: { ...typography.action, flex: 1, textAlign: 'right', fontVariant: ['tabular-nums'] },
 });
 

@@ -15,7 +15,7 @@ const HIDE_AFTER_MS = 3000;
 
 const styles = StyleSheet.create({
 	bubble: { ...surface, position: 'absolute', maxWidth: 260, borderRadius: radius.sm, paddingHorizontal: spacing.md, paddingVertical: spacing.sm },
-	text: { ...typography.caption, color: colors.text },
+	text: { ...typography.secondary, color: colors.text },
 	arrow: { position: 'absolute' },
 });
 

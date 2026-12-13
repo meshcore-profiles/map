@@ -36,7 +36,6 @@ export const typography = {
 	body: { color: colors.text, fontSize: 15, lineHeight: 21 },
 	action: { color: colors.text, fontSize: 14, fontWeight: '700' },
 	secondary: { color: colors.textMuted, fontSize: 14, lineHeight: 20 },
-	caption: { color: colors.textMuted, fontSize: 13, lineHeight: 18 },
 	small: { color: colors.textMuted, fontSize: 12, fontWeight: '600' },
 	mono: { color: colors.textMuted, fontSize: 13, fontFamily: 'monospace' },
 };

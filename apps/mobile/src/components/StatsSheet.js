@@ -22,7 +22,7 @@ const styles = StyleSheet.create({
 	row: { minHeight: MIN_TOUCH, flexDirection: 'row', alignItems: 'center', gap: spacing.md, paddingVertical: spacing.xs },
 	rowText: { flex: 1 },
 	name: typography.body,
-	ago: typography.caption,
+	ago: typography.secondary,
 	range: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
 	rangeField: { flex: 1 },
 	empty: { ...typography.secondary, paddingVertical: spacing.md },

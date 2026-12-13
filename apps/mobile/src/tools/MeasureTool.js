@@ -36,7 +36,7 @@ const styles = StyleSheet.create({
 	summary: { ...card, borderWidth: 1, gap: 2 },
 	summaryRow: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: spacing.sm },
 	total: { ...typography.display, fontSize: 30, fontFamily: 'monospace' },
-	count: { ...typography.caption, color: colors.text, backgroundColor: colors.chip, borderRadius: radius.full, paddingHorizontal: spacing.md, paddingVertical: 2 },
+	count: { ...typography.secondary, color: colors.text, backgroundColor: colors.chip, borderRadius: radius.full, paddingHorizontal: spacing.md, paddingVertical: 2 },
 	box: { backgroundColor: colors.bg, borderRadius: radius.md, borderWidth: 1, borderColor: colors.border, overflow: 'hidden' },
 	boxHead: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm, minHeight: MIN_TOUCH, paddingLeft: spacing.md, paddingRight: spacing.sm, paddingVertical: spacing.sm, borderBottomWidth: 1, borderBottomColor: colors.border },
 	boxTitle: { flex: 1 },
@@ -57,7 +57,7 @@ const styles = StyleSheet.create({
 	pathRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
 	path: { flex: 1, minHeight: CONTROL_HEIGHT, justifyContent: 'center', borderRadius: radius.md, backgroundColor: colors.chip, paddingHorizontal: spacing.md, paddingVertical: spacing.sm },
 	pathText: { ...typography.mono, color: colors.blue },
-	note: typography.caption,
+	note: typography.secondary,
 });
 
 const COLOR = colors.blue;

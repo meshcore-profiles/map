@@ -20,7 +20,7 @@ const styles = StyleSheet.create({
 	tile: { ...card, paddingVertical: spacing.sm, backgroundColor: `${colors.text}0f`, borderWidth: 1, borderColor: `${colors.text}14`, flexGrow: 1, flexBasis: '45%', flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
 	words: { flex: 1 },
 	value: { ...typography.label, lineHeight: 20, includeFontPadding: false },
-	label: { ...typography.caption, lineHeight: 16, includeFontPadding: false },
+	label: { ...typography.secondary, lineHeight: 18, includeFontPadding: false },
 });
 
 // A faint light layer: neither the accent (it marks a selected choice) nor a dark track.

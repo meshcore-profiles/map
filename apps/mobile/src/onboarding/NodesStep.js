@@ -13,6 +13,7 @@ import { useToast } from '../ui/Toast';
 import { freeSpace } from './freeSpace';
 import { NodeSummary } from './NodeSummary';
 import { Facts, InfoCard } from './parts';
+import { PresetsStatus } from './PresetsStatus';
 import { RegionPicker } from './RegionPicker';
 import { StepLayout } from './StepLayout';
 import { useRegionSizes } from './useRegionSizes';
@@ -20,7 +21,7 @@ import { useRegionSizes } from './useRegionSizes';
 const MINUTE_MS = 60 * 1000;
 
 const styles = StyleSheet.create({
-	source: { ...typography.caption, textAlign: 'center' },
+	source: { ...typography.secondary, textAlign: 'center' },
 });
 
 export const NodesStep = ({ progress, offerRegion, nextLabel, onNext }) => {
@@ -91,6 +92,7 @@ export const NodesStep = ({ progress, offerRegion, nextLabel, onNext }) => {
 					[t('onboarding:facts.free'), free],
 				]} />
 			)}
+			<PresetsStatus />
 			<Hint style={styles.source}>{t('onboarding:nodes.source')}</Hint>
 		</StepLayout>
 	);

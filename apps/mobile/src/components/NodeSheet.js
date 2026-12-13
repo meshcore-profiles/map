@@ -37,7 +37,7 @@ const styles = StyleSheet.create({
 	infoSub: typography.secondary,
 	radio: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm },
 	radioChip: { backgroundColor: colors.chip, borderWidth: 1, borderColor: colors.border, borderRadius: radius.sm, paddingHorizontal: spacing.md, paddingVertical: 6 },
-	radioText: { ...typography.caption, color: colors.text, fontVariant: ['tabular-nums'] },
+	radioText: { ...typography.secondary, color: colors.text, fontVariant: ['tabular-nums'] },
 	key: { ...card, flexDirection: 'row', alignItems: 'center', gap: spacing.md, padding: 0, paddingLeft: spacing.md, minHeight: MIN_TOUCH },
 	keyText: { ...typography.mono, flex: 1, color: colors.text },
 	copy: { width: MIN_TOUCH, height: MIN_TOUCH, alignItems: 'center', justifyContent: 'center' },

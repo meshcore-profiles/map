@@ -65,19 +65,7 @@
 		"source": "The map uses data from map.meshcore.io and displays only nodes that their owners have chosen to share publicly. There may therefore be more nodes operating in your area than shown on the map."
 	},
 	"presets": {
-		"text": "The app automatically downloads MeshCore radio presets so you can access them offline.",
-		"failed": "Check your internet connection. You can try again now or wait for the app to retry automatically.",
-		"later": "Continue without downloading",
-		"uses": {
-			"node": {
-				"title": "Node settings",
-				"info": "See which radio preset matches the node's settings."
-			},
-			"coverage": {
-				"title": "Coverage analysis",
-				"info": "Select a preset to automatically fill in the radio parameters."
-			}
-		}
+		"failed": "Check your internet connection. You can try again now or wait for the app to retry automatically."
 	},
 	"offline": {
 		"needsLocation": "Set your location to download a map of your area.",
@@ -96,7 +84,7 @@
 		"title": "Error reporting",
 		"allow": "Allow",
 		"decline": "Don't allow",
-		"text": "Allow the app to send error reports to Bugsnag? These reports help us identify and fix bugs in the app.",
+		"text": "Allow the app to send error reports to Bugsnag if errors occur? These reports help us identify and fix bugs in the app.",
 		"note": "Reporting is optional. Bugsnag receives your IP address when a report is sent. You can change your preference in Settings.",
 		"sent": {
 			"title": "Data included in reports",

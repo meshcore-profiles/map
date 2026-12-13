@@ -12,7 +12,7 @@ const styles = StyleSheet.create({
 	tile: { flex: 1, alignItems: 'center', gap: 2, paddingVertical: spacing.sm, paddingHorizontal: spacing.xs, borderRadius: radius.md, backgroundColor: colors.chip },
 	value: typography.label,
 	good: { color: colors.green },
-	label: typography.caption,
+	label: typography.secondary,
 	systems: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', gap: spacing.xs },
 	system: { paddingHorizontal: spacing.sm, paddingVertical: 2, borderRadius: radius.full, borderWidth: 1, borderColor: colors.border },
 	systemText: typography.small,

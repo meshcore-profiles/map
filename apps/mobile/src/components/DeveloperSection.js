@@ -18,7 +18,7 @@ const styles = StyleSheet.create({
 	tileLabel: { ...typography.small, color: colors.text, flexShrink: 1 },
 	grid: { flexDirection: 'row', flexWrap: 'wrap' },
 	cell: { width: '25%', alignItems: 'center', gap: spacing.xs, paddingVertical: spacing.sm, paddingHorizontal: 2 },
-	cellName: { ...typography.caption, fontSize: 10, textAlign: 'center' },
+	cellName: { ...typography.secondary, fontSize: 10, textAlign: 'center' },
 });
 
 const ICON_NAMES = Object.keys(ICONS);
