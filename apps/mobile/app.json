@@ -23,7 +23,7 @@
           "locationFullAccuracyPermission": false
         }
       ],
-      "./plugins/withWindowsCmake",
+      "./plugins/withAndroidToolchain",
       "./plugins/withBundleInputs"
     ],
     "ios": {

@@ -51,6 +51,11 @@ The test version of the configurator is currently available only to members of t
 - Redis
 - An internet connection to fetch data from the source
 
+## Mobile builds
+Use the Node.js version in [`.node-version`](.node-version) with its bundled npm. For Android, set `JAVA_HOME` to the Temurin JDK version in [`.java-version`](.java-version) and install Android SDK Platform 37.0 and Build-Tools 37.0.0. Expo configures NDK 30 and CMake 4.1.2 in [the Android plugin](apps/mobile/plugins/withAndroidToolchain.js). The iOS workflow uses Xcode 27.2.
+
+After changing a config plugin, run `npm exec -w apps/mobile -- expo prebuild --platform android --no-install` from the repository root. Expo regenerates `apps/mobile/android`, so keep native changes in plugins or local modules.
+
 ## Installation
 ```bash
 git clone --recurse-submodules https://github.com/meshcore-profiles/map.git meshcore-map
