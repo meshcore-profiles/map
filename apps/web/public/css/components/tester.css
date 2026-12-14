@@ -31,6 +31,10 @@
 	line-height: 1.55;
 }
 
+.tester-text + .tester-text {
+	margin-top: 12px;
+}
+
 #tester-form {
 	margin-top: 22px;
 }
