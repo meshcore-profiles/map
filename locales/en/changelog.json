@@ -1,6 +1,16 @@
 {
 	"entries": [
 		{
+			"version": "0.16.1",
+			"date": "2026-12-17",
+			"changes": [
+				"Distances and sizes now use a decimal comma in the Polish language version. Dates and times are formatted according to the selected site language.",
+				"Clarified the invitation to test MeshCore Flasher and the sign-up form.",
+				"Improved texts and translations.",
+				"Updated backend dependencies to their latest versions."
+			]
+		},
+		{
 			"version": "0.16.0",
 			"date": "2026-12-12",
 			"changes": [

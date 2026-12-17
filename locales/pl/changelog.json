@@ -1,6 +1,16 @@
 {
 	"entries": [
 		{
+			"version": "0.16.1",
+			"date": "17.12.2026",
+			"changes": [
+				"W polskiej wersji językowej odległości i rozmiary używają teraz przecinka jako separatora dziesiętnego. Daty i godziny są formatowane zgodnie z wybranym językiem strony.",
+				"Doprecyzowano zaproszenie do testów MeshCore Flashera oraz formularz zapisu.",
+				"Poprawiono teksty i tłumaczenia.",
+				"Zaktualizowano zależności backendu do najnowszych wersji."
+			]
+		},
+		{
 			"version": "0.16.0",
 			"date": "12.12.2026",
 			"changes": [
