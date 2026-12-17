@@ -7,15 +7,15 @@
 	},
 	"status": {
 		"none": "Added manually",
-		"recent": "Updated recently",
+		"recent": "Recently updated",
 		"stale": "Updated a while ago",
-		"old": "Not updated recently",
-		"extinct": "Will be removed soon"
+		"old": "Not updated for a long time",
+		"extinct": "Will be removed from the map soon"
 	},
 	"radioParams": {
 		"bw": "Bandwidth",
 		"freq": "Frequency",
-		"sf": "Spreading factor",
+		"sf": "Spreading Factor",
 		"cr": "Coding rate"
 	},
 	"fields": {
@@ -26,9 +26,9 @@
 		"preset": "Radio preset",
 		"radioParams": "Radio parameters",
 		"link": "MeshCore link",
-		"status": "Status"
+		"status": "Update status"
 	},
-	"mapLink": "Map",
+	"mapLink": "map",
 	"preset": {
 		"custom": "Custom",
 		"noData": "No data"
@@ -37,40 +37,40 @@
 		"copyCoords": "Copy coordinates",
 		"copyPublicKey": "Copy public key",
 		"copyName": "Copy name",
-		"copyLink": "Copy to clipboard",
-		"shareTooltip": "Copy a link to this device to the clipboard",
-		"copyInfo": "Copy info",
-		"copyInfoTooltip": "Copy the device info to the clipboard"
+		"copyLink": "Copy to the clipboard",
+		"shareTooltip": "Copy the link to this node to the clipboard.",
+		"copyInfo": "Copy",
+		"copyInfoTooltip": "Copy node information to the clipboard."
 	},
 	"contact": {
 		"add": "Add contact",
-		"addTooltip": "The official MeshCore app, version 1.47.0 or newer, is required to use this feature",
+		"addTooltip": "Add this node to your contacts in the official MeshCore app. This feature requires version 1.47.0 or later.",
 		"launching": "Launching the MeshCore app...",
 		"error": {
 			"title": "Failed to add contact",
-			"message": "Could not open the MeshCore app. Make sure you have the official MeshCore app installed, version 1.47.0 or newer - earlier versions don't support the meshcore:// protocol."
+			"message": "Failed to open the MeshCore app. Make sure you have version 1.47.0 or later of the official MeshCore app installed. Earlier versions do not support the meshcore:// protocol."
 		}
 	},
 	"detailsAriaLabel": "Node details",
 	"spotlight": {
 		"title": "This node has its own page on MeshCore Profiles",
-		"text": "Easy contact with the operator, installation details, full specs and a photo gallery in one place.",
+		"text": "Contact the operator, explore installation details, check the full specifications, and browse the photo gallery.",
 		"open": "Open node page"
 	},
 	"ownerCard": {
-		"ariaLabel": "Owner card of this node",
+		"ariaLabel": "Node owner card",
 		"operatorOf": "Owner of this node",
 		"viewProfile": "View profile",
-		"memberSince": "In the network since {{date}}",
+		"memberSince": "On the network since {{date}}",
 		"model": "Device",
-		"mountedAt": "{{height}} m high",
+		"mountedAt": "height: {{height}} m",
 		"antenna": "Antenna",
 		"antennaTypes": {
 			"omni": "Omnidirectional",
 			"dir": "Directional"
 		},
-		"txPower": "TX power",
-		"pathHash": "Path hash",
+		"txPower": "Transmit power",
+		"pathHash": "Path hash size",
 		"pathHashSizes": {
 			"1": "1 byte",
 			"2": "2 bytes",
@@ -87,7 +87,7 @@
 			"solarPanel": "Solar panel power",
 			"battery": "Battery capacity"
 		},
-		"powerSource": "Power",
+		"powerSource": "Power source",
 		"power": {
 			"grid": "Mains",
 			"solar": "Solar",

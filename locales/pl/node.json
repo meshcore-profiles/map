@@ -10,12 +10,12 @@
 		"recent": "Zaktualizowano niedawno",
 		"stale": "Zaktualizowano jakiś czas temu",
 		"old": "Dawno nie aktualizowano",
-		"extinct": "Wkrótce zostanie usunięty"
+		"extinct": "Wkrótce zostanie usunięty z mapy"
 	},
 	"radioParams": {
 		"bw": "Szerokość pasma",
 		"freq": "Częstotliwość",
-		"sf": "Współczynnik rozproszenia",
+		"sf": "Spreading Factor",
 		"cr": "Współczynnik kodowania"
 	},
 	"fields": {
@@ -26,7 +26,7 @@
 		"preset": "Preset radiowy",
 		"radioParams": "Parametry radiowe",
 		"link": "Link MeshCore",
-		"status": "Aktualność"
+		"status": "Status aktualizacji"
 	},
 	"mapLink": "mapa",
 	"preset": {
@@ -34,31 +34,31 @@
 		"noData": "Brak danych"
 	},
 	"actions": {
-		"copyCoords": "Kopiuj współrzędne",
-		"copyPublicKey": "Kopiuj klucz publiczny",
-		"copyName": "Kopiuj nazwę",
+		"copyCoords": "Skopiuj współrzędne",
+		"copyPublicKey": "Skopiuj klucz publiczny",
+		"copyName": "Skopiuj nazwę",
 		"copyLink": "Skopiuj do schowka",
-		"shareTooltip": "Skopiuj do schowka link do tego węzła",
+		"shareTooltip": "Skopiuj do schowka link do tego węzła.",
 		"copyInfo": "Skopiuj",
-		"copyInfoTooltip": "Skopiuj informacje o urządzeniu do schowka"
+		"copyInfoTooltip": "Skopiuj do schowka informacje o węźle."
 	},
 	"contact": {
 		"add": "Dodaj kontakt",
-		"addTooltip": "Ta funkcja wymaga oficjalnej aplikacji MeshCore w wersji 1.47.0 lub nowszej",
+		"addTooltip": "Dodaj ten węzeł do kontaktów w oficjalnej aplikacji MeshCore. Ta funkcja wymaga wersji 1.47.0 lub nowszej.",
 		"launching": "Uruchamianie aplikacji MeshCore...",
 		"error": {
 			"title": "Nie udało się dodać kontaktu",
-			"message": "Nie udało się otworzyć aplikacji MeshCore. Upewnij się, że masz zainstalowaną oficjalną aplikację MeshCore w wersji co najmniej 1.47.0 - wcześniejsze wersje nie obsługują protokołu meshcore://."
+			"message": "Nie udało się otworzyć aplikacji MeshCore. Upewnij się, że masz zainstalowaną oficjalną aplikację MeshCore w wersji 1.47.0 lub nowszej. Wcześniejsze wersje nie obsługują protokołu meshcore://."
 		}
 	},
 	"detailsAriaLabel": "Szczegóły węzła",
 	"spotlight": {
 		"title": "Ten węzeł ma własną stronę w MeshCore Profiles",
-		"text": "Łatwy kontakt z operatorem, szczegóły instalacji, pełna specyfikacja i galeria zdjęć w jednym miejscu.",
+		"text": "Skontaktuj się z operatorem, poznaj szczegóły instalacji, sprawdź pełną specyfikację i obejrzyj galerię zdjęć.",
 		"open": "Otwórz stronę węzła"
 	},
 	"ownerCard": {
-		"ariaLabel": "Karta właściciela tego węzła",
+		"ariaLabel": "Karta właściciela węzła",
 		"operatorOf": "Właściciel tego węzła",
 		"viewProfile": "Zobacz profil",
 		"memberSince": "W sieci od {{date}}",
@@ -70,7 +70,7 @@
 			"dir": "Kierunkowa"
 		},
 		"txPower": "Moc nadawania",
-		"pathHash": "Hash ścieżki",
+		"pathHash": "Rozmiar hasha ścieżki",
 		"pathHashSizes": {
 			"1": "1 bajt",
 			"2": "2 bajty",
@@ -89,9 +89,9 @@
 		},
 		"powerSource": "Zasilanie",
 		"power": {
-			"grid": "Sieć",
-			"solar": "Słoneczne",
-			"battery": "Bateria",
+			"grid": "Sieciowe",
+			"solar": "Solarne",
+			"battery": "Bateryjne",
 			"poe": "PoE",
 			"other": "Inne"
 		}

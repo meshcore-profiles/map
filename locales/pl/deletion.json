@@ -1,6 +1,6 @@
 {
 	"action": "Zgłoś usunięcie",
-	"actionTooltip": "Zgłoś usunięcie swojego węzła z mapy",
+	"actionTooltip": "Zgłoś usunięcie swojego węzła z mapy.",
 	"ownerQuestion": "Czy jesteś właścicielem tego węzła?",
 	"confirmOwner": "Tak, jestem właścicielem",
 	"confirm": "Tak, potwierdzam",
