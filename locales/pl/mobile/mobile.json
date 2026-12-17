@@ -166,6 +166,7 @@
 			"author": "Autor",
 			"license": "Licencja aplikacji",
 			"privacyPolicy": "Polityka prywatności",
+			"sourceCode": "Kod źródłowy na GitHubie",
 			"details": "Szczegóły techniczne"
 		},
 		"back": "Wróć"

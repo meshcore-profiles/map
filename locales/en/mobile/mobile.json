@@ -162,6 +162,7 @@
 			"author": "Author",
 			"license": "App license",
 			"privacyPolicy": "Privacy policy",
+			"sourceCode": "Source code on GitHub",
 			"details": "Technical details"
 		},
 		"back": "Back"

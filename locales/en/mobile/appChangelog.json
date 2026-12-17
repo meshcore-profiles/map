@@ -2,12 +2,15 @@
 	"entries": [
 		{
 			"version": "0.1.6",
-			"date": "2026-12-17",
+			"date": "2026-12-18",
 			"changes": [
 				"Animations in the app now respect the system animation settings.",
 				"Improved panel opening, dragging, and closing, including when the navigation bar is hidden.",
 				"Distances and sizes are now displayed with a decimal comma in the Polish language version.",
 				"Added the server version to the technical details.",
+				"Reorganized the app information and added an icon to the \"Changelog\" button.",
+				"Fixed the barely visible scrollbar with the light system theme.",
+				"Removed the dark background behind the logo in the search bar.",
 				"Improved texts and translations.",
 				"Updated app dependencies."
 			]

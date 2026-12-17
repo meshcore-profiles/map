@@ -175,7 +175,7 @@ export const InfoSheet = ({ onClose }) => {
 					<NodeTypes />
 					<Markers />
 					<AboutSection onOpenPage={setPage} />
-					<Button variant="secondary" label={titles.changelog} onPress={() => setPage('changelog')} />
+					<Button variant="secondary" icon="paper" label={titles.changelog} onPress={() => setPage('changelog')} />
 				</>
 			)}
 		</Sheet>

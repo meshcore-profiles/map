@@ -4,8 +4,8 @@ import * as Clipboard from 'expo-clipboard';
 import { GITHUB_URL } from '@meshcore-map/core/sites';
 import { APP_VERSION, BUILD, MAPLIBRE_VERSION, SDK_VERSION } from '../config';
 import { useI18n } from '../i18n';
-import { colors, spacing } from '../theme';
 import { useAppConfig } from '../state/AppConfigContext';
+import { colors, spacing } from '../theme';
 import { Button } from '../ui/Button';
 import { ValueRow } from '../ui/Layout';
 import { openLink } from '../ui/openLink';
@@ -15,6 +15,7 @@ import { useToast } from '../ui/Toast';
 
 const styles = StyleSheet.create({
 	rows: { gap: spacing.sm },
+	groups: { gap: spacing.lg },
 });
 
 const pad = value => String(value).padStart(2, '0');
@@ -27,7 +28,7 @@ const capitalize = text => text && text.charAt(0).toUpperCase() + text.slice(1);
 const BUILT = BUILD.time ? formatBuildTime(BUILD.time) : null;
 
 const SYSTEM = Platform.OS === 'android'
-	? [['Android', `${Platform.constants.Release} (API ${Platform.Version})`], ['device', [capitalize(Platform.constants.Manufacturer), Platform.constants.Model].filter(Boolean).join(' ')]]
+	? [['device', [capitalize(Platform.constants.Manufacturer), Platform.constants.Model].filter(Boolean).join(' ')], ['Android', `${Platform.constants.Release} (API ${Platform.Version})`]]
 	: [['iOS', String(Platform.Version)]];
 
 const REACT_NATIVE = (({ major, minor, patch }) => `${major}.${minor}.${patch}`)(Platform.constants.reactNativeVersion);
@@ -47,21 +48,25 @@ const useFacts = () => {
 
 	return {
 		author: [label('author'), `${AUTHOR_NAME} (${AUTHOR_EMAIL})`],
-		version: [label('version'), APP_VERSION],
-		main: known([
-			[label('built'), BUILT],
-			[label('commit'), BUILD.commit],
-		]),
-		details: known([
-			[label('buildType'), label(__DEV__ ? 'debug' : 'release')],
-			...SYSTEM.map(([name, value]) => [name === 'device' ? label('device') : name, value]),
-			['Expo SDK', SDK_VERSION],
-			['React Native', REACT_NATIVE],
-			['React', reactVersion],
-			['Hermes', HERMES],
-			['MapLibre React Native', MAPLIBRE_VERSION],
+		versions: known([
+			[label('version'), APP_VERSION],
 			[label('serverVersion'), serverVersion],
 		]),
+		details: [
+			known([
+				[label('buildType'), label(__DEV__ ? 'debug' : 'release')],
+				[label('built'), BUILT],
+				[label('commit'), BUILD.commit],
+			]),
+			SYSTEM.map(([name, value]) => [name === 'device' ? label('device') : name, value]),
+			known([
+				['Expo SDK', SDK_VERSION],
+				['React Native', REACT_NATIVE],
+				['React', reactVersion],
+				['Hermes', HERMES],
+				['MapLibre React Native', MAPLIBRE_VERSION],
+			]),
+		],
 	};
 };
 
@@ -70,10 +75,10 @@ const rows = facts => facts.map(([name, value]) => <ValueRow key={name} label={n
 export const AboutSection = ({ onOpenPage }) => {
 	const { language, t } = useI18n();
 	const showToast = useToast();
-	const { author, version, main, details } = useFacts();
+	const { author, versions, details } = useFacts();
 
 	const copy = async () => {
-		const lines = [author, version, ...main, ...details].map(([name, value]) => `${name}: ${value}`);
+		const lines = [author, ...versions, ...details.flat()].map(([name, value]) => `${name}: ${value}`);
 		await Clipboard.setStringAsync(['MeshCore Map', ...lines].join('\n'));
 		showToast(t('common:clipboard.copied'));
 	};
@@ -87,17 +92,19 @@ export const AboutSection = ({ onOpenPage }) => {
 						{' ('}<TextLink url={`mailto:${AUTHOR_EMAIL}`} color={colors.blue}>{AUTHOR_EMAIL}</TextLink>{')'}
 					</>
 				)} />
-				{rows([version, ...main])}
+				{rows(versions)}
 			</View>
 			<Collapsible key="details" id="info.details" title={t('mobile:info.app.details')}>
-				<View style={styles.rows}>{rows(details)}</View>
+				<View style={styles.groups}>
+					{details.map(group => <View key={group[0][0]} style={styles.rows}>{rows(group)}</View>)}
+				</View>
 				<Button variant="secondary" icon="copy" label={t('mobile:info.app.copy')} onPress={copy} />
 			</Collapsible>
 			<View key="links" style={styles.rows}>
 				<Button variant="secondary" label={t('mobile:info.app.license')} onPress={() => onOpenPage('license')} />
 				<Button variant="secondary" label={t('legend:iconLicenses')} onPress={() => onOpenPage('iconLicenses')} />
 				<Button variant="secondary" label={t('mobile:info.app.privacyPolicy')} onPress={() => openLink(`https://sefinek.net${language === 'pl' ? '/pl' : ''}${PRIVACY_POLICY_PATH}`)} />
-				<Button variant="ghost" icon="github" label={t('common:githubTooltip')} onPress={() => openLink(GITHUB_URL)} />
+				<Button variant="ghost" icon="github" label={t('mobile:info.app.sourceCode')} onPress={() => openLink(GITHUB_URL)} />
 			</View>
 		</Group>
 	);

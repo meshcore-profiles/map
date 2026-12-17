@@ -24,7 +24,8 @@
         }
       ],
       "./plugins/withAndroidToolchain",
-      "./plugins/withBundleInputs"
+      "./plugins/withBundleInputs",
+      "./plugins/withDarkTheme"
     ],
     "ios": {
       "bundleIdentifier": "com.sefinek.meshcoremap"

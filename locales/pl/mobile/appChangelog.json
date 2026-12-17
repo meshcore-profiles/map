@@ -2,12 +2,15 @@
 	"entries": [
 		{
 			"version": "0.1.6",
-			"date": "2026-12-17",
+			"date": "2026-12-18",
 			"changes": [
 				"Animacje w aplikacji uwzględniają teraz systemowe ustawienia animacji.",
 				"Usprawniono otwieranie, przesuwanie i zamykanie paneli, również przy ukrytym pasku nawigacji.",
 				"W polskiej wersji językowej odległości i rozmiary są teraz wyświetlane z przecinkiem jako separatorem dziesiętnym.",
 				"W szczegółach technicznych dodano wersję serwera.",
+				"Uporządkowano informacje o aplikacji i dodano ikonę przy przycisku „Lista zmian”.",
+				"Naprawiono słabo widoczny pasek przewijania przy jasnym motywie systemu.",
+				"Usunięto ciemne tło pod logo w polu wyszukiwania.",
 				"Poprawiono teksty i tłumaczenia.",
 				"Zaktualizowano zależności aplikacji."
 			]
