@@ -319,7 +319,7 @@ const updateRegionToggleUI = () => {
 
 	const showingAll = state.region === 'all';
 	regionToggle.classList.toggle('active', showingAll);
-	const regionToggleTitle = showingAll ? t('map:region.showPolandOnly') : t('map:region.showAll');
+	const regionToggleTitle = showingAll ? t('map:region.showPolandOnlyTooltip') : t('map:region.showAllTooltip');
 	regionToggle.title = regionToggleTitle;
 	regionToggle.setAttribute('aria-label', regionToggleTitle);
 	regionToggleLabel.textContent = showingAll ? t('map:region.allNodes') : t('map:region.polandOnly');

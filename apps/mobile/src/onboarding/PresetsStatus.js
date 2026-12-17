@@ -12,7 +12,7 @@ export const PresetsStatus = () => {
 	const state = count ? 'ready' : pending ? 'pending' : 'failed';
 
 	const status = {
-		ready: { icon: 'check', title: t('mobile:presets.count', { count: formatNumber(count) }), info: t('mobile:presets.offline') },
+		ready: { icon: 'check', title: t('mobile:presets.count', { presets: formatNumber(count) }), info: t('mobile:presets.offline') },
 		pending: { icon: 'info', title: t('mobile:presets.downloading') },
 		failed: { icon: 'warning', title: t('mobile:presets.missing'), info: t('onboarding:presets.failed') },
 	}[state];

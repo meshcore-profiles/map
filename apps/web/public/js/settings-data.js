@@ -1,12 +1,8 @@
+import { formatBytes } from '/core/node-utils.js';
 import { t } from './i18n.js';
 import { SETTING_KEYS } from './preferences.js';
 
 const CONFIRM_MS = 4000;
-
-const formatSize = bytes => {
-	if (bytes < 1024) return `${bytes} B`;
-	return bytes < 1024 * 1024 ? `${(bytes / 1024).toFixed(1)} KB` : `${(bytes / 1024 / 1024).toFixed(1)} MB`;
-};
 
 // Approximate size (UTF-16, 2 bytes per character) of the keys and values this site stores.
 const storageBytes = () => {
@@ -47,7 +43,7 @@ const confirmable = (button, action) => {
 
 export const initDataSettings = ({ tab, usage, resetButton, clearButton }) => {
 	const refreshUsage = () => {
-		usage.textContent = t('settings:storageUsage', { size: formatSize(storageBytes()) });
+		usage.textContent = t('settings:storageUsage', { size: formatBytes(storageBytes()) });
 	};
 
 	refreshUsage();

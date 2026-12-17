@@ -15,11 +15,11 @@
 	"bandwidth": "Bandwidth (kHz)",
 	"erp": {
 		"label": "ERP (dBm)",
-		"desc": "Effective radiated power, accounting for antenna gain. The maximum terrain-independent range is calculated based on free-space path loss and receiver sensitivity, with a 10 dB fade margin."
+		"tooltip": "Effective radiated power, accounting for antenna gain. The maximum terrain-independent range is calculated based on free-space path loss and receiver sensitivity, with a 10 dB fade margin."
 	},
 	"terrainMargin": {
 		"label": "Terrain model error tolerance (m)",
-		"desc": "An obstacle blocks the line of sight only if it extends above it by more than the specified value. This tolerance reduces the impact of elevation model inaccuracies (30 m grid), which could otherwise incorrectly indicate a lack of coverage for low-mounted antennas."
+		"tooltip": "An obstacle blocks the line of sight only if it extends above it by more than the specified value. This tolerance reduces the impact of elevation model inaccuracies (30 m grid), which could otherwise incorrectly indicate a lack of coverage for low-mounted antennas."
 	},
 	"resolution": {
 		"label": "Calculation mode",

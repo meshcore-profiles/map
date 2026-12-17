@@ -39,8 +39,8 @@
 		"roomServersTooltip": "Liczba room serwerów pasujących do filtrów"
 	},
 	"region": {
-		"showPolandOnly": "Pokaż tylko polskie węzły",
-		"showAll": "Pokaż wszystkie węzły na świecie",
+		"showPolandOnlyTooltip": "Pokaż tylko polskie węzły",
+		"showAllTooltip": "Pokaż wszystkie węzły na świecie",
 		"allNodes": "Wszystkie węzły",
 		"polandOnly": "Tylko Polska",
 		"warning": {
@@ -91,7 +91,7 @@
 			"blockedEmail": "Użyj innego adresu e-mail.",
 			"captcha": "Weryfikacja Cloudflare Turnstile nie powiodła się. Spróbuj ponownie.",
 			"expired": "Weryfikacja wygasła. Spróbuj ponownie.",
-			"load": "Nie udało się załadować Cloudflare Turnstile. Sprawdź połączenie z internetem oraz ustawienia blokowania treści i spróbuj ponownie.",
+			"load": "Nie udało się wczytać Cloudflare Turnstile. Sprawdź połączenie z internetem oraz ustawienia blokowania treści i spróbuj ponownie.",
 			"request": "Nie udało się zapisać zgłoszenia. Spróbuj ponownie.",
 			"rateLimited": "Zbyt wiele prób. Spróbuj ponownie później."
 		}

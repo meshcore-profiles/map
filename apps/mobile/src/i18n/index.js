@@ -1,4 +1,5 @@
 import { createContext, useContext, useMemo } from 'react';
+import { setNumberLanguage } from '@meshcore-map/core/format';
 import { createI18n } from '@meshcore-map/core/i18n';
 import { useSettings } from '../state/SettingsContext';
 import { deviceLocale } from './languages';
@@ -69,6 +70,7 @@ export const I18nProvider = ({ children }) => {
 	const { settings } = useSettings();
 	const language = resolveLanguage(settings.language);
 	shownLanguage = language;
+	setNumberLanguage(language);
 
 	const value = useMemo(() => ({
 		language,

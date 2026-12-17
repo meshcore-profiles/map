@@ -1,8 +1,8 @@
 {
 	"next": "Dalej",
-	"back": "Wstecz",
+	"backAriaLabel": "Wstecz",
 	"skip": "Pomiń",
-	"step": "Krok {{step}} z {{count}}",
+	"stepAriaLabel": "Krok {{step}} z {{count}}",
 	"welcome": {
 		"title": "Witaj w MeshCore Map",
 		"text": "Odkrywaj sieć MeshCore, sprawdzaj rozmieszczenie węzłów i planuj łączność radiową dzięki interaktywnej mapie.",
@@ -61,7 +61,7 @@
 		"text": "Pobrana lista węzłów jest dostępna offline i automatycznie aktualizowana, gdy aplikacja jest otwarta i ma dostęp do internetu.",
 		"download": "Pobierz listę węzłów",
 		"later": "Kontynuuj bez pobierania",
-		"laterHint": "Aplikacja ponowi próbę pobrania listy po zakończeniu konfiguracji. Możesz też pobrać ją ręcznie w ustawieniach, w sekcji \"Węzły\".",
+		"laterHint": "Aplikacja ponowi próbę pobrania listy po zakończeniu konfiguracji. Możesz też pobrać ją ręcznie w ustawieniach, w sekcji „Węzły”.",
 		"source": "Mapa korzysta z danych map.meshcore.io i wyświetla wyłącznie węzły udostępnione publicznie przez ich właścicieli. W Twojej okolicy może więc działać więcej węzłów, niż pokazuje mapa."
 	},
 	"presets": {
@@ -73,7 +73,7 @@
 		"finished": "Wszystko gotowe!",
 		"text": "Zapisz mapę swojej okolicy na urządzeniu, aby korzystać z niej również bez dostępu do internetu, np. podczas awarii sieci telekomunikacyjnej.",
 		"radius": "{{radius}} km",
-		"note": "Aplikacja pobierze z OpenFreeMap obszar zaznaczony ramką. Jeśli masz ograniczony pakiet danych, skorzystaj z Wi-Fi. Kolejne obszary możesz pobrać w sekcji \"Mapy offline\".",
+		"note": "Aplikacja pobierze z OpenFreeMap obszar zaznaczony ramką. Jeśli masz ograniczony pakiet danych, skorzystaj z Wi-Fi. Kolejne obszary możesz pobrać w sekcji „Mapy offline”.",
 		"download": "Pobierz mapę (ok. {{size}} MB)",
 		"areaName": "Moja okolica",
 		"saved": "Mapa została pobrana",

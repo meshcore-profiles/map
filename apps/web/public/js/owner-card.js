@@ -100,7 +100,7 @@ const thousands = value => Number(value).toLocaleString(window.MAP_CONFIG.langua
 
 const joinParts = parts => parts.filter(Boolean).join(' · ');
 
-const hint = (text, key) => ({ text, title: t(`node:ownerCard.hints.${key}`) });
+const hint = (text, key) => ({ text, title: t(`node:ownerCard.tooltips.${key}`) });
 
 const has = value => value != null && value !== '';
 
@@ -111,7 +111,7 @@ const buildDetails = node => {
 	];
 	const deviceTags = [
 		has(node.height) ? hint(t('node:ownerCard.mountedAt', { height: node.height }), 'height') : null,
-		PATH_HASH_SIZES.includes(node.pathHash) ? { text: t(`node:ownerCard.pathHashSizes.${node.pathHash}`), title: t('node:ownerCard.pathHash') } : null,
+		PATH_HASH_SIZES.includes(node.pathHash) ? { text: t(`node:ownerCard.pathHashSizes.${node.pathHash}`), title: t('node:ownerCard.tooltips.pathHash') } : null,
 	];
 	const powerSource = POWER_KEYS.includes(node.powerSource) ? t(`node:ownerCard.power.${node.powerSource}`) : node.power;
 	const powerTags = [has(node.solarPanel) ? hint(`${node.solarPanel} W`, 'solarPanel') : null, has(node.battery) ? hint(`${thousands(node.battery)} mAh`, 'battery') : null];
@@ -130,7 +130,7 @@ const buildBoard = (boardImage, name) => `<span class="owner-board"><img src="${
 
 const buildGallery = (photos, name) => (photos.length ? `
 	<div class="owner-gallery">
-		${photos.map((src, i) => `<button type="button" data-photo="${i}" aria-label="${escapeHtml(t('node:ownerCard.openPhoto', { n: i + 1, total: photos.length }))}"><img src="${escapeHtml(src)}" alt="${escapeHtml(name)}" loading="lazy" decoding="async"></button>`).join('')}
+		${photos.map((src, i) => `<button type="button" data-photo="${i}" aria-label="${escapeHtml(t('node:ownerCard.openPhotoAriaLabel', { n: i + 1, total: photos.length }))}"><img src="${escapeHtml(src)}" alt="${escapeHtml(name)}" loading="lazy" decoding="async"></button>`).join('')}
 	</div>` : '');
 
 const buildSpotlight = ({ node, owner, profileUrl }) => {
@@ -166,7 +166,7 @@ const buildCard = ({ owner, node, profileUrl }) => {
 	return {
 		html: `
 		<div class="owner-card__eyebrow">${t('node:ownerCard.operatorOf')}</div>
-		<a class="owner-card__main" href="${escapeHtml(profileHref)}" target="_blank" rel="noopener" title="${t('node:ownerCard.viewProfile')}">
+		<a class="owner-card__main" href="${escapeHtml(profileHref)}" target="_blank" rel="noopener" title="${t('node:ownerCard.viewProfileTooltip')}">
 			<span class="owner-avatar">${avatar ? `<img src="${escapeHtml(avatar)}" alt="" width="72" height="72" loading="lazy" decoding="async">` : initial(owner.nick)}</span>
 			<span class="owner-id">
 				<span class="owner-name">

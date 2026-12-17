@@ -60,7 +60,7 @@ export const NodeDataSettings = () => {
 
 		// The shown set is known from memory, which also covers a copy saved before the count was.
 		const count = region === shown ? nodes.length : copy.count;
-		const parts = [count === null ? null : t('mobile:nodeData.count', { count: formatNumber(count) }), t('mobile:nodeData.downloaded', { time: formatDownload(copy.fetchedAt) })];
+		const parts = [count === null ? null : t('mobile:nodeData.count', { nodes: formatNumber(count) }), t('mobile:nodeData.downloaded', { time: formatDownload(copy.fetchedAt) })];
 
 		return parts.filter(Boolean).join(' · ');
 	};
@@ -69,7 +69,7 @@ export const NodeDataSettings = () => {
 		const count = radio.presets?.length;
 		if (!count) return t(radio.syncing ? 'mobile:presets.downloading' : 'mobile:presets.missing');
 
-		const parts = [t('mobile:presets.count', { count: formatNumber(count) }), radio.fetchedAt === null ? null : t('mobile:nodeData.downloaded', { time: formatDownload(radio.fetchedAt) })];
+		const parts = [t('mobile:presets.count', { presets: formatNumber(count) }), radio.fetchedAt === null ? null : t('mobile:nodeData.downloaded', { time: formatDownload(radio.fetchedAt) })];
 
 		return parts.filter(Boolean).join(' · ');
 	};

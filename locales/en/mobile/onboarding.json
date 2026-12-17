@@ -1,8 +1,8 @@
 {
 	"next": "Next",
-	"back": "Back",
+	"backAriaLabel": "Back",
 	"skip": "Skip",
-	"step": "Step {{step}} of {{count}}",
+	"stepAriaLabel": "Step {{step}} of {{count}}",
 	"welcome": {
 		"title": "Welcome to MeshCore Map",
 		"text": "Explore the MeshCore network, discover node locations, and plan radio communications with an interactive map.",

@@ -34,9 +34,9 @@
 		"noData": "No data"
 	},
 	"actions": {
-		"copyCoords": "Copy coordinates",
-		"copyPublicKey": "Copy public key",
-		"copyName": "Copy name",
+		"copyCoordsTooltip": "Copy coordinates",
+		"copyPublicKeyTooltip": "Copy public key",
+		"copyNameTooltip": "Copy name",
 		"copyLink": "Copy to the clipboard",
 		"shareTooltip": "Copy the link to this node to the clipboard.",
 		"copyInfo": "Copy",
@@ -60,7 +60,7 @@
 	"ownerCard": {
 		"ariaLabel": "Node owner card",
 		"operatorOf": "Owner of this node",
-		"viewProfile": "View profile",
+		"viewProfileTooltip": "View profile",
 		"memberSince": "On the network since {{date}}",
 		"model": "Device",
 		"mountedAt": "height: {{height}} m",
@@ -70,23 +70,23 @@
 			"dir": "Directional"
 		},
 		"txPower": "Transmit power",
-		"pathHash": "Path hash size",
-		"pathHashSizes": {
-			"1": "1 byte",
-			"2": "2 bytes",
-			"3": "3 bytes"
-		},
-		"openPhoto": "Open photo {{n}} of {{total}}",
-		"prevPhoto": "Previous photo",
-		"nextPhoto": "Next photo",
-		"gallery": "Photo gallery",
-		"hints": {
+		"tooltips": {
+			"pathHash": "Path hash size",
 			"gain": "Antenna gain",
 			"antennaType": "Antenna type",
 			"height": "Mounting height above ground",
 			"solarPanel": "Solar panel power",
 			"battery": "Battery capacity"
 		},
+		"pathHashSizes": {
+			"1": "1 byte",
+			"2": "2 bytes",
+			"3": "3 bytes"
+		},
+		"openPhotoAriaLabel": "Open photo {{n}} of {{total}}",
+		"prevPhotoAriaLabel": "Previous photo",
+		"nextPhotoAriaLabel": "Next photo",
+		"gallery": "Photo gallery",
 		"powerSource": "Power source",
 		"power": {
 			"grid": "Mains",

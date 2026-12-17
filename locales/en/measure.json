@@ -16,11 +16,11 @@
 	"total": "Total",
 	"pointCount_one": "{{count}} point",
 	"pointCount_other": "{{count}} points",
-	"removePoint": "Remove point {{n}}",
+	"removePointTooltip": "Remove point {{n}}",
 	"path": {
 		"title": "MeshCore path",
 		"desc": "Public key prefixes of successive repeaters in a format compatible with the MeshCore app.",
-		"hashSize": "Path hash size",
+		"hashSizeAriaLabel": "Path hash size",
 		"copied": "Path copied!",
 		"empty": "Add at least one node that forwards packets, such as a repeater, to the measurement.",
 		"skipped_one": "Skipped {{count}} point that does not forward packets.",

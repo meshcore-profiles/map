@@ -17,7 +17,7 @@
 	},
 	"missingApiKey": "The \"{{name}}\" map is unavailable (missing API key). Switched to the default map.",
 	"needsKey": {
-		"message": "This map needs an API key. Add your own in the settings.",
+		"tooltip": "This map needs an API key. Add your own in the settings.",
 		"badge": "needs an API key"
 	},
 	"categories": {
@@ -28,7 +28,7 @@
 		"tiles": "raster",
 		"vector": "vector"
 	},
-	"typeInfo": {
+	"typeTooltip": {
 		"tiles": "Raster tiles: ready-made images that use fewer device resources.",
 		"vector": "Vector map: rendered on your device using WebGL. Stays sharp when zooming in, but may use more device resources."
 	},

@@ -63,7 +63,7 @@ const seo = buildSeo(locals); %>
 
 	<span class="spacer" id="spacer-2"></span>
 	<% if (site.showRegionToggle) { %>
-		<button type="button" class="region-toggle-btn" id="region-toggle" title="<%= t('map:region.showAll') %>" aria-label="<%= t('map:region.showAll') %>">
+		<button type="button" class="region-toggle-btn" id="region-toggle" title="<%= t('map:region.showAllTooltip') %>" aria-label="<%= t('map:region.showAllTooltip') %>">
 			<svg class="icon" aria-hidden="true"><use href="/icons/icons.svg#globe"></use></svg>
 			<span id="region-toggle-label"><%= t('map:region.polandOnly') %></span>
 		</button>
@@ -328,7 +328,7 @@ const seo = buildSeo(locals); %>
 				</button>
 				<% }); %>
 			</div>
-			<button type="button" class="settings-version" id="settings-version" title="<%= t('settings:release.openChangelog') %>">
+			<button type="button" class="settings-version" id="settings-version" title="<%= t('settings:release.openChangelogTooltip') %>">
 				<span><%= t('settings:release.version', { version: v }) %></span>
 				<% if (releaseDate) { %><time datetime="<%= releaseDate %>"><%= t('settings:release.date', { date: releaseDateText }) %></time><% } %>
 			</button>
@@ -582,7 +582,7 @@ const seo = buildSeo(locals); %>
 		<section class="measure-card" aria-labelledby="measure-path-title">
 			<div class="measure-card-header">
 				<h3 class="measure-caption" id="measure-path-title"><%= t('measure:path.title') %></h3>
-				<div class="measure-segmented" id="measure-hash-sizes" role="radiogroup" aria-label="<%= t('measure:path.hashSize') %>"></div>
+				<div class="measure-segmented" id="measure-hash-sizes" role="radiogroup" aria-label="<%= t('measure:path.hashSizeAriaLabel') %>"></div>
 			</div>
 			<div class="measure-card-body">
 				<div id="measure-path-row">
@@ -696,7 +696,7 @@ const seo = buildSeo(locals); %>
 				<span><%= t('coverage:rxHeight') %></span>
 				<input type="number" class="date-input" id="coverage-rx-height" value="<%= toolForms.COVERAGE_DEFAULTS.rxHeight %>" min="0" max="200" step="0.5">
 			</label>
-			<label class="field-group tool-col-2" title="<%= t('coverage:erp.desc') %>">
+			<label class="field-group tool-col-2" title="<%= t('coverage:erp.tooltip') %>">
 				<span><%= t('coverage:erp.label') %></span>
 				<input type="number" class="date-input" id="coverage-erp" value="<%= toolForms.COVERAGE_DEFAULTS.erp %>" min="-10" max="40" step="1">
 			</label>
@@ -730,7 +730,7 @@ const seo = buildSeo(locals); %>
 					<% }); %>
 				</select>
 			</label>
-			<label class="field-group tool-col-3" title="<%= t('coverage:terrainMargin.desc') %>">
+			<label class="field-group tool-col-3" title="<%= t('coverage:terrainMargin.tooltip') %>">
 				<span><%= t('coverage:terrainMargin.label') %></span>
 				<input type="number" class="date-input" id="coverage-terrain-margin" value="<%= toolForms.COVERAGE_DEFAULTS.margin %>" min="0" max="20" step="0.5">
 			</label>

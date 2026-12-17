@@ -87,6 +87,6 @@
 	"release": {
 		"version": "MeshCore Map v{{version}}",
 		"date": "Released on {{date}}",
-		"openChangelog": "View changelog"
+		"openChangelogTooltip": "View changelog"
 	}
 }

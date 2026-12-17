@@ -58,9 +58,9 @@ export const openLightbox = (items, index = 0, opener = null) => {
 	root.classList.toggle('lightbox--single', items.length < 2);
 	root.innerHTML = `
 		<button type="button" class="lightbox__btn lightbox__close" data-lb="close" aria-label="${escapeHtml(t('common:close'))}"><svg class="icon" aria-hidden="true"><use href="/icons/icons.svg#close"></use></svg></button>
-		<button type="button" class="lightbox__btn lightbox__nav lightbox__prev" data-lb="prev" aria-label="${escapeHtml(t('node:ownerCard.prevPhoto'))}"><svg class="icon" aria-hidden="true"><use href="/icons/icons.svg#chevron-left"></use></svg></button>
+		<button type="button" class="lightbox__btn lightbox__nav lightbox__prev" data-lb="prev" aria-label="${escapeHtml(t('node:ownerCard.prevPhotoAriaLabel'))}"><svg class="icon" aria-hidden="true"><use href="/icons/icons.svg#chevron-left"></use></svg></button>
 		<img class="lightbox__img" alt="">
-		<button type="button" class="lightbox__btn lightbox__nav lightbox__next" data-lb="next" aria-label="${escapeHtml(t('node:ownerCard.nextPhoto'))}"><svg class="icon" aria-hidden="true"><use href="/icons/icons.svg#chevron-right"></use></svg></button>
+		<button type="button" class="lightbox__btn lightbox__nav lightbox__next" data-lb="next" aria-label="${escapeHtml(t('node:ownerCard.nextPhotoAriaLabel'))}"><svg class="icon" aria-hidden="true"><use href="/icons/icons.svg#chevron-right"></use></svg></button>
 		<span class="lightbox__counter"></span>`;
 
 	const controller = new AbortController();

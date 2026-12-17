@@ -18,11 +18,11 @@
 	"pointCount_few": "{{count}} punkty",
 	"pointCount_many": "{{count}} punktów",
 	"pointCount_other": "{{count}} punktu",
-	"removePoint": "Usuń punkt {{n}}",
+	"removePointTooltip": "Usuń punkt {{n}}",
 	"path": {
 		"title": "Ścieżka MeshCore",
 		"desc": "Prefiksy kluczy publicznych kolejnych repeaterów w formacie zgodnym z aplikacją MeshCore.",
-		"hashSize": "Rozmiar hasha ścieżki",
+		"hashSizeAriaLabel": "Rozmiar hasha ścieżki",
 		"copied": "Skopiowano ścieżkę!",
 		"empty": "Dodaj do pomiaru co najmniej jeden węzeł przekazujący pakiety, np. repeater.",
 		"skipped_one": "Pominięto {{count}} punkt, który nie przekazuje pakietów.",

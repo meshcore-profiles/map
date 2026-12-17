@@ -35,8 +35,8 @@
 		"roomServersTooltip": "Number of room servers matching the filters"
 	},
 	"region": {
-		"showPolandOnly": "Show only Polish nodes",
-		"showAll": "Show all nodes worldwide",
+		"showPolandOnlyTooltip": "Show only Polish nodes",
+		"showAllTooltip": "Show all nodes worldwide",
 		"allNodes": "All nodes",
 		"polandOnly": "Poland only",
 		"warning": {

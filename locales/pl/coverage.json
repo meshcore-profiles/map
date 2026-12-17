@@ -15,11 +15,11 @@
 	"bandwidth": "Szerokość pasma (kHz)",
 	"erp": {
 		"label": "Moc ERP (dBm)",
-		"desc": "Efektywna moc promieniowana, uwzględniająca zysk anteny. Maksymalny zasięg niezależny od ukształtowania terenu jest obliczany na podstawie tłumienia w wolnej przestrzeni i czułości odbiornika, z zapasem 10 dB na zaniki sygnału."
+		"tooltip": "Efektywna moc promieniowana, uwzględniająca zysk anteny. Maksymalny zasięg niezależny od ukształtowania terenu jest obliczany na podstawie tłumienia w wolnej przestrzeni i czułości odbiornika, z zapasem 10 dB na zaniki sygnału."
 	},
 	"terrainMargin": {
 		"label": "Tolerancja błędów modelu terenu (m)",
-		"desc": "Przeszkoda blokuje widoczność optyczną dopiero wtedy, gdy wystaje ponad linię widzenia o więcej niż podana wartość. Tolerancja ogranicza wpływ niedokładności modelu wysokościowego (siatka 30 m), które przy nisko umieszczonych antenach mogłyby błędnie wskazywać brak zasięgu."
+		"tooltip": "Przeszkoda blokuje widoczność optyczną dopiero wtedy, gdy wystaje ponad linię widzenia o więcej niż podana wartość. Tolerancja ogranicza wpływ niedokładności modelu wysokościowego (siatka 30 m), które przy nisko umieszczonych antenach mogłyby błędnie wskazywać brak zasięgu."
 	},
 	"resolution": {
 		"label": "Tryb obliczeń",

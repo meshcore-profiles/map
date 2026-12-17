@@ -1,5 +1,6 @@
 // How much of each base map the app keeps on the device, from the tile addresses the native map stores its tiles under.
 import { BASEMAP_DEFINITIONS, MAP_PROVIDERS } from './basemap-config.js';
+import { formatDecimal } from './format.js';
 
 const escape = text => text.replace(/[.*+?^${}()|[\]\\]/g, String.raw`\$&`);
 
@@ -41,7 +42,7 @@ export const summarizeCache = rows => {
 // A size for showing: whole megabytes from ten up, one decimal below, and never zero for something that is stored.
 export const toMegabytes = bytes => {
 	const value = bytes / 1_000_000;
-	if (value >= 10) return Math.round(value);
+	if (value >= 10) return formatDecimal(value, 0);
 
-	return bytes > 0 ? Math.max(0.1, Math.round(value * 10) / 10) : 0;
+	return formatDecimal(bytes > 0 ? Math.max(0.1, value) : 0, 1, 0);
 };

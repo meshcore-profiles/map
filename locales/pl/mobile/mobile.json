@@ -108,7 +108,7 @@
 	},
 	"presets": {
 		"title": "Presety radiowe",
-		"count": "Presety: {{count}}",
+		"count": "Presety: {{presets}}",
 		"downloading": "Pobieranie...",
 		"missing": "Nie pobrano",
 		"offline": "Dostępne również offline.",
@@ -117,7 +117,7 @@
 	"nodeData": {
 		"pl": "Polska",
 		"all": "Cały świat",
-		"count": "Węzły: {{count}}",
+		"count": "Węzły: {{nodes}}",
 		"downloaded": "Pobrano: {{time}}",
 		"today": "dzisiaj o {{time}}",
 		"missing": "Nie pobrano",
@@ -158,10 +158,10 @@
 			"built": "Data kompilacji",
 			"commit": "Commit",
 			"buildType": "Typ kompilacji",
-			"debug": "Rozwój",
+			"debug": "Deweloperska",
 			"release": "Produkcyjna",
 			"device": "Model urządzenia",
-			"copy": "Kopiuj informacje",
+			"copy": "Skopiuj informacje",
 			"author": "Autor",
 			"license": "Licencja aplikacji",
 			"privacyPolicy": "Polityka prywatności",
@@ -209,7 +209,7 @@
 			"active": "Włączone",
 			"inactive": "Wyłączone",
 			"status": "Status wysyłki",
-			"sending": "Wysyłanie…",
+			"sending": "Wysyłanie...",
 			"sent": "Wysłany",
 			"queued": "W kolejce do wysłania",
 			"failed": "Nie udało się wysłać",
@@ -233,7 +233,7 @@
 		"details": "Szczegóły techniczne",
 		"expand": "Pokaż całość",
 		"collapse": "Zwiń",
-		"copy": "Kopiuj szczegóły",
+		"copy": "Skopiuj szczegóły",
 		"copied": "Skopiowano",
 		"copyFailed": "Nie udało się skopiować"
 	}

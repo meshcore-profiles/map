@@ -1,3 +1,5 @@
+import { formatDecimal } from './format.js';
+
 const EARTH_RADIUS = 6371000;
 const EFFECTIVE_EARTH_RADIUS = EARTH_RADIUS * 4 / 3;
 
@@ -43,7 +45,7 @@ export const parseLatLng = text => {
 	return { lat, lng };
 };
 
-export const formatDistance = meters => meters >= 1000 ? `${(meters / 1000).toFixed(2)} km` : `${Math.round(meters)} m`;
+export const formatDistance = meters => meters >= 1000 ? `${formatDecimal(meters / 1000, 2)} km` : `${Math.round(meters)} m`;
 
 // The stretches between consecutive points: { from, to, distance }.
 export const pathSegments = points => points.slice(1).map((to, i) => ({ from: points[i], to, distance: haversineDistance(points[i], to) }));

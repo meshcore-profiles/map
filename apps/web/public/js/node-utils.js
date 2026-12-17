@@ -8,6 +8,6 @@ export const nodeIconSvg = (node, attributes = '') => node.type === 1
 	? clientIconSvg(getNameIconLabel(node.adv_name), getColorForName(node.adv_name))
 	: `<svg ${attributes}><use href="/icons/node-types.svg#${NODE_TYPE_ICON_NAMES[node.type]}"></use></svg>`;
 
-export const formatDateTime = date => date.toLocaleString(navigator.languages || navigator.language);
+export const formatDateTime = date => date.toLocaleString(window.MAP_CONFIG.languageCode);
 
-export const formatTime = date => date.toLocaleTimeString(navigator.languages || navigator.language);
+export const formatTime = date => date.toLocaleTimeString(window.MAP_CONFIG.languageCode);

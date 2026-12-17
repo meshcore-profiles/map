@@ -34,9 +34,9 @@
 		"noData": "Brak danych"
 	},
 	"actions": {
-		"copyCoords": "Skopiuj współrzędne",
-		"copyPublicKey": "Skopiuj klucz publiczny",
-		"copyName": "Skopiuj nazwę",
+		"copyCoordsTooltip": "Skopiuj współrzędne",
+		"copyPublicKeyTooltip": "Skopiuj klucz publiczny",
+		"copyNameTooltip": "Skopiuj nazwę",
 		"copyLink": "Skopiuj do schowka",
 		"shareTooltip": "Skopiuj do schowka link do tego węzła.",
 		"copyInfo": "Skopiuj",
@@ -60,7 +60,7 @@
 	"ownerCard": {
 		"ariaLabel": "Karta właściciela węzła",
 		"operatorOf": "Właściciel tego węzła",
-		"viewProfile": "Zobacz profil",
+		"viewProfileTooltip": "Zobacz profil",
 		"memberSince": "W sieci od {{date}}",
 		"model": "Urządzenie",
 		"mountedAt": "wys. {{height}} m",
@@ -70,23 +70,23 @@
 			"dir": "Kierunkowa"
 		},
 		"txPower": "Moc nadawania",
-		"pathHash": "Rozmiar hasha ścieżki",
-		"pathHashSizes": {
-			"1": "1 bajt",
-			"2": "2 bajty",
-			"3": "3 bajty"
-		},
-		"openPhoto": "Otwórz zdjęcie {{n}} z {{total}}",
-		"prevPhoto": "Poprzednie zdjęcie",
-		"nextPhoto": "Następne zdjęcie",
-		"gallery": "Galeria zdjęć",
-		"hints": {
+		"tooltips": {
+			"pathHash": "Rozmiar hasha ścieżki",
 			"gain": "Zysk anteny",
 			"antennaType": "Typ anteny",
 			"height": "Wysokość montażu nad ziemią",
 			"solarPanel": "Moc panelu słonecznego",
 			"battery": "Pojemność akumulatora"
 		},
+		"pathHashSizes": {
+			"1": "1 bajt",
+			"2": "2 bajty",
+			"3": "3 bajty"
+		},
+		"openPhotoAriaLabel": "Otwórz zdjęcie {{n}} z {{total}}",
+		"prevPhotoAriaLabel": "Poprzednie zdjęcie",
+		"nextPhotoAriaLabel": "Następne zdjęcie",
+		"gallery": "Galeria zdjęć",
 		"powerSource": "Zasilanie",
 		"power": {
 			"grid": "Sieciowe",

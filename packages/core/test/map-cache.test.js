@@ -30,8 +30,8 @@ test('stored tiles are counted per map, downloaded areas apart from browsing', (
 });
 
 test('a stored size is never shown as nothing', () => {
-	assert.equal(toMegabytes(0), 0);
-	assert.equal(toMegabytes(1), 0.1);
-	assert.equal(toMegabytes(2_340_000), 2.3);
-	assert.equal(toMegabytes(48_600_000), 49);
+	assert.equal(toMegabytes(0), '0');
+	assert.equal(toMegabytes(1), '0.1');
+	assert.equal(toMegabytes(2_340_000), '2.3');
+	assert.equal(toMegabytes(48_600_000), '49');
 });

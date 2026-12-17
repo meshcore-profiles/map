@@ -1,3 +1,5 @@
+import { formatDecimal } from './format.js';
+
 export const escapeHtml = html => html.replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
 
 const byteToHex = new Array(256).fill(0).map((_, i) => i.toString(16).padStart(2, '0'));
@@ -60,7 +62,7 @@ export const formatBytes = bytes => {
 		unitIndex++;
 	} while (value >= 1024 && unitIndex < units.length - 1);
 
-	return `${value.toFixed(1)} ${units[unitIndex]}`;
+	return `${formatDecimal(value, 1)} ${units[unitIndex]}`;
 };
 
 const lowerNames = new WeakMap();

@@ -41,7 +41,7 @@ export const QuickChips = memo(({ nodes, onStats }) => {
 
 	return (
 		<ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.row} keyboardShouldPersistTaps="handled">
-			{regionChoice && <Chip icon="globe" accent label={pl ? t('mobile:chips.poland') : t('map:region.allNodes')} tooltip={pl ? t('map:region.polandOnly') : undefined} accessibilityLabel={t(pl ? 'map:region.showAll' : 'map:region.showPolandOnly')} onPress={() => switchRegion(pl ? 'all' : 'pl')} />}
+			{regionChoice && <Chip icon="globe" accent label={pl ? t('mobile:chips.poland') : t('map:region.allNodes')} tooltip={pl ? t('map:region.polandOnly') : undefined} accessibilityLabel={t(pl ? 'map:region.showAllTooltip' : 'map:region.showPolandOnlyTooltip')} onPress={() => switchRegion(pl ? 'all' : 'pl')} />}
 			{nodes.length > 0 && (
 				<>
 					<Chip icon={NODE_TYPE_ICONS[2]} label={formatNumber(counts.repeaters)} accessibilityLabel={t('map:counts.repeatersTooltip')} onPress={onStats} />

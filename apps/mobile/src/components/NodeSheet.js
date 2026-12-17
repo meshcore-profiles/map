@@ -153,7 +153,7 @@ const NodePanel = ({ node, visible, onClose, onExited }) => {
 						))}
 					</View>
 				)}
-				<Tooltip text={t('node:actions.copyPublicKey')} style={styles.key} onPress={copyKey} accessibilityRole="button" accessibilityLabel={t('node:actions.copyPublicKey')}>
+				<Tooltip text={t('node:actions.copyPublicKeyTooltip')} style={styles.key} onPress={copyKey} accessibilityRole="button" accessibilityLabel={t('node:actions.copyPublicKeyTooltip')}>
 					<Text style={styles.keyText} numberOfLines={1}>{truncateKey(node.public_key, 12)}</Text>
 					<View style={styles.copy}>
 						<Icon name="copy" size={18} color={accentBright} />

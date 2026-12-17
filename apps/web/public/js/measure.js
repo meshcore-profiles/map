@@ -80,7 +80,7 @@ export const initMeasureTool = ({ map, setPicker, escapeHtml, getNodes, showToas
 
 		listEl.innerHTML = points.map((point, i) => {
 			const label = escapeHtml(getPointLabel(point, i));
-			const remove = escapeHtml(t('measure:removePoint', { n: i + 1 }));
+			const remove = escapeHtml(t('measure:removePointTooltip', { n: i + 1 }));
 
 			return `
 				<li>

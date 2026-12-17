@@ -182,7 +182,7 @@ export const initBasemapManager = ({ map, toggle, menu, onOpenKeys }) => {
 		if (name !== null && shown === name) saveSelection(name);
 	};
 
-	const typeBadge = group => `<small class="basemap-badge basemap-badge-type" title="${escapeHtml(t(`basemap:typeInfo.${group}`))}">${escapeHtml(t(`basemap:types.${group}`))}</small>`;
+	const typeBadge = group => `<small class="basemap-badge basemap-badge-type" title="${escapeHtml(t(`basemap:typeTooltip.${group}`))}">${escapeHtml(t(`basemap:types.${group}`))}</small>`;
 
 	const defaultEntryHtml = () => {
 		const { followsDefault } = state();
@@ -195,7 +195,7 @@ export const initBasemapManager = ({ map, toggle, menu, onOpenKeys }) => {
 	const itemHtml = ({ name, disabled, group }) => {
 		const label = escapeHtml(name);
 		if (disabled) {
-			return `<li class="locked" role="option" aria-disabled="true" data-action="keys" title="${escapeHtml(t('basemap:needsKey.message'))}"><span>${label}</span><span class="basemap-badges"><small class="basemap-badge">${escapeHtml(t('basemap:needsKey.badge'))}</small>${typeBadge(group)}</span></li>`;
+			return `<li class="locked" role="option" aria-disabled="true" data-action="keys" title="${escapeHtml(t('basemap:needsKey.tooltip'))}"><span>${label}</span><span class="basemap-badges"><small class="basemap-badge">${escapeHtml(t('basemap:needsKey.badge'))}</small>${typeBadge(group)}</span></li>`;
 		}
 
 		// The highlight is the visitor's selection (the default has its own entry above); a replacement shown because the selection failed only gets a marked frame.

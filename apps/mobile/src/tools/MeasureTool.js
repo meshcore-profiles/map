@@ -144,7 +144,7 @@ export const MeasureTool = ({ ctx }) => {
 										<Text style={styles.name} numberOfLines={1}>{nameOf(point, i)}</Text>
 										{i > 0 && <Text style={styles.distance}>+{formatDistance(segments[i - 1].distance)}</Text>}
 									</Touchable>
-									<Touchable style={styles.remove} hitSlop={(MIN_TOUCH - POINT_ROW_HEIGHT) / 2} onPress={() => setPoints(current => current.filter((_, index) => index !== i))} accessibilityLabel={t('measure:removePoint', { n: i + 1 })}>
+									<Touchable style={styles.remove} hitSlop={(MIN_TOUCH - POINT_ROW_HEIGHT) / 2} onPress={() => setPoints(current => current.filter((_, index) => index !== i))} accessibilityLabel={t('measure:removePointTooltip', { n: i + 1 })}>
 										<Icon name="close" size={16} color={colors.textMuted} />
 									</Touchable>
 								</View>

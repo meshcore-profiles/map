@@ -42,7 +42,7 @@ const columns = {
 		value: val => withCopyButton(
 			`<a href="https://google.com/maps/place/${val.replace(' ', '')}" class="coords-link" target="_blank" rel="noopener nofollow">${val}</a>`,
 			val,
-			t('node:actions.copyCoords')
+			t('node:actions.copyCoordsTooltip')
 		),
 	},
 	inserted_date: {
@@ -64,7 +64,7 @@ const columns = {
 		value: val => withCopyButton(
 			escapeHtml(ntools.truncateKey(val)),
 			val,
-			t('node:actions.copyPublicKey'),
+			t('node:actions.copyPublicKeyTooltip'),
 			escapeHtml(val)
 		),
 	},
@@ -138,7 +138,7 @@ export const getNodePopupHTML = node => {
 			<div class="node-header-info">
 				<div class="node-title">
 					<span class="node-title-text">${escapeHtml(node.adv_name)}</span>
-					<button type="button" class="copy-icon-btn" title="${t('node:actions.copyName')}" aria-label="${t('node:actions.copyName')}" data-copy-value="${escapeHtml(node.adv_name)}">
+					<button type="button" class="copy-icon-btn" title="${t('node:actions.copyNameTooltip')}" aria-label="${t('node:actions.copyNameTooltip')}" data-copy-value="${escapeHtml(node.adv_name)}">
 						<svg class="icon" aria-hidden="true"><use href="/icons/icons.svg#copy"></use></svg>
 					</button>
 				</div>

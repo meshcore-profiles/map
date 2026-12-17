@@ -106,7 +106,7 @@
 	},
 	"presets": {
 		"title": "Radio presets",
-		"count": "Presets: {{count}}",
+		"count": "Presets: {{presets}}",
 		"downloading": "Downloading...",
 		"missing": "Not downloaded",
 		"offline": "Also available offline.",
@@ -115,7 +115,7 @@
 	"nodeData": {
 		"pl": "Poland",
 		"all": "Worldwide",
-		"count": "Nodes: {{count}}",
+		"count": "Nodes: {{nodes}}",
 		"downloaded": "Downloaded: {{time}}",
 		"today": "today at {{time}}",
 		"missing": "Not downloaded",
@@ -205,7 +205,7 @@
 			"active": "Enabled",
 			"inactive": "Disabled",
 			"status": "Delivery status",
-			"sending": "Sending…",
+			"sending": "Sending...",
 			"sent": "Sent",
 			"queued": "Queued",
 			"failed": "Failed to send",

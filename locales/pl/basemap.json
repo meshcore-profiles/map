@@ -4,8 +4,8 @@
 	"loading": "Wczytywanie mapy...",
 	"loaded": "Mapa wczytana",
 	"unavailable": "niedostępna",
-	"fallback": "Mapa \"{{failed}}\" jest niedostępna: {{reason}}. Wyświetlamy \"{{fallback}}\".",
-	"using": "Mapa \"{{failed}}\" jest niedostępna: {{reason}}. Wyświetlamy \"{{active}}\".",
+	"fallback": "Mapa „{{failed}}” jest niedostępna: {{reason}}. Wyświetlamy „{{fallback}}”.",
+	"using": "Mapa „{{failed}}” jest niedostępna: {{reason}}. Wyświetlamy „{{active}}”.",
 	"allFailed": "Nie udało się wczytać żadnej mapy: {{reason}}.",
 	"failure": {
 		"denied": "odmowa dostępu (HTTP {{status}}), możliwe przyczyny to osiągnięty limit lub nieprawidłowy klucz API",
@@ -15,9 +15,9 @@
 		"unknown": "brak poprawnej odpowiedzi (możliwy limit lub problem z połączeniem)",
 		"keyRejected": "klucz API został prawdopodobnie odrzucony lub osiągnięto przypisany do niego limit"
 	},
-	"missingApiKey": "Mapa \"{{name}}\" jest niedostępna (brak klucza API). Wybrano domyślną mapę.",
+	"missingApiKey": "Mapa „{{name}}” jest niedostępna (brak klucza API). Wybrano domyślną mapę.",
 	"needsKey": {
-		"message": "Ta mapa wymaga klucza API. Dodaj własny w ustawieniach.",
+		"tooltip": "Ta mapa wymaga klucza API. Dodaj własny w ustawieniach.",
 		"badge": "wymaga klucza API"
 	},
 	"categories": {
@@ -28,7 +28,7 @@
 		"tiles": "raster",
 		"vector": "wektor"
 	},
-	"typeInfo": {
+	"typeTooltip": {
 		"tiles": "Kafelki rastrowe: gotowe obrazy, które mniej obciążają urządzenie.",
 		"vector": "Mapa wektorowa: rysowana na urządzeniu za pomocą WebGL. Pozostaje ostra przy powiększaniu, ale może bardziej obciążać urządzenie."
 	},
