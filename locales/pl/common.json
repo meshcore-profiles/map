@@ -22,7 +22,7 @@
 		"loading": "Pobieranie danych wysokościowych...",
 		"failed": "Nie udało się pobrać danych wysokościowych. Spróbuj ponownie."
 	},
-	"githubTooltip": "Przejdź do repozytorium na GitHubie.",
+	"githubTooltip": "Przejdź do repozytorium na GitHubie",
 	"time": {
 		"justNow": "przed chwilą",
 		"ago": {

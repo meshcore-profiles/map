@@ -22,7 +22,7 @@
 		"loading": "Loading elevation data...",
 		"failed": "Failed to load elevation data. Please try again."
 	},
-	"githubTooltip": "View repository on GitHub.",
+	"githubTooltip": "View repository on GitHub",
 	"time": {
 		"justNow": "just now",
 		"ago": {
