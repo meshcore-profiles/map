@@ -157,6 +157,7 @@
 			"debug": "Development",
 			"release": "Production",
 			"device": "Device model",
+			"serverVersion": "Server version",
 			"copy": "Copy information",
 			"author": "Author",
 			"license": "App license",

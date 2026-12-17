@@ -1,0 +1,16 @@
+<en-US>
+• Animations in the app now respect the system animation settings.
+• Improved panel opening, dragging, and closing, including when the navigation bar is hidden.
+• Distances and sizes are now displayed with a decimal comma in the Polish language version.
+• Added the server version to the technical details.
+• Improved texts and translations.
+• Updated app dependencies.
+</en-US>
+<pl-PL>
+• Animacje w aplikacji uwzględniają teraz systemowe ustawienia animacji.
+• Usprawniono otwieranie, przesuwanie i zamykanie paneli, również przy ukrytym pasku nawigacji.
+• W polskiej wersji językowej odległości i rozmiary są teraz wyświetlane z przecinkiem jako separatorem dziesiętnym.
+• W szczegółach technicznych dodano wersję serwera.
+• Poprawiono teksty i tłumaczenia.
+• Zaktualizowano zależności aplikacji.
+</pl-PL>

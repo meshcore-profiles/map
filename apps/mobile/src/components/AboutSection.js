@@ -5,6 +5,7 @@ import { GITHUB_URL } from '@meshcore-map/core/sites';
 import { APP_VERSION, BUILD, MAPLIBRE_VERSION, SDK_VERSION } from '../config';
 import { useI18n } from '../i18n';
 import { colors, spacing } from '../theme';
+import { useAppConfig } from '../state/AppConfigContext';
 import { Button } from '../ui/Button';
 import { ValueRow } from '../ui/Layout';
 import { openLink } from '../ui/openLink';
@@ -41,6 +42,7 @@ const known = facts => facts.filter(([, value]) => value);
 // [label, value] pairs. Names of products are not translated.
 const useFacts = () => {
 	const { t } = useI18n();
+	const serverVersion = useAppConfig()?.version;
 	const label = key => t(`mobile:info.app.${key}`);
 
 	return {
@@ -58,6 +60,7 @@ const useFacts = () => {
 			['React', reactVersion],
 			['Hermes', HERMES],
 			['MapLibre React Native', MAPLIBRE_VERSION],
+			[label('serverVersion'), serverVersion],
 		]),
 	};
 };

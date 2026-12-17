@@ -1,6 +1,18 @@
 {
 	"entries": [
 		{
+			"version": "0.1.6",
+			"date": "2026-12-17",
+			"changes": [
+				"Animations in the app now respect the system animation settings.",
+				"Improved panel opening, dragging, and closing, including when the navigation bar is hidden.",
+				"Distances and sizes are now displayed with a decimal comma in the Polish language version.",
+				"Added the server version to the technical details.",
+				"Improved texts and translations.",
+				"Updated app dependencies."
+			]
+		},
+		{
 			"version": "0.1.5",
 			"date": "2026-12-13",
 			"changes": [

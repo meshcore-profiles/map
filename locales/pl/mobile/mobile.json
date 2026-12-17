@@ -161,6 +161,7 @@
 			"debug": "Deweloperska",
 			"release": "Produkcyjna",
 			"device": "Model urządzenia",
+			"serverVersion": "Wersja serwera",
 			"copy": "Skopiuj informacje",
 			"author": "Autor",
 			"license": "Licencja aplikacji",
