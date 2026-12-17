@@ -1,11 +1,14 @@
-import { memo } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { memo, useEffect, useRef, useState } from 'react';
+import { Animated, Easing, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg';
+import SystemBars from '../../modules/system-bars';
 import { colors, spacing } from '../theme';
+import { animate } from '../ui/motion';
 
 const OPACITY = 0.75;
 const TOP_FADE = spacing.md;
+const refreshMapOverlay = () => SystemBars?.refreshMapOverlay?.();
 
 const styles = StyleSheet.create({
 	shade: { position: 'absolute', left: 0, right: 0 },
@@ -36,6 +39,24 @@ const Shade = ({ edge, inset, fade = 0 }) => {
 	);
 };
 
+const NavigationShade = ({ inset }) => {
+	const visible = inset > 0;
+	const [height, setHeight] = useState(inset);
+	const opacity = useRef(new Animated.Value(visible ? 1 : 0)).current;
+	if (visible && height !== inset) setHeight(inset);
+
+	useEffect(() => {
+		animate(opacity, { toValue: visible ? 1 : 0, duration: 160, easing: Easing.out(Easing.quad), useNativeDriver: true });
+		return () => opacity.stopAnimation();
+	}, [visible, opacity]);
+
+	return (
+		<Animated.View pointerEvents="none" onLayout={refreshMapOverlay} style={[styles.shade, styles.bottom, { height: inset, opacity }]}>
+			<Shade edge="bottom" inset={height} />
+		</Animated.View>
+	);
+};
+
 // Darkens the map behind the status and navigation bars: their icons are white, which a light map would swallow.
 export const SystemBarShade = memo(() => {
 	const insets = useSafeAreaInsets();
@@ -43,7 +64,7 @@ export const SystemBarShade = memo(() => {
 	return (
 		<>
 			<Shade edge="top" inset={insets.top} fade={TOP_FADE} />
-			<Shade edge="bottom" inset={insets.bottom} />
+			<NavigationShade inset={insets.bottom} />
 		</>
 	);
 });

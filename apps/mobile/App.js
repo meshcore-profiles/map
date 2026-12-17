@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import { LogBox } from 'react-native';
 import { StatusBar } from 'expo-status-bar';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
@@ -15,6 +16,7 @@ import { ThemeProvider } from './src/state/ThemeContext';
 import { DialogProvider } from './src/ui/Dialog';
 import { ErrorBoundary } from './src/ui/ErrorBoundary';
 import { ToastProvider } from './src/ui/Toast';
+import { observeMotion } from './src/ui/motion';
 
 installMapRequestHeaders();
 
@@ -31,6 +33,8 @@ const Root = () => {
 };
 
 export default function App() {
+	useEffect(observeMotion, []);
+
 	return (
 		<SafeAreaProvider>
 			<ErrorBoundary>

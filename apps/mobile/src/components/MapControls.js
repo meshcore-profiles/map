@@ -5,6 +5,7 @@ import { SITES } from '@meshcore-map/core/sites';
 import { useI18n } from '../i18n';
 import { spacing, TOP_BAR_HEIGHT } from '../theme';
 import { Fab, FAB_SIZE } from '../ui/Fab';
+import { animate } from '../ui/motion';
 import { openLink } from '../ui/openLink';
 
 const OPEN_MS = 160;
@@ -30,7 +31,7 @@ const Tools = ({ tools, compact, onOpenTool }) => {
 	const [shown] = useState(() => new Animated.Value(0));
 
 	useEffect(() => {
-		Animated.timing(shown, { toValue: 1, duration: OPEN_MS, easing: Easing.out(Easing.cubic), useNativeDriver: true }).start();
+		animate(shown, { toValue: 1, duration: OPEN_MS, easing: Easing.out(Easing.cubic), useNativeDriver: true });
 	}, [shown]);
 
 	const translateY = shown.interpolate({ inputRange: [0, 1], outputRange: [OPEN_SHIFT, 0] });

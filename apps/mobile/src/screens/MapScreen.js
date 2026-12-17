@@ -45,6 +45,7 @@ import { RouteTool } from '../tools/RouteTool';
 import { TerrainTool } from '../tools/TerrainTool';
 import { useI18n } from '../i18n';
 import { colors, QUICK_CHIPS_HEIGHT, spacing, TOP_BAR_HEIGHT } from '../theme';
+import { motionDuration } from '../ui/motion';
 import { Notice } from '../ui/Notice';
 import { ToastViewport, useToast } from '../ui/Toast';
 import { useBasemap } from './useBasemap';
@@ -164,7 +165,7 @@ export const MapScreen = () => {
 		if (!placing) return undefined;
 
 		// Taps move the selected point under the pin, including taps on nodes.
-		const moveTo = ({ lat, lng }) => cameraRef.current?.easeTo({ center: [lng, lat], padding: NO_PADDING, duration: 300 });
+		const moveTo = ({ lat, lng }) => cameraRef.current?.easeTo({ center: [lng, lat], padding: NO_PADDING, duration: motionDuration(300) });
 		setPicker({ onMap: moveTo, onNode: node => moveTo({ lat: node.lat, lng: node.lon }) });
 
 		return () => setPicker(null);

@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef } from 'react';
 import { Animated, Easing, PanResponder, StyleSheet } from 'react-native';
 import { useI18n } from '../i18n';
 import { haptics } from './haptics';
+import { animate } from './motion';
 
 const DISMISS_DISTANCE = 36;
 const DISMISS_VELOCITY = 0.5;
@@ -32,11 +33,11 @@ export const SwipeUpDismiss = ({ children, leaving, onDismissed, onHold, onRelea
 		if (gone.current) return;
 
 		gone.current = true;
-		Animated.timing(value, { toValue, duration: EXIT_MS, easing: Easing.in(Easing.quad), useNativeDriver: true }).start(() => callbacks.current.onDismissed());
+		animate(value, { toValue, duration: EXIT_MS, easing: Easing.in(Easing.quad), useNativeDriver: true }, () => callbacks.current.onDismissed());
 	}, []);
 
 	useEffect(() => {
-		Animated.timing(shown, { toValue: 1, duration: ENTER_MS, easing: Easing.out(Easing.cubic), useNativeDriver: true }).start();
+		animate(shown, { toValue: 1, duration: ENTER_MS, easing: Easing.out(Easing.cubic), useNativeDriver: true });
 	}, [shown]);
 
 	useEffect(() => {
@@ -45,7 +46,7 @@ export const SwipeUpDismiss = ({ children, leaving, onDismissed, onHold, onRelea
 
 	const panHandlers = useMemo(() => {
 		const springBack = () => {
-			Animated.spring(drag, { toValue: 0, bounciness: 6, speed: 16, useNativeDriver: true }).start();
+			animate(drag, { toValue: 0, duration: 180, easing: Easing.out(Easing.cubic), useNativeDriver: true });
 			callbacks.current.onRelease?.();
 		};
 

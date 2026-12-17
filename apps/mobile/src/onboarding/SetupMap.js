@@ -17,6 +17,7 @@ import { useSettings } from '../state/SettingsContext';
 import { useTheme } from '../state/ThemeContext';
 import { colors, spacing } from '../theme';
 import { areaFeatures } from '../tools/pathFeatures';
+import { motionDuration } from '../ui/motion';
 
 const PLACE_ZOOM = 12;
 const MOVE_MS = 900;
@@ -59,12 +60,12 @@ export const SetupMap = ({ basemap: { mapStyle, attribution, logo, handleStyleFa
 		framed.current = target;
 		movedByUser.current = false;
 		const padding = { top: insets.top + spacing.xl, bottom: covered + CREDITS_HEIGHT + spacing.xl, left: spacing.xl, right: spacing.xl };
-		if (area) cameraRef.current?.fitBounds(area, { padding, duration: MOVE_MS });
-		else cameraRef.current?.flyTo({ center: view.center, zoom: view.zoom, padding, duration: MOVE_MS });
+		if (area) cameraRef.current?.fitBounds(area, { padding, duration: motionDuration(MOVE_MS) });
+		else cameraRef.current?.flyTo({ center: view.center, zoom: view.zoom, padding, duration: motionDuration(MOVE_MS) });
 	}, [loaded, picking, area, view, covered, insets.top]);
 
 	// Clear the camera padding once when entering pick mode so the pin aligns with the map center.
-	const centerForPicking = useEffectEvent(() => cameraRef.current?.easeTo({ center: view.center, zoom: view.zoom, padding: NO_PADDING, duration: 300 }));
+	const centerForPicking = useEffectEvent(() => cameraRef.current?.easeTo({ center: view.center, zoom: view.zoom, padding: NO_PADDING, duration: motionDuration(300) }));
 	useEffect(() => {
 		if (!loaded || !picking) return;
 
@@ -73,7 +74,7 @@ export const SetupMap = ({ basemap: { mapStyle, attribution, logo, handleStyleFa
 	}, [loaded, picking]);
 
 	const press = event => {
-		if (picking) cameraRef.current?.easeTo({ center: event.nativeEvent.lngLat, padding: NO_PADDING, duration: 300 });
+		if (picking) cameraRef.current?.easeTo({ center: event.nativeEvent.lngLat, padding: NO_PADDING, duration: motionDuration(300) });
 	};
 
 	const noteUserMove = event => {

@@ -3,6 +3,7 @@ import { LayoutAnimation, StyleSheet, View } from 'react-native';
 import { toastDuration } from '@meshcore-map/core/toast';
 import { spacing } from '../theme';
 import { haptics } from './haptics';
+import { motionDuration } from './motion';
 import { Notice } from './Notice';
 import { SwipeUpDismiss } from './SwipeUpDismiss';
 
@@ -67,7 +68,9 @@ export const ToastProvider = ({ children }) => {
 	}, []);
 
 	const remove = useCallback(id => {
-		LayoutAnimation.configureNext(LayoutAnimation.Presets.easeInEaseOut);
+		const preset = LayoutAnimation.Presets.easeInEaseOut;
+		const duration = motionDuration(preset.duration);
+		if (duration) LayoutAnimation.configureNext({ ...preset, duration });
 		setToasts(current => current.filter(toast => toast.id !== id));
 	}, []);
 

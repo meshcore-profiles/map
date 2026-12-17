@@ -1,6 +1,7 @@
 import { Animated, Modal, Pressable, StyleSheet } from 'react-native';
 import { SafeAreaProvider, useSafeAreaInsets } from 'react-native-safe-area-context';
 import { colors, spacing } from '../theme';
+import { useMotionScale } from './motion';
 import { ToastViewport } from './Toast';
 
 const styles = StyleSheet.create({
@@ -10,9 +11,10 @@ const styles = StyleSheet.create({
 // The window every overlay (sheets, dialogs, menus, tooltips) lives in: transparent and drawn under the system bars, so the dim covers the whole screen.
 export const OverlayModal = ({ visible = true, animationType = 'none', onRequestClose, children }) => {
 	const insets = useSafeAreaInsets();
+	const scale = useMotionScale();
 
 	return (
-		<Modal visible={visible} transparent animationType={animationType} onRequestClose={onRequestClose} statusBarTranslucent navigationBarTranslucent>
+		<Modal visible={visible} transparent animationType={scale ? animationType : 'none'} onRequestClose={onRequestClose} statusBarTranslucent navigationBarTranslucent>
 			<SafeAreaProvider>
 				{children}
 				<ToastViewport top={insets.top + spacing.sm} />

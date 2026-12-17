@@ -2,10 +2,11 @@ import { useEffect, useRef } from 'react';
 import { PixelRatio, useWindowDimensions } from 'react-native';
 import { zoomAtPointer } from '@meshcore-map/core/wheel-zoom';
 import MouseWheel from '../../modules/mouse-wheel';
+import { motionDuration } from '../ui/motion';
 
 const EASE_MS = 150;
 // While one roll of the wheel is eased, the next notch builds on where the camera is going, not on where it is; a pause drops that target.
-const TARGET_KEEP_MS = EASE_MS + 100;
+const TARGET_GRACE_MS = 100;
 
 export const useMouseWheelZoom = ({ mapRef, cameraRef, enabled, minZoom, maxZoom }) => {
 	const { width, height } = useWindowDimensions();
@@ -30,8 +31,8 @@ export const useMouseWheelZoom = ({ mapRef, cameraRef, enabled, minZoom, maxZoom
 
 			target = { ...base, ...next };
 			clearTimeout(timer);
-			timer = setTimeout(() => { target = null; }, TARGET_KEEP_MS);
-			cameraRef.current.easeTo({ center: next.center, zoom: next.zoom, duration: EASE_MS });
+			timer = setTimeout(() => { target = null; }, motionDuration(EASE_MS) + TARGET_GRACE_MS);
+			cameraRef.current.easeTo({ center: next.center, zoom: next.zoom, duration: motionDuration(EASE_MS) });
 		};
 
 		const subscription = MouseWheel.addListener('onWheel', event => {

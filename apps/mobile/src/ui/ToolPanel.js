@@ -3,7 +3,7 @@ import { Animated, ScrollView, StyleSheet, useWindowDimensions, View } from 'rea
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { DOCKED_MAX_HEIGHT, expandedPanelHeight, SHEET_BLEED, sheetEdges } from './Sheet';
 import { SHEET_HEADER_HEIGHT, SheetHeader } from './SheetHeader';
-import { PanelNavigationBarHider } from './NavigationBarHider';
+import { PanelNavigationBarHider, usePanelBottomInset } from './NavigationBarHider';
 import { useHardwareBack } from './useHardwareBack';
 import { useKeyboardHeight } from './useKeyboardHeight';
 import { useSheetMotion } from './useSheetMotion';
@@ -19,21 +19,22 @@ const styles = StyleSheet.create({
 });
 
 export const ToolPanel = ({ title, icon, onClose, children, footer }) => {
-	const insets = useSafeAreaInsets();
+	const { top } = useSafeAreaInsets();
+	const bottom = usePanelBottomInset();
 	const { height } = useWindowDimensions();
 	// With the keyboard open the panel sits on top of it (the keyboard covers the window, it does not resize it) and never grows past the space left above it.
 	const keyboard = useKeyboardHeight();
-	const bottomInset = (keyboard > 0 ? 0 : insets.bottom) + SHEET_BLEED;
-	const available = height - keyboard - insets.top - spacing.lg;
-	const { translateY, maxHeight, panHandlers, snapTo } = useSheetMotion({
+	const bottomInset = (keyboard > 0 ? 0 : bottom) + SHEET_BLEED;
+	const available = height - keyboard - top - spacing.lg;
+	const { translateY, maxHeight, panHandlers, onLayout, close, snapTo } = useSheetMotion({
 		visible: true,
 		onClose,
-		snaps: [SHEET_HEADER_HEIGHT + bottomInset, Math.min(height * DOCKED_MAX_HEIGHT, available), Math.min(keyboard > 0 ? available : expandedPanelHeight(height, insets.top), available)],
+		snaps: [SHEET_HEADER_HEIGHT + bottomInset, Math.min(height * DOCKED_MAX_HEIGHT, available), Math.min(keyboard > 0 ? available : expandedPanelHeight(height, top), available)],
 		initialSnap: 1,
 		dismissable: false,
 	});
 
-	useHardwareBack(true, onClose);
+	useHardwareBack(true, close);
 
 	// Typing needs the fields in view: the panel opens fully while the keyboard is up and goes back to half height after it.
 	const keyboardShown = keyboard > 0;
@@ -45,10 +46,10 @@ export const ToolPanel = ({ title, icon, onClose, children, footer }) => {
 
 	return (
 		// Two nodes: the slide-in (transform) is native-driven, the resize (maxHeight, a layout property) is not, and one Animated node cannot mix drivers.
-		<Animated.View style={[styles.root, { bottom: keyboard, transform: [{ translateY }] }]}>
+		<Animated.View onLayout={onLayout} style={[styles.root, { bottom: keyboard, transform: [{ translateY }] }]}>
 			<Animated.View style={[styles.panel, { paddingBottom: bottomInset, maxHeight }]}>
 				<PanelNavigationBarHider />
-				<SheetHeader title={title} icon={icon} onClose={onClose} panHandlers={panHandlers} />
+				<SheetHeader title={title} icon={icon} onClose={close} panHandlers={panHandlers} />
 				<View style={styles.body}>
 					<ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">{children}</ScrollView>
 					{footer && <View style={styles.footer}>{footer}</View>}

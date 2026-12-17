@@ -5,6 +5,7 @@ import { useI18n } from '../i18n';
 import { useTheme } from '../state/ThemeContext';
 import { colors, MIN_TOUCH, radius, spacing, surface, tint, typography } from '../theme';
 import { Icon } from '../ui/Icon';
+import { animate } from '../ui/motion';
 import { SHEET_BLEED, sheetEdges } from '../ui/Sheet';
 import { Touchable } from '../ui/Touchable';
 import { Blur } from './parts';
@@ -53,7 +54,7 @@ export const StepLayout = ({ progress: { index, count, onBack, onClose }, icon, 
 	const [enter] = useState(() => new Animated.Value(0));
 
 	useEffect(() => {
-		Animated.timing(enter, { toValue: 1, duration: ENTER_MS, useNativeDriver: true }).start();
+		animate(enter, { toValue: 1, duration: ENTER_MS, useNativeDriver: true });
 	}, [enter]);
 
 	const translateY = enter.interpolate({ inputRange: [0, 1], outputRange: [ENTER_SHIFT, 0] });

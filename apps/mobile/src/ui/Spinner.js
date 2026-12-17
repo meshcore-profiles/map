@@ -1,6 +1,7 @@
-import { useEffect, useRef, useState } from 'react';
-import { AccessibilityInfo, Animated, Easing } from 'react-native';
+import { useEffect, useRef } from 'react';
+import { Animated, Easing } from 'react-native';
 import Svg, { Circle } from 'react-native-svg';
+import { useMotionScale } from './motion';
 
 const TURN_MS = 800;
 const STROKE = 3;
@@ -9,36 +10,22 @@ const RADIUS = (VIEW - STROKE) / 2;
 const CIRCUMFERENCE = 2 * Math.PI * RADIUS;
 const ARC = 0.3;
 
-const useReduceMotion = () => {
-	const [reduce, setReduce] = useState(false);
-
-	useEffect(() => {
-		AccessibilityInfo.isReduceMotionEnabled().then(setReduce).catch(err => console.warn('Motion preference unknown:', err.message));
-		const subscription = AccessibilityInfo.addEventListener('reduceMotionChanged', setReduce);
-
-		return () => subscription.remove();
-	}, []);
-
-	return reduce;
-};
-
-// The loading ring. Drawn by the app, because Android's ActivityIndicator freezes when the "animator duration scale" is off (a common speed tweak),
-// which makes a running download look stuck. It still holds still for those who ask the system to reduce motion.
+// The loading ring. Like every animation of the app, it holds still when the system has animations off (see motion.js).
 export const Spinner = ({ size = 20, color }) => {
 	const turn = useRef(new Animated.Value(0)).current;
-	const reduceMotion = useReduceMotion();
+	const scale = useMotionScale();
 
 	useEffect(() => {
-		if (reduceMotion) return undefined;
+		if (!scale) return undefined;
 
-		const loop = Animated.loop(Animated.timing(turn, { toValue: 1, duration: TURN_MS, easing: Easing.linear, useNativeDriver: true }));
+		const loop = Animated.loop(Animated.timing(turn, { toValue: 1, duration: Math.round(TURN_MS * scale), easing: Easing.linear, useNativeDriver: true }));
 		loop.start();
 
 		return () => {
 			loop.stop();
 			turn.setValue(0);
 		};
-	}, [reduceMotion, turn]);
+	}, [scale, turn]);
 
 	return (
 		<Animated.View style={{ width: size, height: size, transform: [{ rotate: turn.interpolate({ inputRange: [0, 1], outputRange: ['0deg', '360deg'] }) }] }} accessibilityRole="progressbar">

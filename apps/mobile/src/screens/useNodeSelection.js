@@ -1,6 +1,7 @@
 import { useCallback, useMemo, useRef, useState } from 'react';
 import { boundsOf } from '../tools/pathFeatures';
 import { haptics } from '../ui/haptics';
+import { motionDuration } from '../ui/motion';
 import { NO_PADDING } from './useMapCamera';
 
 // A tool that picks points registers its handlers with setPicker; while it is set, taps go to it instead of selecting nodes.
@@ -43,7 +44,7 @@ export const useNodeSelection = ({ cameraRef, byKey, camera }) => {
 			haptics.tap();
 			const zoom = await sourceRef.current?.getClusterExpansionZoom(properties.cluster_id);
 			const [lng, lat] = feature.geometry.coordinates;
-			if (zoom != null) cameraRef.current?.flyTo({ center: [lng, lat], zoom: zoom + 0.5, padding: NO_PADDING, duration: 500 });
+			if (zoom != null) cameraRef.current?.flyTo({ center: [lng, lat], zoom: zoom + 0.5, padding: NO_PADDING, duration: motionDuration(500) });
 			return;
 		}
 
