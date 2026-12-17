@@ -1,12 +1,12 @@
 {
-	"toggleTooltip": "Trasa według nazw lub kluczy",
+	"toggleTooltip": "Trasa według nazw lub kluczy węzłów",
 	"closeAriaLabel": "Zamknij okno trasy",
-	"title": "Trasa według nazw lub kluczy",
-	"desc": "Wpisz węzły w kolejności trasy, podając ich nazwy, prefiksy kluczy publicznych (np. pierwsze 2, 4 lub 6 znaków) albo pełne klucze. Oddziel wpisy przecinkami.",
+	"title": "Trasa według nazw lub kluczy węzłów",
+	"desc": "Wprowadź węzły w kolejności przebiegu trasy, podając ich nazwy, prefiksy kluczy publicznych (np. pierwsze 2, 4 lub 6 znaków) lub pełne klucze publiczne. Oddziel wpisy przecinkami.",
 	"inputPlaceholder": "np. Piła_Wodna_Rpt, 3dae, bf83e1",
 	"draw": "Narysuj trasę",
 	"linkLoaded": "Wczytano trasę z linku: {{distance}}",
-	"linkMissing": "Nie znaleziono węzłów z linku: {{nodes}}",
+	"linkMissing": "Nie znaleziono węzłów podanych w linku: {{nodes}}",
 	"notFound": "nie znaleziono",
-	"total": "Łącznie: {{distance}}"
+	"total": "Łączna długość trasy: {{distance}}"
 }

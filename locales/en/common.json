@@ -7,22 +7,22 @@
 	"retry": "Try again",
 	"notNow": "Not now",
 	"clipboard": {
-		"copied": "Copied to clipboard",
-		"failed": "Could not copy to the clipboard"
+		"copied": "Copied to the clipboard!",
+		"failed": "Failed to copy to the clipboard."
 	},
 	"language": "Language",
 	"point": {
 		"placeholder": "Name or coordinates (lat, lon)",
 		"noResults": "No matching nodes",
-		"pickOnMap": "Pick on the map",
-		"pickOnMapShort": "Select",
+		"pickOnMap": "Pick on map",
+		"pickOnMapShort": "Pick",
 		"fallback": "Point {{n}}"
 	},
 	"elevation": {
-		"loading": "Fetching elevation data...",
-		"failed": "Failed to fetch elevation data. Please try again."
+		"loading": "Loading elevation data...",
+		"failed": "Failed to load elevation data. Please try again."
 	},
-	"githubTooltip": "Go to the GitHub repository",
+	"githubTooltip": "View repository on GitHub.",
 	"time": {
 		"justNow": "just now",
 		"ago": {
@@ -40,5 +40,5 @@
 			"second_other": "{{count}} seconds ago"
 		}
 	},
-	"toolUnavailable": "This tool is temporarily unavailable. Sorry!"
+	"toolUnavailable": "This tool is temporarily unavailable. Sorry for the inconvenience!"
 }

@@ -7,22 +7,22 @@
 	"retry": "Spróbuj ponownie",
 	"notNow": "Nie teraz",
 	"clipboard": {
-		"copied": "Skopiowano do schowka",
-		"failed": "Nie udało się skopiować do schowka"
+		"copied": "Skopiowano do schowka!",
+		"failed": "Nie udało się skopiować do schowka."
 	},
 	"language": "Język",
 	"point": {
 		"placeholder": "Nazwa lub współrzędne (lat, lon)",
 		"noResults": "Brak pasujących węzłów",
 		"pickOnMap": "Wskaż na mapie",
-		"pickOnMapShort": "Wybierz",
+		"pickOnMapShort": "Wskaż",
 		"fallback": "Punkt {{n}}"
 	},
 	"elevation": {
 		"loading": "Pobieranie danych wysokościowych...",
 		"failed": "Nie udało się pobrać danych wysokościowych. Spróbuj ponownie."
 	},
-	"githubTooltip": "Przejdź do repozytorium GitHub",
+	"githubTooltip": "Przejdź do repozytorium na GitHubie.",
 	"time": {
 		"justNow": "przed chwilą",
 		"ago": {

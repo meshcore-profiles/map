@@ -1,12 +1,12 @@
 {
-	"toggleTooltip": "Route by names or keys",
-	"closeAriaLabel": "Close route window",
-	"title": "Route by names or keys",
-	"desc": "List the nodes in route order using their names, public key prefixes (e.g. the first 2, 4 or 6 characters), or full keys. Separate entries with commas.",
-	"inputPlaceholder": "e.g. RPT_Warsaw, 3dae, bf83e1",
+	"toggleTooltip": "Route by node names or keys",
+	"closeAriaLabel": "Close route dialog",
+	"title": "Route by node names or keys",
+	"desc": "Enter nodes in route order using their names, public key prefixes (e.g. the first 2, 4, or 6 characters), or full public keys. Separate entries with commas.",
+	"inputPlaceholder": "e.g. Piła_Wodna_Rpt, 3dae, bf83e1",
 	"draw": "Draw route",
-	"linkLoaded": "Route loaded from the link: {{distance}}",
-	"linkMissing": "Nodes from the link not found: {{nodes}}",
+	"linkLoaded": "Route loaded from link: {{distance}}",
+	"linkMissing": "Nodes specified in the link not found: {{nodes}}",
 	"notFound": "not found",
-	"total": "Total: {{distance}}"
+	"total": "Total route length: {{distance}}"
 }

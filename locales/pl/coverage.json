@@ -3,7 +3,7 @@
 	"closeAriaLabel": "Zamknij warstwę zasięgu",
 	"title": "Warstwa zasięgu (beta)",
 	"titleWithSource": "Warstwa zasięgu (beta, źródło: {{source}})",
-	"desc": "Wskaż punkt na mapie albo podaj nazwę węzła lub współrzędne. Narzędzie szacuje zasięg radiowy we wszystkich kierunkach na podstawie ukształtowania terenu i uproszczonego bilansu łącza (moc ERP, tłumienie w wolnej przestrzeni, czułość odbiornika). Model nie uwzględnia dyfrakcji ani tłumienia sygnału przez lasy i zabudowę. Dane wysokościowe: model GEDTM30 (OpenLandMap, CC BY 4.0).",
+	"desc": "Wskaż punkt na mapie lub podaj nazwę węzła albo współrzędne. Narzędzie szacuje zasięg radiowy we wszystkich kierunkach na podstawie ukształtowania terenu i uproszczonego bilansu łącza (moc ERP, tłumienie w wolnej przestrzeni, czułość odbiornika). Model nie uwzględnia dyfrakcji ani tłumienia sygnału przez lasy i zabudowę. Dane wysokościowe: model GEDTM30 (OpenLandMap, CC BY 4.0).",
 	"preset": {
 		"label": "Preset ustawień radiowych",
 		"custom": "Własne ustawienia..."
@@ -14,12 +14,12 @@
 	"spreadingFactor": "Spreading Factor (SF)",
 	"bandwidth": "Szerokość pasma (kHz)",
 	"erp": {
-		"label": "Moc nadawania ERP (dBm)",
-		"desc": "Efektywna moc promieniowana nadajnika (z uwzględnieniem zysku anteny). Ogranicza zasięg niezależnie od terenu - poprzez tłumienie w wolnej przestrzeni i czułość odbiornika, z zapasem 10 dB na zaniki sygnału."
+		"label": "Moc ERP (dBm)",
+		"desc": "Efektywna moc promieniowana, uwzględniająca zysk anteny. Maksymalny zasięg niezależny od ukształtowania terenu jest obliczany na podstawie tłumienia w wolnej przestrzeni i czułości odbiornika, z zapasem 10 dB na zaniki sygnału."
 	},
 	"terrainMargin": {
-		"label": "Tolerancja szumu terenu (m)",
-		"desc": "Przeszkoda blokuje widoczność optyczną dopiero wtedy, gdy przekracza linię widzenia o więcej niż podana wartość. Tolerancja ogranicza wpływ szumu modelu wysokościowego (siatka 30 m), który przy nisko umieszczonych antenach mógłby błędnie wskazywać brak zasięgu."
+		"label": "Tolerancja błędów modelu terenu (m)",
+		"desc": "Przeszkoda blokuje widoczność optyczną dopiero wtedy, gdy wystaje ponad linię widzenia o więcej niż podana wartość. Tolerancja ogranicza wpływ niedokładności modelu wysokościowego (siatka 30 m), które przy nisko umieszczonych antenach mogłyby błędnie wskazywać brak zasięgu."
 	},
 	"resolution": {
 		"label": "Tryb obliczeń",
@@ -29,17 +29,17 @@
 	},
 	"compute": "Oblicz zasięg",
 	"errors": {
-		"selectPoint": "Wybierz punkt startowy",
-		"invalidFrequency": "Podaj poprawną częstotliwość (MHz)"
+		"selectPoint": "Wybierz punkt początkowy.",
+		"invalidFrequency": "Podaj prawidłową częstotliwość (MHz)."
 	},
 	"elevationProgress": "Pobieranie danych wysokościowych... ({{current}}/{{total}})",
-	"originFallback": "Punkt startowy",
+	"originFallback": "Punkt początkowy",
 	"criterion": {
-		"optical": "Widoczność optyczna (maksymalny zasięg teoretyczny)",
-		"fresnel": "Strefa Fresnela 60% (realistyczny zasięg radiowy)",
-		"linkBudget": "Zasięg wg mocy (ERP)"
+		"optical": "Widoczność optyczna (zasięg teoretyczny)",
+		"fresnel": "60% prześwitu strefy Fresnela (szacowany zasięg radiowy)",
+		"linkBudget": "Zasięg według bilansu łącza"
 	},
-	"linkBudgetRange": "Zasięg wg bilansu mocy (ERP): {{range}} - niezależny od kierunku",
+	"linkBudgetRange": "Zasięg według bilansu łącza: {{range}} - niezależny od kierunku",
 	"result": {
 		"maxRange": "Zasięg maks.",
 		"avgRange": "Zasięg śr.",
@@ -48,7 +48,7 @@
 	},
 	"ray": {
 		"tooltip": "{{bearing}}° - LOS: {{optical}} / Fresnel: {{fresnel}}",
-		"tooltipClear": "{{bearing}}° - LOS: {{optical}} / Fresnel: {{fresnel}} (bez przeszkód w zasięgu wyszukiwania)"
+		"tooltipClear": "{{bearing}}° - LOS: {{optical}} / Fresnel: {{fresnel}} (bez przeszkód w analizowanym zasięgu)"
 	},
 	"legendChance": "Szansa odbioru: niska → wysoka",
 	"estimate_one": "Około {{count}} punktu wysokościowego",

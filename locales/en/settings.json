@@ -5,19 +5,19 @@
 		"ariaLabel": "Settings sections",
 		"general": {
 			"label": "General",
-			"desc": "How the map and its panels behave."
+			"desc": "Map and panel behavior."
 		},
 		"tools": {
 			"label": "Tools",
-			"desc": "Appearance of the terrain and coverage tools."
+			"desc": "Appearance of terrain and coverage analysis tools."
 		},
 		"maps": {
 			"label": "Maps",
-			"desc": "Base maps and the API keys they use."
+			"desc": "Basemaps and their associated API keys."
 		},
 		"data": {
 			"label": "Data",
-			"desc": "What this browser stores for the map and how to reset it."
+			"desc": "Data stored in the browser and options for clearing it."
 		}
 	},
 	"groups": {
@@ -26,67 +26,67 @@
 		"performance": "Performance"
 	},
 	"closeFilters": {
-		"label": "Close the filter panel after applying",
-		"desc": "Automatically closes the panel when you select \"Apply filters\"."
+		"label": "Close filter panel after applying",
+		"desc": "Automatically closes the panel when you click \"Apply filters\"."
 	},
 	"rememberView": {
-		"label": "Remember the last map view",
-		"desc": "Restores your last map view when you return. A position specified in a link takes precedence."
+		"label": "Remember last map view",
+		"desc": "Restores the last map view when you reopen the page. The location specified in the URL takes precedence."
 	},
 	"showScale": {
-		"label": "Show the map scale",
-		"desc": "A metric scale bar in the bottom-left corner of the map."
+		"label": "Show map scale",
+		"desc": "Metric scale bar in the bottom-left corner of the map."
 	},
 	"showAddButton": {
-		"label": "Show the add node button",
-		"desc": "The plus button in the bottom-right corner of the map that leads to the add node instructions."
+		"label": "Show add node button",
+		"desc": "Plus button in the bottom-right corner of the map that opens instructions for adding a node."
 	},
 	"haptics": {
 		"label": "Haptic feedback",
-		"desc": "A short vibration when you tap buttons, on devices that support it."
+		"desc": "Brief vibration when pressing buttons on supported devices."
 	},
 	"potatoMode": {
 		"label": "Potato mode",
-		"desc": "Mode for lower-performance devices. Disables interface animations, blur effects, and shadows, and reduces vector map resolution. Changing this setting will reload the page."
+		"desc": "For low-end devices. Disables UI animations, blur effects, and shadows, and reduces vector map resolution. Changing this setting will reload the page."
 	},
 	"coverageStyle": {
 		"label": "Coverage layer style",
-		"desc": "Tiles: the darker the tile, the higher the chance of reception. Lines show the optical range and Fresnel zone boundaries.",
+		"desc": "Tiles: the darker the tile, the higher the likelihood of reception. Lines show the boundaries of line-of-sight coverage and the Fresnel zone.",
 		"tiles": "Tiles",
-		"lines": "Range lines"
+		"lines": "Coverage lines"
 	},
 	"mapAppearance": "Appearance",
 	"mapLanguage": {
 		"label": "Map label language",
-		"desc": "Language of place names on the vector maps (OpenFreeMap, MapTiler, Esri). The page reloads after a change.",
+		"desc": "Language of place names on vector maps (OpenFreeMap, MapTiler, Esri). Changing this setting will reload the page.",
 		"auto": "Site default",
 		"local": "Local place names"
 	},
 	"apiKeys": {
-		"label": "Your map API keys",
-		"desc": "You can enter your own API keys for the maps listed below. They replace the built-in keys, whose quotas are shared across users. Your keys are saved on this device and sent only to the relevant map provider. Follow the provider's terms when using your keys. Generate an Esri key in ArcGIS Location Platform - Esri does not allow keys from ArcGIS Online accounts here.",
+		"label": "Custom API keys",
+		"desc": "You can use your own API keys for the maps listed below. They replace the built-in keys, whose usage limits are shared across all users. Custom keys are stored in this browser and sent only to the respective map provider. Use them in accordance with the provider's terms of service. Generate your Esri key through ArcGIS Location Platform - Esri does not permit the use of ArcGIS Online keys here.",
 		"placeholder": "Leave blank to use the built-in key",
 		"get": "get a key",
-		"active": "Your own key is in use.",
-		"invalid": "An API key must be 8-512 characters long. Allowed characters: A-Z, a-z, digits and - _ . ~",
+		"active": "You are using your own API key.",
+		"invalid": "The API key must be between 8 and 512 characters long. Allowed characters: A-Z, a-z, digits, and - _ . ~",
 		"save": "Save keys",
-		"saved": "Keys saved."
+		"saved": "API keys saved."
 	},
 	"reset": {
-		"label": "Factory settings",
-		"desc": "Restores default settings and the default base map, and removes your API keys and last map view. Keeps filters and saved tool data.",
+		"label": "Restore default settings",
+		"desc": "Restores default settings and the default basemap, and removes custom API keys and the last map view. Keeps filters and saved tool data.",
 		"button": "Reset settings"
 	},
 	"clearData": {
-		"label": "Delete all saved data",
-		"desc": "Removes everything this site stores in your browser: settings, filters, measurements and routes.",
-		"button": "Delete data"
+		"label": "Clear all stored data",
+		"desc": "Removes all data stored by this site in the browser, including settings, filters, measurements, and routes.",
+		"button": "Clear data"
 	},
 	"confirmAgain": "Are you sure?",
-	"storageUsage": "Stored in this browser: {{size}}",
+	"storageUsage": "Stored data size: {{size}}",
 	"release": {
 		"version": "MeshCore Map v{{version}}",
-		"date": "Released {{date}}",
-		"openChangelog": "Show the changelog"
+		"date": "Released on {{date}}",
+		"openChangelog": "View changelog"
 	}
 }

@@ -9,15 +9,15 @@
 		},
 		"tools": {
 			"label": "Narzędzia",
-			"desc": "Wygląd narzędzi analizy terenu i zasięgu."
+			"desc": "Wygląd narzędzi do analizy terenu i zasięgu."
 		},
 		"maps": {
 			"label": "Mapy",
-			"desc": "Mapy bazowe i klucze API, z których korzystają."
+			"desc": "Mapy bazowe i powiązane z nimi klucze API."
 		},
 		"data": {
 			"label": "Dane",
-			"desc": "Dane mapy zapisane w przeglądarce oraz opcje ich usuwania."
+			"desc": "Dane zapisane w przeglądarce i opcje ich usuwania."
 		}
 	},
 	"groups": {
@@ -26,28 +26,28 @@
 		"performance": "Wydajność"
 	},
 	"closeFilters": {
-		"label": "Zamykaj okno filtrów po zastosowaniu",
+		"label": "Zamykaj panel filtrów po zastosowaniu",
 		"desc": "Automatycznie zamyka panel po kliknięciu „Zastosuj filtry”."
 	},
 	"rememberView": {
-		"label": "Pamiętaj ostatni widok mapy",
-		"desc": "Przy kolejnym otwarciu przywraca ostatni widok mapy. Pozycja podana w linku ma pierwszeństwo."
+		"label": "Zapamiętuj ostatni widok mapy",
+		"desc": "Przy kolejnym otwarciu strony przywraca ostatni widok mapy. Pozycja podana w linku ma pierwszeństwo."
 	},
 	"showScale": {
-		"label": "Pokaż skalę mapy",
-		"desc": "Metryczna podziałka w lewym dolnym rogu mapy."
+		"label": "Pokaż podziałkę mapy",
+		"desc": "Podziałka w jednostkach metrycznych w lewym dolnym rogu mapy."
 	},
 	"showAddButton": {
 		"label": "Pokaż przycisk dodawania węzła",
-		"desc": "Przycisk plusa w prawym dolnym rogu mapy, który prowadzi do instrukcji dodania węzła."
+		"desc": "Przycisk z plusem w prawym dolnym rogu mapy, prowadzący do instrukcji dodawania węzła."
 	},
 	"haptics": {
 		"label": "Wibracje przy dotknięciu",
-		"desc": "Krótka wibracja po naciśnięciu przycisku na urządzeniach, które obsługują tę funkcję."
+		"desc": "Krótka wibracja przy naciskaniu przycisków na urządzeniach obsługujących tę funkcję."
 	},
 	"potatoMode": {
 		"label": "Tryb ziemniakowy",
-		"desc": "Tryb dla mniej wydajnych urządzeń. Wyłącza animacje interfejsu, efekty rozmycia oraz cienie, a także obniża rozdzielczość map wektorowych. Zmiana ustawienia spowoduje ponowne wczytanie strony."
+		"desc": "Dla słabszych urządzeń. Wyłącza animacje interfejsu, efekty rozmycia i cienie oraz obniża rozdzielczość map wektorowych. Zmiana tego ustawienia spowoduje ponowne wczytanie strony."
 	},
 	"coverageStyle": {
 		"label": "Wygląd warstwy zasięgu",
@@ -58,32 +58,32 @@
 	"mapAppearance": "Wygląd",
 	"mapLanguage": {
 		"label": "Język nazw na mapie",
-		"desc": "Język nazw miejsc na mapach wektorowych (OpenFreeMap, MapTiler, Esri). Po zmianie strona się przeładuje.",
+		"desc": "Język nazw miejsc na mapach wektorowych (OpenFreeMap, MapTiler, Esri). Zmiana tego ustawienia spowoduje ponowne wczytanie strony.",
 		"auto": "Domyślny dla serwisu",
 		"local": "Lokalne nazwy miejsc"
 	},
 	"apiKeys": {
-		"label": "Własne klucze API map",
-		"desc": "Możesz podać własne klucze API do map wymienionych poniżej. Zastąpią wbudowane klucze, których limity są wspólne dla wszystkich użytkowników. Własne klucze są zapisywane na tym urządzeniu i wysyłane tylko do dostawcy danej mapy. Korzystaj z nich zgodnie z regulaminem dostawcy. Klucz Esri wygeneruj w ArcGIS Location Platform - kluczy z konta ArcGIS Online Esri nie pozwala tu używać.",
+		"label": "Własne klucze API",
+		"desc": "Możesz używać własnych kluczy API do map wymienionych poniżej. Zastąpią one wbudowane klucze, których limity są współdzielone przez wszystkich użytkowników. Własne klucze są zapisywane w tej przeglądarce i wysyłane wyłącznie do dostawcy danej mapy. Korzystaj z nich zgodnie z regulaminem dostawcy. Klucz Esri wygeneruj w ArcGIS Location Platform - korzystanie z kluczy ArcGIS Online nie jest tutaj dozwolone przez Esri.",
 		"placeholder": "Pozostaw puste, aby użyć wbudowanego klucza",
 		"get": "uzyskaj klucz",
-		"active": "Używany jest Twój własny klucz.",
-		"invalid": "Klucz API musi mieć od 8 do 512 znaków. Dozwolone są litery A-Z i a-z, cyfry oraz znaki: - _ . ~",
+		"active": "Używasz własnego klucza API.",
+		"invalid": "Klucz API musi zawierać od 8 do 512 znaków. Dozwolone znaki: litery A-Z i a-z, cyfry oraz - _ . ~",
 		"save": "Zapisz klucze",
 		"saved": "Zapisano klucze."
 	},
 	"reset": {
-		"label": "Ustawienia fabryczne",
-		"desc": "Przywraca domyślne ustawienia i wybór mapy bazowej oraz usuwa własne klucze API i ostatni widok mapy. Zachowuje filtry i zapisane dane narzędzi.",
+		"label": "Przywróć ustawienia domyślne",
+		"desc": "Przywraca domyślne ustawienia i domyślną mapę bazową oraz usuwa własne klucze API i ostatni widok mapy. Zachowuje filtry i zapisane dane narzędzi.",
 		"button": "Zresetuj ustawienia"
 	},
 	"clearData": {
 		"label": "Usuń wszystkie zapisane dane",
-		"desc": "Usuwa wszystko, co serwis zapisał w tej przeglądarce: ustawienia, filtry, pomiary i trasy.",
+		"desc": "Usuwa wszystkie dane zapisane przez serwis w tej przeglądarce, w tym ustawienia, filtry, pomiary i trasy.",
 		"button": "Usuń dane"
 	},
 	"confirmAgain": "Na pewno?",
-	"storageUsage": "Zapisane w tej przeglądarce: {{size}}",
+	"storageUsage": "Rozmiar zapisanych danych: {{size}}",
 	"release": {
 		"version": "MeshCore Map v{{version}}",
 		"date": "Wydano {{date}}",

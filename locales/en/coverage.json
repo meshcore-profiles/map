@@ -3,54 +3,54 @@
 	"closeAriaLabel": "Close coverage layer",
 	"title": "Coverage layer (beta)",
 	"titleWithSource": "Coverage layer (beta, source: {{source}})",
-	"desc": "Select a point on the map, or enter a node name or coordinates. The tool estimates radio coverage in all directions based on the terrain and a simplified link budget (ERP, free-space path loss and receiver sensitivity). The model does not account for diffraction or signal attenuation caused by forests and buildings. Elevation data: GEDTM30 model (OpenLandMap, CC BY 4.0).",
+	"desc": "Pick a point on the map or enter a node name or coordinates. This tool estimates radio coverage in all directions based on terrain elevation and a simplified link budget (ERP, free-space path loss, receiver sensitivity). The model does not account for diffraction or signal attenuation caused by forests and buildings. Elevation data: GEDTM30 model (OpenLandMap, CC BY 4.0).",
 	"preset": {
 		"label": "Radio settings preset",
 		"custom": "Custom settings..."
 	},
-	"txHeight": "Transmitter antenna height (m)",
-	"rxHeight": "Receiver antenna height (m)",
+	"txHeight": "Transmitting antenna height (m)",
+	"rxHeight": "Receiving antenna height (m)",
 	"frequency": "Frequency (MHz)",
 	"spreadingFactor": "Spreading Factor (SF)",
 	"bandwidth": "Bandwidth (kHz)",
 	"erp": {
-		"label": "Transmit power ERP (dBm)",
-		"desc": "Effective radiated power of the transmitter (including antenna gain). Limits range independently of terrain, via free-space path loss and receiver sensitivity, with a 10 dB fade margin."
+		"label": "ERP (dBm)",
+		"desc": "Effective radiated power, accounting for antenna gain. The maximum terrain-independent range is calculated based on free-space path loss and receiver sensitivity, with a 10 dB fade margin."
 	},
 	"terrainMargin": {
-		"label": "Terrain noise tolerance (m)",
-		"desc": "An obstacle blocks the line of sight only if it rises above it by more than this value. This tolerance reduces the effect of noise in the elevation model (30 m grid), which could otherwise incorrectly indicate a lack of coverage at low antenna heights."
+		"label": "Terrain model error tolerance (m)",
+		"desc": "An obstacle blocks the line of sight only if it extends above it by more than the specified value. This tolerance reduces the impact of elevation model inaccuracies (30 m grid), which could otherwise incorrectly indicate a lack of coverage for low-mounted antennas."
 	},
 	"resolution": {
 		"label": "Calculation mode",
 		"fast": "Fast (36 directions)",
 		"standard": "Standard (72 directions)",
-		"high": "Detailed (144 directions)"
+		"high": "High precision (144 directions)"
 	},
-	"compute": "Compute coverage",
+	"compute": "Calculate coverage",
 	"errors": {
-		"selectPoint": "Select a starting point",
-		"invalidFrequency": "Enter a valid frequency (MHz)"
+		"selectPoint": "Select a starting point.",
+		"invalidFrequency": "Enter a valid frequency (MHz)."
 	},
-	"elevationProgress": "Fetching elevation data... ({{current}}/{{total}})",
+	"elevationProgress": "Loading elevation data... ({{current}}/{{total}})",
 	"originFallback": "Starting point",
 	"criterion": {
-		"optical": "Line of sight (theoretical max)",
-		"fresnel": "60% Fresnel zone (realistic radio range)",
-		"linkBudget": "Link budget range (ERP)"
+		"optical": "Line of sight (theoretical range)",
+		"fresnel": "60% Fresnel zone clearance (estimated radio range)",
+		"linkBudget": "Link budget range"
 	},
-	"linkBudgetRange": "Link budget range (ERP): {{range}} - the same in every direction",
+	"linkBudgetRange": "Link budget range: {{range}} - independent of direction",
 	"result": {
-		"maxRange": "Max range",
-		"avgRange": "Avg range",
-		"minRange": "Min range",
-		"clearDirections": "Clear directions"
+		"maxRange": "Max. range",
+		"avgRange": "Avg. range",
+		"minRange": "Min. range",
+		"clearDirections": "Unobstructed directions"
 	},
 	"ray": {
 		"tooltip": "{{bearing}}° - LOS: {{optical}} / Fresnel: {{fresnel}}",
-		"tooltipClear": "{{bearing}}° - LOS: {{optical}} / Fresnel: {{fresnel}} (clear within search range)"
+		"tooltipClear": "{{bearing}}° - LOS: {{optical}} / Fresnel: {{fresnel}} (no obstacles within the analysis range)"
 	},
-	"legendChance": "Chance of reception: low → high",
-	"estimate_one": "About {{count}} elevation point",
-	"estimate_other": "About {{count}} elevation points"
+	"legendChance": "Likelihood of reception: low → high",
+	"estimate_one": "Approximately {{count}} elevation point",
+	"estimate_other": "Approximately {{count}} elevation points"
 }

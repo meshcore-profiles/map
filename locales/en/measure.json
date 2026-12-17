@@ -1,8 +1,8 @@
 {
 	"toggleTooltip": "Measure distance",
-	"closeAriaLabel": "Close measuring tool",
+	"closeAriaLabel": "Close measurement tool",
 	"title": "Distance measurement",
-	"hint": "Select points on the map or nodes to measure the distance between them.",
+	"hint": "Click points on the map or nodes to measure the distance between them.",
 	"selectSecondPoint": "First point selected. Select the next point.",
 	"labelsTitle": "Point labels",
 	"labelModes": {
@@ -19,12 +19,12 @@
 	"removePoint": "Remove point {{n}}",
 	"path": {
 		"title": "MeshCore path",
-		"desc": "Key prefixes of the repeaters in order, in the format of the MeshCore app.",
+		"desc": "Public key prefixes of successive repeaters in a format compatible with the MeshCore app.",
 		"hashSize": "Path hash size",
-		"copied": "Path copied",
-		"empty": "Add a node that forwards packets, such as a repeater, to build a path.",
+		"copied": "Path copied!",
+		"empty": "Add at least one node that forwards packets, such as a repeater, to the measurement.",
 		"skipped_one": "Skipped {{count}} point that does not forward packets.",
 		"skipped_other": "Skipped {{count}} points that do not forward packets.",
-		"tooLong": "This path exceeds the {{max}}-hop limit for the selected hash size."
+		"tooLong": "The path exceeds the {{max}}-hop limit for the selected hash size."
 	}
 }
