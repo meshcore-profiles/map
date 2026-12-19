@@ -24,7 +24,7 @@ jobs:
 
       - uses: actions/setup-node@v7
         with:
-          node-version-file: .node-version
+          node-version-file: .tool-versions
           cache: npm
 
       - run: npm ci
@@ -52,18 +52,22 @@ jobs:
 
       - uses: actions/setup-node@v7
         with:
-          node-version-file: .node-version
+          node-version-file: .tool-versions
           cache: npm
 
       - uses: actions/setup-java@v6
         with:
           distribution: temurin
-          java-version-file: .java-version
+          java-version-file: .tool-versions
 
       - run: npm ci
 
       - name: Generate the native project
         run: npm exec -w apps/mobile -- expo prebuild --platform android --no-install
+
+      - name: Install the Android SDK packages
+        run: |
+          awk '/^android-/ { sub("android-", "", $1); print $1 ";" $2 }' .tool-versions | xargs "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
 
       - uses: gradle/actions/setup-gradle@v6
 
@@ -93,7 +97,7 @@ jobs:
 
       - uses: actions/setup-node@v7
         with:
-          node-version-file: .node-version
+          node-version-file: .tool-versions
           cache: npm
 
       - run: npm ci

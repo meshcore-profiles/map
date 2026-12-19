@@ -1,0 +1,6 @@
+nodejs 26.15.1
+java temurin-25.0.5.1+2
+android-platforms android-37.2
+android-build-tools 37.0.0
+android-ndk 30.0.16248370
+android-cmake 4.4.5

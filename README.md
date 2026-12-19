@@ -52,7 +52,7 @@ The test version of the configurator is currently available only to members of t
 - An internet connection to fetch data from the source
 
 ## Mobile builds
-Use the Node.js version in [`.node-version`](.node-version) with its bundled npm. For Android, set `JAVA_HOME` to the Temurin JDK version in [`.java-version`](.java-version) and install Android SDK Platform 37.0 and Build-Tools 37.0.0. Expo configures NDK 30 and CMake 4.4.5 in [the Android plugin](apps/mobile/plugins/withAndroidToolchain.js). The iOS workflow uses Xcode 27.2.
+All toolchain versions (Node.js, the Temurin JDK and the Android SDK packages) are listed in [`.tool-versions`](.tool-versions), which the workflows and the Expo build read. Use that Node.js version with its bundled npm, set `JAVA_HOME` to that JDK and install those Android packages. The iOS workflow uses Xcode 27.2.
 
 After changing a config plugin, run `npm exec -w apps/mobile -- expo prebuild --platform android --no-install` from the repository root. Expo regenerates `apps/mobile/android`, so keep native changes in plugins or local modules.
 
