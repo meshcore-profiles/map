@@ -5,7 +5,6 @@ import { Hint } from '../ui/Field';
 import { InfoCard, InfoRow } from './parts';
 import { StepLayout } from './StepLayout';
 
-// Both answers look the same: consent must be as easy to refuse as to give.
 export const ConsentStep = ({ progress, onNext }) => {
 	const { t } = useI18n();
 	const { update } = useSettings();
@@ -18,7 +17,7 @@ export const ConsentStep = ({ progress, onNext }) => {
 	const footer = (
 		<>
 			<Button variant="secondary" label={t('onboarding:consent.decline')} onPress={() => answer(false)} />
-			<Button variant="secondary" label={t('onboarding:consent.allow')} onPress={() => answer(true)} />
+			<Button label={t('onboarding:consent.allow')} onPress={() => answer(true)} />
 		</>
 	);
 

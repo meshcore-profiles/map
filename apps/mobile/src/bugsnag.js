@@ -1,5 +1,5 @@
 import BugSnag from '@bugsnag/expo';
-import { BUILD, getApiBase } from './config';
+import { BUGSNAG_API_KEY, BUILD, getApiBase } from './config';
 import { getFallbackI18n } from './i18n';
 
 // Only the exception, the app's version and build, the OS/runtime, the app's language and server, and the time are sent: no sessions, breadcrumbs (console, network URLs), user id or device id.
@@ -61,13 +61,13 @@ const scrub = event => {
 };
 
 // Turning it off later keeps the notifier loaded but drops every report until it is turned on again. Only production builds report.
-export const syncBugSnag = (apiKey, allowed) => {
+export const syncBugSnag = allowed => {
 	enabled = allowed;
-	if (started || !apiKey || !allowed) return;
+	if (started || !BUGSNAG_API_KEY || !allowed) return;
 
 	started = true;
 	BugSnag.start({
-		apiKey,
+		apiKey: BUGSNAG_API_KEY,
 		autoTrackSessions: false,
 		enabledBreadcrumbTypes: [],
 		enabledReleaseStages: ['production'],

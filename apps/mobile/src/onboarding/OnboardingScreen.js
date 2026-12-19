@@ -21,9 +21,9 @@ import { ConsentStep } from './ConsentStep';
 import { LocationStep } from './LocationStep';
 import { NodesStep } from './NodesStep';
 import { OfflineStep } from './OfflineStep';
+import { PrivacyStep } from './PrivacyStep';
 import { BackdropContext, SetupBackground } from './SetupBackground';
 import { SetupMap } from './SetupMap';
-import { BUGSNAG_API_KEY } from '../config';
 import { OverMapContext } from './StepLayout';
 import { WelcomeStep } from './WelcomeStep';
 
@@ -33,7 +33,8 @@ const styles = StyleSheet.create({
 	dock: { position: 'absolute', left: 0, right: 0, bottom: 0 },
 });
 
-const STEPS = { welcome: WelcomeStep, consent: ConsentStep, location: LocationStep, nodes: NodesStep, offline: OfflineStep };
+const STEPS = { welcome: WelcomeStep, privacy: PrivacyStep, consent: ConsentStep, location: LocationStep, nodes: NodesStep, offline: OfflineStep };
+const steps = Object.keys(STEPS).filter(id => id !== 'offline' || canDownloadAreas);
 
 export const OnboardingScreen = () => {
 	const { t } = useI18n();
@@ -52,12 +53,6 @@ export const OnboardingScreen = () => {
 	const { position } = useLiveLocation();
 
 	const offerRegion = useRegionChoice();
-	// The number of steps must not change on the way, so nothing here depends on what the user does. A build without a key has nothing to ask about.
-	const included = {
-		offline: canDownloadAreas,
-		consent: Boolean(BUGSNAG_API_KEY),
-	};
-	const steps = Object.keys(STEPS).filter(id => included[id] !== false);
 	const index = steps.indexOf(step);
 	const last = index === steps.length - 1;
 

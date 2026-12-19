@@ -30,7 +30,6 @@ export const OfflineStep = ({ progress, nextLabel, onNext, onPickOnMap, onPrevie
 	const [radius, setRadius] = useState(() => plans[0]?.radiusKm);
 	const plan = plans.find(item => item.radiusKm === radius) ?? plans[0];
 	const saved = download ? null : areas.find(area => area.complete) ?? null;
-	const finished = Boolean(saved) && progress.index === progress.count - 1;
 	const unfinished = download || saved ? null : areas.find(area => !area.complete) ?? null;
 	const overLimit = unfinished !== null && reachesSizeLimit(unfinished.bytes);
 	// An area being downloaded or already on the phone keeps its own frame, whatever the plan says by now.
@@ -58,12 +57,12 @@ export const OfflineStep = ({ progress, nextLabel, onNext, onPickOnMap, onPrevie
 			);
 		}
 
-		if (saved) return <Button label={finished ? t('onboarding:offline.finished') : nextLabel} onPress={onNext} />;
+		if (saved) return <Button label={nextLabel} onPress={onNext} />;
 
 		if (unfinished) {
 			return (
 				<>
-					<Button variant="ghost" label={t('onboarding:skip')} onPress={onNext} />
+					<Button variant="ghost" label={nextLabel} onPress={onNext} />
 					<Button variant="secondary" label={t('offlineAreas:delete')} onPress={() => remove(unfinished.id)} />
 					{!overLimit && <Button label={t('offlineAreas:resume')} onPress={() => resume(unfinished)} />}
 				</>
@@ -73,7 +72,7 @@ export const OfflineStep = ({ progress, nextLabel, onNext, onPickOnMap, onPrevie
 		if (needsLocation) {
 			return (
 				<>
-					<Button variant="ghost" label={t('onboarding:skip')} onPress={onNext} />
+					<Button variant="ghost" label={nextLabel} onPress={onNext} />
 					<Button variant="secondary" icon="map-pin" label={t('location:pickOnMap')} onPress={() => {
 						cancel();
 						onPickOnMap();
@@ -85,7 +84,7 @@ export const OfflineStep = ({ progress, nextLabel, onNext, onPickOnMap, onPrevie
 
 		return (
 			<>
-				<Button variant="ghost" label={t('onboarding:skip')} onPress={onNext} />
+				<Button variant="ghost" label={nextLabel} onPress={onNext} />
 				{plan && <Button label={t('onboarding:offline.download', { size: toMegabytes(plan.bytes) })} onPress={startDownload} />}
 			</>
 		);

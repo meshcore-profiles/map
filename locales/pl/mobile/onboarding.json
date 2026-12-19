@@ -5,20 +5,28 @@
 	"stepAriaLabel": "Krok {{step}} z {{count}}",
 	"welcome": {
 		"title": "Witaj w MeshCore Map",
-		"text": "Odkrywaj sieć MeshCore, sprawdzaj rozmieszczenie węzłów i planuj łączność radiową dzięki interaktywnej mapie.",
-		"start": "Rozpocznij",
+		"text": "Odkrywaj sieć MeshCore, sprawdzaj rozmieszczenie węzłów i planuj łączność radiową.",
+		"free": "Aplikacja jest całkowicie bezpłatna",
+		"supportedBy": "Wspierane przez",
+		"meshCorePoland": "MeshCore Polska",
+		"warning": "Jeśli ktokolwiek żąda od Ciebie opłaty za jej pobranie lub korzystanie z niej, próbuje Cię oszukać.",
 		"nodes": {
 			"title": "Węzły sieci MeshCore",
-			"info": "Wyszukuj repeatery, companiony, room serwery i czujniki oraz przeglądaj informacje o nich."
+			"info": "Wszystko zawsze pod ręką. Wyszukuj węzły na mapie i przeglądaj informacje o nich."
 		},
 		"offline": {
 			"title": "Dostęp offline",
-			"info": "Pobierz listę węzłów, aby przeglądać ją bez dostępu do internetu."
+			"info": "Pobieraj mapy i dane węzłów, aby korzystać z aplikacji bez dostępu do internetu.",
+			"nodesOnly": "Pobierz listę węzłów, aby przeglądać ją bez dostępu do internetu."
 		},
 		"tools": {
 			"title": "Narzędzia analityczne",
-			"info": "Analizuj profile terenu, widoczność optyczną i teoretyczny zasięg radiowy, rysuj trasy między węzłami oraz mierz odległości."
+			"info": "Analizuj teren i zasięg radiowy, rysuj trasy między węzłami i mierz odległości."
 		}
+	},
+	"privacy": {
+		"title": "Twoja prywatność",
+		"text": "Szanujemy Twoją prywatność i dbamy o bezpieczeństwo Twoich danych. Zależy nam na przejrzystości w zakresie ich przetwarzania oraz funkcjonowania naszej infrastruktury.\n\nTwórcą aplikacji oraz administratorem danych osobowych jest Sefinek z siedzibą w województwie zachodniopomorskim (Polska).\n\nŻądania kierowane do naszego API przechodzą przez sieć Cloudflare, a następnie za pośrednictwem infrastruktury sieciowej Orange Polska w Szczecinie trafiają do własnego zaplecza serwerowego administratora w Wałczu.\n\nDane dotyczące Twojej lokalizacji są przechowywane na urządzeniu. Aplikacja nie rejestruje historii Twojego przemieszczania się. Podczas korzystania z narzędzi analizy terenu i zasięgu współrzędne wybranych punktów są przesyłane do naszego API w celu pozyskania danych wysokościowych.\n\nRaportowanie błędów jest domyślnie wyłączone i wymaga Twojej zgody. W kolejnym kroku możesz zdecydować, czy chcesz je włączyć. Wyrażenie zgody jest dobrowolne, a jej wycofanie jest możliwe w dowolnym momencie w sekcji Ustawienia → Raportowanie błędów."
 	},
 	"location": {
 		"title": "Twoja lokalizacja",
@@ -70,7 +78,6 @@
 	"offline": {
 		"needsLocation": "Ustaw lokalizację, aby pobrać mapę okolicy.",
 		"title": "Mapa offline",
-		"finished": "Wszystko gotowe!",
 		"text": "Zapisz mapę swojej okolicy na urządzeniu, aby korzystać z niej również bez dostępu do internetu, np. podczas awarii sieci telekomunikacyjnej.",
 		"radius": "{{radius}} km",
 		"note": "Aplikacja pobierze z OpenFreeMap obszar zaznaczony ramką. Jeśli masz ograniczony pakiet danych, skorzystaj z Wi-Fi. Kolejne obszary możesz pobrać w sekcji „Mapy offline”.",
@@ -95,7 +102,7 @@
 			"info": "Lokalizacja, identyfikatory użytkownika i urządzenia oraz historia aktywności w aplikacji."
 		}
 	},
-	"open": "Otwórz mapę",
+	"open": "Rozpocznij",
 	"facts": {
 		"transfer": "Do pobrania",
 		"stored": "Na urządzeniu",

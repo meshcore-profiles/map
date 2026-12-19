@@ -12,6 +12,7 @@ import { openLink } from '../ui/openLink';
 import { Collapsible, Group } from '../ui/Section';
 import { TextLink } from '../ui/TextLink';
 import { useToast } from '../ui/Toast';
+import { PrivacyPolicyButton } from './PrivacyPolicyButton';
 
 const styles = StyleSheet.create({
 	rows: { gap: spacing.sm },
@@ -34,7 +35,6 @@ const SYSTEM = Platform.OS === 'android'
 const REACT_NATIVE = (({ major, minor, patch }) => `${major}.${minor}.${patch}`)(Platform.constants.reactNativeVersion);
 
 const HERMES = globalThis.HermesInternal?.getRuntimeProperties?.()['OSS Release Version'] ?? null;
-const PRIVACY_POLICY_PATH = '/projects/meshcore/map/mobile-app/privacy-policy';
 const AUTHOR_NAME = 'Sefinek';
 const AUTHOR_EMAIL = 'contact@sefinek.net';
 
@@ -73,7 +73,7 @@ const useFacts = () => {
 const rows = facts => facts.map(([name, value]) => <ValueRow key={name} label={name} value={value} />);
 
 export const AboutSection = ({ onOpenPage }) => {
-	const { language, t } = useI18n();
+	const { t } = useI18n();
 	const showToast = useToast();
 	const { author, versions, details } = useFacts();
 
@@ -103,7 +103,7 @@ export const AboutSection = ({ onOpenPage }) => {
 			<View key="links" style={styles.rows}>
 				<Button variant="secondary" label={t('mobile:info.app.license')} onPress={() => onOpenPage('license')} />
 				<Button variant="secondary" label={t('legend:iconLicenses')} onPress={() => onOpenPage('iconLicenses')} />
-				<Button variant="secondary" label={t('mobile:info.app.privacyPolicy')} onPress={() => openLink(`https://sefinek.net${language === 'pl' ? '/pl' : ''}${PRIVACY_POLICY_PATH}`)} />
+				<PrivacyPolicyButton />
 				<Button variant="ghost" icon="github" label={t('mobile:info.app.sourceCode')} onPress={() => openLink(GITHUB_URL)} />
 			</View>
 		</Group>

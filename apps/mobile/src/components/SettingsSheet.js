@@ -2,7 +2,6 @@ import { MAP_LANGUAGES } from '@meshcore-map/core/map-language';
 import { useI18n } from '../i18n';
 import { LANGUAGE_NAMES, languageOptions } from '../i18n/languages';
 import { LocationSettings } from '../location/LocationSettings';
-import { BUGSNAG_API_KEY } from '../config';
 import { useSettings } from '../state/SettingsContext';
 import { Button } from '../ui/Button';
 import { SegmentedControl, SwitchRow } from '../ui/Choice';
@@ -78,7 +77,7 @@ export const SettingsSheet = ({ position, onClose, onPickLocation }) => {
 				<Collapsible key="keys" id="settings.keys" title={t('settings:apiKeys.label')} summary={ownKeys ? t('mobile:settings.ownKeys', { count: ownKeys }) : t('mobile:settings.builtInKeys')}>
 					<ApiKeysSection />
 				</Collapsible>
-				{BUGSNAG_API_KEY ? toggle('errorReportingConsent', t('mobile:settings.errorReporting'), t('mobile:settings.errorReportingDesc')) : null}
+				{toggle('errorReportingConsent', t('mobile:settings.errorReporting'), t('mobile:settings.errorReportingDesc'))}
 			</Group>
 
 			{__DEV__ && <DeveloperSection />}

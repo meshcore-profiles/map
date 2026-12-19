@@ -5,20 +5,28 @@
 	"stepAriaLabel": "Step {{step}} of {{count}}",
 	"welcome": {
 		"title": "Welcome to MeshCore Map",
-		"text": "Explore the MeshCore network, discover node locations, and plan radio communications with an interactive map.",
-		"start": "Get started",
+		"text": "Explore the MeshCore network, discover node locations, and plan radio communications.",
+		"free": "This application is completely free of charge",
+		"supportedBy": "Powered by",
+		"meshCorePoland": "MeshCore Poland",
+		"warning": "If anyone asks you to pay to download or use it, they are attempting to scam you.",
 		"nodes": {
 			"title": "MeshCore network nodes",
-			"info": "Find repeaters, companions, room servers, and sensors, and view their details."
+			"info": "Everything at your fingertips. Find nodes on the map and check their details."
 		},
 		"offline": {
 			"title": "Offline access",
-			"info": "Download the node list to browse it without an internet connection."
+			"info": "Download maps and node data to use the app without an internet connection.",
+			"nodesOnly": "Download the node list to browse it without an internet connection."
 		},
 		"tools": {
 			"title": "Analysis tools",
-			"info": "Analyze terrain profiles, optical line of sight, and theoretical radio coverage, draw routes between nodes, and measure distances."
+			"info": "Analyze terrain and radio coverage, draw routes between nodes, and measure distances."
 		}
+	},
+	"privacy": {
+		"title": "Your privacy",
+		"text": "We respect your privacy and are committed to keeping your data secure. We value transparency in how your data is processed and how our infrastructure operates.\n\nThe application developer and personal data controller is Sefinek, based in the West Pomeranian Voivodeship (Poland).\n\nRequests to our API pass through Cloudflare's network and are then routed via Orange Polska's network infrastructure in Szczecin to the data controller's own server infrastructure in Wałcz.\n\nYour location data is stored on your device. The application does not record your movement history. When using terrain and coverage analysis tools, the coordinates of selected points are sent to our API to retrieve elevation data.\n\nError reporting is disabled by default and requires your consent. In the next step, you can decide whether to enable it. Giving consent is voluntary, and you may withdraw it at any time under Settings → Error reporting."
 	},
 	"location": {
 		"title": "Your location",
@@ -70,7 +78,6 @@
 	"offline": {
 		"needsLocation": "Set your location to download a map of your area.",
 		"title": "Offline map",
-		"finished": "All done!",
 		"text": "Save a map of your area to your device so you can use it even without an internet connection, for example during a telecommunications network outage.",
 		"radius": "{{radius}} km",
 		"note": "The app will download the area outlined on the map from OpenFreeMap. If you have a limited data plan, use Wi-Fi. You can download additional areas in the \"Offline maps\" section.",
@@ -95,7 +102,7 @@
 			"info": "Location, user and device identifiers, and in-app activity history."
 		}
 	},
-	"open": "Open map",
+	"open": "Get started",
 	"facts": {
 		"transfer": "Download size",
 		"stored": "On device",

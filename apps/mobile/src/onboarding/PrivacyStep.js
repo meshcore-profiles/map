@@ -1,0 +1,22 @@
+import { Text } from 'react-native';
+import { PrivacyPolicyButton } from '../components/PrivacyPolicyButton';
+import { useI18n } from '../i18n';
+import { typography } from '../theme';
+import { Button } from '../ui/Button';
+import { StepLayout } from './StepLayout';
+
+export const PrivacyStep = ({ progress, nextLabel, onNext }) => {
+	const { t } = useI18n();
+	const footer = (
+		<>
+			<PrivacyPolicyButton />
+			<Button label={nextLabel} onPress={onNext} />
+		</>
+	);
+
+	return (
+		<StepLayout progress={progress} title={t('onboarding:privacy.title')} footer={footer}>
+			<Text style={typography.body}>{t('onboarding:privacy.text')}</Text>
+		</StepLayout>
+	);
+};

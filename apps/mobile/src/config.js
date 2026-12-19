@@ -7,7 +7,6 @@ const extra = Constants.expoConfig?.extra ?? {};
 const text = value => (typeof value === 'string' && value ? value : null);
 
 export const APP_VERSION = Constants.expoConfig?.version ?? '0';
-// Where the error reports the user allowed go; a build without it has no reporting and asks about none.
 export const BUGSNAG_API_KEY = text(extra.bugsnagApiKey);
 // The build number of a released package (release.yml); null in a local build.
 export const VERSION_CODE = text(extra.versionCode);

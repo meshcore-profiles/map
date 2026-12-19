@@ -45,6 +45,10 @@ const styles = StyleSheet.create({
 	footer: { paddingHorizontal: spacing.lg, paddingTop: spacing.sm, gap: spacing.md },
 });
 
+export const StepDescription = ({ children, alignLeft }) => (
+	<Text style={[styles.text, alignLeft && styles.left]}>{children}</Text>
+);
+
 export const StepLayout = ({ progress: { index, count, onBack, onClose }, icon, iconBeside, media, title, text, children, footer }) => {
 	const { t } = useI18n();
 	const { accent, accentBright } = useTheme();
@@ -66,7 +70,7 @@ export const StepLayout = ({ progress: { index, count, onBack, onClose }, icon, 
 	const words = (
 		<>
 			<Text style={[styles.title, iconBeside && styles.left]} accessibilityRole="header">{title}</Text>
-			{text && <Text style={[styles.text, iconBeside && styles.left]}>{text}</Text>}
+			{text && <StepDescription alignLeft={iconBeside}>{text}</StepDescription>}
 		</>
 	);
 	const heading = iconBeside ? (
@@ -76,7 +80,7 @@ export const StepLayout = ({ progress: { index, count, onBack, onClose }, icon, 
 		</View>
 	) : (
 		<>
-			{media ?? (!overMap && <Blur style={[styles.badge, tint(accent)]}><Icon name={icon} size={BADGE_ICON_SIZE} color={accentBright} /></Blur>)}
+			{media ?? (icon && !overMap && <Blur style={[styles.badge, tint(accent)]}><Icon name={icon} size={BADGE_ICON_SIZE} color={accentBright} /></Blur>)}
 			<View style={styles.heading}>{words}</View>
 		</>
 	);
