@@ -8,7 +8,7 @@
       "android",
       "ios"
     ],
-    "icon": "./assets/icon.png",
+    "icon": "./Assets/icon.png",
     "userInterfaceStyle": "dark",
     "backgroundColor": "#12151c",
     "plugins": [
@@ -42,9 +42,9 @@
         "android.permission.USE_FINGERPRINT"
       ],
       "adaptiveIcon": {
-        "foregroundImage": "./assets/adaptive-foreground.png",
-        "backgroundImage": "./assets/adaptive-background.png",
-        "monochromeImage": "./assets/adaptive-monochrome.png"
+        "foregroundImage": "./Assets/adaptive-foreground.png",
+        "backgroundImage": "./Assets/adaptive-background.png",
+        "monochromeImage": "./Assets/adaptive-monochrome.png"
       },
       "intentFilters": [
         {

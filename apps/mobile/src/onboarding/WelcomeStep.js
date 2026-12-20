@@ -12,11 +12,11 @@ import { Touchable } from '../ui/Touchable';
 import { InfoCard, InfoRow, Surface, translucent } from './parts';
 import { StepDescription, StepLayout } from './StepLayout';
 
-const APP_ICON = require('../../assets/icon.png');
+const APP_ICON = require('../../Assets/icon.png');
 const getCredits = t => [
-	{ name: 'Sefinek', url: 'https://sefinek.net', logo: require('../../assets/credits/sefinek.png'), size: 36 },
-	{ name: t('onboarding:welcome.meshCorePoland'), url: SITES.pl.brandUrl, logo: require('../../assets/credits/meshcore-polska.png'), size: 42 },
-	{ name: 'MeshCore Profiles', url: SITES.all.brandUrl, logo: require('../../assets/credits/meshcore-profiles.png'), size: 56 },
+	{ name: 'Sefinek', url: 'https://sefinek.net', logo: require('../../Assets/credits/sefinek.png'), size: 36 },
+	{ name: t('onboarding:welcome.meshCorePoland'), url: SITES.pl.brandUrl, logo: require('../../Assets/credits/meshcore-polska.png'), size: 42 },
+	{ name: 'MeshCore Profiles', url: SITES.all.brandUrl, logo: require('../../Assets/credits/meshcore-profiles.png'), size: 56 },
 ];
 
 const FEATURES = [
