@@ -1,4 +1,3 @@
-import BugSnag from '@bugsnag/expo';
 import { BUGSNAG_API_KEY, BUILD, getApiBase } from './config';
 import { getFallbackI18n } from './i18n';
 
@@ -8,7 +7,7 @@ import { getFallbackI18n } from './i18n';
 const DEVICE_FIELDS = ['osName', 'osVersion', 'runtimeVersions', 'manufacturer', 'model', 'time'];
 const APP_FIELDS = ['version', 'versionCode', 'bundleVersion', 'releaseStage', 'type'];
 
-let started = false;
+let BugSnag = null;
 let enabled = false;
 let queuedPayloads = 0;
 let delivery = null;
@@ -60,12 +59,12 @@ const scrub = event => {
 	return true;
 };
 
-// Turning it off later keeps the notifier loaded but drops every report until it is turned on again. Only production builds report.
+// Loaded only once it may report: nothing of it runs without a key and consent. Turning it off later keeps it loaded but drops every report until it is turned on again.
 export const syncBugSnag = allowed => {
 	enabled = allowed;
-	if (started || !BUGSNAG_API_KEY || !allowed) return;
+	if (BugSnag || !BUGSNAG_API_KEY || !allowed) return;
 
-	started = true;
+	BugSnag = require('@bugsnag/expo').default;
 	BugSnag.start({
 		apiKey: BUGSNAG_API_KEY,
 		autoTrackSessions: false,
@@ -77,10 +76,10 @@ export const syncBugSnag = allowed => {
 };
 
 export const notifyError = (error, onError) => {
-	if (started && enabled) BugSnag.notify(error, onError);
+	if (BugSnag && enabled) BugSnag.notify(error, onError);
 };
 
-export const isReporting = () => started && enabled;
+export const isReporting = () => BugSnag !== null && enabled;
 
 export const reportDelivery = {
 	subscribe(listener) {

@@ -2,6 +2,7 @@ import { useRef, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { isSyncing } from '@meshcore-map/core/nodes-sync';
+import { BUGSNAG_API_KEY } from '../config';
 import { hasCachedRegion } from '../data/nodesRepository';
 import { canDownloadAreas } from '../data/offlineAreas';
 import { useI18n } from '../i18n';
@@ -34,7 +35,7 @@ const styles = StyleSheet.create({
 });
 
 const STEPS = { welcome: WelcomeStep, privacy: PrivacyStep, consent: ConsentStep, location: LocationStep, nodes: NodesStep, offline: OfflineStep };
-const steps = Object.keys(STEPS).filter(id => id !== 'offline' || canDownloadAreas);
+const steps = Object.keys(STEPS).filter(id => (id !== 'offline' || canDownloadAreas) && (id !== 'consent' || BUGSNAG_API_KEY));
 
 export const OnboardingScreen = () => {
 	const { t } = useI18n();

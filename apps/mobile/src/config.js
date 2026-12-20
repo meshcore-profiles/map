@@ -7,7 +7,8 @@ const extra = Constants.expoConfig?.extra ?? {};
 const text = value => (typeof value === 'string' && value ? value : null);
 
 export const APP_VERSION = Constants.expoConfig?.version ?? '0';
-export const BUGSNAG_API_KEY = text(extra.bugsnagApiKey);
+// Null in a development build, which neither loads BugSnag nor asks about it.
+export const BUGSNAG_API_KEY = __DEV__ ? null : text(extra.bugsnagApiKey);
 // The build number of a released package (release.yml); null in a local build.
 export const VERSION_CODE = text(extra.versionCode);
 export const APP_LICENSE = extra.appLicense;
