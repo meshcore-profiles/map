@@ -23,7 +23,7 @@
     "icons": "npm run icons -w apps/mobile",
     "indexnow": "cd apps/web && node ../../global/IndexNow.js map.meshcoreprofiles.com mapa.meshcorepolska.org",
     "lint": "eslint .",
-    "m": "ncu -u --workspaces --root --reject \"react,react-native,react-native-svg,react-native-safe-area-context,expo,expo-*\" && npm install && npm update && npm run mobile:deps",
+    "m": "ncu -u --workspaces --root --reject \"react,react-native,react-native-svg,react-native-safe-area-context,@react-native-community/netinfo,expo,expo-*\" && npm install && npm update && npm run vendor && npm run mobile:deps",
     "mobile:bundle": "npm exec -w apps/mobile -- expo export --platform android",
     "mobile:deps": "npm exec -w apps/mobile -- expo install --check",
     "mobile:dev": "node global/tools/adb-wifi.js --reverse && npm start -w apps/mobile",
@@ -35,10 +35,12 @@
     "pull": "git pull origin main && git submodule update --init",
     "start": "npm start -w apps/web",
     "test": "npm test --workspaces --if-present",
-    "update": "npm run pull && npm ci --omit=dev -w apps/web -w packages/core && pm2 restart mcmap"
+    "update": "npm run pull && npm ci --omit=dev -w apps/web -w packages/core && pm2 restart mcmap",
+    "vendor": "node apps/web/scripts/vendor.js"
   },
   "allowScripts": {
     "@bugsnag/cli@3.10.9": true,
+    "esbuild@0.28.2": false,
     "msgpackr-extract@3.0.7": true
   },
   "overrides": {

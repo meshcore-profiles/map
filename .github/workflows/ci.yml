@@ -38,6 +38,11 @@ jobs:
           npm run icons
           git diff --exit-code -- apps/mobile/src/ui/iconData.js
 
+      - name: Vendored libraries are up to date
+        run: |
+          npm run vendor
+          git diff --exit-code -- apps/web/public/vendor
+
   android:
     runs-on: ubuntu-latest
     timeout-minutes: 60
