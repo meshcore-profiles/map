@@ -20,7 +20,9 @@ const copy = (name, dir, files) => Promise.all(Object.entries(files).map(([from,
 const copyLicense = async (name, dir, fileName = 'LICENSE') => {
 	const license = (await readdir(packageDir(name))).find(file => (/^license(\.md|\.txt)?$/i).test(file));
 	if (!license) throw new Error(`No license file in ${name}`);
-	await copyFile(source(name, license), target(dir, fileName));
+	// Some packages ship CRLF, which git rewrites on Windows only and CI then sees as a change.
+	const text = await readFile(source(name, license), 'utf8');
+	await writeFile(target(dir, fileName), text.replaceAll('\r\n', '\n'));
 };
 
 // Relative to the web directory, so the paths in the source maps are the same on every machine.
