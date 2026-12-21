@@ -31,7 +31,8 @@ Shared verbatim by every MeshCore backend repo (`cronjobs`, `meshcoreprofiles.co
 - Every endpoint lives under `/api/v1`. The public ones are listed in the README. `/api/v1/nodes` serves the cached set as it is; `cronjobs` drops the upstream contact links (`l`), because the website and the app build the contact link, QR code and "Add contact" button from the node (`packages/core/src/contact.js`). The server compresses it (`utils/nodeBundles.js`, handlers in `utils/nodeHandlers.js`). `/api/v1/health` answers 503 once the cached nodes stop being refreshed. Download progress is measured against `X-Data-Length` (the decoded size), never `Content-Length`.
 - The frontend never calls the upstream radio presets API directly; `/api/v1/radio-presets` reads what `cronjobs` stores in Redis.
 - `/api/v1/repeater-stats` has CORS `*` and is used by meshcorepolska.org.
-- `POST /api/v1/tester-signup` (sites with `testerSignup`, now the Polish one; `public/js/tester-signup.js`) saves signups for the MeshCore Flasher closed alpha, with its own Turnstile widget, into `global/database/models/flasherTesterSignup.model.js`, shared with meshcorepolska.org and the flasher (whose `tools/notify-testers.js` invites them).
+- The MeshCore Flasher closed alpha signup (form and `/api/v1/tester-signup`) was removed; its styles (`components/tester.css`) are kept on purpose.
+- `#play-banner` in `views/index.ejs` advertises the map app (`playBanner`) or, on a site without it, MeshCore Flasher (`flasherPlayBanner`, off until that app is public on Google Play).
 - `config/features.js` toggles features for both web and app.
 
 ## i18n and CSS

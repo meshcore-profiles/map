@@ -12,7 +12,6 @@ import { initDataSettings } from './settings-data.js';
 import { initSettingsTabs } from './settings-tabs.js';
 import { initMapLanguageSetting, initPotatoModeSetting, potatoMode, readFlag, readSavedView, saveView, writeFlag } from './preferences.js';
 import { initNodeDeletionDialog } from './node-deletion.js';
-import { initTesterSignup } from './tester-signup.js';
 import { initRadioFilters } from './radio-filters.js';
 import { loadRadioFilters } from '/core/radio-filter-utils.js';
 import { buildFilterParams, parseSharedFilters } from '/core/filter-share.js';
@@ -79,7 +78,6 @@ const closeFiltersOnApplyCheckbox = document.getElementById('setting-close-filte
 const coverageStyleSelect = document.getElementById('setting-coverage-style');
 if (window.MAP_CONFIG.features?.appBanner) initMeshCoreMapBanner();
 initPlayBanner();
-initTesterSignup();
 initTouchHints();
 const settingsTabs = initSettingsTabs(document.getElementById('settings-tabs'));
 initBasemapManager({

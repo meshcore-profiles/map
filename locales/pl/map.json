@@ -58,42 +58,14 @@
 			"title": "MeshCore Map na Androida",
 			"text": "Miej mapę węzłów zawsze przy sobie. Zapisz wybrane obszary i przeglądaj je bez internetu, w terenie i w sytuacjach kryzysowych."
 		},
+		"flasher": {
+			"title": "MeshCore Flasher na Androida",
+			"text": "Wgrywaj i aktualizuj firmware MeshCore bezpośrednio z telefonu przez USB, nawet bez dostępu do internetu."
+		},
 		"app": {
 			"title": "Otworzyć w aplikacji MeshCore Map?",
 			"text": "Interaktywna i wydajna mapa zawsze pod ręką. Przeglądaj zapisane obszary i dane węzłów także bez dostępu do internetu.",
 			"open": "Otwórz w aplikacji"
-		}
-	},
-	"testers": {
-		"banner": {
-			"title": "Szukamy testerów MeshCore Flashera na Androida",
-			"text": "Wgrywaj i aktualizuj firmware MeshCore bezpośrednio z telefonu przez USB-C, Bluetooth lub Wi-Fi, nawet bez dostępu do internetu. Dołącz do zamkniętych testów, których Google Play wymaga przed publikacją naszej aplikacji!",
-			"join": "Dołącz do testów"
-		},
-		"title": "Zostań testerem naszej aplikacji",
-		"intro": "MeshCore Flasher to aplikacja na Androida, która pozwala wgrywać i aktualizować firmware MeshCore na urządzeniach opartych na układach ESP32 i nRF52. Aplikacja obsługuje wgrywanie firmware przez USB-C oraz aktualizacje bezprzewodowe (OTA) przez Bluetooth Low Energy w przypadku nRF52 i Wi-Fi w przypadku ESP32. Pobrane pliki firmware są przechowywane lokalnie w telefonie, dzięki czemu możesz z nich korzystać również bez połączenia z internetem.",
-		"requirements": "Abyśmy mogli udostępnić aplikację publicznie w Google Play, musimy przeprowadzić 14-dniowe testy zamknięte z udziałem co najmniej 12 testerów.",
-		"howTitle": "Jak dołączyć do testów?",
-		"how": "Podaj adres e-mail konta Google, z którego korzystasz w sklepie Google Play. Dodamy Cię do listy testerów i wyślemy link umożliwiający instalację aplikacji.",
-		"participation": "Wystarczy uczestniczyć w testach przez co najmniej 14 kolejnych dni i co jakiś czas korzystać z aplikacji.",
-		"feedback": "Każda opinia jest dla nas cenna. Jeśli napotkasz problem lub masz pomysł na usprawnienie aplikacji, daj nam znać.",
-		"emailLabel": "Adres e-mail konta Google",
-		"emailPlaceholder": "twoj.adres@gmail.com",
-		"consent": "Wyrażam zgodę na przetwarzanie mojego adresu e-mail na potrzeby zamkniętych testów i kontaktu w ich sprawie. Po zakończeniu testów adres zostanie usunięty. W każdej chwili mogę wycofać zgodę i poprosić o usunięcie adresu.",
-		"submit": "Zapisz się do testów",
-		"sending": "Zapisywanie zgłoszenia...",
-		"success": "Dziękujemy za zgłoszenie! Twój adres e-mail został zapisany. Wkrótce otrzymasz wiadomość z informacjami dotyczącymi udziału w testach.",
-		"errors": {
-			"unavailable": "Zapisy są chwilowo niedostępne. Spróbuj ponownie później.",
-			"invalidRequest": "Podaj poprawny adres e-mail i zaznacz wymaganą zgodę.",
-			"invalidDomain": "Domena podanego adresu e-mail nie obsługuje poczty przychodzącej. Sprawdź poprawność adresu.",
-			"disposableEmail": "Tymczasowe adresy e-mail są niedozwolone.",
-			"blockedEmail": "Użyj innego adresu e-mail.",
-			"captcha": "Weryfikacja Cloudflare Turnstile nie powiodła się. Spróbuj ponownie.",
-			"expired": "Weryfikacja wygasła. Spróbuj ponownie.",
-			"load": "Nie udało się wczytać Cloudflare Turnstile. Sprawdź połączenie z internetem oraz ustawienia blokowania treści i spróbuj ponownie.",
-			"request": "Nie udało się zapisać zgłoszenia. Spróbuj ponownie.",
-			"rateLimited": "Zbyt wiele prób. Spróbuj ponownie później."
 		}
 	}
 }

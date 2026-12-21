@@ -12,7 +12,6 @@ import { DEFAULT_ANTENNA_HEIGHTS } from '@meshcore-map/core/los';
 // Site configuration
 import features from './config/features.js';
 import { PROFILES_ORIGIN, FLASHER_ORIGIN } from './config/profiles.js';
-import { TESTER_SIGNUP_ORIGINS } from './config/testerSignup.js';
 import * as SITES from './config/sites.js';
 
 const { version } = pkg;
@@ -29,11 +28,10 @@ const resolveSite = req => {
 
 // CORS and content security policy
 const TURNSTILE_ORIGIN = 'https://challenges.cloudflare.com';
-const SAFE_ORIGINS = [...new Set([
+const SAFE_ORIGINS = [
 	'https://flasher.meshcorepolska.org',
 	...(isProd ? [] : ['http://127.0.0.1:4101', 'http://localhost:4101']),
-	...TESTER_SIGNUP_ORIGINS,
-])];
+];
 
 const TILE_HOSTS = [
 	'https://tile.openstreetmap.org',
@@ -157,14 +155,12 @@ app.use(timeout());
 import IndexRouter from './routes/Index.js';
 import APIRouter from './routes/Api.js';
 import NodeDeletionRouter from './routes/NodeDeletion.js';
-import TesterSignupRouter from './routes/TesterSignup.js';
 import EmbedRouter from './routes/Embed.js';
 
 app.use(IndexRouter);
 app.use(EmbedRouter);
 app.use('/api/v1', APIRouter);
 app.use('/api/v1', NodeDeletionRouter);
-app.use('/api/v1', TesterSignupRouter);
 
 
 // Error handling

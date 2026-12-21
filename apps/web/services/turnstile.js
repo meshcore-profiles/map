@@ -1,5 +1,4 @@
 import axios from '../../../global/services/axios.js';
-// secret: of the widget the token comes from (node deletion and the tester signup have their own).
 export default async (token, ip, hostname, { secret, action, cdata }) => {
 	if (typeof token !== 'string' || !token || token.length > 2048) return false;
 	if (!secret) return false;
