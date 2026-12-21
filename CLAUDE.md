@@ -53,6 +53,7 @@ Shared verbatim by every MeshCore backend repo (`cronjobs`, `meshcoreprofiles.co
 - `MAP_PROVIDERS` flags (`permanentCache`, `offline`) follow the providers' terms; check the linked terms before changing one. Where the app cannot turn tile prefetching off (anything without `modules/map-offline`, so iOS), providers with `forbidsPrefetch` are left out.
 - The app shows CARTO and Esri online only: their sources are `volatile`, and for a vector style `packages/core/src/vector-styles.js` also keeps its other documents out of the native cache (Esri icons are dropped with the sprite).
 - A failing map changes only what is shown in the session; the web and the app save a choice only after the map loads.
+- GitHub Actions: the files in `.github/workflows` only hold triggers and inputs; the jobs are reusable workflows in `meshcore-profiles/.github` (`node-ci`, `mobile-build`, `mobile-release`, `assign-owner`), shared by every MeshCore repo, so a change there affects all of them. `mobile.yml` builds Android when the app or `packages/*/src` change, and iOS only when started by hand.
 - Never hand-edit `public/vendor/**`: `npm run vendor` (`apps/web/scripts/vendor.js`) generates it from the exact versions in the `devDependencies` of `apps/web` (see `public/vendor/README.md`). CI fails when the files differ; `msgpackr` and `uqr` must be the same version in the app.
 
 ## Mobile app

@@ -1,0 +1,28 @@
+name: Mobile build
+
+# Native builds are slow and costly, so they run only when the app can be affected
+on:
+  push:
+    branches: [main]
+    paths: &paths
+      - apps/mobile/**
+      - packages/*/src/**
+      - packages/*/package.json
+      - .tool-versions
+      - .github/workflows/mobile.yml
+      - '!apps/mobile/test/**'
+      - '!apps/mobile/**/*.md'
+  pull_request:
+    paths: *paths
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: mobile-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    uses: meshcore-profiles/.github/.github/workflows/mobile-build.yml@main
