@@ -21,8 +21,7 @@ const poland = {
 	languageSwitcher: 'none',
 	showRegionToggle: true,
 	domain: new URL(SITES.pl.origin).host,
-	playBanner: false,
-	// Turn on once MeshCore Flasher is public on Google Play.
+	playBanner: true,
 	flasherPlayBanner: false,
 	deletionEmail: DELETION_EMAIL,
 	organization: ORGANIZATIONS.pl,

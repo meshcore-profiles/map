@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useEffectEvent, useMemo, useRef, useState } from 'react';
 import { AppState } from 'react-native';
-import { basemapFailureKey, basemapRetryDelay, ESRI_HYBRID_NAME, failuresByName, mergeApiKeys, OPENFREEMAP_NAME, resolveBasemap, withBasemapFailure, withoutBasemapFailure } from '@meshcore-map/core/basemaps';
+import { basemapFailureKey, basemapRetryDelay, ESRI_HYBRID_NAME, failuresByName, isPublicKeyFailure, mergeApiKeys, OPENFREEMAP_NAME, resolveBasemap, withBasemapFailure, withoutBasemapFailure } from '@meshcore-map/core/basemaps';
 import { localizeMapStyle } from '@meshcore-map/core/map-language';
 import { isRefusal, loadWithSavedCopy } from '@meshcore-map/core/saved-fallback';
 import { SITES, toMaplibreZoomLimits } from '@meshcore-map/core/sites';
@@ -129,7 +129,9 @@ export const useBasemap = ({ config, settings, update, enabled = true }) => {
 		announced.current.add(name);
 		const reason = failureText(name, status);
 		const { active: fallback } = resolveBasemap({ catalog: basemaps, selected, failures: failuresByName(basemaps, next) });
-		const message = fallback === name ? t('basemap:allFailed', { reason }) : t('basemap:fallback', { failed: name, reason, fallback });
+		const summary = fallback === name ? t('basemap:allFailed', { reason }) : t('basemap:fallback', { count: 1, failed: name, reason, fallback });
+		const path = [t('settings:title'), t('mobile:settings.advanced'), t('settings:apiKeys.label')].join(' > ');
+		const message = isPublicKeyFailure(basemaps, name, status) ? `${summary} ${t('basemap:ownKeyHint', { path })}` : summary;
 		showToast(message, { status: 'error', group: 'basemap' });
 	}, [basemaps, selected, saveFailureLog, failureText, showToast, t]);
 

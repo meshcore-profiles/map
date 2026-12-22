@@ -21,7 +21,24 @@ export const basemapFailureReason = (status, { requiresKey = false } = {}) => {
 	return status === undefined && requiresKey ? 'keyRejected' : 'unknown';
 };
 
-export const basemapFailureKey = (catalog, name, status) => `basemap:failure.${basemapFailureReason(status, { requiresKey: Boolean(catalog.byName(name)?.requires) })}`;
+const KEY_FAILURES = ['denied', 'limit', 'keyRejected'];
+
+// key: whose API key the failure is about, 'ownKey' (entered by the user) or 'publicKey' (the site's, shared by everyone); null when it is not about a key.
+const basemapFailure = (catalog, name, status) => {
+	const { requires, usesOwnKey } = catalog.byName(name) ?? {};
+	const reason = basemapFailureReason(status, { requiresKey: Boolean(requires) });
+	const key = requires && KEY_FAILURES.includes(reason) ? (usesOwnKey ? 'ownKey' : 'publicKey') : null;
+
+	return { reason, key };
+};
+
+export const basemapFailureKey = (catalog, name, status) => {
+	const { reason, key } = basemapFailure(catalog, name, status);
+
+	return key ? `basemap:failure.${key}.${reason}` : `basemap:failure.${reason}`;
+};
+
+export const isPublicKeyFailure = (catalog, name, status) => basemapFailure(catalog, name, status).key === 'publicKey';
 
 // How a switcher marks one map. current: the user's own choice (following the default has its own entry); shownInstead: drawn because the wanted
 // map failed. view: the result of resolveBasemap.
@@ -43,9 +60,14 @@ export const sanitizeCustomApiKeys = raw => Object.fromEntries(API_KEY_PROVIDERS
 	.map(({ id }) => [id, sanitizeApiKey(raw?.[id])])
 	.filter(([, key]) => key));
 
-export const mergeApiKeys = (serverKeys, customKeys) => ({ ...serverKeys, ...sanitizeCustomApiKeys(customKeys) });
+// ownKeys: the ids of the keys that come from the user.
+export const mergeApiKeys = (serverKeys, customKeys) => {
+	const own = sanitizeCustomApiKeys(customKeys);
 
-// options: { esriApiKey, cartoApiKey, maptilerApiKey, maptilerHybridMapId, mapLanguage, cachesTiles, prefetches }. prefetches: the client fetches tiles
+	return { ...serverKeys, ...own, ownKeys: Object.keys(own) };
+};
+
+// options: { esriApiKey, cartoApiKey, maptilerApiKey, ownKeys, maptilerHybridMapId, mapLanguage, cachesTiles, prefetches }. prefetches: the client fetches tiles
 // ahead of the view and cannot stop, so the maps whose provider forbids that do not exist for it. Maps whose key is missing are left out of "basemaps",
 // A client that caches tiles (cachesTiles, the app, which also has its own order of preference) shows the maps that forbid it as online only.
 export const createBasemapCatalog = (options = {}) => {
@@ -61,7 +83,7 @@ export const createBasemapCatalog = (options = {}) => {
 	const isAvailable = definition => !keyOf(definition) || Boolean(keys[keyOf(definition)]);
 	const isOffline = definition => Boolean(options.cachesTiles && providerOf(definition).offline);
 	const definitions = BASEMAP_DEFINITIONS.filter(definition => !(options.prefetches && providerOf(definition).forbidsPrefetch));
-	const basemaps = definitions.filter(isAvailable).map(definition => ({ ...definition, requires: keyOf(definition), logo: providerOf(definition).logo, offline: isOffline(definition), onlineOnly: isOnlineOnly(definition), url: definition.url(keys) }));
+	const basemaps = definitions.filter(isAvailable).map(definition => ({ ...definition, requires: keyOf(definition), usesOwnKey: Boolean(options.ownKeys?.includes(keyOf(definition))), logo: providerOf(definition).logo, offline: isOffline(definition), onlineOnly: isOnlineOnly(definition), url: definition.url(keys) }));
 	const names = new Set(basemaps.map(basemap => basemap.name));
 
 	const priority = options.cachesTiles ? APP_BASEMAP_PRIORITY : WEB_BASEMAP_PRIORITY;

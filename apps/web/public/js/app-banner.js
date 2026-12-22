@@ -69,7 +69,6 @@ export const initPlayBanner = () => {
 		saveDismissedAt(PLAY_DISMISSED_KEY);
 		banner.remove();
 	};
-	banner.querySelector('.app-banner-dismiss').addEventListener('click', close);
-	banner.querySelector('.play-badge').addEventListener('click', close);
+	for (const action of banner.querySelectorAll('.app-banner-actions > *')) action.addEventListener('click', close);
 	banner.hidden = false;
 };

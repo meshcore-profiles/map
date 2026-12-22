@@ -52,7 +52,8 @@
 	"banners": {
 		"play": {
 			"title": "MeshCore Map for Android",
-			"text": "Take the node map with you. Save the areas you need and browse them without internet access, in the field and in emergencies."
+			"text": "Take the node map with you. Save map areas on your phone and browse nodes even without an internet connection.",
+			"releases": "GitHub releases"
 		},
 		"flasher": {
 			"title": "MeshCore Flasher for Android",

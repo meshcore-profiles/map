@@ -255,7 +255,7 @@ const seo = buildSeo(locals); %>
 <% const playBadge = `/images/google-play-badge-${languageCode === 'pl' ? 'pl' : 'en'}.png`; %>
 <%
 const promo = site.playBanner
-	? { key: 'play', url: site.playUrl }
+	? { key: 'play', url: site.playUrl, releasesUrl: `${site.githubUrl}/releases` }
 	: site.flasherPlayBanner ? { key: 'flasher', url: 'https://play.google.com/store/apps/details?id=com.sefinek.meshcoreflasher' } : null;
 %>
 <% if (promo) { %>
@@ -266,6 +266,12 @@ const promo = site.playBanner
 	</div>
 	<div class="app-banner-actions">
 		<button type="button" class="app-banner-dismiss"><%= t('common:notNow') %></button>
+		<% if (promo.releasesUrl) { %>
+		<a class="app-banner-releases" href="<%= promo.releasesUrl %>" target="_blank" rel="noopener">
+			<svg class="icon" aria-hidden="true"><use href="/icons/icons.svg#github"></use></svg>
+			<%= t('map:banners.play.releases') %>
+		</a>
+		<% } %>
 		<a class="play-badge" href="<%= promo.url %>" target="_blank" rel="noopener">
 			<img src="<%= playBadge %>" alt="<%= t('legend:getApp') %>" width="128" height="38">
 		</a>

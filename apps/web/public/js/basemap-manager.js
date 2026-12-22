@@ -1,4 +1,4 @@
-import { BASEMAP_CATEGORIES, basemapFailureKey, basemapItemState, normalizeBasemapSelection, resolveBasemap, withBasemapFailure } from '/core/basemaps.js';
+import { BASEMAP_CATEGORIES, basemapFailureKey, basemapItemState, isPublicKeyFailure, normalizeBasemapSelection, resolveBasemap, withBasemapFailure } from '/core/basemaps.js';
 import { baseMapAttributions, baseMapInfo, catalog, getMaplibreBaseMapLayer, maplibreBaseMapOptions, maplibreBaseMaps, tileBaseMaps } from './basemaps.js';
 import { t } from './i18n.js';
 import { readStored, removeStored, writeStored } from './storage.js';
@@ -18,7 +18,11 @@ const saveSelection = name => {
 // Without a status from the layer, a lost connection is told apart from a rejected key by the browser's own state.
 const failureStatus = err => err?.status ?? (navigator.onLine ? undefined : 0);
 
+const listFormat = new Intl.ListFormat(window.MAP_CONFIG.languageCode);
+
 const failureReason = (name, status) => t(basemapFailureKey(catalog, name, status), { status });
+
+const ownKeysPath = () => [t('settings:title'), t('settings:tabs.maps.label'), t('settings:apiKeys.label')].map(escapeHtml).join(' &gt; ');
 
 // Resolves when the layer has loaded; rejects with the HTTP status of the failing request when the layer reports one (0 = no answer).
 const waitForLoad = (layer, name) => new Promise((resolve, reject) => {
@@ -121,49 +125,64 @@ export const initBasemapManager = ({ map, toggle, menu, onOpenKeys }) => {
 		} catch { /* storage unavailable */ }
 	};
 
-	const announceFailure = (name, status, toast) => {
-		if (wasAnnounced(name)) {
+	const announceFailures = (names, toast) => {
+		const [wanted] = names;
+		if (wasAnnounced(wanted)) {
 			if (toast) toast.remove();
 			return;
 		}
-		setAnnounced(name, true);
+		setAnnounced(wanted, true);
 
 		const { active } = state();
-		const message = active === name
-			? t('basemap:allFailed', { reason: failureReason(name, status) })
-			: t('basemap:fallback', { failed: name, reason: failureReason(name, status), fallback: active });
+		const reasons = names.map(name => failureReason(name, failures[name].status));
+		const reason = new Set(reasons).size === 1 ? reasons[0] : names.map((name, i) => `${name} - ${reasons[i]}`).join('; ');
+		const summary = active === wanted
+			? t('basemap:allFailed', { reason })
+			: t('basemap:fallback', { count: names.length, failed: listFormat.format(names), reason, fallback: active });
+		const suggestOwnKeys = names.some(name => isPublicKeyFailure(catalog, name, failures[name].status));
+		const message = suggestOwnKeys ? `${summary} ${t('basemap:ownKeyHint', { path: ownKeysPath() })}` : summary;
 
 		if (toast) updateToast(toast, message, { status: 'error' });
 		else showToast(message, { status: 'error' });
 	};
 
 	// Shows the active map; one that fails is recorded and the next is tried, so the visitor always ends up with a working map.
+	// Failures are announced once the search is over, so a chain of failing maps gives a single message.
 	// Resolves with the map that ended up shown, or null when a newer request took over.
 	const apply = async ({ toast = null } = {}) => {
 		const id = ++requestId;
-		let failed = false;
+		const failed = [];
 
 		for (;;) {
 			const { active } = state();
 			render();
 
 			try {
-				if (!await showLayer(active, id)) return null;
+				if (!await showLayer(active, id)) {
+					toast?.remove();
+					return null;
+				}
 
-				if (toast && !failed) updateToast(toast, t('basemap:loaded'), { status: 'success' });
+				if (failed.length) announceFailures(failed, toast);
+				else if (toast) updateToast(toast, t('basemap:loaded'), { status: 'success' });
 				return active;
 			} catch (err) {
-				if (id !== requestId) return null;
+				if (id !== requestId) {
+					toast?.remove();
+					return null;
+				}
 
 				const status = failureStatus(err);
 				console.error(`Base map "${active}" failed to load:`, err);
 
 				const next = withBasemapFailure(failures, active, status);
-				if (next === failures) return null;
+				if (next === failures) {
+					announceFailures(failed.length ? failed : [active], toast);
+					return null;
+				}
 
 				failures = next;
-				failed = true;
-				announceFailure(active, status, toast);
+				failed.push(active);
 			}
 		}
 	};

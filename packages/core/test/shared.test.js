@@ -4,7 +4,7 @@ import { global, poland } from '../../../apps/web/config/sites.js';
 import { appIdentityHeaders, normalizeCertSha1 } from '../src/app-identity.js';
 import { APP_BASEMAP_PRIORITY, BASEMAP_DEFINITIONS, MAP_PROVIDERS, WEB_BASEMAP_PRIORITY } from '../src/basemap-config.js';
 import { buildAndroidIntentUrl, isAndroid, isMapLink } from '../src/app-link.js';
-import { BASEMAP_CATEGORIES, basemapFailureReason, CARTO_DARK_NAME, createBasemapCatalog, ESRI_HYBRID_NAME, MAPTILER_HYBRID_NAME, mergeApiKeys, normalizeBasemapSelection, OPENFREEMAP_NAME, OPENSTREETMAP_NAME, resolveBasemap, sanitizeApiKey, sanitizeCustomApiKeys, withBasemapFailure } from '../src/basemaps.js';
+import { BASEMAP_CATEGORIES, basemapFailureKey, basemapFailureReason, CARTO_DARK_NAME, createBasemapCatalog, ESRI_HYBRID_NAME, isPublicKeyFailure, MAPTILER_HYBRID_NAME, mergeApiKeys, normalizeBasemapSelection, OPENFREEMAP_NAME, OPENSTREETMAP_NAME, resolveBasemap, sanitizeApiKey, sanitizeCustomApiKeys, withBasemapFailure } from '../src/basemaps.js';
 import { countByType, nodesInsertedSince, STATS_PERIOD_DAYS } from '../src/nodes.js';
 import { SITES, toMaplibreView } from '../src/sites.js';
 import { toastDuration } from '../src/toast.js';
@@ -180,9 +180,24 @@ test('own API keys are validated and replace the server ones', () => {
 	assert.deepEqual(sanitizeCustomApiKeys({ esriApiKey: 'valid-key-1', maptilerApiKey: 'bad key', other: 'valid-key-2' }), { esriApiKey: 'valid-key-1' });
 	assert.deepEqual(
 		mergeApiKeys({ esriApiKey: 'server-esri', cartoApiKey: 'server-carto' }, { esriApiKey: 'my-own-key', maptilerApiKey: 'x' }),
-		{ esriApiKey: 'my-own-key', cartoApiKey: 'server-carto' }
+		{ esriApiKey: 'my-own-key', cartoApiKey: 'server-carto', ownKeys: ['esriApiKey'] }
 	);
-	assert.deepEqual(mergeApiKeys(null, undefined), {});
+	assert.deepEqual(mergeApiKeys(null, undefined), { ownKeys: [] });
+});
+
+test('a failure about an API key says whose key it was', () => {
+	const catalog = createBasemapCatalog(mergeApiKeys({ esriApiKey: 'server-esri', cartoApiKey: 'server-carto' }, { esriApiKey: 'my-own-key' }));
+
+	assert.equal(basemapFailureKey(catalog, ESRI_HYBRID_NAME, 403), 'basemap:failure.ownKey.denied');
+	assert.equal(basemapFailureKey(catalog, CARTO_DARK_NAME, 429), 'basemap:failure.publicKey.limit');
+	assert.equal(basemapFailureKey(catalog, CARTO_DARK_NAME, undefined), 'basemap:failure.publicKey.keyRejected');
+	assert.equal(basemapFailureKey(catalog, CARTO_DARK_NAME, 503), 'basemap:failure.server');
+	assert.equal(basemapFailureKey(catalog, OPENSTREETMAP_NAME, 403), 'basemap:failure.denied');
+
+	assert.equal(isPublicKeyFailure(catalog, CARTO_DARK_NAME, 403), true);
+	assert.equal(isPublicKeyFailure(catalog, CARTO_DARK_NAME, 0), false);
+	assert.equal(isPublicKeyFailure(catalog, ESRI_HYBRID_NAME, 403), false);
+	assert.equal(isPublicKeyFailure(catalog, OPENSTREETMAP_NAME, 403), false);
 });
 
 test('a site defines its default view and the server config reuses it', () => {

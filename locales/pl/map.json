@@ -56,7 +56,8 @@
 	"banners": {
 		"play": {
 			"title": "MeshCore Map na Androida",
-			"text": "Miej mapę węzłów zawsze przy sobie. Zapisz wybrane obszary i przeglądaj je bez internetu, w terenie i w sytuacjach kryzysowych."
+			"text": "Miej mapę węzłów zawsze przy sobie. Zapisz wybrane obszary mapy w telefonie i przeglądaj węzły także bez dostępu do internetu.",
+			"releases": "Wydania na GitHubie"
 		},
 		"flasher": {
 			"title": "MeshCore Flasher na Androida",

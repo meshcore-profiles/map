@@ -1,6 +1,16 @@
 {
 	"entries": [
 		{
+			"version": "0.16.2",
+			"date": "22.12.2026",
+			"changes": [
+				"Gdy mapa bazowa nie działa, wyświetlany jest jeden, czytelniejszy komunikat z przyczyną.",
+				"Odświeżono baner aplikacji MeshCore Map i dodano w nim odnośnik do wydań na GitHubie.",
+				"Zakończono zapisy do zamkniętych testów MeshCore Flashera.",
+				"Zaktualizowano zależności i wprowadzono drobne poprawki."
+			]
+		},
+		{
 			"version": "0.16.1",
 			"date": "17.12.2026",
 			"changes": [

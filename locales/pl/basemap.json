@@ -4,17 +4,30 @@
 	"loading": "Wczytywanie mapy...",
 	"loaded": "Mapa wczytana",
 	"unavailable": "niedostępna",
-	"fallback": "Mapa „{{failed}}” jest niedostępna: {{reason}}. Wyświetlamy „{{fallback}}”.",
-	"using": "Mapa „{{failed}}” jest niedostępna: {{reason}}. Wyświetlamy „{{active}}”.",
+	"fallback_one": "Mapa {{failed}} jest niedostępna: {{reason}}. Wyświetlamy {{fallback}}.",
+	"fallback_few": "Mapy {{failed}} są niedostępne: {{reason}}. Wyświetlamy {{fallback}}.",
+	"fallback_many": "Mapy {{failed}} są niedostępne: {{reason}}. Wyświetlamy {{fallback}}.",
+	"fallback_other": "Mapy {{failed}} są niedostępne: {{reason}}. Wyświetlamy {{fallback}}.",
+	"using": "Mapa {{failed}} jest niedostępna: {{reason}}. Wyświetlamy {{active}}.",
 	"allFailed": "Nie udało się wczytać żadnej mapy: {{reason}}.",
 	"failure": {
-		"denied": "odmowa dostępu (HTTP {{status}}), możliwe przyczyny to osiągnięty limit lub nieprawidłowy klucz API",
+		"denied": "serwer odmówił dostępu (HTTP {{status}})",
 		"limit": "zbyt wiele zapytań (HTTP 429), prawdopodobnie osiągnięto limit",
 		"server": "błąd serwera (HTTP {{status}})",
 		"network": "brak połączenia z serwerem",
 		"unknown": "brak poprawnej odpowiedzi (możliwy limit lub problem z połączeniem)",
-		"keyRejected": "klucz API został prawdopodobnie odrzucony lub osiągnięto przypisany do niego limit"
+		"publicKey": {
+			"denied": "publiczny klucz API został odrzucony (HTTP {{status}}), możliwe, że osiągnięto jego limit",
+			"limit": "osiągnięto limit zapytań publicznego klucza API (HTTP 429)",
+			"keyRejected": "publiczny klucz API został prawdopodobnie odrzucony lub osiągnięto jego limit"
+		},
+		"ownKey": {
+			"denied": "Twój klucz API został odrzucony (HTTP {{status}}), sprawdź jego poprawność, uprawnienia i limit",
+			"limit": "osiągnięto limit zapytań Twojego klucza API (HTTP 429)",
+			"keyRejected": "Twój klucz API został prawdopodobnie odrzucony lub osiągnięto jego limit"
+		}
 	},
+	"ownKeyHint": "Zalecamy używanie własnych kluczy API, aby nie współdzielić limitów z innymi użytkownikami. Dodasz je w: {{path}}.",
 	"missingApiKey": "Mapa „{{name}}” jest niedostępna (brak klucza API). Wybrano domyślną mapę.",
 	"needsKey": {
 		"tooltip": "Ta mapa wymaga klucza API. Dodaj własny w ustawieniach.",

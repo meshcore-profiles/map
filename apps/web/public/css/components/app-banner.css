@@ -65,7 +65,11 @@
 }
 
 #play-banner .app-banner-actions {
-	justify-content: space-between;
+	flex-wrap: wrap;
+}
+
+#play-banner .app-banner-dismiss {
+	margin-right: auto;
 }
 
 .app-banner-actions > * {
@@ -97,9 +101,18 @@
 	color: var(--text-muted);
 }
 
-.app-banner-dismiss:hover {
+.app-banner-releases {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	color: var(--text);
+}
+
+.app-banner-dismiss:hover,
+.app-banner-releases:hover {
 	background: var(--bg-panel-hover);
 	color: var(--text);
+	text-decoration: none;
 }
 
 .app-banner-open {

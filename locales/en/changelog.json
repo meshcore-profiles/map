@@ -1,6 +1,16 @@
 {
 	"entries": [
 		{
+			"version": "0.16.2",
+			"date": "2026-12-22",
+			"changes": [
+				"When a basemap fails to load, a single, clearer message now explains why.",
+				"Refreshed the MeshCore Map app banner and added a link to the GitHub releases.",
+				"Closed sign-ups for the MeshCore Flasher closed alpha.",
+				"Updated dependencies and made minor improvements."
+			]
+		},
+		{
 			"version": "0.16.1",
 			"date": "2026-12-17",
 			"changes": [

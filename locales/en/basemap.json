@@ -4,17 +4,28 @@
 	"loading": "Loading map...",
 	"loaded": "Map loaded",
 	"unavailable": "unavailable",
-	"fallback": "Map \"{{failed}}\" is unavailable: {{reason}}. Using \"{{fallback}}\".",
-	"using": "Map \"{{failed}}\" is unavailable: {{reason}}. Showing \"{{active}}\".",
+	"fallback_one": "The {{failed}} map is unavailable: {{reason}}. Showing {{fallback}} instead.",
+	"fallback_other": "The {{failed}} maps are unavailable: {{reason}}. Showing {{fallback}} instead.",
+	"using": "The {{failed}} map is unavailable: {{reason}}. Showing {{active}} instead.",
 	"allFailed": "No map could be loaded: {{reason}}.",
 	"failure": {
-		"denied": "access denied (HTTP {{status}}), possibly due to an exhausted quota or an invalid API key",
+		"denied": "the server denied access (HTTP {{status}})",
 		"limit": "too many requests (HTTP 429), the limit has probably been reached",
 		"server": "server error (HTTP {{status}})",
 		"network": "no connection to the server",
 		"unknown": "no valid response (possibly due to a request limit or a connection problem)",
-		"keyRejected": "the API key may have been rejected or its quota exhausted"
+		"publicKey": {
+			"denied": "the public API key was rejected (HTTP {{status}}), possibly because its quota is exhausted",
+			"limit": "the public API key has reached its request limit (HTTP 429)",
+			"keyRejected": "the public API key was probably rejected or its quota is exhausted"
+		},
+		"ownKey": {
+			"denied": "your API key was rejected (HTTP {{status}}), check that it is valid and review its permissions and quota",
+			"limit": "your API key has reached its request limit (HTTP 429)",
+			"keyRejected": "your API key was probably rejected or its quota is exhausted"
+		}
 	},
+	"ownKeyHint": "We recommend using your own API keys, so you don't share the limits with other users. Add them in: {{path}}.",
 	"missingApiKey": "The \"{{name}}\" map is unavailable (missing API key). Switched to the default map.",
 	"needsKey": {
 		"tooltip": "This map needs an API key. Add your own in the settings.",
