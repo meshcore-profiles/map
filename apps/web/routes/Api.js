@@ -8,7 +8,7 @@ import { fail, getRegion } from '../utils/api.js';
 import features from '../config/features.js';
 import { PROFILES_URL } from '../config/profiles.js';
 import getNodeProfile, { getProfileKeys } from '../services/nodeProfile.js';
-import { nodeProfile as nodeProfileLimiter, statsHistory as statsHistoryLimiter } from '../middlewares/ratelimit.js';
+import { nodeProfile as nodeProfileLimiter, statsHistory as statsHistoryLimiter } from '../middleware/ratelimit.js';
 import StatsDaily from '../../../global/database/models/statsDaily.model.js';
 
 const router = Router();

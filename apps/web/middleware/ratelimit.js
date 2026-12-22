@@ -1,4 +1,4 @@
-import createRateLimit from '../../../global/middlewares/rateLimit.js';
+import createRateLimit from '../../../global/middleware/rateLimit.js';
 import HttpError from '../utils/httpError.js';
 import { fail } from '../utils/api.js';
 

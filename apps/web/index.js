@@ -52,14 +52,14 @@ import MongooseConnection from '../../global/database/mongoose.js';
 import RedisClient from '../../global/services/redis.js';
 
 // Middleware imports
-import timeout from './middlewares/timeout.js';
-import logger from '../../global/middlewares/morgan.js';
-import * as limiter from './middlewares/ratelimit.js';
-import language from './middlewares/language.js';
-import languageNegotiation from './middlewares/languageNegotiation.js';
+import timeout from './middleware/timeout.js';
+import logger from '../../global/middleware/morgan.js';
+import * as limiter from './middleware/ratelimit.js';
+import language from './middleware/language.js';
+import languageNegotiation from './middleware/languageNegotiation.js';
 import { detectLanguagePrefix, isLanguageAgnosticPath } from '../../global/utils/languageResolver.js';
 import { SUPPORTED } from '../../global/services/i18n.js';
-import noindex from '../../global/middlewares/noindex.js';
+import noindex from '../../global/middleware/noindex.js';
 import AppLinksRouter from './routes/AppLinks.js';
 
 import HttpError from './utils/httpError.js';

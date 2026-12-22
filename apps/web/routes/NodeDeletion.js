@@ -1,5 +1,5 @@
 import express from 'express';
-import * as limiter from '../middlewares/ratelimit.js';
+import * as limiter from '../middleware/ratelimit.js';
 import verifyTurnstile from '../services/turnstile.js';
 import { buildDeletionMailUrl } from '@meshcore-map/core/deletion';
 import { fail } from '../utils/api.js';
