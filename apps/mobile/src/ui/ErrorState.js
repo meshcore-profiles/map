@@ -25,7 +25,6 @@ const styles = StyleSheet.create({
 	rows: { gap: spacing.sm, paddingVertical: spacing.md },
 	rowLabel: { ...typography.secondary, color: colors.onAccent, opacity: 0.75 },
 	rowValue: { ...typography.secondary, color: colors.onAccent, fontWeight: '600', flex: 1, textAlign: 'right' },
-	details: { borderRadius: radius.md, backgroundColor: `${colors.shadow}40` },
 	detailsTitle: { ...typography.action, color: colors.onAccent, padding: spacing.md, borderBottomWidth: 1, borderBottomColor: `${colors.onAccent}33` },
 	detailsText: { ...typography.mono, color: colors.onAccent, fontSize: 12, lineHeight: 18, padding: spacing.md },
 	toggle: { minHeight: MIN_TOUCH, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: spacing.sm, borderTopWidth: 1, borderTopColor: `${colors.onAccent}33` },
@@ -39,7 +38,7 @@ const CopyButton = ({ text, labels }) => {
 
 	const copy = async () => {
 		try {
-			await Clipboard.setStringAsync(text);
+			if (!await Clipboard.setStringAsync(text)) throw new Error('Clipboard write failed');
 			setStatus('copied');
 		} catch (err) {
 			console.warn('Error details not copied:', err.message);
@@ -68,7 +67,7 @@ const Details = ({ title, text, labels }) => {
 	const [expanded, setExpanded] = useState(false);
 
 	return (
-		<View style={styles.details}>
+		<View style={styles.card}>
 			<Text style={styles.detailsTitle}>{title}</Text>
 			<Text style={styles.detailsText} numberOfLines={expanded ? undefined : PREVIEW_LINES} selectable>{text}</Text>
 			<Touchable style={styles.toggle} onPress={() => setExpanded(current => !current)} accessibilityState={{ expanded }}>

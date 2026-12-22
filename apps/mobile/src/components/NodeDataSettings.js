@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
-import { NODES_MAX_AGE_MS } from '@meshcore-map/core/nodes-refresh';
-import { isSyncing } from '@meshcore-map/core/nodes-sync';
+import { nodesRefreshMinutes } from '@meshcore-map/core/nodes-refresh';
+import { hasSyncFailed, isSyncing } from '@meshcore-map/core/nodes-sync';
+import { REGIONS } from '@meshcore-map/core/sites';
 import { readCachedInfo } from '../data/nodesRepository';
 import { refreshRadioPresets, useRadioPresetsState } from '../data/radioPresets';
 import { useI18n } from '../i18n';
@@ -15,9 +16,6 @@ import { Button } from '../ui/Button';
 import { Option } from '../ui/Choice';
 import { Hint } from '../ui/Field';
 import { Setting } from '../ui/Section';
-
-const MINUTE_MS = 60 * 1000;
-const REGIONS = ['pl', 'all'];
 
 const styles = StyleSheet.create({
 	root: { gap: spacing.sm },
@@ -52,7 +50,7 @@ export const NodeDataSettings = () => {
 	const copies = useSavedCopies(fetchedAt, status.phase);
 	const radio = useRadioPresetsState();
 	const syncing = isSyncing(status);
-	const failed = status.phase === 'failed' && !status.canceled;
+	const failed = hasSyncFailed(status);
 
 	const describe = region => {
 		const copy = copies[region];
@@ -88,7 +86,7 @@ export const NodeDataSettings = () => {
 			{status.phase === 'downloading'
 				? <Button variant="ghost" label={t(status.update ? 'mobile:nodeData.cancelUpdate' : 'mobile:nodeData.cancel')} onPress={sync.cancel} />
 				: <Button variant="secondary" label={t('mobile:nodeData.refresh')} disabled={syncing} onPress={refreshAll} />}
-			<Hint>{t('mobile:nodeData.auto', { minutes: NODES_MAX_AGE_MS[settings.region] / MINUTE_MS })}</Hint>
+			<Hint>{t('mobile:nodeData.auto', { minutes: nodesRefreshMinutes(settings.region) })}</Hint>
 			<Setting label={t('mobile:presets.title')}>
 				<Hint>{describePresets()}</Hint>
 				<Hint>{t('mobile:presets.auto')}</Hint>

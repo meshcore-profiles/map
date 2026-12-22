@@ -1,32 +1,30 @@
-import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
+import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
 import { setApiRegion } from '../config';
 import { setUserAgentRegion } from '../data/http';
 import { updateMapHeaders } from '../data/mapRequests';
 import { createDefaultSettings, loadSettings, saveSettings } from '../storage/settings';
 import { setHapticsEnabled } from '../ui/haptics';
+import { useDebouncedSave } from './useDebouncedSave';
 
 const SettingsContext = createContext(null);
 const SAVE_DEBOUNCE_MS = 300;
+
+const save = settings => saveSettings(settings).catch(err => console.error('Failed to save settings:', err));
 
 export const SettingsProvider = ({ children }) => {
 	const [settings, setSettings] = useState(createDefaultSettings);
 	const [ready, setReady] = useState(false);
 	// The setup guide opened again from the settings. Not saved, and the setup stays done: closing the app mid-guide leaves everything as it was.
 	const [guideOpen, setGuideOpen] = useState(false);
-	const saveTimer = useRef(null);
+	const scheduleSave = useDebouncedSave(save, SAVE_DEBOUNCE_MS);
 
 	useEffect(() => {
-		loadSettings().then(setSettings).finally(() => setReady(true));
+		loadSettings().then(setSettings).catch(err => console.error('Failed to load settings:', err)).finally(() => setReady(true));
 	}, []);
 
 	useEffect(() => {
-		if (!ready) return undefined;
-
-		clearTimeout(saveTimer.current);
-		saveTimer.current = setTimeout(() => saveSettings(settings).catch(err => console.error('Failed to save settings:', err)), SAVE_DEBOUNCE_MS);
-
-		return () => clearTimeout(saveTimer.current);
-	}, [settings, ready]);
+		if (ready) scheduleSave(settings);
+	}, [settings, ready, scheduleSave]);
 
 	useEffect(() => {
 		setHapticsEnabled(settings.haptics);

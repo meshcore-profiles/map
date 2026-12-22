@@ -39,6 +39,8 @@ export const SITES = {
 	},
 };
 
+export const REGIONS = Object.keys(SITES);
+
 // Leaflet counts zoom levels for 256 px tiles and MapLibre for 512 px ones, so the same view is one level lower there.
 export const toMaplibreView = ({ lat, lon, zoom }) => ({ center: [lon, lat], zoom: zoom - 1 });
 

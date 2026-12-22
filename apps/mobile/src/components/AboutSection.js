@@ -1,17 +1,16 @@
 import { version as reactVersion } from 'react';
 import { Platform, StyleSheet, View } from 'react-native';
-import * as Clipboard from 'expo-clipboard';
 import { GITHUB_URL } from '@meshcore-map/core/sites';
 import { APP_VERSION, BUILD, MAPLIBRE_VERSION, SDK_VERSION } from '../config';
 import { useI18n } from '../i18n';
 import { useAppConfig } from '../state/AppConfigContext';
+import { useCopy } from '../state/useCopy';
 import { colors, spacing } from '../theme';
 import { Button } from '../ui/Button';
 import { ValueRow } from '../ui/Layout';
 import { openLink } from '../ui/openLink';
 import { Collapsible, Group } from '../ui/Section';
 import { TextLink } from '../ui/TextLink';
-import { useToast } from '../ui/Toast';
 import { PrivacyPolicyButton } from './PrivacyPolicyButton';
 
 const styles = StyleSheet.create({
@@ -74,13 +73,12 @@ const rows = facts => facts.map(([name, value]) => <ValueRow key={name} label={n
 
 export const AboutSection = ({ onOpenPage }) => {
 	const { t } = useI18n();
-	const showToast = useToast();
+	const copy = useCopy();
 	const { author, versions, details } = useFacts();
 
-	const copy = async () => {
+	const copyFacts = () => {
 		const lines = [author, ...versions, ...details.flat()].map(([name, value]) => `${name}: ${value}`);
-		await Clipboard.setStringAsync(['MeshCore Map', ...lines].join('\n'));
-		showToast(t('common:clipboard.copied'));
+		void copy(['MeshCore Map', ...lines].join('\n'));
 	};
 
 	return (
@@ -98,7 +96,7 @@ export const AboutSection = ({ onOpenPage }) => {
 				<View style={styles.groups}>
 					{details.map(group => <View key={group[0][0]} style={styles.rows}>{rows(group)}</View>)}
 				</View>
-				<Button variant="secondary" icon="copy" label={t('mobile:info.app.copy')} onPress={copy} />
+				<Button variant="secondary" icon="copy" label={t('mobile:info.app.copy')} onPress={copyFacts} />
 			</Collapsible>
 			<View key="links" style={styles.rows}>
 				<Button variant="secondary" label={t('mobile:info.app.license')} onPress={() => onOpenPage('license')} />

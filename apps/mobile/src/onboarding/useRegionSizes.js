@@ -1,9 +1,8 @@
 import { useEffect, useState } from 'react';
 import { formatBytes } from '@meshcore-map/core/node-utils';
+import { REGIONS } from '@meshcore-map/core/sites';
 import { fetchRegionInfo } from '../data/nodesRepository';
 import { useI18n } from '../i18n';
-
-export const REGIONS = ['pl', 'all'];
 
 // What each node set transfers and what it takes on the phone once unpacked, as the server reports it: { pl: { transfer, stored }, all }.
 // "unknown size" until known.

@@ -1,9 +1,15 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { NODES_MAX_AGE_MS, NODES_RETRY_AFTER_MS } from '../src/nodes-refresh.js';
-import { createNodesSync, isSyncing } from '../src/nodes-sync.js';
+import { createNodesSync, hasSyncFailed, isSyncing } from '../src/nodes-sync.js';
 
 const NOW = Date.parse('2026-12-04T12:00:00Z');
+
+test('a canceled download does not count as a failed one', () => {
+	assert.equal(hasSyncFailed({ phase: 'failed' }), true);
+	assert.equal(hasSyncFailed({ phase: 'failed', canceled: true }), false);
+	assert.equal(hasSyncFailed({ phase: 'idle' }), false);
+});
 
 const copyOf = (count, fetchedAt) => ({ nodes: new Array(count).fill({}), byType: {}, radioOptions: {}, fetchedAt });
 

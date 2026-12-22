@@ -71,19 +71,35 @@ export const SegmentedControl = ({ options, value, onChange, style }) => {
 	);
 };
 
+const STEP_ACTIONS = [{ name: 'decrement' }, { name: 'increment' }];
+
+// A screen reader takes it for one adjustable value, not two unnamed buttons.
 export const Stepper = ({ value, min, max, onChange, label }) => {
-	const step = next => {
+	const step = change => {
+		const next = Math.min(max, Math.max(min, value + change));
 		if (next === value) return;
 
 		haptics.select();
 		onChange(next);
 	};
 
+	const button = (sign, change) => (
+		<Touchable haptic={null} style={styles.stepButton} onPress={() => step(change)} importantForAccessibility="no"><Text style={styles.stepText}>{sign}</Text></Touchable>
+	);
+
 	return (
-		<View style={styles.stepper} accessibilityLabel={label}>
-			<Touchable haptic={null} style={styles.stepButton} onPress={() => step(Math.max(min, value - 1))} accessibilityLabel="-"><Text style={styles.stepText}>-</Text></Touchable>
+		<View
+			style={styles.stepper}
+			accessible
+			accessibilityRole="adjustable"
+			accessibilityLabel={label}
+			accessibilityValue={{ min, max, now: value }}
+			accessibilityActions={STEP_ACTIONS}
+			onAccessibilityAction={({ nativeEvent }) => step(nativeEvent.actionName === 'increment' ? 1 : -1)}
+		>
+			{button('-', -1)}
 			<Text style={styles.stepValue}>{value}</Text>
-			<Touchable haptic={null} style={styles.stepButton} onPress={() => step(Math.min(max, value + 1))} accessibilityLabel="+"><Text style={styles.stepText}>+</Text></Touchable>
+			{button('+', 1)}
 		</View>
 	);
 };

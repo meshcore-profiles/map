@@ -7,6 +7,9 @@ const IDLE = { phase: 'idle' };
 
 export const isSyncing = status => status.phase === 'reading' || status.phase === 'downloading';
 
+// A download the user canceled ends in the same phase, but it is not an error.
+export const hasSyncFailed = status => status.phase === 'failed' && !status.canceled;
+
 // readCached(region) resolves to the saved copy or null. download(region, { signal, onProgress, onProcessing, keptCount }) saves and resolves to a new copy;
 // keptCount() is the node count of the copy a much smaller set must not replace (0: any set is accepted). A copy is { nodes, byType, radioOptions, fetchedAt }.
 //

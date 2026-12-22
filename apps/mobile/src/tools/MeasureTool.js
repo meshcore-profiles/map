@@ -1,6 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
-import * as Clipboard from 'expo-clipboard';
 import { formatDistance, pathSegments, totalDistance } from '@meshcore-map/core/geo';
 import { buildMeasureQuery } from '@meshcore-map/core/links';
 import { buildMeshCorePath, MEASURE_LABEL_MODES, measureLabelModeKey, measurePointLabel, PATH_HASH_SIZES } from '@meshcore-map/core/measure';
@@ -9,6 +8,7 @@ import { indexOfSamePoint, pointFromLink } from '@meshcore-map/core/points';
 import { useI18n } from '../i18n';
 import { useSettings } from '../state/SettingsContext';
 import { useTheme } from '../state/ThemeContext';
+import { useCopy } from '../state/useCopy';
 import { useShareLink } from '../state/useShareLink';
 import { Button } from '../ui/Button';
 import { ErrorText, Hint } from '../ui/Field';
@@ -17,7 +17,6 @@ import { Dropdown } from '../ui/Dropdown';
 import { Icon } from '../ui/Icon';
 import { ActionRow } from '../ui/Layout';
 import { Heading } from '../ui/Section';
-import { useToast } from '../ui/Toast';
 import { ToolPanel } from '../ui/ToolPanel';
 import { Touchable } from '../ui/Touchable';
 import { card, colors, CONTROL_HEIGHT, MIN_TOUCH, radius, spacing, tint, typography } from '../theme';
@@ -57,19 +56,19 @@ const styles = StyleSheet.create({
 	pathRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
 	path: { flex: 1, minHeight: CONTROL_HEIGHT, justifyContent: 'center', borderRadius: radius.md, backgroundColor: colors.chip, paddingHorizontal: spacing.md, paddingVertical: spacing.sm },
 	pathText: { ...typography.mono, color: colors.blue },
-	note: typography.secondary,
 });
 
 const COLOR = colors.blue;
+
 export const MeasureTool = ({ ctx }) => {
 	const { t } = useI18n();
 	const { initial, nodes, setOverlay, setPicker, fitTo, onClose } = ctx;
 	const [points, setPoints] = useState(() => initial?.map(point => pointFromLink(point, nodes)) ?? []);
 	const { settings, update } = useSettings();
 	const { measureLabelMode: labelMode, measureHashSize: hashSize } = settings;
+	const copy = useCopy();
 	const share = useShareLink();
 	const { accent, accentBright } = useTheme();
-	const showToast = useToast();
 
 	// Tapping a point again takes it off, as on the website, so one place is never measured to itself.
 	useMapPicker(setPicker, point => setPoints(current => {
@@ -96,11 +95,6 @@ export const MeasureTool = ({ ctx }) => {
 	const showPoint = ({ lat, lng }) => fitTo(boundsOf([{ lat: lat - POINT_MARGIN, lng: lng - POINT_MARGIN }, { lat: lat + POINT_MARGIN, lng: lng + POINT_MARGIN }]));
 	const nameOf = (p, i) => labelMode === 'name' && !p.label && p.key ? truncateKey(p.key) : labelOf(p, i);
 	const meshPath = buildMeshCorePath(points, hashSize);
-
-	const copyPath = async () => {
-		await Clipboard.setStringAsync(meshPath.text);
-		showToast(t('measure:path.copied'));
-	};
 
 	const footer = (
 		<ActionRow>
@@ -162,13 +156,13 @@ export const MeasureTool = ({ ctx }) => {
 									<View style={styles.pathRow}>
 										{/* Zero-width spaces let a long path wrap between hops, not inside one; the button copies the text without them. */}
 										<View style={styles.path}><Text style={styles.pathText}>{meshPath.text.replaceAll(',', ',\u200b')}</Text></View>
-										<Button variant="secondary" icon="copy" label={t('common:copy')} onPress={copyPath} />
+										<Button variant="secondary" icon="copy" label={t('common:copy')} onPress={() => copy(meshPath.text, t('measure:path.copied'))} />
 									</View>
-									<Hint style={styles.note}>{t('measure:path.desc')}</Hint>
+									<Hint>{t('measure:path.desc')}</Hint>
 									{meshPath.tooLong && <ErrorText>{t('measure:path.tooLong', { max: meshPath.maxHops })}</ErrorText>}
-									{!meshPath.tooLong && meshPath.skipped > 0 && <Hint style={styles.note}>{t('measure:path.skipped', { count: meshPath.skipped })}</Hint>}
+									{!meshPath.tooLong && meshPath.skipped > 0 && <Hint>{t('measure:path.skipped', { count: meshPath.skipped })}</Hint>}
 								</>
-							) : <Hint style={styles.note}>{t('measure:path.empty')}</Hint>}
+							) : <Hint>{t('measure:path.empty')}</Hint>}
 						</View>
 					</View>
 				</>

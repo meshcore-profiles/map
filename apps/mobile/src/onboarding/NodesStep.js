@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { StyleSheet } from 'react-native';
-import { NODES_MAX_AGE_MS } from '@meshcore-map/core/nodes-refresh';
+import { nodesRefreshMinutes } from '@meshcore-map/core/nodes-refresh';
 import { isSyncing } from '@meshcore-map/core/nodes-sync';
 import { useI18n } from '../i18n';
 import { useNodes, useNodesStatus } from '../state/NodesContext';
@@ -17,8 +17,6 @@ import { PresetsStatus } from './PresetsStatus';
 import { RegionPicker } from './RegionPicker';
 import { StepLayout } from './StepLayout';
 import { useRegionSizes } from './useRegionSizes';
-
-const MINUTE_MS = 60 * 1000;
 
 const styles = StyleSheet.create({
 	source: { ...typography.secondary, textAlign: 'center' },
@@ -88,7 +86,7 @@ export const NodesStep = ({ progress, offerRegion, nextLabel, onNext }) => {
 				<Facts rows={[
 					[t('onboarding:facts.transfer'), sizes[region].transfer],
 					[t('onboarding:facts.stored'), sizes[region].stored],
-					[t('onboarding:facts.refresh'), t('onboarding:facts.refreshEvery', { minutes: NODES_MAX_AGE_MS[region] / MINUTE_MS })],
+					[t('onboarding:facts.refresh'), t('onboarding:facts.refreshEvery', { minutes: nodesRefreshMinutes(region) })],
 					[t('onboarding:facts.free'), free],
 				]} />
 			)}

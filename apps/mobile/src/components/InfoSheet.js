@@ -4,8 +4,8 @@ import { CLUSTER_TIERS } from '@meshcore-map/core/clusters';
 import { NODE_TYPE_COLORS } from '@meshcore-map/core/colors';
 import { toMegabytes } from '@meshcore-map/core/map-cache';
 import { NODE_STATUSES, NODE_TYPE_KEYS, NODE_TYPES, STATUS_AGE_DAYS } from '@meshcore-map/core/nodes';
-import { NODES_MAX_AGE_MS } from '@meshcore-map/core/nodes-refresh';
-import { isSyncing } from '@meshcore-map/core/nodes-sync';
+import { nodesRefreshMinutes } from '@meshcore-map/core/nodes-refresh';
+import { hasSyncFailed, isSyncing } from '@meshcore-map/core/nodes-sync';
 import { getApiHost, APP_LICENSE, ICON_LICENSES } from '../config';
 import { useRadioPresetsState } from '../data/radioPresets';
 import { useI18n } from '../i18n';
@@ -24,7 +24,6 @@ import { AboutSection } from './AboutSection';
 import { Changelog } from './Changelog';
 import { NODE_IMAGES } from './nodeImages';
 
-const MINUTE_MS = 60 * 1000;
 const SYMBOL_BOX = 36;
 const MARKER_SIZE = 30;
 const CLUSTER = CLUSTER_TIERS[0];
@@ -77,7 +76,7 @@ const DataGroup = () => {
 	const status = useNodesStatus();
 	const radio = useRadioPresetsState();
 	const { areas } = useOfflineAreas();
-	const failed = status.phase === 'failed' && !status.canceled;
+	const failed = hasSyncFailed(status);
 	const presetCount = radio.presets?.length ?? 0;
 	const areaBytes = areas.reduce((sum, area) => sum + area.bytes, 0);
 
@@ -91,7 +90,7 @@ const DataGroup = () => {
 		<Group title={t('mobile:info.data.title')}>
 			<ValueRow key="nodes" label={t('mobile:info.data.nodes')} value={t('mobile:info.data.nodesValue', { nodes: formatNumber(nodes.length), region: t(`mobile:info.data.region.${region}`) })} />
 			<ValueRow key="downloaded" label={t('mobile:info.data.downloaded')} value={fetchedAt ? formatDownload(fetchedAt) : t('mobile:nodeData.missing')} />
-			<ValueRow key="refresh" label={t('mobile:info.data.refresh')} value={t('mobile:info.data.every', { minutes: NODES_MAX_AGE_MS[region] / MINUTE_MS })} />
+			<ValueRow key="refresh" label={t('mobile:info.data.refresh')} value={t('mobile:info.data.every', { minutes: nodesRefreshMinutes(region) })} />
 			{(isSyncing(status) || failed) && <ValueRow key="state" label={t('mobile:info.data.state')} value={t(failed ? 'mobile:info.data.failed' : 'mobile:info.data.updating')} error={failed} />}
 			<ValueRow key="presets" label={t('mobile:info.data.presets')} value={presets()} />
 			<ValueRow key="maps" label={t('mobile:info.data.maps')} value={areas.length ? t('mobile:info.data.areas', { count: areas.length, areas: formatNumber(areas.length), size: toMegabytes(areaBytes) }) : t('mobile:info.data.none')} />

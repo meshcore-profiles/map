@@ -1,9 +1,9 @@
 import { CLUSTERING_ZOOM, NODE_TYPES, parseDay } from './nodes.js';
 import { RADIO_FILTER_KEYS } from './radio-filter-utils.js';
+import { REGIONS } from './sites.js';
 
 const MAX_LIST_ITEMS = 200;
 const RADIO_TOKEN_PATTERN = /^(?:\d{1,5}(?:\.\d{1,3})?|unknown)$/;
-const REGIONS = ['pl', 'all'];
 
 const SHARE_KEYS = ['types', 'updated', 'added', 'cluster', 'region', ...RADIO_FILTER_KEYS];
 

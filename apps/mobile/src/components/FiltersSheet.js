@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useDeferredValue, useEffect, useMemo, useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import { NODE_TYPE_COLORS } from '@meshcore-map/core/colors';
 import { buildFilterParams } from '@meshcore-map/core/filter-share';
@@ -101,7 +101,9 @@ export const FiltersSheet = ({ filters, byType, radioOptions, total, onApply, on
 	const [draft, setDraft] = useState(filters);
 	const [freqQuery, setFreqQuery] = useState('');
 
-	const { nodeFilter: types, radioFilters: radio, fromDate: updatedSince, fromInsertDate: addedSince } = draft;
+	// Counting goes over the whole node set, so it follows the draft without holding up the tap that changed it.
+	const { nodeFilter: types, radioFilters: radio, fromDate: updatedSince, fromInsertDate: addedSince } = useDeferredValue(draft);
+	const radioValues = useMemo(() => Object.fromEntries(RADIO_FILTER_KEYS.map(key => [key, [...radioOptions[key] ?? []].sort(compareRadioValues)])), [radioOptions]);
 	const matching = useMemo(() => collectFilteredNodes({ nodeFilter: types, radioFilters: radio, fromDate: updatedSince, fromInsertDate: addedSince }, byType).length, [types, radio, updatedSince, addedSince, byType]);
 
 	const toggleType = type => setDraft(current => ({
@@ -157,7 +159,7 @@ export const FiltersSheet = ({ filters, byType, radioOptions, total, onApply, on
 			<View style={styles.section}>
 				<Heading>{t('filters:radio.title')}</Heading>
 				{RADIO_FILTER_KEYS.map(key => {
-					const values = [...radioOptions[key] ?? []].sort(compareRadioValues);
+					const values = radioValues[key];
 					const isFreq = key === 'freq';
 
 					return (

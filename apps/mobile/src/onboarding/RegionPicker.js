@@ -1,9 +1,9 @@
 import { StyleSheet, Text, View } from 'react-native';
+import { REGIONS } from '@meshcore-map/core/sites';
 import { useI18n } from '../i18n';
 import { typography } from '../theme';
 import { SegmentedControl } from '../ui/Choice';
 import { InfoCard, translucent } from './parts';
-import { REGIONS } from './useRegionSizes';
 
 const styles = StyleSheet.create({
 	disabled: { opacity: 0.5 },

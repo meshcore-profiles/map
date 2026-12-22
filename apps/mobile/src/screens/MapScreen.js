@@ -147,7 +147,6 @@ export const MapScreen = () => {
 		configureMapCache();
 	}, []);
 
-
 	const location = useLiveLocation();
 	const startPlacing = useCallback(() => {
 		closeSheet();

@@ -4,6 +4,7 @@
 const MINUTE = 60 * 1000;
 
 export const NODES_MAX_AGE_MS = { pl: 10 * MINUTE, all: 30 * MINUTE };
+export const nodesRefreshMinutes = region => NODES_MAX_AGE_MS[region] / MINUTE;
 // After a failed automatic download the saved copy is used for this long before the next try.
 export const NODES_RETRY_AFTER_MS = 2 * MINUTE;
 // A link to a node missing from the copy is worth a download once the copy is older than the interval the server refreshes its data at.

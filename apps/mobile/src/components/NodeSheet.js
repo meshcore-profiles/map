@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react';
 import { Linking, Share, StyleSheet, Text, View } from 'react-native';
-import * as Clipboard from 'expo-clipboard';
 import { NODE_TYPE_COLORS, STATUS_COLORS } from '@meshcore-map/core/colors';
 import { buildContactUrl } from '@meshcore-map/core/contact';
 import { CONTACT_ADDABLE_TYPES, NODE_TYPE_KEYS, formatTimeAgo } from '@meshcore-map/core/nodes';
@@ -12,10 +11,10 @@ import { useRadioPresets } from '../data/radioPresets';
 import { useI18n } from '../i18n';
 import { NodeDeletionDialog } from './NodeDeletionDialog';
 import { useTheme } from '../state/ThemeContext';
+import { useCopy } from '../state/useCopy';
 import { card, colors, MIN_TOUCH, NODE_TYPE_ICONS, radius, spacing, typography } from '../theme';
 import { Button } from '../ui/Button';
 import { useDialog } from '../ui/Dialog';
-import { useToast } from '../ui/Toast';
 import { Icon } from '../ui/Icon';
 import { ActionRow } from '../ui/Layout';
 import { QrCode } from '../ui/QrCode';
@@ -96,7 +95,7 @@ const Preset = ({ node }) => {
 const NodePanel = ({ node, visible, onClose, onExited }) => {
 	const { t } = useI18n();
 	const { accentBright } = useTheme();
-	const showToast = useToast();
+	const copy = useCopy();
 	const [deleting, setDeleting] = useState(false);
 	const dialog = useDialog();
 
@@ -105,11 +104,6 @@ const NodePanel = ({ node, visible, onClose, onExited }) => {
 	}, [node.public_key]);
 
 	const radio = RADIO_DISPLAY_ORDER.filter(key => node.radio[key] !== 'unknown');
-
-	const copyKey = async () => {
-		await Clipboard.setStringAsync(node.public_key);
-		showToast(t('common:clipboard.copied'));
-	};
 
 	const share = () => Share.share({ message: `${node.adv_name}\n${getApiBase()}/?node=${node.public_key}` }).catch(err => console.warn('Share failed:', err.message));
 
@@ -153,7 +147,7 @@ const NodePanel = ({ node, visible, onClose, onExited }) => {
 						))}
 					</View>
 				)}
-				<Tooltip text={t('node:actions.copyPublicKeyTooltip')} style={styles.key} onPress={copyKey} accessibilityRole="button" accessibilityLabel={t('node:actions.copyPublicKeyTooltip')}>
+				<Tooltip text={t('node:actions.copyPublicKeyTooltip')} style={styles.key} onPress={() => copy(node.public_key)} accessibilityRole="button" accessibilityLabel={t('node:actions.copyPublicKeyTooltip')}>
 					<Text style={styles.keyText} numberOfLines={1}>{truncateKey(node.public_key, 12)}</Text>
 					<View style={styles.copy}>
 						<Icon name="copy" size={18} color={accentBright} />

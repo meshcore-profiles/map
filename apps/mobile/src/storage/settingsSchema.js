@@ -3,7 +3,7 @@ import { sanitizeLocation } from '@meshcore-map/core/home-location';
 import { DEFAULT_PATH_HASH_SIZE, MEASURE_LABEL_MODES, PATH_HASH_SIZES } from '@meshcore-map/core/measure';
 import { normalizeMapLanguage } from '@meshcore-map/core/map-language';
 import { CLUSTERING_ZOOM, createDefaultFilters } from '@meshcore-map/core/nodes';
-import { regionForLocale } from '@meshcore-map/core/sites';
+import { REGIONS, regionForLocale } from '@meshcore-map/core/sites';
 
 export const createDefaultSettings = locale => ({
 	onboardingDone: false,
@@ -48,7 +48,7 @@ export const sanitizeSettings = (saved, locale) => {
 		onboardingDone: saved ? saved.onboardingDone !== false : false,
 		location: sanitizeLocation(saved?.location),
 		// First launch (or an unusable value): the scope follows the device region, like each site defaults to its own.
-		region: saved?.region === 'all' || saved?.region === 'pl' ? saved.region : defaults.region,
+		region: REGIONS.includes(saved?.region) ? saved.region : defaults.region,
 		language: ['auto', 'pl', 'en'].includes(saved?.language) ? saved.language : 'auto',
 		basemap: normalizeBasemapSelection(saved?.basemap),
 		apiKeys: sanitizeCustomApiKeys(saved?.apiKeys),

@@ -42,9 +42,14 @@ export const useNodeSelection = ({ cameraRef, byKey, camera }) => {
 
 		if (properties.cluster) {
 			haptics.tap();
-			const zoom = await sourceRef.current?.getClusterExpansionZoom(properties.cluster_id);
-			const [lng, lat] = feature.geometry.coordinates;
-			if (zoom != null) cameraRef.current?.flyTo({ center: [lng, lat], zoom: zoom + 0.5, padding: NO_PADDING, duration: motionDuration(500) });
+			try {
+				const zoom = await sourceRef.current?.getClusterExpansionZoom(properties.cluster_id);
+				const [lng, lat] = feature.geometry.coordinates;
+				if (zoom != null) cameraRef.current?.flyTo({ center: [lng, lat], zoom: zoom + 0.5, padding: NO_PADDING, duration: motionDuration(500) });
+			} catch (err) {
+				// The clusters may have been rebuilt since the tap, and then the source no longer knows this one.
+				console.warn('Cluster not expanded:', err.message);
+			}
 			return;
 		}
 

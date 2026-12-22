@@ -1,15 +1,9 @@
 import { useCallback } from 'react';
-import * as Clipboard from 'expo-clipboard';
 import { getApiBase } from '../config';
-import { useI18n } from '../i18n';
-import { useToast } from '../ui/Toast';
+import { useCopy } from './useCopy';
 
 export const useShareLink = () => {
-	const { t } = useI18n();
-	const showToast = useToast();
+	const copy = useCopy();
 
-	return useCallback(async (query, message = t('common:clipboard.copied')) => {
-		await Clipboard.setStringAsync(`${getApiBase()}/?${query}`);
-		showToast(message);
-	}, [showToast, t]);
+	return useCallback((query, message) => copy(`${getApiBase()}/?${query}`, message), [copy]);
 };
