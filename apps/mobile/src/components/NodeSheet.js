@@ -5,7 +5,7 @@ import { NODE_TYPE_COLORS, STATUS_COLORS } from '@meshcore-map/core/colors';
 import { buildContactUrl } from '@meshcore-map/core/contact';
 import { CONTACT_ADDABLE_TYPES, NODE_TYPE_KEYS, formatTimeAgo } from '@meshcore-map/core/nodes';
 import { truncateKey } from '@meshcore-map/core/node-utils';
-import { radioPresetName } from '@meshcore-map/core/presets';
+import { radioPresetName } from '@meshcore-map/core/radio-preset-utils';
 import { formatRadioValue, RADIO_DISPLAY_ORDER } from '@meshcore-map/core/radio-filter-utils';
 import { getApiBase } from '../config';
 import { useRadioPresets } from '../data/radioPresets';

@@ -4,7 +4,7 @@ import { BANDWIDTHS, buildRayPoints, computeCoverage, COVERAGE_DEFAULTS, MAX_RAN
 import { destinationPoint, formatDistance } from '@meshcore-map/core/geo';
 import { buildCoverageQuery } from '@meshcore-map/core/links';
 import { pointFromLink } from '@meshcore-map/core/points';
-import { findPreset } from '@meshcore-map/core/presets';
+import { findPreset } from '@meshcore-map/core/radio-preset-utils';
 import { getElevations } from '../data/appConfig';
 import { useRadioPresets } from '../data/radioPresets';
 import { useI18n } from '../i18n';
@@ -24,7 +24,7 @@ import { boundsOf, pointFeature } from './pathFeatures';
 import { PointField } from './PointField';
 import { ToolHelp } from './ToolHelp';
 import { useMapPicker } from './useMapPicker';
-import { useOnMount, useOverlayCleanup, usePointInput, useTask } from './hooks';
+import { useOnMount, useOverlayCleanup, usePointInput, useTask } from './toolHooks';
 
 const styles = StyleSheet.create({
 	// Aligned to the bottom, so the inputs of a row stay level when one label takes two lines.

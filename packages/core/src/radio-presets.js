@@ -1,6 +1,6 @@
 // The radio presets the app names node settings by and fills the coverage tool with. The copy saved on the device is used at once, with or without a
 // network, and only a usable list ever replaces it. Reading, saving and fetching are passed in.
-import { normalizeRadioPresets } from './presets.js';
+import { normalizeRadioPresets } from './radio-preset-utils.js';
 
 const MINUTE = 60 * 1000;
 
