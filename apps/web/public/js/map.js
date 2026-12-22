@@ -1,7 +1,7 @@
-/* global L */
+import { ScaleControl } from 'maplibre-gl';
 import * as ntools from './node-utils.js';
 import { CLUSTERING_ZOOM, collectFilteredNodes as collectFilteredNodesCore, countByType, createDefaultFilters } from '/core/nodes.js';
-import { parseCoverage, parseMeasure, parsePreviewNodes, parseRoute, parseTerrain } from '/core/links.js';
+import { parseCoverage, parseMeasure, parsePreviewNodes, parseRoute, parseTerrain, parseView } from '/core/links.js';
 import { readStored, readStoredJson, writeStored } from './storage.js';
 import { t } from './i18n.js';
 import { initApiKeySettings } from './api-keys.js';
@@ -27,6 +27,9 @@ import { initCoverageTool } from './coverage.js';
 import { getShareUrl, timeAgo } from './node-popup.js';
 import { getPresets } from './radio-presets.js';
 import { copyText, escapeHtml } from './pathtools.js';
+import { createMap } from './create-map.js';
+import { fitPoints, getCenter, getZoom, moveTo, onBackgroundClick } from './map-view.js';
+import { createOverlays } from './overlays.js';
 import { initBasemapManager } from './basemap-manager.js';
 import { showToast, updateToast, showActionToast, dismissToast } from './toast.js';
 import { apiUrl, initNodeDownload } from './node-download.js';
@@ -40,29 +43,16 @@ import { positionDropdown } from './dropdown-position.js';
 const urlParams = Object.fromEntries(new URLSearchParams(location.search));
 let initialView = window.MAP_CONFIG.defaultView;
 let rememberView = readFlag('rememberView', false);
-if (Number(urlParams.lat) && Number(urlParams.lon) && Number(urlParams.zoom)) {
-	initialView = urlParams;
+const linkedView = parseView(urlParams);
+if (linkedView?.zoom) {
+	initialView = linkedView;
 } else if (rememberView) {
 	// A link with a position wins; otherwise the map returns to where it was left.
 	initialView = readSavedView() ?? initialView;
 }
 
-const map = L.map('map', {
-	minZoom: 2,
-	maxZoom: 20,
-	zoomSnap: 0.25,
-	maxBounds: [
-		[-90, -180],
-		[90, 200],
-	],
-	zoomControl: false,
-	fadeAnimation: !potatoMode,
-	inertia: !potatoMode,
-}).setView([initialView.lat, initialView.lon], initialView.zoom);
-
-map.attributionControl.setPrefix(false);
-map.attributionControl.setPosition('bottomleft');
-L.DomEvent.disableScrollPropagation(map.attributionControl.getContainer());
+const map = createMap({ view: initialView });
+const overlays = createOverlays(map);
 
 const loading = initLoadingOverlay();
 const regionWarning = initRegionWarning({ apiUrl });
@@ -190,7 +180,7 @@ const showNodesHighlight = (nodes, message, onClose = clearHighlight) => {
 
 	focusedNodes = nodes;
 	refreshMap();
-	map.fitBounds(L.latLngBounds(nodes.map(node => [node.lat, node.lon])), { padding: [60, 60], maxZoom: 15 });
+	fitPoints(map, nodes.map(({ lat, lon }) => ({ lat, lng: lon })), { maxZoom: 15 });
 
 	message ??= t('map:nodes.highlighted', { count: nodes.length });
 	highlightToast = showActionToast(message, { status: 'info', onClose });
@@ -227,13 +217,13 @@ document.getElementById('settings-version').addEventListener('click', () => {
 	settingsModal.toggle.classList.add('active');
 	changelogModal.open();
 });
-const measureTool = initMeasureTool({ map, setPicker, escapeHtml, getNodes: () => state.nodes, showToast, onChange: () => syncUrlParams() });
-const routeTool = initRouteTool({ map, getNodes: () => state.nodes, escapeHtml, showToast, onChange: () => syncUrlParams() });
-const terrainTool = initTerrainTool({ map, setPicker, getNodes: () => state.nodes, showToast });
+const measureTool = initMeasureTool({ map, overlays, setPicker, escapeHtml, getNodes: () => state.nodes, showToast, onChange: () => syncUrlParams() });
+const routeTool = initRouteTool({ map, overlays, getNodes: () => state.nodes, escapeHtml, showToast, onChange: () => syncUrlParams() });
+const terrainTool = initTerrainTool({ map, overlays, setPicker, getNodes: () => state.nodes, showToast });
 const COVERAGE_STYLES = ['tiles', 'lines'];
 const savedCoverageStyle = readStored('coverageStyle');
 let coverageStyle = COVERAGE_STYLES.includes(savedCoverageStyle) ? savedCoverageStyle : 'tiles';
-const coverageTool = initCoverageTool({ map, setPicker, getNodes: () => state.nodes, showToast, getLayerStyle: () => coverageStyle, getPresets });
+const coverageTool = initCoverageTool({ map, overlays, setPicker, getNodes: () => state.nodes, showToast, getLayerStyle: () => coverageStyle, getPresets });
 
 const closableTools = [settingsModal, legendPanelUi, statsModal, changelogModal, measureTool, routeTool, terrainTool, coverageTool];
 for (const a of closableTools) {
@@ -250,11 +240,11 @@ document.getElementById('stats-close-btn').addEventListener('click', () => stats
 document.getElementById('changelog-close-btn').addEventListener('click', () => changelogModal.dismiss());
 
 const buildViewQuery = ({ withFilters }) => {
-	const center = map.getCenter();
+	const center = getCenter(map);
 	const query = new URLSearchParams({
 		lat: center.lat.toFixed(4),
 		lon: center.lng.toFixed(4),
-		zoom: map.getZoom(),
+		zoom: getZoom(map),
 	});
 
 	if (withFilters) {
@@ -273,11 +263,11 @@ function syncUrlParams() {
 	history.replaceState({}, '', `${location.pathname}?${[buildViewQuery({ withFilters: filtersFromLink }), toolQuery].filter(Boolean).join('&')}`);
 }
 
-const nodeLayer = createNodeLayer({ map, clusterLabel, animate: !potatoMode });
+const nodeLayer = createNodeLayer({ map, overlays, clusterLabel, animate: !potatoMode });
 
 const nodeView = initNodeView({
 	map,
-	getMarker: node => nodeLayer.reveal(node),
+	nodeLayer,
 	onChange: node => {
 		openedNode = node;
 		syncUrlParams();
@@ -290,9 +280,7 @@ nodeLayer.onNodeClick(node => {
 	else nodeView.show(node);
 });
 
-map.on('click', e => {
-	if (activePicker?.onMap) activePicker.onMap(e.latlng);
-});
+onBackgroundClick(map, ({ lngLat }) => activePicker?.onMap?.(lngLat.wrap()));
 
 function refreshMap() {
 	nodeLayer.setNodes(focusedNodes ?? state.filteredNodes, state.clusteringZoom);
@@ -306,7 +294,7 @@ function showNode(node) {
 		if (highlightToast) dismissToast(highlightToast);
 	}
 
-	map.setView([node.lat, node.lon], 19, { animate: false });
+	moveTo(map, { lat: node.lat, lng: node.lon, zoom: 19 }, { animate: false });
 
 	nodeView.show(node, { center: true });
 	search.clear();
@@ -530,7 +518,14 @@ closeFiltersOnApplyCheckbox.addEventListener('change', () => {
 	writeFlag('closeFiltersOnApply', closeFiltersOnApplyCheckbox.checked);
 });
 
-const scaleControl = L.control.scale({ imperial: false, position: 'bottomleft' });
+const scaleControl = new ScaleControl({ unit: 'metric' });
+
+const toggleScale = enabled => {
+	if (enabled === map.hasControl(scaleControl)) return;
+
+	if (enabled) map.addControl(scaleControl, 'bottom-left');
+	else map.removeControl(scaleControl);
+};
 
 const bindFlagSetting = (id, key, fallback, onChange) => {
 	const input = document.getElementById(id);
@@ -542,13 +537,13 @@ const bindFlagSetting = (id, key, fallback, onChange) => {
 	});
 };
 
-bindFlagSetting('setting-show-scale', 'showScale', false, enabled => enabled ? scaleControl.addTo(map) : scaleControl.remove());
+bindFlagSetting('setting-show-scale', 'showScale', false, toggleScale);
 bindFlagSetting('setting-show-add-button', 'showAddButton', true, enabled => {
 	document.getElementById('fab-primary').hidden = !enabled;
 });
 bindFlagSetting('setting-remember-view', 'rememberView', false, enabled => {
 	rememberView = enabled;
-	if (enabled) saveView(map.getCenter(), map.getZoom());
+	if (enabled) saveView(getCenter(map), getZoom(map));
 });
 bindFlagSetting('setting-haptics', 'haptics', true, enabled => {
 	hapticsEnabled = enabled;
@@ -624,7 +619,7 @@ window.addEventListener('resize', () => {
 
 map.on('moveend', syncUrlParams);
 map.on('moveend', () => {
-	if (rememberView) saveView(map.getCenter(), map.getZoom());
+	if (rememberView) saveView(getCenter(map), getZoom(map));
 });
 
 updateRegionToggleUI();

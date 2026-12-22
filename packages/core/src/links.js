@@ -85,7 +85,8 @@ export const parsePreviewNodes = (nodes, profile) => {
 	return keys.length ? { keys, owner: String(profile ?? '').trim().slice(0, MAX_OWNER_LENGTH) } : null;
 };
 
-const parseView = ({ lat, lon, zoom }) => {
+// ?lat=&lon=&zoom=: { lat, lon, zoom } (a missing or impossible zoom is null), or null without a position.
+export const parseView = ({ lat, lon, zoom }) => {
 	const point = toPoint(lat, lon);
 	if (!point) return null;
 

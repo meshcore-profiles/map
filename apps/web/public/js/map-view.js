@@ -1,0 +1,43 @@
+import { LngLatBounds } from 'maplibre-gl';
+import { fromMaplibreZoom, toMaplibreZoom } from '/core/sites.js';
+import { potatoMode } from './preferences.js';
+
+// Zoom levels here are those of links and saved views (packages/core/src/sites.js), not MapLibre's.
+
+// Rounded, because an animation may end a hair below the level it was going to.
+export const getZoom = map => Number(fromMaplibreZoom(map.getZoom()).toFixed(2));
+
+// The world repeats sideways, so the longitude of the map itself may go beyond 180.
+export const getCenter = map => map.getCenter().wrap();
+
+export const moveTo = (map, { lat, lng, zoom }, { animate = true } = {}) => {
+	const camera = { center: [lng, lat], zoom: toMaplibreZoom(zoom) };
+	if (animate && !potatoMode) map.flyTo(camera);
+	else map.jumpTo(camera);
+};
+
+export const boundsOf = points => points.reduce((bounds, { lat, lng }) => bounds.extend([lng, lat]), new LngLatBounds());
+
+// points: [{ lat, lng }]. Only the linear movement of fitBounds can be turned off.
+export const fitPoints = (map, points, { padding = 60, maxZoom, animate = true } = {}) => map.fitBounds(boundsOf(points), {
+	padding,
+	linear: true,
+	animate: animate && !potatoMode,
+	...(maxZoom !== undefined && { maxZoom: toMaplibreZoom(maxZoom) }),
+});
+
+// Goes to the zoom that shows all the points, kept between minZoom and maxZoom even if that cuts some of them off.
+export const zoomInto = (map, points, { padding, minZoom, maxZoom }) => {
+	const bounds = boundsOf(points);
+	// There is no such zoom when the map is smaller than the padding.
+	const fitting = fromMaplibreZoom(map.cameraForBounds(bounds, { padding })?.zoom ?? 0);
+	map.easeTo({ center: bounds.getCenter(), zoom: toMaplibreZoom(Math.min(Math.max(fitting, minZoom), maxZoom)), animate: !potatoMode });
+};
+
+// On the elements of markers that take their own clicks.
+export const MARKER_CLASS = 'map-marker';
+
+// MapLibre reports the clicks on markers as clicks on the map too.
+export const onBackgroundClick = (map, handler) => map.on('click', event => {
+	if (!event.originalEvent.target.closest(`.${MARKER_CLASS}`)) handler(event);
+});

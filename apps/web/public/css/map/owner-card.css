@@ -111,7 +111,7 @@
 	white-space: nowrap;
 }
 
-a.owner-card__main, a.owner-card__main:hover, a.owner-card__main:active, .leaflet-popup-content a.owner-card__main, .leaflet-popup-content a.owner-card__main:hover, .leaflet-popup-content a.owner-card__main:active {
+a.owner-card__main, a.owner-card__main:hover, a.owner-card__main:active, .maplibregl-popup-content a.owner-card__main, .maplibregl-popup-content a.owner-card__main:hover, .maplibregl-popup-content a.owner-card__main:active {
 	color: inherit;
 	text-decoration: none;
 }
@@ -161,12 +161,12 @@ a.owner-card__main, a.owner-card__main:hover, a.owner-card__main:active, .leafle
 	font-size: 13px;
 }
 
-a.owner-site, .leaflet-popup-content a.owner-site {
+a.owner-site, .maplibregl-popup-content a.owner-site {
 	color: var(--blue-bright);
 	text-decoration: none;
 }
 
-a.owner-site:hover, .leaflet-popup-content a.owner-site:hover {
+a.owner-site:hover, .maplibregl-popup-content a.owner-site:hover {
 	color: var(--blue-light);
 	text-decoration: underline;
 }
@@ -360,7 +360,7 @@ a.owner-site:hover, .leaflet-popup-content a.owner-site:hover {
 	margin-bottom: 15px;
 }
 
-a.node-spotlight, .leaflet-popup-content a.node-spotlight {
+a.node-spotlight, .maplibregl-popup-content a.node-spotlight {
 	display: flex;
 	position: relative;
 	flex-direction: column;
@@ -387,7 +387,7 @@ a.node-spotlight, .leaflet-popup-content a.node-spotlight {
 	pointer-events: none;
 }
 
-a.node-spotlight:hover, .leaflet-popup-content a.node-spotlight:hover {
+a.node-spotlight:hover, .maplibregl-popup-content a.node-spotlight:hover {
 	border-color: color-mix(in srgb, var(--owner-accent) 70%, var(--border));
 	color: var(--text);
 	text-decoration: none;

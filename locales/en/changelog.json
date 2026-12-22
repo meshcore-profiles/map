@@ -1,12 +1,14 @@
 {
 	"entries": [
 		{
-			"version": "0.16.2",
+			"version": "0.17.0",
 			"date": "2026-12-22",
 			"changes": [
-				"When a basemap fails to load, a single, clearer message now explains why.",
-				"Refreshed the MeshCore Map app banner and added a link to the GitHub releases.",
-				"Closed sign-ups for the MeshCore Flasher closed alpha.",
+				"Both the main website map and the embeddable map now run entirely on MapLibre GL JS, replacing Leaflet.",
+				"The website now requires WebGL support. If the browser does not support it, a message is displayed instead of the map.",
+				"If the base map fails to load, a single, clearer message explaining the cause is displayed.",
+				"Updated the MeshCore Map app banner and added a link to its GitHub releases.",
+				"Registration for MeshCore Flasher closed alpha testing has ended.",
 				"Updated dependencies and made minor improvements."
 			]
 		},

@@ -1,12 +1,28 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { APP_BASEMAP_PRIORITY, BASEMAP_DEFINITIONS, MAP_PROVIDERS, WEB_BASEMAP_PRIORITY } from '../src/basemap-config.js';
-import { BASEMAP_CATEGORIES, basemapFailureKey, basemapFailureReason, basemapItemState, basemapRetryDelay, CARTO_DARK_NAME, createBasemapCatalog, ESRI_HYBRID_NAME, isPublicKeyFailure, MAPTILER_HYBRID_NAME, mergeApiKeys, normalizeBasemapSelection, OPENFREEMAP_NAME, OPENSTREETMAP_NAME, resolveBasemap, sanitizeApiKey, sanitizeCustomApiKeys, withBasemapFailure, withoutBasemapFailure } from '../src/basemaps.js';
+import { BASEMAP_CATEGORIES, basemapFailureKey, basemapFailureReason, basemapItemState, basemapPixelRatio, basemapRetryDelay, CARTO_DARK_NAME, createBasemapCatalog, ESRI_HYBRID_NAME, isPublicKeyFailure, MAPTILER_HYBRID_NAME, mergeApiKeys, normalizeBasemapSelection, OPENFREEMAP_NAME, OPENSTREETMAP_NAME, rasterTileUrls, resolveBasemap, sanitizeApiKey, sanitizeCustomApiKeys, withBasemapFailure, withoutBasemapFailure } from '../src/basemaps.js';
 
 test('basemap config: every map has a known provider, and only a cacheable one may be offered offline', () => {
 	for (const definition of BASEMAP_DEFINITIONS) assert.ok(MAP_PROVIDERS[definition.provider], definition.name);
 	for (const [id, provider] of Object.entries(MAP_PROVIDERS)) assert.ok(provider.permanentCache || !provider.offline, id);
 	for (const name of [...WEB_BASEMAP_PRIORITY, ...APP_BASEMAP_PRIORITY]) assert.ok(BASEMAP_DEFINITIONS.some(definition => definition.name === name), name);
+});
+
+test('raster tile addresses are written out for every subdomain, with the retina suffix in its place', () => {
+	assert.deepEqual(rasterTileUrls({ url: 'https://{s}.example.org/{z}/{x}/{y}{r}.png', subdomains: 'ab' }, '@2x'), [
+		'https://a.example.org/{z}/{x}/{y}@2x.png',
+		'https://b.example.org/{z}/{x}/{y}@2x.png',
+	]);
+	assert.deepEqual(rasterTileUrls({ url: 'https://example.org/{z}/{x}/{y}.png' }, '@2x'), ['https://example.org/{z}/{x}/{y}.png']);
+});
+
+test('a map gets a denser canvas only where MapLibre would blur its "@2x" tiles', () => {
+	const { byName } = createBasemapCatalog({ cartoApiKey: 'abcdefgh' });
+	const ratios = name => [0.8, 1, 1.1, 1.25, 1.5, 3].map(ratio => basemapPixelRatio(byName(name), ratio));
+	assert.deepEqual(ratios(CARTO_DARK_NAME), [0.8, 1, 2, 2, 2, 3]);
+	assert.deepEqual(ratios(OPENSTREETMAP_NAME), [0.8, 1, 1.1, 1.25, 1.5, 3]);
+	assert.deepEqual(ratios(OPENFREEMAP_NAME), [0.8, 1, 1.1, 1.25, 1.5, 3]);
 });
 
 test('the offline mark follows the provider terms and only applies to a client that keeps tiles', () => {

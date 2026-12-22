@@ -25,7 +25,7 @@ const seo = buildSeo(locals); %>
 	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 	<link rel="preconnect" href="https://cdn.sefinek.net">
 	<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,500;0,600;0,700;1,800&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
-	<link rel="stylesheet" href="/vendor/leaflet/leaflet.css">
+	<link rel="stylesheet" href="/vendor/maplibre/maplibre-gl.css">
 	<%- include('partials/stylesheets.ejs', { theme: site.theme }) %>
 </head>
 <body>
@@ -738,16 +738,15 @@ const promo = site.playBanner
 		i18n: <%- JSON.stringify(i18nBundle) %>,
 	};
 </script>
-<script src="/vendor/leaflet/leaflet.js"></script>
 <script type="importmap" nonce="<%= cspNonce %>">
 	{
         "imports": {
-            "leaflet": "/js/leaflet-esm.js",
             "kdbush": "/vendor/supercluster/kdbush.mjs",
             "maplibre-gl": "/vendor/maplibre/maplibre-gl.mjs"
         }
     }
 </script>
+<link rel="modulepreload" href="/vendor/maplibre/maplibre-gl.mjs">
 <script src="/js/map.js" type="module"></script>
 <script src="https://cdn.sefinek.net/js/console.js" data-start-year="2026" data-license="MIT" defer></script>
 </body>

@@ -1,8 +1,9 @@
-/* global L */
 import { t } from './i18n.js';
-import { formatDistance, pathSegments, totalDistance } from '/core/geo.js';
-import { escapeHtml } from '/core/node-utils.js';
+import { formatDistance, interpolate, pathSegments, totalDistance } from '/core/geo.js';
 import { PALETTE } from '/core/colors.js';
+import { createDot, createLabel } from './map-marks.js';
+import { fitPoints, getZoom, moveTo } from './map-view.js';
+import { geojsonSource, lineFeature, OVERLAY_ORDER } from './overlays.js';
 
 export { formatDistance } from '/core/geo.js';
 export { escapeHtml } from '/core/node-utils.js';
@@ -53,50 +54,29 @@ export const createModalPicker = ({ map, setPicker, modal }) => {
 	return { toggle, stop, isActive: () => activeButton !== null };
 };
 
-const readyPanes = new Set();
-export const ensurePane = (map, name, zIndex) => {
-	if (readyPanes.has(name)) return;
-	map.createPane(name).style.zIndex = zIndex;
-	readyPanes.add(name);
-};
+const POINT_DOT_PX = 21;
 
-const ensurePathPane = map => ensurePane(map, 'pathToolsPane', 650);
-
-export const createPathLayer = ({ map, color = PALETTE.blue }) => {
-	ensurePathPane(map);
-	const group = L.layerGroup().addTo(map);
+// id: its own among the overlays of the map.
+export const createPathLayer = ({ map, overlays, id, color = PALETTE.blue }) => {
+	const layers = [{ type: 'line', layout: { 'line-join': 'round' }, paint: { 'line-color': color, 'line-width': 3, 'line-dasharray': [2, 2] } }];
+	let marks = [];
 	let points = [];
+	let visible = true;
 
 	const getSegments = () => pathSegments(points);
 
 	const render = () => {
-		group.clearLayers();
-		if (!points.length) return;
+		for (const mark of marks) mark.remove();
+		marks = [];
+		if (!visible || points.length < 2) overlays.remove(id);
+		if (!visible) return;
 
-		points.forEach((pt, i) => {
-			L.circleMarker([pt.lat, pt.lng], {
-				pane: 'pathToolsPane',
-				radius: 9,
-				color,
-				weight: 3,
-				fillColor: color,
-				fillOpacity: 0.85,
-			}).bindTooltip(pt.label ? escapeHtml(pt.label) : t('common:point.fallback', { n: i + 1 })).addTo(group);
-		});
-
-		if (points.length < 2) return;
-
-		L.polyline(points.map(p => [p.lat, p.lng]), { pane: 'pathToolsPane', color, weight: 3, dashArray: '6 6' }).addTo(group);
-
-		for (const { from, to, distance } of getSegments()) {
-			const mid = L.latLng((from.lat + to.lat) / 2, (from.lng + to.lng) / 2);
-
-			L.marker(mid, {
-				pane: 'pathToolsPane',
-				icon: L.divIcon({ className: 'segment-label', html: formatDistance(distance), iconSize: null }),
-				interactive: false,
-			}).addTo(group);
+		marks = points.map((point, i) => createDot(point, { size: POINT_DOT_PX, color, tooltip: point.label || t('common:point.fallback', { n: i + 1 }) }));
+		if (points.length > 1) {
+			overlays.set(id, { order: OVERLAY_ORDER.path, source: geojsonSource([lineFeature(points)]), layers });
+			marks.push(...getSegments().map(({ from, to, distance }) => createLabel(interpolate(from, to, 0.5), 'segment-label', formatDistance(distance))));
 		}
+		for (const mark of marks) mark.addTo(map);
 	};
 
 	const clear = () => {
@@ -122,16 +102,15 @@ export const createPathLayer = ({ map, color = PALETTE.blue }) => {
 	const getTotalDistance = (segments = getSegments()) => totalDistance(segments);
 
 	const fitBounds = () => {
-		if (points.length > 1) map.fitBounds(L.latLngBounds(points.map(p => [p.lat, p.lng])), { padding: [60, 60] });
-		else if (points.length === 1) map.setView([points[0].lat, points[0].lng], Math.max(map.getZoom(), 13));
+		if (points.length > 1) fitPoints(map, points);
+		else if (points.length === 1) moveTo(map, { ...points[0], zoom: Math.max(getZoom(map), 13) });
 	};
 
-	const hide = () => {
-		if (map.hasLayer(group)) map.removeLayer(group);
-	};
+	const setVisible = value => {
+		if (visible === value) return;
 
-	const show = () => {
-		if (!map.hasLayer(group)) map.addLayer(group);
+		visible = value;
+		render();
 	};
 
 	return {
@@ -143,8 +122,7 @@ export const createPathLayer = ({ map, color = PALETTE.blue }) => {
 		getSegments,
 		getTotalDistance,
 		fitBounds,
-		hide,
-		show,
-		remove: () => map.removeLayer(group),
+		hide: () => setVisible(false),
+		show: () => setVisible(true),
 	};
 };

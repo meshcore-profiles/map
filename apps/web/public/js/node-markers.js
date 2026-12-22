@@ -1,28 +1,54 @@
-/* global L */
-import * as ntools from './node-utils.js';
-import { NODE_STATUSES } from '/core/nodes.js';
+import { Marker } from 'maplibre-gl';
+import { clusterTier, formatClusterCount } from '/core/clusters.js';
+import { MARKER_CLASS } from './map-view.js';
+import { nodeIconSvg } from './node-utils.js';
 
-const createIcon = (html, className) => L.divIcon({ html, className, iconSize: [32, 32], iconAnchor: [17, 17], popupAnchor: [0, -16] });
+// A marker further south covers the one behind it, and the spread nodes cover all the others.
+const LATITUDE_Z_STEPS = 1000;
+const RAISED_Z = 1_000_000;
 
-const clientIcons = new Map();
-const getClientIcon = (text, color) => {
-	const cacheKey = text + '|' + color;
-	let icon = clientIcons.get(cacheKey);
-	if (!icon) {
-		icon = createIcon(ntools.clientIconSvg(text, color), 'svg-node-icon');
-		clientIcons.set(cacheKey, icon);
-	}
+const stackingOrder = lat => Math.round((90 - lat) * LATITUDE_Z_STEPS);
 
-	return icon;
+const createMarker = ({ lat, lon, label, className, html, onActivate, raised = false }) => {
+	const element = document.createElement('div');
+	element.className = `${MARKER_CLASS} ${className}`;
+	element.innerHTML = html;
+	element.tabIndex = 0;
+	element.setAttribute('role', 'button');
+	element.setAttribute('aria-label', label);
+	element.style.zIndex = stackingOrder(lat) + (raised ? RAISED_Z : 0);
+	element.addEventListener('click', onActivate);
+	element.addEventListener('dblclick', event => event.stopPropagation());
+	element.addEventListener('keydown', event => {
+		if (event.key !== 'Enter' && event.key !== ' ') return;
+
+		event.preventDefault();
+		onActivate();
+	});
+
+	return new Marker({ element }).setLngLat([lon, lat]);
 };
 
-const typeIcons = Object.fromEntries(NODE_STATUSES.map(status => [status,
-	Object.fromEntries([2, 3, 4].map(type => [type,
-		createIcon(ntools.nodeIconSvg({ type }, 'width="32" height="32"'), `svg-node-icon update-${status}`),
-	])),
-]));
+// position: where to draw a node spread out of its cluster, raised above the others.
+export const createNodeMarker = (node, onActivate, position = null) => {
+	const marker = createMarker({
+		...(position ?? node),
+		label: node.adv_name,
+		className: node.type === 1 ? 'svg-node-icon' : `svg-node-icon update-${node.status}`,
+		html: nodeIconSvg(node, 'width="32" height="32"'),
+		onActivate,
+		raised: position !== null,
+	});
+	marker.getElement().title = node.adv_name;
 
-export const createNodeMarker = node => {
-	const icon = node.type === 1 ? getClientIcon(ntools.getNameIconLabel(node.adv_name), ntools.getColorForName(node.adv_name)) : typeIcons[node.status][node.type];
-	return L.marker([node.lat, node.lon], { icon, title: node.adv_name });
+	return marker;
 };
+
+export const createClusterMarker = ({ count, lat, lon }, label, onActivate) => createMarker({
+	lat,
+	lon,
+	label,
+	className: `marker-cluster marker-cluster-${clusterTier(count).name}`,
+	html: `<div><span>${formatClusterCount(count)}</span></div>`,
+	onActivate,
+});

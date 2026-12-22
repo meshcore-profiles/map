@@ -16,7 +16,7 @@ export const writeFlag = (key, value) => writeStored(key, value ? '1' : '0');
 
 export const potatoMode = readFlag('potatoMode', false);
 
-// Leaflet and MapLibre read their animation options only when created, so the page reloads after a change.
+// The map reads its animation options only when created, so the page reloads after a change.
 export const initPotatoModeSetting = input => {
 	document.documentElement.classList.toggle('potato-mode', potatoMode);
 	input.checked = potatoMode;

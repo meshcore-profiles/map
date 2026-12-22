@@ -1,6 +1,7 @@
 import { t } from './i18n.js';
 import { initModal } from './modal.js';
 import { initNodeSuggestions } from './node-suggest.js';
+import { fitPoints } from './map-view.js';
 import { copyText, createModalPicker, createPathLayer, formatDistance } from './pathtools.js';
 import { readStoredJson, removeStored, writeStored } from './storage.js';
 import { buildTerrainQuery } from '/core/links.js';
@@ -70,7 +71,7 @@ const buildChartSvg = ({ samples, distances, total, elevA, elevB, obstructed }) 
 const STORAGE_KEY = 'terrainToolState';
 const HEIGHTS_STORAGE_KEY = 'terrainToolHeights';
 
-export const initTerrainTool = ({ map, setPicker, getNodes, showToast }) => {
+export const initTerrainTool = ({ map, overlays, setPicker, getNodes, showToast }) => {
 	const modal = initModal('terrain-toggle', 'terrain-overlay');
 	const titleEl = document.getElementById('terrain-title');
 	const closeBtn = document.getElementById('terrain-close-btn');
@@ -85,7 +86,7 @@ export const initTerrainTool = ({ map, setPicker, getNodes, showToast }) => {
 	const clearBtn = document.getElementById('terrain-clear-btn');
 	const resultEl = document.getElementById('terrain-result');
 
-	const preview = createPathLayer({ map, color: PALETTE.amber });
+	const preview = createPathLayer({ map, overlays, id: 'terrain', color: PALETTE.amber });
 	preview.hide();
 
 	const points = { a: null, b: null };
@@ -308,7 +309,7 @@ export const initTerrainTool = ({ map, setPicker, getNodes, showToast }) => {
 		if (heightA !== null) heightAInput.value = heightA;
 		if (heightB !== null) heightBInput.value = heightB;
 		modal.open();
-		map.fitBounds([[pointA.lat, pointA.lng], [pointB.lat, pointB.lng]], { padding: [60, 60] });
+		fitPoints(map, [pointA, pointB]);
 	};
 
 	return { ...modal, close: closeAndSave, loadFromUrlState };

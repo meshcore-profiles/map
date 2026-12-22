@@ -9,7 +9,7 @@ test('a cluster grows with its count and shows it shortened', () => {
 });
 
 test('the website draws the clusters in the shared sizes', () => {
-	const css = readFileSync(new URL('../../../apps/web/public/css/map/leaflet.css', import.meta.url), 'utf8');
+	const css = readFileSync(new URL('../../../apps/web/public/css/map/maplibre.css', import.meta.url), 'utf8');
 	const rule = selector => css.slice(css.indexOf(`${selector} {`)).split('}')[0];
 
 	for (const { name, size, fontSize } of CLUSTER_TIERS) {

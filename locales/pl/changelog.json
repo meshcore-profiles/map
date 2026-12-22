@@ -1,11 +1,13 @@
 {
 	"entries": [
 		{
-			"version": "0.16.2",
+			"version": "0.17.0",
 			"date": "22.12.2026",
 			"changes": [
-				"Gdy mapa bazowa nie działa, wyświetlany jest jeden, czytelniejszy komunikat z przyczyną.",
-				"Odświeżono baner aplikacji MeshCore Map i dodano w nim odnośnik do wydań na GitHubie.",
+				"Mapa na stronie oraz mapa osadzana na innych stronach korzystają teraz w całości z MapLibre GL JS, który zastąpił Leaflet.",
+				"Strona wymaga teraz obsługi WebGL. Jeśli przeglądarka go nie obsługuje, zamiast mapy wyświetlany jest odpowiedni komunikat.",
+				"W przypadku problemów z mapą bazową wyświetlany jest jeden, czytelniejszy komunikat informujący o przyczynie problemu.",
+				"Odświeżono baner aplikacji MeshCore Map i dodano odnośnik do jej wydań w serwisie GitHub.",
 				"Zakończono zapisy do zamkniętych testów MeshCore Flashera.",
 				"Zaktualizowano zależności i wprowadzono drobne poprawki."
 			]

@@ -1,8 +1,9 @@
-.leaflet-container.measure-cursor, .leaflet-container.pick-cursor {
+.measure-cursor .maplibregl-canvas-container.maplibregl-interactive, .pick-cursor .maplibregl-canvas-container.maplibregl-interactive {
 	cursor: crosshair;
 }
 
 .segment-label {
+	z-index: 2000001;
 	padding: 3px 8px;
 	border: 1px solid var(--border-strong);
 	border-radius: var(--radius-sm);
@@ -13,7 +14,7 @@
 	font-weight: 600;
 	white-space: nowrap;
 	box-shadow: var(--shadow);
-	transform: translate(-50%, -50%);
+	pointer-events: none;
 }
 
 .tool-panel-total {
@@ -369,10 +370,6 @@
 	border-top: 0;
 	border-radius: 2px;
 	background: linear-gradient(90deg, #d4f3b2, #7fd68f, #38ad6f, #0b5f3f);
-}
-
-.coverage-grid {
-	image-rendering: pixelated;
 }
 
 .coverage-legend-budget {

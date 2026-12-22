@@ -1,12 +1,16 @@
-/* global L */
 import { t } from './i18n.js';
+import { createControl } from './map-controls.js';
+import { createDot } from './map-marks.js';
+import { fitPoints, moveTo } from './map-view.js';
 import { initModal } from './modal.js';
 import { initNodeSuggestions } from './node-suggest.js';
-import { copyText, createModalPicker, ensurePane, escapeHtml, formatDistance } from './pathtools.js';
+import { geojsonSource, lineFeature, OVERLAY_ORDER, pointFeature, polygonFeature } from './overlays.js';
+import { copyText, createModalPicker, formatDistance } from './pathtools.js';
 import { readStoredJson, removeStored, writeStored } from './storage.js';
 import { buildCoverageQuery } from '/core/links.js';
 import { ELEVATION_PROVIDER, fetchElevationsChunked, requireFeature } from './elevation.js';
 import { buildCoverageGrid, buildRayPoints, computeCoverage, coverageBounds, GRID_SHADES, gridAlpha, MAX_RANGE_M, parseCoverageForm, planCoverage, RESOLUTIONS, summarizeRanges } from '/core/coverage.js';
+import { destinationPoint } from '/core/geo.js';
 import { truncateKey } from './node-utils.js';
 import { NODE_TYPE_ICON_NAMES, PALETTE } from '/core/colors.js';
 import { describePoint, pointFromCoords, pointFromLink, pointFromNode, pointFromText } from '/core/points.js';
@@ -21,9 +25,29 @@ const COLOR_BLOCKED = PALETTE.red;
 const GRID_CELL_TARGET_M = 90;
 const GRID_MAX_CELLS = 560;
 
+const ORIGIN_DOT_PX = 17;
+const BUDGET_CIRCLE_POINTS = 180;
+
+const GRID_ID = 'coverage-grid';
+// Drawn without smoothing, so that every cell shows as a square.
+const GRID_LAYERS = [{ type: 'raster', paint: { 'raster-resampling': 'nearest', 'raster-fade-duration': 0 } }];
+
+const RANGES_ID = 'coverage-ranges';
+const ofKind = kind => ['==', ['get', 'kind'], kind];
+const RANGES_LAYERS = [
+	{ type: 'fill', filter: ofKind('optical'), paint: { 'fill-color': COLOR_OPTICAL, 'fill-opacity': 0.04 } },
+	{ type: 'line', filter: ofKind('optical'), layout: { 'line-join': 'round' }, paint: { 'line-color': COLOR_OPTICAL, 'line-width': 1.5, 'line-dasharray': [4, 4] } },
+	{ type: 'fill', filter: ofKind('fresnel'), paint: { 'fill-color': COLOR_FRESNEL, 'fill-opacity': 0.22 } },
+	{ type: 'line', filter: ofKind('fresnel'), layout: { 'line-join': 'round' }, paint: { 'line-color': COLOR_FRESNEL, 'line-width': 2 } },
+	{ type: 'circle', filter: ofKind('ray'), paint: { 'circle-color': ['get', 'color'], 'circle-radius': 3.5, 'circle-opacity': 0.9 } },
+];
+
+const BUDGET_ID = 'coverage-budget';
+const BUDGET_LAYERS = [{ type: 'line', layout: { 'line-cap': 'round' }, paint: { 'line-color': COLOR_BUDGET, 'line-width': 1.5, 'line-dasharray': [1.33, 4] } }];
+
 const STORAGE_KEY = 'coverageToolState';
 
-export const initCoverageTool = ({ map, setPicker, getNodes, showToast, getLayerStyle, getPresets }) => {
+export const initCoverageTool = ({ map, overlays, setPicker, getNodes, showToast, getLayerStyle, getPresets }) => {
 	const modal = initModal('coverage-toggle', 'coverage-overlay');
 	const titleEl = document.getElementById('coverage-title');
 	const closeBtn = document.getElementById('coverage-close-btn');
@@ -47,9 +71,11 @@ export const initCoverageTool = ({ map, setPicker, getNodes, showToast, getLayer
 	const resultEl = document.getElementById('coverage-result');
 
 	let origin = null;
-	let coverageGroup = null;
+	let originDot = null;
 	let lastRender = null;
-	let legendControl = null;
+	const legendEl = document.createElement('div');
+	legendEl.className = 'coverage-legend';
+	const legendControl = createControl(legendEl);
 	const picker = createModalPicker({ map, setPicker, modal });
 	let presetEntries = [];
 	let presetsLoaded = false;
@@ -110,37 +136,22 @@ export const initCoverageTool = ({ map, setPicker, getNodes, showToast, getLayer
 		}
 	}).observe(modal.overlay, { attributes: true, attributeFilter: ['hidden'] });
 
-	const ensureCoverageLayer = () => {
-		if (coverageGroup) return coverageGroup;
-		ensurePane(map, 'coveragePane', 640);
-		coverageGroup = L.layerGroup().addTo(map);
-		return coverageGroup;
+	const clearLayer = () => {
+		for (const id of [GRID_ID, RANGES_ID, BUDGET_ID]) overlays.remove(id);
+		originDot?.remove();
+		originDot = null;
 	};
 
 	const removeLayer = () => {
-		if (coverageGroup) {
-			map.removeLayer(coverageGroup);
-			coverageGroup = null;
-		}
-		if (legendControl) {
-			map.removeControl(legendControl);
-			legendControl = null;
-		}
+		clearLayer();
+		if (map.hasControl(legendControl)) map.removeControl(legendControl);
 	};
 
 	// Rebuilt on every render: the ERP circle item depends on the current linkBudgetRangeM vs MAX_RANGE_M
-	const ensureLegend = (showBudget, tiles) => {
-		if (!legendControl) {
-			legendControl = L.control({ position: 'bottomleft' });
-			legendControl.onAdd = () => {
-				const div = L.DomUtil.create('div', 'coverage-legend');
-				L.DomEvent.disableClickPropagation(div);
-				return div;
-			};
-			legendControl.addTo(map);
-		}
+	const showLegend = (showBudget, tiles) => {
+		if (!map.hasControl(legendControl)) map.addControl(legendControl, 'bottom-left');
 
-		legendControl.getContainer().innerHTML = `
+		legendEl.innerHTML = `
 			${tiles ? `
 				<div class="coverage-legend-item"><span class="coverage-legend-swatch coverage-legend-gradient"></span>${t('coverage:legendChance')}</div>
 			` : `
@@ -250,8 +261,8 @@ export const initCoverageTool = ({ map, setPicker, getNodes, showToast, getLayer
 		presetSelect.value = '';
 	}));
 
-	// One pixel per cell; the overlay is drawn with pixelated scaling so every cell shows as a square.
-	const buildGridImage = (rayResults, capM, linkBudgetRangeM) => {
+	// One pixel per cell.
+	const buildGridCanvas = (rayResults, capM, linkBudgetRangeM) => {
 		const { cells, items } = buildCoverageGrid({ rayResults, capM, linkBudgetRangeM, cellTargetM: GRID_CELL_TARGET_M, maxCells: GRID_MAX_CELLS });
 
 		const canvas = document.createElement('canvas');
@@ -265,56 +276,56 @@ export const initCoverageTool = ({ map, setPicker, getNodes, showToast, getLayer
 			ctx.fillRect(px, py, 1, 1);
 		}
 
-		return canvas.toDataURL();
+		return canvas;
 	};
 
-	const drawTiles = (group, { origin: center, rayResults, linkBudgetRangeM }, searchCapM) => {
+	const drawTiles = ({ origin: center, rayResults, linkBudgetRangeM }, searchCapM) => {
 		const { north, south, west, east } = coverageBounds(center, searchCapM);
-		const gridBounds = L.latLngBounds([south, west], [north, east]);
 
-		L.imageOverlay(buildGridImage(rayResults, searchCapM, linkBudgetRangeM), gridBounds, {
-			pane: 'coveragePane',
-			interactive: false,
-			className: 'coverage-grid',
-		}).addTo(group);
+		// A canvas instead of an image, whose data: address the content security policy blocks here.
+		overlays.set(GRID_ID, {
+			order: OVERLAY_ORDER.coverage,
+			source: { type: 'canvas', canvas: buildGridCanvas(rayResults, searchCapM, linkBudgetRangeM), animate: false, coordinates: [[west, north], [east, north], [east, south], [west, south]] },
+			layers: GRID_LAYERS,
+		});
 	};
 
-	const drawLines = (group, { rayResults }, searchCapM) => {
-		const opticalPoints = rayResults.map(r => r.opticalPoint);
-		const fresnelPoints = rayResults.map(r => r.fresnelPoint);
+	const drawLines = ({ rayResults }, searchCapM) => {
+		const rays = rayResults.map(ray => {
+			const clear = ray.opticalRange >= searchCapM - 1;
 
-		L.polygon(opticalPoints.map(p => [p.lat, p.lng]), {
-			pane: 'coveragePane',
-			color: COLOR_OPTICAL,
-			weight: 1.5,
-			dashArray: '6 6',
-			fillOpacity: 0.04,
-		}).bindTooltip(t('coverage:criterion.optical')).addTo(group);
+			return pointFeature(ray.fresnelPoint, {
+				kind: 'ray',
+				color: clear ? COLOR_FRESNEL : COLOR_BLOCKED,
+				tooltip: t(clear ? 'coverage:ray.tooltipClear' : 'coverage:ray.tooltip', {
+					bearing: Math.round(ray.bearingDeg),
+					optical: formatDistance(ray.opticalRange),
+					fresnel: formatDistance(ray.fresnelRange),
+				}),
+			});
+		});
 
-		L.polygon(fresnelPoints.map(p => [p.lat, p.lng]), {
-			pane: 'coveragePane',
-			color: COLOR_FRESNEL,
-			weight: 2,
-			fillOpacity: 0.22,
-		}).bindTooltip(t('coverage:criterion.fresnel')).addTo(group);
+		overlays.set(RANGES_ID, {
+			order: OVERLAY_ORDER.coverage,
+			source: geojsonSource([
+				polygonFeature(rayResults.map(ray => ray.opticalPoint), { kind: 'optical', tooltip: t('coverage:criterion.optical') }),
+				polygonFeature(rayResults.map(ray => ray.fresnelPoint), { kind: 'fresnel', tooltip: t('coverage:criterion.fresnel') }),
+				...rays,
+			]),
+			layers: RANGES_LAYERS,
+			tooltips: true,
+		});
+	};
 
-		for (const r of rayResults) {
-			const clear = r.opticalRange >= searchCapM - 1;
-			const color = clear ? COLOR_FRESNEL : COLOR_BLOCKED;
+	const drawBudget = (center, rangeM) => {
+		const circle = Array.from({ length: BUDGET_CIRCLE_POINTS + 1 }, (_, i) => destinationPoint(center, i * 360 / BUDGET_CIRCLE_POINTS, rangeM));
 
-			L.circleMarker([r.fresnelPoint.lat, r.fresnelPoint.lng], {
-				pane: 'coveragePane',
-				radius: 3,
-				color,
-				weight: 1,
-				fillColor: color,
-				fillOpacity: 0.9,
-			}).bindTooltip(t(clear ? 'coverage:ray.tooltipClear' : 'coverage:ray.tooltip', {
-				bearing: Math.round(r.bearingDeg),
-				optical: formatDistance(r.opticalRange),
-				fresnel: formatDistance(r.fresnelRange),
-			})).addTo(group);
-		}
+		overlays.set(BUDGET_ID, {
+			order: OVERLAY_ORDER.coverage,
+			source: geojsonSource([lineFeature(circle, { tooltip: t('coverage:linkBudgetRange', { range: formatDistance(rangeM) }) })]),
+			layers: BUDGET_LAYERS,
+			tooltips: true,
+		});
 	};
 
 	// result: { origin, rayResults, linkBudgetRangeM }, with the origin it was computed for.
@@ -322,40 +333,19 @@ export const initCoverageTool = ({ map, setPicker, getNodes, showToast, getLayer
 		lastRender = result;
 		const { origin: center, rayResults, linkBudgetRangeM } = result;
 
-		const group = ensureCoverageLayer();
-		group.clearLayers();
+		clearLayer();
 
 		const searchCapM = Math.min(MAX_RANGE_M, linkBudgetRangeM);
 		const tiles = getLayerStyle() === 'tiles';
-		(tiles ? drawTiles : drawLines)(group, result, searchCapM);
+		(tiles ? drawTiles : drawLines)(result, searchCapM);
 
 		const budgetLimits = linkBudgetRangeM < MAX_RANGE_M;
-		if (budgetLimits) {
-			L.circle([center.lat, center.lng], {
-				pane: 'coveragePane',
-				radius: linkBudgetRangeM,
-				color: COLOR_BUDGET,
-				weight: 1.5,
-				dashArray: '2 6',
-				fill: false,
-			}).bindTooltip(t('coverage:linkBudgetRange', { range: formatDistance(linkBudgetRangeM) })).addTo(group);
-		}
+		if (budgetLimits) drawBudget(center, linkBudgetRangeM);
 
-		L.circleMarker([center.lat, center.lng], {
-			pane: 'coveragePane',
-			radius: 7,
-			color: COLOR_ORIGIN,
-			weight: 3,
-			fillColor: COLOR_ORIGIN,
-			fillOpacity: 0.9,
-		}).bindTooltip(center.label ? escapeHtml(center.label) : t('coverage:originFallback')).addTo(group);
+		originDot = createDot(center, { size: ORIGIN_DOT_PX, color: COLOR_ORIGIN, tooltip: center.label || t('coverage:originFallback') }).addTo(map);
 
-		ensureLegend(budgetLimits, tiles);
-		if (fit) {
-			const bounds = L.latLngBounds(rayResults.map(r => [r.opticalPoint.lat, r.opticalPoint.lng]));
-			bounds.extend([center.lat, center.lng]);
-			map.fitBounds(bounds, { padding: [60, 60] });
-		}
+		showLegend(budgetLimits, tiles);
+		if (fit) fitPoints(map, [...rayResults.map(ray => ray.opticalPoint), center]);
 	};
 
 	const refreshLayer = () => {
@@ -508,7 +498,7 @@ export const initCoverageTool = ({ map, setPicker, getNodes, showToast, getLayer
 		updateEstimate();
 		saveState();
 		modal.open();
-		map.setView([lat, lng], 12);
+		moveTo(map, { lat, lng, zoom: 12 });
 	};
 
 	return { ...modal, close: closeAndSave, loadFromUrlState, refreshLayer };

@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-Map of MeshCore network nodes. Node.js/Express backend (ESM), plain-JS frontend (ES modules, no framework or bundler) on Leaflet and MapLibre GL, and an Expo app. Node data comes from `map.meshcore.io`, cached in Redis by `meshcore-profiles/cronjobs`.
+Map of MeshCore network nodes. Node.js/Express backend (ESM), plain-JS frontend (ES modules, no framework or bundler) on MapLibre GL JS, and an Expo app. Node data comes from `map.meshcore.io`, cached in Redis by `meshcore-profiles/cronjobs`.
 
 One codebase serves two sites, chosen by request host (`apps/web/config/sites.js`, shared settings in `packages/core/src/sites.js`):
 - `mapa.meshcorepolska.org` - Polish, default region `pl`.
@@ -9,7 +9,7 @@ One codebase serves two sites, chosen by request host (`apps/web/config/sites.js
 ## Layout and commands
 
 - npm workspaces, Node.js 26+. Web paths below are relative to `apps/web`; `apps/`, `packages/`, `global/`, `locales/` and `tools/` are relative to the repo root.
-- `packages/core` is shared plain-ESM logic without DOM or Leaflet dependencies. The browser imports it as `/core/<file>.js`, Node.js and the app as `@meshcore-map/core/*`.
+- `packages/core` is shared plain-ESM logic without DOM or map library dependencies. The browser imports it as `/core/<file>.js`, Node.js and the app as `@meshcore-map/core/*`.
 - Shared map links (what the tools put into an address and how it is read back) live in `packages/core/src/links.js`; the website and the app both go through it.
 - Pages carry only the translations `apps/web/utils/clientBundle.js` picks; a new app-only locale file or a namespace needed by `/embed` goes there.
 - From the root: `npm test` (core, web and app tests; app tests cover only modules free of React Native; web tests must not need Redis, MongoDB or a listening port), `npm run lint`.
@@ -45,10 +45,14 @@ Shared verbatim by every MeshCore backend repo (`cronjobs`, `meshcoreprofiles.co
 ## Frontend
 
 - Entry: `public/js/map.js`. `views/index.ejs` injects `window.MAP_CONFIG`. `public/js/` modules expose `init*` factories that bind elements by ID.
-- Only `show` of `public/js/node-view.js` opens node popups (`ensurePopup` removes Leaflet's click-to-open).
+- Zoom levels in links, saved views, clustering and `basemap-config.js` are those of 256 px tiles, one above MapLibre's. Convert only through `public/js/map-view.js` and `packages/core/src/sites.js`; never pass `map.getZoom()` around.
+- MapLibre blurs raster tiles near half zoom levels, and "@2x" ones at a display scaling between 100% and 200%: `showBasemap` sets `zoomSnap` (a third of a level, also the step of the wheel) and a denser canvas. Vector maps zoom freely.
+- Our own shapes go through `public/js/overlays.js`: a basemap change replaces the whole style, and it puts them back in their order. Anything that must cover the nodes (points and labels of the tools) is a marker (`map-marks.js`), because markers lie above every layer.
+- MapLibre writes `transform` and `opacity` of a marker element, so CSS transforms belong on a child. It also reports clicks on markers as map clicks: use `onBackgroundClick`.
+- Only `show` of `public/js/node-view.js` opens node popups.
 - Tools that pick a point on the map share one picker slot (`setPicker` in `map.js`).
 - Nodes are drawn by `public/js/node-layer.js` over a Supercluster index (`cluster-index.js`), rebuilt on every change of the shown set. Markers exist only for what is in view: never keep one on a node, ask the layer (`reveal`). Nodes sharing a position stay a cluster at every zoom and spread out on a click.
-- Desktop node popups use a custom `nodePopupPane` outside `mapPane`, between `#stats-bar` and `#fab-stack`, synced by `syncPopupPane`. Popups have `autoPan: false` (`panPopupIntoView` pans), and `.node-qr` has a fixed size to keep popup height stable.
+- Desktop node popups lie between `#stats-bar` and `#fab-stack` (z-index in `css/map/maplibre.css`; `.maplibregl-canvas-container` is isolated, so the z-indexes of markers stay inside it). `panPopupIntoView` makes room for them, and `.node-qr` has a fixed size to keep popup height stable.
 - Basemaps and their providers are configured in `packages/core/src/basemap-config.js`; `WEB_BASEMAP_PRIORITY` and `APP_BASEMAP_PRIORITY` set the default and fallback (the app defaults to OpenFreeMap, the only map it can save for offline use). The MapTiler Hybrid style IDs are per site in `packages/core/src/sites.js` and are bundled into app builds.
 - `MAP_PROVIDERS` flags (`permanentCache`, `offline`) follow the providers' terms; check the linked terms before changing one. Where the app cannot turn tile prefetching off (anything without `modules/map-offline`, so iOS), providers with `forbidsPrefetch` are left out.
 - The app shows CARTO and Esri online only: their sources are `volatile`, and for a vector style `packages/core/src/vector-styles.js` also keeps its other documents out of the native cache (Esri icons are dropped with the sprite).

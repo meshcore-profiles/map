@@ -1,31 +1,46 @@
-/* global L */
-import { clusterTier, formatClusterCount } from '/core/clusters.js';
+import { PALETTE } from '/core/colors.js';
 import { convexHull, createClusterIndex, spreadOffsets } from './cluster-index.js';
-import { createNodeMarker } from './node-markers.js';
+import { getZoom, onBackgroundClick, zoomInto } from './map-view.js';
+import { createClusterMarker, createNodeMarker } from './node-markers.js';
+import { geojsonSource, lineFeature, OVERLAY_ORDER, polygonFeature } from './overlays.js';
 
 // Drawn beyond the edges of the view, so a short pan does not show an empty strip.
 const VIEW_PADDING = 0.25;
-// The area that takes a click; the disc drawn in it is as large as its count asks for, up to wider than this.
-const CLUSTER_SIZE = 40;
-const CLUSTER_ZOOM_PADDING = [40, 40];
-const SPREAD_Z_OFFSET = 1000;
-const SPREAD_CLUSTER_OPACITY = 0.3;
-// As long as the transition of .node-moving in css/map/leaflet.css.
+const CLUSTER_ZOOM_PADDING = 40;
+const SPREAD_CLUSTER_OPACITY = '0.3';
+// As long as the transition of .node-moving in css/map/maplibre.css.
 const MOVE_MS = 250;
 // A jump over more zoom levels is shown at once.
 const MAX_ANIMATED_STEPS = 4;
 
+const OUTLINE_ID = 'cluster-outline';
+const OUTLINE_LAYERS = [
+	{ type: 'fill', filter: ['==', ['geometry-type'], 'Polygon'], paint: { 'fill-color': PALETTE.blue, 'fill-opacity': 0.2 } },
+	{ type: 'line', layout: { 'line-join': 'round' }, paint: { 'line-color': PALETTE.blue, 'line-width': 3 } },
+];
+const LEGS_ID = 'spider-legs';
+const LEGS_LAYERS = [{ type: 'line', paint: { 'line-color': PALETTE.textMuted, 'line-width': 1.5 } }];
+
+const toPoint = ({ lat, lon }) => ({ lat, lng: lon });
+
+const paddedBounds = map => {
+	const bounds = map.getBounds();
+	const [west, south, east, north] = [bounds.getWest(), bounds.getSouth(), bounds.getEast(), bounds.getNorth()];
+	const dx = (east - west) * VIEW_PADDING;
+	const dy = (north - south) * VIEW_PADDING;
+
+	return { west: west - dx, south: south - dy, east: east + dx, north: north + dy };
+};
+
 // The nodes on the map, clustered. Markers exist only for what is in view, so the number of nodes does not decide how many objects the map holds.
-export const createNodeLayer = ({ map, clusterLabel, animate = true }) => {
-	const group = L.layerGroup().addTo(map);
+export const createNodeLayer = ({ map, overlays, clusterLabel, animate = true }) => {
 	const drawn = new Map();
 	let index = createClusterIndex([], 1);
 	let clusteringZoom = 1;
-	let outline = null;
 	let nodeClick = null;
-	// The node whose popup is open: its marker stays while it can be seen by itself, also outside the view.
+	// The node whose popup is open: { node, onHidden }. Its marker stays while it can be seen by itself, also outside the view.
 	let held = null;
-	// The cluster whose nodes are spread around it: { id, cluster, parts: node to marker, legs }.
+	// The cluster whose nodes are spread around it: { id, cluster, parts: node to marker }.
 	let spread = null;
 	// The zoom of what is drawn, null before the first drawing of a set.
 	let drawnZoom = null;
@@ -36,70 +51,51 @@ export const createNodeLayer = ({ map, clusterLabel, animate = true }) => {
 
 	const finishMoves = () => {
 		clearTimeout(moveTimer);
-		for (const marker of moving) marker.getElement()?.classList.remove('node-moving');
-		for (const marker of leaving) group.removeLayer(marker);
+		for (const marker of moving) marker.getElement().classList.remove('node-moving');
+		for (const marker of leaving) marker.remove();
 		moving.clear();
 		leaving.clear();
 	};
 
-	// Moves a drawn marker with a transition; place() gives it its end position and opacity.
-	const slide = (marker, place) => {
-		const element = marker.getElement();
-		if (!element) return false;
+	// moves: { marker, from, to } for one coming out of its cluster, { marker, to, leaves } for one going into it.
+	const animateMoves = moves => {
+		if (!moves.length) return;
 
-		// Reading the width applies the start position, so the transition has something to start from.
-		void element.offsetWidth;
-		element.classList.add('node-moving');
-		place();
-		moving.add(marker);
-
-		return true;
-	};
-
-	const emerge = (marker, from) => {
-		const target = marker.getLatLng();
-		marker.setLatLng(from);
-		marker.setOpacity(0);
-		const moved = slide(marker, () => {
-			marker.setLatLng(target);
-			marker.setOpacity(1);
-		});
-		if (!moved) {
-			marker.setLatLng(target);
-			marker.setOpacity(1);
+		for (const { marker, from } of moves) if (from) marker.setLngLat(from).setOpacity('0');
+		// Reading the width applies the start positions, so the transitions have something to start from.
+		void map.getContainer().offsetWidth;
+		for (const { marker, to, leaves } of moves) {
+			marker.getElement().classList.add('node-moving');
+			marker.setLngLat(to).setOpacity(leaves ? '0' : '1');
+			moving.add(marker);
+			if (leaves) leaving.add(marker);
 		}
+		moveTimer = setTimeout(finishMoves, MOVE_MS);
 	};
 
-	const merge = (marker, into) => {
-		const moved = slide(marker, () => {
-			marker.setLatLng(into);
-			marker.setOpacity(0);
-		});
-		if (moved) leaving.add(marker);
-		else group.removeLayer(marker);
+	const hideOutline = () => overlays.remove(OUTLINE_ID);
+
+	const showOutline = id => {
+		const hull = convexHull(index.nodesOf(id).map(node => [node.lat, node.lon])).map(([lat, lng]) => ({ lat, lng }));
+		const shape = hull.length < 3 ? lineFeature(hull) : polygonFeature(hull);
+		overlays.set(OUTLINE_ID, { order: OVERLAY_ORDER.clusterOutline, source: geojsonSource([shape]), layers: OUTLINE_LAYERS });
 	};
 
-	const hideOutline = () => {
-		outline?.remove();
-		outline = null;
+	const reportHidden = key => {
+		if (held?.node !== key) return;
+
+		const { onHidden } = held;
+		held = null;
+		onHidden?.();
 	};
 
 	const remove = key => {
-		group.removeLayer(drawn.get(key));
+		drawn.get(key).remove();
 		drawn.delete(key);
-		if (held === key) held = null;
+		reportHidden(key);
 	};
 
-	const placeNode = node => {
-		const marker = createNodeMarker(node);
-		marker.on('click', () => nodeClick?.(node));
-		marker.on('popupclose', () => {
-			if (held === node) held = null;
-		});
-		group.addLayer(marker);
-
-		return marker;
-	};
+	const placeNode = (node, position) => createNodeMarker(node, () => nodeClick?.(node), position).addTo(map);
 
 	const drawNode = node => {
 		const marker = placeNode(node);
@@ -111,74 +107,73 @@ export const createNodeLayer = ({ map, clusterLabel, animate = true }) => {
 	const unspread = () => {
 		if (!spread) return;
 
-		const { cluster, parts, legs } = spread;
+		const { cluster, parts } = spread;
 		spread = null;
-		for (const leg of legs) leg.remove();
-		for (const marker of parts.values()) group.removeLayer(marker);
-		cluster.setOpacity(1);
-		cluster.getElement()?.setAttribute('aria-expanded', 'false');
+		overlays.remove(LEGS_ID);
+		cluster.setOpacity('1');
+		cluster.getElement().setAttribute('aria-expanded', 'false');
+		for (const [node, marker] of parts) {
+			marker.remove();
+			reportHidden(node);
+		}
 	};
 
 	const spreadOut = (id, cluster) => {
 		const nodes = index.nodesOf(id);
-		const center = cluster.getLatLng();
-		const origin = map.latLngToLayerPoint(center);
+		const center = cluster.getLngLat();
+		const origin = map.project(center);
 		const parts = new Map();
-		const legs = [];
+		const legs = spreadOffsets(nodes.length).map(([x, y], i) => {
+			const { lat, lng } = map.unproject([origin.x + x, origin.y + y]);
+			parts.set(nodes[i], placeNode(nodes[i], { lat, lon: lng }));
 
-		spreadOffsets(nodes.length).forEach(([x, y], i) => {
-			const position = map.layerPointToLatLng(L.point(origin.x + x, origin.y + y));
-			legs.push(L.polyline([center, position], { className: 'spider-leg', interactive: false }).addTo(map));
-			const marker = placeNode(nodes[i]);
-			marker.setLatLng(position);
-			marker.setZIndexOffset(SPREAD_Z_OFFSET);
-			parts.set(nodes[i], marker);
+			return lineFeature([center, { lat, lng }]);
 		});
 
+		overlays.set(LEGS_ID, { order: OVERLAY_ORDER.spiderLegs, source: geojsonSource(legs), layers: LEGS_LAYERS });
 		cluster.setOpacity(SPREAD_CLUSTER_OPACITY);
-		cluster.getElement()?.setAttribute('aria-expanded', 'true');
-		spread = { id, cluster, parts, legs };
+		cluster.getElement().setAttribute('aria-expanded', 'true');
+		spread = { id, cluster, parts };
 	};
 
-	const zoomInto = id => {
-		const bounds = L.latLngBounds(index.nodesOf(id).map(node => [node.lat, node.lon]));
-		const fitting = map.getBoundsZoom(bounds, false, L.point(CLUSTER_ZOOM_PADDING));
-		map.setView(bounds.getCenter(), Math.min(Math.max(fitting, Math.floor(map.getZoom()) + 1), clusteringZoom));
+	const activateCluster = id => {
+		hideOutline();
+		const wasSpread = spread?.id === id;
+		unspread();
+		if (!index.staysTogether(id)) {
+			zoomInto(map, index.nodesOf(id).map(toPoint), { padding: CLUSTER_ZOOM_PADDING, minZoom: Math.floor(getZoom(map)) + 1, maxZoom: clusteringZoom });
+		} else if (!wasSpread) {
+			spreadOut(id, drawn.get(id));
+		}
 	};
 
-	const drawCluster = ({ id, count, lat, lon }) => {
-		const label = clusterLabel(count);
-		const marker = L.marker([lat, lon], {
-			icon: L.divIcon({ html: `<div><span>${formatClusterCount(count)}</span></div>`, className: `marker-cluster marker-cluster-${clusterTier(count).name}`, iconSize: [CLUSTER_SIZE, CLUSTER_SIZE] }),
-			alt: label,
-		});
-		marker.on('add', () => marker.getElement()?.setAttribute('aria-label', label));
-		const activate = () => {
-			hideOutline();
-			const wasSpread = spread?.id === id;
-			unspread();
-			if (!index.staysTogether(id)) zoomInto(id);
-			else if (!wasSpread) spreadOut(id, marker);
-		};
-		marker.on('click', activate);
-		// Leaflet makes no click out of Enter on a focused marker.
-		marker.on('keypress', ({ originalEvent }) => {
-			if (originalEvent.key === 'Enter') activate();
-		});
-		marker.on('mouseover', () => {
-			hideOutline();
-			outline = L.polygon(convexHull(index.nodesOf(id).map(node => [node.lat, node.lon])), { interactive: false }).addTo(map);
-		});
-		marker.on('mouseout', hideOutline);
-		group.addLayer(marker);
-		drawn.set(id, marker);
+	const drawCluster = cluster => {
+		const { id, count } = cluster;
+		const marker = createClusterMarker(cluster, clusterLabel(count), () => activateCluster(id));
+		marker.getElement().addEventListener('mouseenter', () => showOutline(id));
+		marker.getElement().addEventListener('mouseleave', hideOutline);
+		drawn.set(id, marker.addTo(map));
 	};
+
+	const splitMoves = (gone, added, steps) => [...gone].filter(key => typeof key === 'number').flatMap(key => {
+		const from = drawn.get(key).getLngLat();
+
+		return index.partsOf(key, added, steps).map(part => {
+			const marker = drawn.get(part);
+
+			return { marker, from, to: marker.getLngLat() };
+		});
+	});
+
+	const mergeMoves = (gone, added, steps) => [...added].filter(key => typeof key === 'number').flatMap(key => {
+		const to = drawn.get(key).getLngLat();
+
+		return index.partsOf(key, gone, steps).map(part => ({ marker: drawn.get(part), part, to, leaves: true }));
+	});
 
 	const render = () => {
-		const bounds = map.getBounds().pad(VIEW_PADDING);
-		const zoom = Math.floor(map.getZoom());
-		const visible = new Map(index.query({ west: bounds.getWest(), south: bounds.getSouth(), east: bounds.getEast(), north: bounds.getNorth() }, zoom)
-			.map(item => [item.node ?? item.cluster.id, item]));
+		const zoom = Math.floor(getZoom(map));
+		const visible = new Map(index.query(paddedBounds(map), zoom).map(item => [item.node ?? item.cluster.id, item]));
 
 		hideOutline();
 		finishMoves();
@@ -187,7 +182,7 @@ export const createNodeLayer = ({ map, clusterLabel, animate = true }) => {
 		const animated = animate && steps !== 0 && Math.abs(steps) <= MAX_ANIMATED_STEPS;
 		drawnZoom = zoom;
 
-		const gone = new Set([...drawn.keys()].filter(key => !visible.has(key) && !(key === held && zoom >= clusteringZoom)));
+		const gone = new Set([...drawn.keys()].filter(key => !visible.has(key) && !(key === held?.node && zoom >= clusteringZoom)));
 		const added = new Set();
 		for (const [key, item] of visible) {
 			if (drawn.has(key)) continue;
@@ -198,40 +193,34 @@ export const createNodeLayer = ({ map, clusterLabel, animate = true }) => {
 		}
 
 		if (animated && steps > 0) {
-			for (const key of gone) {
-				if (typeof key !== 'number') continue;
-
-				const from = drawn.get(key).getLatLng();
-				for (const part of index.partsOf(key, added, steps)) emerge(drawn.get(part), from);
-			}
+			animateMoves(splitMoves(gone, added, steps));
 		} else if (animated) {
-			for (const key of added) {
-				if (typeof key !== 'number') continue;
-
-				const into = drawn.get(key).getLatLng();
-				for (const part of index.partsOf(key, gone, -steps)) {
-					merge(drawn.get(part), into);
-					drawn.delete(part);
-					gone.delete(part);
-				}
+			const moves = mergeMoves(gone, added, -steps);
+			for (const { part } of moves) {
+				drawn.delete(part);
+				gone.delete(part);
+				reportHidden(part);
 			}
+			animateMoves(moves);
 		}
 
 		for (const key of gone) remove(key);
-		if (moving.size) moveTimer = setTimeout(finishMoves, MOVE_MS);
 	};
 
 	map.on('moveend', render);
-	map.on('zoomstart click', unspread);
-	map.on('keydown', ({ originalEvent }) => {
-		if (originalEvent.key === 'Escape') unspread();
+	// The transition of a marker on its way would also delay it behind the moving map.
+	map.on('movestart', finishMoves);
+	map.on('zoomstart', unspread);
+	onBackgroundClick(map, unspread);
+	map.getContainer().addEventListener('keydown', ({ key }) => {
+		if (key === 'Escape') unspread();
 	});
 
 	return {
 		onNodeClick(handler) {
 			nodeClick = handler;
 		},
-		// Replaces what the map shows; open popups close with their markers.
+		// Replaces what the map shows; an open popup closes with its marker.
 		setNodes(nodes, zoom) {
 			finishMoves();
 			unspread();
@@ -241,8 +230,8 @@ export const createNodeLayer = ({ map, clusterLabel, animate = true }) => {
 			index = createClusterIndex(nodes, zoom);
 			render();
 		},
-		// The marker of one node, drawn if it is not, to open a popup at. It is kept while that popup stays open.
-		reveal(node) {
+		// The marker of one node, drawn if it is not, to open a popup at. It is kept until release(node); onHidden tells that the map took it away before that.
+		reveal(node, onHidden) {
 			const spot = index.spotOf(node);
 			if (!spread?.parts.has(node) && drawn.has(spot)) {
 				unspread();
@@ -250,8 +239,11 @@ export const createNodeLayer = ({ map, clusterLabel, animate = true }) => {
 			}
 
 			const marker = spread?.parts.get(node) ?? drawn.get(node) ?? drawNode(node);
-			held = node;
+			held = { node, onHidden };
 			return marker;
+		},
+		release(node) {
+			if (held?.node === node) held = null;
 		},
 	};
 };

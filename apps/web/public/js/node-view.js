@@ -1,5 +1,6 @@
-/* global L */
+import { Popup } from 'maplibre-gl';
 import { renderSVG as renderQrSvg } from '../vendor/uqr/uqr.mjs';
+import { onBackgroundClick } from './map-view.js';
 import { initModal } from './modal.js';
 import { getNodePopupHTML } from './node-popup.js';
 import { hydrateOwnerCard, loadOwner, peekOwner } from './owner-card.js';
@@ -10,6 +11,7 @@ const POPUP_MARKER_CLEARANCE = 40;
 const POPUP_WIDTH = 430;
 const POPUP_WIDTH_WITH_OWNER = 880;
 const POPUP_VIEWPORT_GUTTER = 32;
+const POPUP_OFFSET = 16;
 const OWNER_PRELOAD_MS = 600;
 
 const renderQrCode = qrEl => {
@@ -22,17 +24,6 @@ const renderQrCode = qrEl => {
 	}
 };
 
-const setPopupWidth = (popup, width) => {
-	popup.options.minWidth = width;
-	popup.options.maxWidth = width;
-};
-
-const resizePopup = (popup, width) => {
-	setPopupWidth(popup, width);
-	popup._updateLayout();
-	popup._updatePosition();
-};
-
 const ownerPopupWidth = () => Math.min(POPUP_WIDTH_WITH_OWNER, window.innerWidth - POPUP_VIEWPORT_GUTTER);
 
 const waitForOwner = node => {
@@ -40,38 +31,29 @@ const waitForOwner = node => {
 	return Promise.race([loadOwner(node.public_key), new Promise(resolve => setTimeout(resolve, OWNER_PRELOAD_MS))]);
 };
 
-export const initNodeView = ({ map, getMarker, onChange }) => {
+export const initNodeView = ({ map, nodeLayer, onChange }) => {
 	const statsBar = document.getElementById('stats-bar');
 	const panelContent = document.getElementById('node-panel-content');
 	const mobileNodeView = window.matchMedia('(max-width: 700px)');
 
 	document.documentElement.style.setProperty('--node-main-width', `${POPUP_WIDTH}px`);
 
-	// Popups live outside the map pane (which is its own stacking context) so they can sit above the fixed stats bar; the pane mirrors the map pane's offset
-	const popupPane = map.createPane('nodePopupPane', map.getContainer());
-	popupPane.style.zIndex = 1001;
-	const syncPopupPane = () => L.DomUtil.setPosition(popupPane, L.DomUtil.getPosition(map.getPane('mapPane')));
-	map.on('move viewreset zoom', syncPopupPane);
-	map.on('zoomanim', () => popupPane.classList.add('leaflet-zoom-anim'));
-	map.on('zoomend', () => popupPane.classList.remove('leaflet-zoom-anim'));
-
+	// The popup always opens upward: panPopupIntoView makes the room, and one that turned around on the way would jump.
+	const popup = new Popup({ anchor: 'bottom', offset: POPUP_OFFSET, closeOnClick: false, focusAfterOpen: false, maxWidth: 'none', className: 'node-popup' });
+	let popupNode = null;
 	let openedNode = null;
-	let openedPopup = null;
 	let openToken = 0;
-	let centerNextPopup = false;
 
 	const forget = () => {
 		openedNode = null;
-		openedPopup = null;
 		onChange(null);
 	};
 
-	// Leaflet's autoPan runs once on open and ignores the fixed stats bar, so the popup is panned into view manually after layout
-	const panPopupIntoView = (popup, center = false) => {
-		const el = popup.getElement();
-		if (!el?.isConnected) return;
+	const setPopupWidth = width => map.getContainer().style.setProperty('--node-popup-width', `${width}px`);
 
-		const rect = el.getBoundingClientRect();
+	// MapLibre knows nothing about the fixed stats bar and does not move the map for a popup.
+	const panPopupIntoView = (center = false) => {
+		const rect = popup.getElement().getBoundingClientRect();
 		const mapRect = map.getContainer().getBoundingClientRect();
 		const minTop = statsBar.getBoundingClientRect().bottom + POPUP_VIEW_PADDING;
 		const maxBottom = mapRect.bottom - POPUP_VIEW_PADDING;
@@ -94,25 +76,45 @@ export const initNodeView = ({ map, getMarker, onChange }) => {
 		if (dx || dy) map.panBy([dx, dy], { animate: !center && !potatoMode });
 	};
 
-	map.on('popupopen', e => {
-		const center = centerNextPopup;
-		centerNextPopup = false;
-		requestAnimationFrame(() => {
-			const qrEl = e.popup.getElement()?.querySelector('.node-qr');
-			if (qrEl?.isConnected) renderQrCode(qrEl);
-			panPopupIntoView(e.popup, center);
-			hydrateOwnerCard(e.popup.getElement(), visible => {
-				resizePopup(e.popup, visible ? ownerPopupWidth() : POPUP_WIDTH);
-				panPopupIntoView(e.popup, center);
-			});
-		});
+	popup.on('close', () => {
+		const closedNode = popupNode;
+		popupNode = null;
+		nodeLayer.release(closedNode);
+		// Opening a node closes the popup of the previous one, which must not forget the new one.
+		if (openedNode === closedNode) forget();
 	});
 
-	map.on('popupclose', e => {
-		setPopupWidth(e.popup, POPUP_WIDTH);
-		// Opening a node closes the popup of the previous one, which must not forget the new one.
-		if (openedPopup === e.popup) forget();
+	onBackgroundClick(map, () => popup.remove());
+	map.getContainer().addEventListener('keydown', ({ key }) => {
+		if (key === 'Escape') popup.remove();
 	});
+
+	const showPopup = (node, center) => {
+		const isShown = () => popupNode === node;
+		if (isShown()) {
+			panPopupIntoView(center);
+			return;
+		}
+
+		popup.remove();
+		const marker = nodeLayer.reveal(node, () => popup.remove());
+		popupNode = node;
+		setPopupWidth(peekOwner(node.public_key) ? ownerPopupWidth() : POPUP_WIDTH);
+		popup.setHTML(getNodePopupHTML(node)).setLngLat(marker.getLngLat()).addTo(map);
+
+		requestAnimationFrame(() => {
+			if (!isShown()) return;
+
+			renderQrCode(popup.getElement().querySelector('.node-qr'));
+			panPopupIntoView(center);
+			hydrateOwnerCard(popup.getElement(), visible => {
+				if (!isShown()) return;
+
+				setPopupWidth(visible ? ownerPopupWidth() : POPUP_WIDTH);
+				panPopupIntoView(center);
+			});
+		});
+	};
 
 	const modal = initModal(null, 'node-overlay', { onDismiss: forget });
 	document.getElementById('node-modal-close').addEventListener('click', () => {
@@ -127,44 +129,16 @@ export const initNodeView = ({ map, getMarker, onChange }) => {
 		hydrateOwnerCard(panelContent);
 	};
 
-	// Replaces Leaflet's click-to-open, so popups open only through show().
-	const ensurePopup = (marker, node) => {
-		if (marker._popupBound) return;
-
-		marker.bindPopup(L.popup({ minWidth: POPUP_WIDTH, maxWidth: POPUP_WIDTH, autoPan: false, pane: 'nodePopupPane', content: () => getNodePopupHTML(node) }));
-		marker.off('click', marker._openPopup, marker);
-		marker._popupBound = true;
-	};
-
 	const show = async (node, { center = false } = {}) => {
 		const token = ++openToken;
 		openedNode = node;
-		openedPopup = null;
 		onChange(node);
 
 		await waitForOwner(node);
 		if (token !== openToken || openedNode !== node) return;
 
-		if (mobileNodeView.matches) {
-			showPanel(node);
-			return;
-		}
-
-		const marker = getMarker(node);
-		ensurePopup(marker, node);
-		// Leaflet rebuilds the content of a popup opened again without firing popupopen, which would leave it without its QR code and owner card.
-		if (marker.isPopupOpen()) {
-			openedPopup = marker.getPopup();
-			panPopupIntoView(openedPopup, center);
-			return;
-		}
-
-		const withOwner = Boolean(peekOwner(node.public_key));
-		setPopupWidth(marker.getPopup(), withOwner ? ownerPopupWidth() : POPUP_WIDTH);
-		centerNextPopup = center;
-		marker.openPopup();
-		openedPopup = marker.getPopup();
-		centerNextPopup = false;
+		if (mobileNodeView.matches) showPanel(node);
+		else showPopup(node, center);
 	};
 
 	return { show };

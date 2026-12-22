@@ -1,7 +1,7 @@
 import Supercluster from '../vendor/supercluster/supercluster.mjs';
 
 const CLUSTER_RADIUS_PX = 80;
-// The size of a Leaflet tile, so the radius is counted in screen pixels.
+// The tile size the zoom levels here are counted for, so the radius is in screen pixels.
 const TILE_SIZE = 256;
 // Positions equal to this many decimals (about 11 m) count as one spot: zooming in does not pull such nodes apart.
 const SPOT_DECIMALS = 4;

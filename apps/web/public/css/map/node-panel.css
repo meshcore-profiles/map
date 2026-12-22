@@ -191,16 +191,16 @@ table.node-info tr td:last-child {
 	text-decoration: none;
 }
 
-.leaflet-popup-content a.action-link-btn {
+.maplibregl-popup-content a.action-link-btn {
 	color: var(--blue-bright);
 }
 
-.leaflet-popup-content a.action-link-btn:hover {
+.maplibregl-popup-content a.action-link-btn:hover {
 	color: var(--blue-light);
 	text-decoration: underline;
 }
 
-.leaflet-popup-content a.action-link-btn:active {
+.maplibregl-popup-content a.action-link-btn:active {
 	color: var(--blue-dark);
 	text-decoration: none;
 }

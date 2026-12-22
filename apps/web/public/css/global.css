@@ -262,6 +262,19 @@ select.date-input option {
 	display: none;
 }
 
+.map-unsupported {
+	position: absolute;
+	inset: 0;
+	display: grid;
+	place-content: center;
+	margin: 0;
+	padding: 24px;
+	color: var(--text-muted);
+	font-size: 15px;
+	line-height: 1.5;
+	text-align: center;
+}
+
 html.potato-mode {
 	--bg-panel: var(--bg-panel-solid);
 	--shadow: none;
@@ -275,7 +288,7 @@ html.potato-mode {
 	backdrop-filter: none !important;
 }
 
-.potato-mode *:not(.leaflet-zoom-animated),
+.potato-mode *,
 .potato-mode *::before,
 .potato-mode *::after {
 	transition: none !important;

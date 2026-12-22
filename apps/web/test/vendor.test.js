@@ -12,9 +12,7 @@ test('the website and the app use the same versions of their shared libraries', 
 test('the vendor README names the pinned versions', async () => {
 	const readme = await readFile(new URL('../public/vendor/README.md', import.meta.url), 'utf8');
 	const libraries = {
-		'Leaflet': 'leaflet',
 		'MapLibre GL JS': 'maplibre-gl',
-		'MapLibre GL Leaflet': '@maplibre/maplibre-gl-leaflet',
 		'msgpackr': 'msgpackr',
 		'Supercluster': 'supercluster',
 		'KDBush': 'kdbush',

@@ -10,7 +10,7 @@ import { readStored, removeStored, writeStored } from './storage.js';
 const STORAGE_KEY = 'routeToolInput';
 
 // onChange() runs when what getLinkQuery() gives may have changed.
-export const initRouteTool = ({ map, getNodes, escapeHtml, showToast, onChange }) => {
+export const initRouteTool = ({ map, overlays, getNodes, escapeHtml, showToast, onChange }) => {
 	const modal = initModal('route-toggle', 'route-overlay');
 	const closeBtn = document.getElementById('route-close-btn');
 	const inputEl = document.getElementById('route-input');
@@ -19,7 +19,7 @@ export const initRouteTool = ({ map, getNodes, escapeHtml, showToast, onChange }
 	const totalEl = document.getElementById('route-total');
 	const listEl = document.getElementById('route-result-list');
 
-	const path = createPathLayer({ map, color: PALETTE.green });
+	const path = createPathLayer({ map, overlays, id: 'route', color: PALETTE.green });
 
 	let linkQuery = '';
 

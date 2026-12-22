@@ -71,7 +71,7 @@ Set `SITE_MODE` to `poland` or `global` to force the Polish or global version re
 
 To enable Esri Hybrid (World Imagery with vector labels), set `ESRI_API_KEY` to an ArcGIS Location Platform API key with the "Basemap styles" privilege. In the key settings, use the `Referer` header to restrict requests to your site.
 
-Roads and road names appear starting at Leaflet zoom level 12. The provider sets the zoom ranges for boundaries and place names.
+Roads and road names appear starting at zoom level 12 (the `zoom` value in the address of the map). The provider sets the zoom ranges for boundaries and place names.
 
 By default, the web version selects the first available basemap in the following list. If it fails to load, the map tries the next one.
 

@@ -1,5 +1,5 @@
-// Base map catalog shared by the website (Leaflet) and the mobile app (MapLibre Native): key requirements, default and fallback order, failures.
-// Each renderer turns the plain descriptors into its own layer type. The maps and what their providers allow are listed in basemap-config.js.
+// Base map catalog shared by the website (MapLibre GL JS) and the mobile app (MapLibre Native): key requirements, default and fallback order, failures.
+// Each of them turns the plain descriptors into its own style. The maps and what their providers allow are listed in basemap-config.js.
 import { APP_BASEMAP_PRIORITY, BASEMAP_CATEGORIES, BASEMAP_DEFINITIONS, MAP_PROVIDERS, WEB_BASEMAP_PRIORITY } from './basemap-config.js';
 
 export { BASEMAP_CATEGORIES, CARTO_DARK_NAME, CARTO_POSITRON_NAME, ESRI_HYBRID_NAME, MAPTILER_HYBRID_NAME, MAPTILER_OUTDOOR_NAME, OPENFREEMAP_NAME, OPENSTREETMAP_NAME } from './basemap-config.js';
@@ -112,6 +112,21 @@ export const createBasemapCatalog = (options = {}) => {
 		byName: name => basemaps.find(basemap => basemap.name === name),
 		isMissingKey: name => BASEMAP_DEFINITIONS.some(definition => definition.name === name && !isAvailable(definition)),
 	};
+};
+
+// The tile addresses of a map of group 'tiles', one per subdomain. retinaSuffix replaces {r}.
+export const rasterTileUrls = ({ url, subdomains }, retinaSuffix) => {
+	const template = url.replace('{r}', retinaSuffix);
+
+	return subdomains ? [...subdomains].map(subdomain => template.replace('{s}', subdomain)) : [template];
+};
+
+// Between a ratio of 1 and 2 (Windows scaling of 125%, browser zoom) MapLibre GL JS draws "@2x" tiles from their half-size copy, which blurs them.
+// Other maps stay as they are: a denser canvas would only blur them.
+export const basemapPixelRatio = ({ group, url }, devicePixelRatio) => {
+	const hasDenseTiles = group === 'tiles' && url.includes('{r}');
+
+	return hasDenseTiles && devicePixelRatio > 1 && devicePixelRatio < 2 ? 2 : devicePixelRatio;
 };
 
 // A map that failed for lack of a connection or because of the server is tried again, less often each time. A refusal (a rejected key) is not.

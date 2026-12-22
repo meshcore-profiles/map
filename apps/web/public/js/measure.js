@@ -5,7 +5,7 @@ import { buildMeasureQuery } from '/core/links.js';
 import { PALETTE } from '/core/colors.js';
 import { pointFromCoords, pointFromLink, pointFromNode } from '/core/points.js';
 import { buildMeshCorePath, DEFAULT_PATH_HASH_SIZE, MEASURE_LABEL_MODES, measureLabelModeKey, measurePointLabel, PATH_HASH_SIZES } from '/core/measure.js';
-import { potatoMode } from './preferences.js';
+import { getZoom, moveTo } from './map-view.js';
 
 const STORAGE_KEY = 'measureToolPoints';
 const LABEL_MODE_STORAGE_KEY = 'measureLabelMode';
@@ -20,7 +20,7 @@ const loadSavedPoints = () => {
 };
 
 // onChange() runs when what getLinkQuery() gives may have changed.
-export const initMeasureTool = ({ map, setPicker, escapeHtml, getNodes, showToast, onChange }) => {
+export const initMeasureTool = ({ map, overlays, setPicker, escapeHtml, getNodes, showToast, onChange }) => {
 	const toggle = document.getElementById('measure-toggle');
 	const panel = document.getElementById('measure-panel');
 	const closeBtn = document.getElementById('measure-close-btn');
@@ -41,7 +41,7 @@ export const initMeasureTool = ({ map, setPicker, escapeHtml, getNodes, showToas
 	const copyPathBtn = document.getElementById('measure-copy-path-btn');
 	const shareBtn = document.getElementById('measure-share-btn');
 
-	const path = createPathLayer({ map, color: PALETTE.blue });
+	const path = createPathLayer({ map, overlays, id: 'measure', color: PALETTE.blue });
 	let active = false;
 	let clearPicker = null;
 	const savedLabelMode = readStored(LABEL_MODE_STORAGE_KEY);
@@ -116,8 +116,8 @@ export const initMeasureTool = ({ map, setPicker, escapeHtml, getNodes, showToas
 	};
 
 	const findPointNear = (lat, lng) => {
-		const clickPx = map.latLngToContainerPoint([lat, lng]);
-		return path.getPoints().findIndex(p => clickPx.distanceTo(map.latLngToContainerPoint([p.lat, p.lng])) <= POINT_HIT_RADIUS_PX);
+		const clickPx = map.project([lng, lat]);
+		return path.getPoints().findIndex(p => clickPx.dist(map.project([p.lng, p.lat])) <= POINT_HIT_RADIUS_PX);
 	};
 
 	const toggleOrAddPoint = point => {
@@ -187,7 +187,7 @@ export const initMeasureTool = ({ map, setPicker, escapeHtml, getNodes, showToas
 		const goto = e.target.closest('[data-goto]')?.dataset.goto;
 		if (goto !== undefined) {
 			const { lat, lng } = path.getPoints()[Number(goto)];
-			map.flyTo([lat, lng], Math.max(map.getZoom(), POINT_ZOOM), { animate: !potatoMode });
+			moveTo(map, { lat, lng, zoom: Math.max(getZoom(map), POINT_ZOOM) });
 			return;
 		}
 

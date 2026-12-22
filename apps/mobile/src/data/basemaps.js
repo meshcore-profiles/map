@@ -1,4 +1,4 @@
-import { createBasemapCatalog } from '@meshcore-map/core/basemaps';
+import { createBasemapCatalog, rasterTileUrls } from '@meshcore-map/core/basemaps';
 import { SITES } from '@meshcore-map/core/sites';
 
 // Raster styles carry no fonts, and the node layers draw text (cluster counts, client initials). Without `glyphs` a single text layer makes the
@@ -7,10 +7,10 @@ export const GLYPHS_URL = 'https://tiles.openfreemap.org/fonts/{fontstack}/{rang
 
 // A template with {r} has "@2x" tiles: they are 512 px, which MapLibre addresses one zoom level lower, so on a phone screen (2-3x density) they stay sharp.
 // "volatile": the native map neither stores these tiles nor reads them from its cache, for maps whose data may not stay on the device.
-const rasterStyle = ({ url, maxZoom, tileSize = 256, subdomains, onlineOnly }, attribution) => {
+const rasterStyle = (basemap, attribution) => {
+	const { url, maxZoom, tileSize = 256, onlineOnly } = basemap;
 	const retina = url.includes('{r}');
-	const template = url.replace('{r}', retina ? '@2x' : '');
-	const tiles = subdomains ? [...subdomains].map(s => template.replace('{s}', s)) : [template];
+	const tiles = rasterTileUrls(basemap, '@2x');
 
 	return {
 		version: 8,

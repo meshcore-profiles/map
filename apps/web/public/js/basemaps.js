@@ -1,16 +1,21 @@
-/* global L */
-import { createBasemapCatalog, ESRI_HYBRID_NAME, mergeApiKeys } from '/core/basemaps.js';
+import { basemapPixelRatio, createBasemapCatalog, ESRI_HYBRID_NAME, mergeApiKeys, rasterTileUrls } from '/core/basemaps.js';
 import { localizeMapStyle } from '/core/map-language.js';
+import { toMaplibreZoomLimits } from '/core/sites.js';
 import { ESRI_POWERED_BY, esriSourceCredits, tidyEsriStyle } from '/core/vector-styles.js';
 import { loadCustomApiKeys } from './api-keys.js';
 import { potatoMode, readMapLanguage } from './preferences.js';
 import { t, tRaw } from './i18n.js';
 import { escapeHtml } from './pathtools.js';
 
+// The keys are restricted by referrer, and the page's policy can be overridden on the way (a proxy setting same-origin), which would send none.
+export const REFERRER_POLICY = 'strict-origin-when-cross-origin';
+
+const LOAD_TIMEOUT_MS = 20000;
+
 const mapLanguage = readMapLanguage() || window.MAP_CONFIG.mapLanguage || 'local';
 
 // Names, URLs, default and fallback order are shared with the mobile app (packages/core/src/basemaps.js). Keys the visitor entered replace the server's.
-const catalog = createBasemapCatalog({
+export const catalog = createBasemapCatalog({
 	...mergeApiKeys({
 		esriApiKey: window.MAP_CONFIG.esriApiKey,
 		cartoApiKey: window.MAP_CONFIG.cartoApiKey,
@@ -19,49 +24,16 @@ const catalog = createBasemapCatalog({
 	maptilerHybridMapId: window.MAP_CONFIG.maptilerHybridMapId,
 	mapLanguage,
 });
-const maplibreBaseMapOptions = Object.fromEntries(catalog.basemaps
-	.filter(basemap => basemap.group === 'vector')
-	.map(basemap => [basemap.name, { style: basemap.url, maxZoom: basemap.maxZoom }]));
 
-// The keys are restricted by referrer, and the page's policy can be overridden on the way (a proxy setting same-origin), which would send none.
-const REFERRER_POLICY = 'strict-origin-when-cross-origin';
+export const basemapInfo = tRaw('basemap:info');
+const attributions = tRaw('basemap:attribution');
 
-const createTileLayer = ({ url, maxZoom, subdomains, tileSize }) => L.tileLayer(url, {
-	maxZoom,
-	referrerPolicy: REFERRER_POLICY,
-	...(subdomains ? { subdomains } : {}),
-	...(tileSize === 512 ? { tileSize, zoomOffset: -1, minZoom: 1 } : {}),
+// {ratio} becomes "@2x" on a dense screen.
+const rasterStyle = basemap => ({
+	version: 8,
+	sources: { base: { type: 'raster', tiles: rasterTileUrls(basemap, '{ratio}'), tileSize: basemap.tileSize ?? 256, maxzoom: basemap.maxZoom } },
+	layers: [{ id: 'base', type: 'raster', source: 'base' }],
 });
-
-const tileBaseMaps = Object.fromEntries(catalog.basemaps
-	.filter(basemap => basemap.group === 'tiles')
-	.map(basemap => [basemap.name, createTileLayer(basemap)]));
-const maplibreBaseMaps = {};
-const maplibreBaseMapPromises = {};
-
-const baseMapAttributions = tRaw('basemap:attribution');
-const baseMapInfo = tRaw('basemap:info');
-
-let maplibreLoadPromise = null;
-const loadMaplibreGL = () => {
-	if (maplibreLoadPromise) return maplibreLoadPromise;
-
-	if (!document.getElementById('maplibre-stylesheet')) {
-		const stylesheet = document.createElement('link');
-		stylesheet.id = 'maplibre-stylesheet';
-		stylesheet.rel = 'stylesheet';
-		stylesheet.href = '/vendor/maplibre/maplibre-gl.css';
-		document.head.appendChild(stylesheet);
-	}
-
-	maplibreLoadPromise = import('/vendor/maplibre/leaflet-maplibre-gl.mjs')
-		.catch(err => {
-			maplibreLoadPromise = null;
-			throw err;
-		});
-
-	return maplibreLoadPromise;
-};
 
 // The error carries the HTTP status (0 = no answer), which the fallback toast turns into an explanation.
 const fetchStyleJson = async url => {
@@ -86,37 +58,102 @@ const loadEsriStyle = async url => {
 	return tidyEsriStyle(style);
 };
 
-const getMaplibreBaseMapLayer = async name => {
-	if (maplibreBaseMaps[name]) return maplibreBaseMaps[name];
-	if (!maplibreBaseMapPromises[name]) {
-		maplibreBaseMapPromises[name] = (async () => {
-			await loadMaplibreGL();
-			const options = { ...maplibreBaseMapOptions[name] };
-			if (name === ESRI_HYBRID_NAME) {
-				options.style = await loadEsriStyle(options.style);
-				const sources = esriSourceCredits(options.style);
-				options.esriAttribution = `${ESRI_POWERED_BY} | ` +
-					`<details class="map-attribution-details"><summary>${escapeHtml(t('basemap:sources'))}</summary>` +
-					`<div class="map-attribution-sources">${sources.map(escapeHtml).join('<br>')}</div></details>`;
-			} else if (mapLanguage !== 'local') {
-				options.style = localizeMapStyle(await fetchStyleJson(options.style), mapLanguage);
-			}
-			const layer = L.maplibreGL({ attributionControl: false, transformRequest: url => ({ url, referrerPolicy: REFERRER_POLICY }), ...options, ...(potatoMode && { pixelRatio: 1 }) });
-			maplibreBaseMaps[name] = layer;
-			return layer;
-		})().finally(() => {
-			delete maplibreBaseMapPromises[name];
-		});
+const esriAttribution = style => `${ESRI_POWERED_BY} | ` +
+	`<details class="map-attribution-details"><summary>${escapeHtml(t('basemap:sources'))}</summary>` +
+	`<div class="map-attribution-sources">${esriSourceCredits(style).map(escapeHtml).join('<br>')}</div></details>`;
+
+const loadVectorStyle = async ({ name, url }) => {
+	if (name === ESRI_HYBRID_NAME) {
+		const style = await loadEsriStyle(url);
+		return { style, attribution: esriAttribution(style) };
 	}
-	return maplibreBaseMapPromises[name];
+
+	const style = await fetchStyleJson(url);
+	return { style: mapLanguage === 'local' ? style : localizeMapStyle(style, mapLanguage), attribution: attributions[name] };
 };
 
-export {
-	catalog,
-	maplibreBaseMapOptions,
-	tileBaseMaps,
-	maplibreBaseMaps,
-	baseMapAttributions,
-	baseMapInfo,
-	getMaplibreBaseMapLayer
+const vectorStyles = new Map();
+
+export const needsStyleDownload = name => catalog.byName(name)?.group === 'vector' && !vectorStyles.has(name);
+
+// What showing a map takes: { style, attribution }. A downloaded style is kept, one that failed is asked for again.
+export const loadBasemap = async name => {
+	const basemap = catalog.byName(name);
+	if (basemap.group === 'tiles') return { style: rasterStyle(basemap), attribution: attributions[name] };
+
+	if (!vectorStyles.has(name)) vectorStyles.set(name, loadVectorStyle(basemap));
+	try {
+		return await vectorStyles.get(name);
+	} catch (err) {
+		vectorStyles.delete(name);
+		throw err;
+	}
+};
+
+// Resolves when everything in view has loaded; rejects with the HTTP status of the failing request when there is one (0 = no answer).
+const waitForLoad = (map, name) => new Promise((resolve, reject) => {
+	const listeners = [];
+	let timer = null;
+
+	const finish = error => {
+		clearTimeout(timer);
+		for (const [event, handler] of listeners) map.off(event, handler);
+		if (error) reject(error);
+		else resolve();
+	};
+	const fail = status => finish(Object.assign(new Error(`Base map "${name}" failed to load`), { status }));
+
+	const listen = (event, handler) => {
+		listeners.push([event, handler]);
+		map.on(event, handler);
+	};
+
+	// Nothing is drawn in a hidden tab, so the time spent there says nothing about the map.
+	const startTimer = () => {
+		timer = setTimeout(() => {
+			if (document.hidden) startTimer();
+			else fail(0);
+		}, LOAD_TIMEOUT_MS);
+	};
+
+	startTimer();
+	listen('styledataloading', () => fail());
+	listen('error', ({ error }) => fail(error?.status));
+	listen('render', () => {
+		if (map.isStyleLoaded() && map.areTilesLoaded()) finish();
+	});
+});
+
+// The zoom of one wheel notch. Half a level would be the worst choice: MapLibre draws tiles from their half-size copy there, which blurs them.
+const RASTER_ZOOM_SNAP = 1 / 3;
+
+let shownBasemap = null;
+
+const updatePixelRatio = map => {
+	if (potatoMode || !shownBasemap) return;
+
+	const pixelRatio = basemapPixelRatio(shownBasemap, window.devicePixelRatio);
+	if (pixelRatio !== map.getPixelRatio()) map.setPixelRatio(pixelRatio);
+};
+
+// Browser zoom and moving the window to another screen change the ratio. MapLibre does not follow it once it has been set.
+export const followPixelRatio = map => window.addEventListener('resize', () => updatePixelRatio(map));
+
+// A link, a saved view or a vector map may have left the map between the steps. A movement in progress is not interrupted.
+const snapZoom = map => {
+	const zoom = Math.round(map.getZoom() / RASTER_ZOOM_SNAP) * RASTER_ZOOM_SNAP;
+	if (!map.isMoving() && Math.abs(zoom - map.getZoom()) > 0.001) map.setZoom(zoom);
+};
+
+// Puts a map loaded with loadBasemap under everything else; settles as waitForLoad does.
+export const showBasemap = (map, name, { style }) => {
+	shownBasemap = catalog.byName(name);
+	const isRaster = shownBasemap.group === 'tiles';
+	updatePixelRatio(map);
+	map.setMaxZoom(toMaplibreZoomLimits(shownBasemap.maxZoom).maxZoom);
+	map.setZoomSnap(isRaster ? RASTER_ZOOM_SNAP : 0);
+	if (isRaster) snapZoom(map);
+	map.setStyle(style, { diff: false });
+
+	return waitForLoad(map, name);
 };

@@ -1,104 +1,25 @@
 import assert from 'node:assert/strict';
-import { registerHooks } from 'node:module';
-import path from 'node:path';
 import { test } from 'node:test';
-import { pathToFileURL } from 'node:url';
+import { createElement, createEventTarget, shownMarkers as shown } from '../test-utils/browser-modules.js';
 
-// The website's modules run here as in the browser: what the import map and the server resolve there is resolved to the same files.
-const root = path.join(import.meta.dirname, '../../..');
-const fileUrl = file => pathToFileURL(path.join(root, file)).href;
-registerHooks({
-	resolve(specifier, context, next) {
-		if (specifier === 'kdbush') return next(fileUrl('apps/web/public/vendor/supercluster/kdbush.mjs'), context);
-		if (specifier.startsWith('/core/')) return next(fileUrl(`packages/core/src/${specifier.slice(6)}`), context);
-		return next(specifier, context);
-	},
-});
+const { convexHull, createClusterIndex, spreadOffsets } = await import('../public/js/cluster-index.js');
+const { createNodeLayer } = await import('../public/js/node-layer.js');
 
-// The parts of Leaflet the node layer uses, without a document.
-const createLayerObject = extra => {
-	const handlers = {};
-	return {
-		handlers,
-		on(types, handler) {
-			for (const type of types.split(' ')) (handlers[type] ??= []).push(handler);
-			return this;
-		},
-		fire(type, event) {
-			handlers[type]?.forEach(handler => handler(event));
-		},
-		...extra,
-	};
-};
-
-const shown = new Set();
-const outlines = new Set();
-const createBounds = points => ({ points, getCenter: () => points[0] });
-
-globalThis.L = {
-	divIcon: options => options,
-	point: (x, y) => (y === undefined ? x : { x, y }),
-	polyline: () => ({
-		addTo() {
-			return this;
-		},
-		remove: () => undefined,
-	}),
-	latLngBounds: createBounds,
-	marker(position, options) {
-		const classes = new Set();
-		const element = { offsetWidth: 0, setAttribute: () => undefined, classList: { add: name => classes.add(name), remove: name => classes.delete(name) } };
-
-		return createLayerObject({
-			position,
-			options,
-			classes,
-			opacity: 1,
-			getElement: () => element,
-			getLatLng() {
-				return this.position;
-			},
-			setLatLng(next) {
-				this.position = next;
-			},
-			setOpacity(next) {
-				this.opacity = next;
-			},
-			setZIndexOffset: () => undefined,
-		});
-	},
-	polygon: points => {
-		const outline = {
-			points,
-			addTo() {
-				outlines.add(outline);
-				return outline;
-			},
-			remove: () => outlines.delete(outline),
-		};
-		return outline;
-	},
-	layerGroup: () => ({
-		addTo() { return this; },
-		addLayer: layer => shown.add(layer),
-		removeLayer(layer) {
-			shown.delete(layer);
-			layer.fire('popupclose');
-		},
-	}),
-};
-
+// The zoom of the tests is the one of links; MapLibre's is one lower.
 const createMap = () => {
 	let box = { west: -180, south: -85, east: 180, north: 85 };
 	let zoom = 3;
-	const map = createLayerObject({
-		getBounds: () => ({ pad: () => ({ getWest: () => box.west, getSouth: () => box.south, getEast: () => box.east, getNorth: () => box.north }) }),
-		getZoom: () => zoom,
-		getBoundsZoom: () => 6,
-		latLngToLayerPoint: ([lat, lon]) => ({ x: lon * 1000, y: lat * 1000 }),
-		layerPointToLatLng: ({ x, y }) => [y / 1000, x / 1000],
-		setView(center, next) {
-			zoom = next;
+	const container = createElement();
+	const map = createEventTarget({
+		getContainer: () => container,
+		getBounds: () => ({ getWest: () => box.west, getSouth: () => box.south, getEast: () => box.east, getNorth: () => box.north }),
+		getZoom: () => zoom - 1,
+		linkZoom: () => zoom,
+		cameraForBounds: () => ({ zoom: 5 }),
+		project: ({ lng, lat }) => ({ x: lng * 1000, y: lat * 1000 }),
+		unproject: ([x, y]) => ({ lng: x / 1000, lat: y / 1000 }),
+		easeTo(camera) {
+			zoom = camera.zoom + 1;
 			this.fire('moveend');
 		},
 		move(next, nextZoom = zoom) {
@@ -106,13 +27,13 @@ const createMap = () => {
 			zoom = nextZoom;
 			this.fire('moveend');
 		},
+		clickBackground() {
+			this.fire('click', { originalEvent: { target: { closest: () => null } } });
+		},
 	});
 
 	return map;
 };
-
-const { convexHull, createClusterIndex, spreadOffsets } = await import('../public/js/cluster-index.js');
-const { createNodeLayer } = await import('../public/js/node-layer.js');
 
 const WORLD = { west: -180, south: -85, east: 180, north: 85 };
 const AWAY = { west: 100, south: -10, east: 110, north: 0 };
@@ -121,16 +42,20 @@ const NODES = [node('a', 52, 21), node('b', 52.001, 21.001), node('c', 52.002, 2
 
 const setup = () => {
 	shown.clear();
-	outlines.clear();
 	const map = createMap();
-	const layer = createNodeLayer({ map, clusterLabel: count => `${count} nodes` });
+	const overlays = new Map();
+	overlays.remove = overlays.delete;
+	const layer = createNodeLayer({ map, overlays, clusterLabel: count => `${count} nodes` });
 	const clicked = [];
 	layer.onNodeClick(clickedNode => clicked.push(clickedNode));
 
-	return { map, layer, clicked };
+	return { map, overlays, layer, clicked };
 };
 
-const titles = () => [...shown].map(marker => marker.options.title ?? marker.options.alt).sort();
+const labelOf = marker => marker.getElement().attributes['aria-label'];
+const titles = () => [...shown].map(labelOf).sort();
+const markerOf = label => [...shown].find(marker => labelOf(marker) === label);
+const click = marker => marker.getElement().dispatch('click');
 
 test('nodes are clustered below the clustering zoom and shown one by one from it on', () => {
 	const index = createClusterIndex(NODES, 11);
@@ -150,10 +75,10 @@ test('the layer holds markers only for what is in view and keeps those that stay
 	layer.setNodes(NODES, 11);
 	assert.deepEqual(titles(), ['3 nodes', 'far']);
 
-	const far = [...shown].find(marker => marker.options.title === 'far');
+	const far = markerOf('far');
 	map.move(WORLD);
 	assert.ok(shown.has(far));
-	far.fire('click');
+	click(far);
 	assert.deepEqual(clicked, [NODES[3]]);
 
 	map.move(AWAY);
@@ -165,48 +90,85 @@ test('the layer holds markers only for what is in view and keeps those that stay
 	assert.deepEqual(titles(), []);
 });
 
-test('a revealed node keeps its marker while its popup is open and it stands by itself', () => {
+test('a marker is a button that answers to the keyboard', () => {
+	const { layer, clicked } = setup();
+	layer.setNodes(NODES, 11);
+	const element = markerOf('far').getElement();
+	let prevented = 0;
+	const press = key => element.dispatch('keydown', { key, preventDefault: () => { prevented += 1; } });
+
+	assert.equal(element.attributes.role, 'button');
+	assert.equal(element.tabIndex, 0);
+	assert.equal(element.title, 'far');
+	press('Tab');
+	assert.equal(clicked.length, 0);
+	press('Enter');
+	press(' ');
+	assert.deepEqual(clicked, [NODES[3], NODES[3]]);
+	assert.equal(prevented, 2);
+});
+
+test('a revealed node keeps its marker until it is released and while it stands by itself', () => {
 	const { map, layer } = setup();
+	let hidden = 0;
+	const onHidden = () => { hidden += 1; };
 	layer.setNodes(NODES, 11);
 	map.move(WORLD, 12);
 
-	const marker = layer.reveal(NODES[0]);
+	const marker = layer.reveal(NODES[0], onHidden);
 	map.move(AWAY);
 	assert.deepEqual([...shown], [marker]);
 
-	marker.fire('popupclose');
+	layer.release(NODES[0]);
 	map.move(AWAY);
 	assert.equal(shown.size, 0);
+	assert.equal(hidden, 0);
 
-	layer.reveal(NODES[0]);
+	layer.reveal(NODES[0], onHidden);
 	map.move(WORLD, 3);
 	assert.deepEqual(titles(), ['3 nodes', 'far']);
+	assert.equal(hidden, 1);
 });
 
-test('a revealed node that is not in the shown set gets a marker, which goes with its popup', () => {
+test('a revealed node is reported hidden when its set is replaced or it joins a cluster', () => {
+	const { map, layer } = setup();
+	const hidden = [];
+	layer.setNodes(NODES, 11);
+	map.move(WORLD, 11);
+
+	layer.reveal(NODES[0], () => hidden.push('joined'));
+	map.move(WORLD, 10);
+	assert.deepEqual(hidden, ['joined']);
+
+	layer.reveal(NODES[3], () => hidden.push('replaced'));
+	layer.setNodes(NODES, 11);
+	assert.deepEqual(hidden, ['joined', 'replaced']);
+});
+
+test('a revealed node that is not in the shown set gets a marker, which goes once it is released', () => {
 	const { map, layer } = setup();
 	layer.setNodes([], 11);
 
 	const marker = layer.reveal(NODES[0]);
 	assert.deepEqual([...shown], [marker]);
 
-	marker.fire('popupclose');
+	layer.release(NODES[0]);
 	map.move(WORLD);
 	assert.equal(shown.size, 0);
 });
 
 test('a cluster shows its outline on hover and zooms in on a click', () => {
-	const { map, layer } = setup();
+	const { map, overlays, layer } = setup();
 	layer.setNodes(NODES, 11);
-	const cluster = [...shown].find(marker => marker.options.alt);
+	const cluster = markerOf('3 nodes');
 
-	cluster.fire('mouseover');
-	assert.equal(outlines.size, 1);
-	cluster.fire('mouseout');
-	assert.equal(outlines.size, 0);
+	cluster.getElement().dispatch('mouseenter');
+	assert.deepEqual([...overlays.keys()], ['cluster-outline']);
+	cluster.getElement().dispatch('mouseleave');
+	assert.equal(overlays.size, 0);
 
-	cluster.fire('click');
-	assert.equal(map.getZoom(), 6);
+	click(cluster);
+	assert.equal(map.linkZoom(), 6);
 });
 
 test('markers split out of a cluster when zooming in and join it when zooming out', context => {
@@ -219,48 +181,63 @@ test('markers split out of a cluster when zooming in and join it when zooming ou
 
 	map.move(WORLD, 11);
 	for (const marker of shown) {
-		assert.ok(marker.classes.has('node-moving'));
-		const own = NODES.find(item => item.public_key === marker.options.title);
-		assert.deepEqual([marker.position, marker.opacity], [[own.lat, own.lon], 1]);
+		assert.ok(marker.getElement().classes.has('node-moving'));
+		const own = NODES.find(item => item.public_key === labelOf(marker));
+		assert.deepEqual([marker.lngLat, marker.opacity], [{ lng: own.lon, lat: own.lat }, '1']);
 	}
 	assert.ok(!shown.has(cluster));
 	context.mock.timers.tick(1000);
-	assert.ok([...shown].every(marker => !marker.classes.size));
+	assert.ok([...shown].every(marker => !marker.getElement().classes.size));
 
 	const parts = [...shown];
 	map.move(WORLD, 10);
 	assert.equal(shown.size, 4);
-	assert.ok(parts.every(marker => marker.opacity === 0));
+	assert.ok(parts.every(marker => marker.opacity === '0'));
 	context.mock.timers.tick(1000);
 	assert.deepEqual(titles(), ['3 nodes']);
 });
 
+test('a map set in motion ends the transitions, which would lag behind it', context => {
+	context.mock.timers.enable({ apis: ['setTimeout'] });
+	const { map, layer } = setup();
+	layer.setNodes(NODES.slice(0, 3), 11);
+	map.move(WORLD, 11);
+	map.move(WORLD, 10);
+	assert.equal(shown.size, 4);
+
+	map.fire('movestart');
+	assert.deepEqual(titles(), ['3 nodes']);
+});
+
 test('nodes at one position are spread around their cluster, since no zoom separates them', () => {
-	const { map, layer, clicked } = setup();
+	const { map, overlays, layer, clicked } = setup();
 	const twins = [node('x', 52, 21), node('y', 52, 21)];
 	layer.setNodes(twins, 11);
 	const [cluster] = shown;
 
-	cluster.fire('click');
-	assert.equal(map.getZoom(), 3);
+	click(cluster);
+	assert.equal(map.linkZoom(), 3);
 	assert.deepEqual(titles(), ['2 nodes', 'x', 'y']);
+	assert.deepEqual([...overlays.keys()], ['spider-legs']);
+	assert.equal(cluster.getElement().attributes['aria-expanded'], 'true');
 	const parts = [...shown].filter(marker => marker !== cluster);
-	assert.notDeepEqual(parts[0].position, parts[1].position);
-	assert.equal(layer.reveal(twins[0]), parts.find(marker => marker.options.title === 'x'));
-	parts[0].fire('click');
+	assert.notDeepEqual(parts[0].lngLat, parts[1].lngLat);
+	assert.equal(layer.reveal(twins[0]), markerOf('x'));
+	click(parts[0]);
 	assert.equal(clicked.length, 1);
 
 	map.move(WORLD);
 	assert.equal(shown.size, 3);
-	map.fire('keydown', { originalEvent: { key: 'Escape' } });
+	map.getContainer().dispatch('keydown', { key: 'Escape' });
 	assert.deepEqual(titles(), ['2 nodes']);
-	assert.equal(cluster.opacity, 1);
+	assert.equal(overlays.size, 0);
+	assert.equal(cluster.opacity, '1');
 
-	cluster.fire('keypress', { originalEvent: { key: 'Enter' } });
+	cluster.getElement().dispatch('keydown', { key: 'Enter', preventDefault: () => undefined });
 	assert.equal(shown.size, 3);
-	cluster.fire('click');
+	click(cluster);
 	assert.equal(shown.size, 1);
-	cluster.fire('click');
+	click(cluster);
 	map.fire('zoomstart');
 	assert.equal(shown.size, 1);
 });
@@ -274,10 +251,12 @@ test('nodes sharing a spot stay one cluster at every zoom, and one of them is pi
 	assert.deepEqual(titles(), ['2 nodes', 'z']);
 
 	const marker = layer.reveal(twins[1]);
-	assert.equal(marker.options.title, 'y');
+	assert.equal(labelOf(marker), 'y');
 	assert.deepEqual(titles(), ['2 nodes', 'x', 'y', 'z']);
 
-	map.fire('click');
+	map.fire('click', { originalEvent: { target: { closest: () => ({}) } } });
+	assert.deepEqual(titles(), ['2 nodes', 'x', 'y', 'z']);
+	map.clickBackground();
 	assert.deepEqual(titles(), ['2 nodes', 'z']);
 });
 

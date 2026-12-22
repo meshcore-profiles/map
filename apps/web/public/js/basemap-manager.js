@@ -1,13 +1,12 @@
 import { BASEMAP_CATEGORIES, basemapFailureKey, basemapItemState, isPublicKeyFailure, normalizeBasemapSelection, resolveBasemap, withBasemapFailure } from '/core/basemaps.js';
-import { baseMapAttributions, baseMapInfo, catalog, getMaplibreBaseMapLayer, maplibreBaseMapOptions, maplibreBaseMaps, tileBaseMaps } from './basemaps.js';
+import { basemapInfo, catalog, loadBasemap, needsStyleDownload, showBasemap } from './basemaps.js';
 import { t } from './i18n.js';
 import { readStored, removeStored, writeStored } from './storage.js';
+import { createBasemapCredits } from './map-controls.js';
 import { escapeHtml } from './pathtools.js';
-import { createBasemapLogo } from './basemap-logo.js';
 import { showToast, updateToast } from './toast.js';
 
 const STORAGE_KEY = 'baseMapSelected';
-const LOAD_TIMEOUT_MS = 20000;
 
 // null stands for "follow the default", which is stored as no value, so the visitor gets a new default if it ever changes.
 const saveSelection = name => {
@@ -15,7 +14,7 @@ const saveSelection = name => {
 	else writeStored(STORAGE_KEY, name);
 };
 
-// Without a status from the layer, a lost connection is told apart from a rejected key by the browser's own state.
+// Without a status from the map, a lost connection is told apart from a rejected key by the browser's own state.
 const failureStatus = err => err?.status ?? (navigator.onLine ? undefined : 0);
 
 const listFormat = new Intl.ListFormat(window.MAP_CONFIG.languageCode);
@@ -24,85 +23,31 @@ const failureReason = (name, status) => t(basemapFailureKey(catalog, name, statu
 
 const ownKeysPath = () => [t('settings:title'), t('settings:tabs.maps.label'), t('settings:apiKeys.label')].map(escapeHtml).join(' &gt; ');
 
-// Resolves when the layer has loaded; rejects with the HTTP status of the failing request when the layer reports one (0 = no answer).
-const waitForLoad = (layer, name) => new Promise((resolve, reject) => {
-	const listeners = [];
-	const timer = setTimeout(() => fail(0), LOAD_TIMEOUT_MS);
-
-	function finish(error) {
-		clearTimeout(timer);
-		for (const [target, event, handler] of listeners) target.off(event, handler);
-		if (error) reject(error);
-		else resolve();
-	}
-
-	function fail(status) {
-		finish(Object.assign(new Error(`Base map "${name}" failed to load`), { status }));
-	}
-
-	const listen = (target, event, handler) => {
-		listeners.push([target, event, handler]);
-		target.on(event, handler);
-	};
-
-	listen(layer, 'remove', () => fail());
-
-	if (maplibreBaseMapOptions[name]) {
-		const glMap = layer.getMaplibreMap();
-		if (!glMap) return fail();
-		if (glMap.loaded()) return finish();
-
-		listen(glMap, 'load', () => finish());
-		listen(glMap, 'error', event => fail(event?.error?.status));
-		return undefined;
-	}
-
-	const tileLayers = layer.getLayers ? layer.getLayers() : [layer];
-	let pending = tileLayers.length;
-	if (pending === 0) return finish();
-
-	for (const tileLayer of tileLayers) {
-		listen(tileLayer, 'tileerror', () => fail());
-		listen(tileLayer, 'load', () => {
-			pending -= 1;
-			if (pending === 0) finish();
-		});
-	}
-	return undefined;
-});
-
 export const initBasemapManager = ({ map, toggle, menu, onOpenKeys }) => {
 	let selected = normalizeBasemapSelection(readStored(STORAGE_KEY));
 	let failures = {};
 	let requestId = 0;
-	let attribution = null;
-	const showLogo = createBasemapLogo(map);
+	// The map on the screen: { name, loaded: promise }, null once it failed.
+	let shown = null;
+	const showCredits = createBasemapCredits(map, { creditsPosition: 'bottom-left', logoPosition: 'bottom-left' });
 
 	const state = () => resolveBasemap({ catalog, selected, failures });
 
-	const showLayer = async (name, id) => {
-		const layer = maplibreBaseMapOptions[name] ? await getMaplibreBaseMapLayer(name) : tileBaseMaps[name];
+	const show = async (name, id) => {
+		const basemap = await loadBasemap(name);
 		if (id !== requestId) return false;
 
-		for (const other of [...Object.values(tileBaseMaps), ...Object.values(maplibreBaseMaps)]) {
-			if (other !== layer && map.hasLayer(other)) map.removeLayer(other);
+		if (shown?.name !== name) {
+			showCredits(name, basemap.attribution);
+			shown = { name, loaded: showBasemap(map, name, basemap) };
 		}
+		try {
+			await shown.loaded;
+		} catch (err) {
+			if (id !== requestId) return false;
 
-		const wasOnMap = map.hasLayer(layer);
-		if (!wasOnMap) map.addLayer(layer);
-		map.setMaxZoom(layer.options.maxZoom);
-
-		if (attribution) map.attributionControl.removeAttribution(attribution);
-		attribution = layer.options.esriAttribution || baseMapAttributions[name];
-		map.attributionControl.addAttribution(attribution);
-		showLogo(name);
-
-		if (!wasOnMap) {
-			try {
-				await waitForLoad(layer, name);
-			} catch (err) {
-				if (id === requestId) throw err;
-			}
+			shown = null;
+			throw err;
 		}
 		return id === requestId;
 	};
@@ -158,7 +103,7 @@ export const initBasemapManager = ({ map, toggle, menu, onOpenKeys }) => {
 			render();
 
 			try {
-				if (!await showLayer(active, id)) {
+				if (!await show(active, id)) {
 					toast?.remove();
 					return null;
 				}
@@ -196,9 +141,9 @@ export const initBasemapManager = ({ map, toggle, menu, onOpenKeys }) => {
 		failures = Object.fromEntries(Object.entries(failures).filter(([failed]) => failed !== target));
 		if (name === null) saveSelection(null);
 
-		const toast = maplibreBaseMapOptions[target] && !maplibreBaseMaps[target] ? showToast(t('basemap:loading'), { duration: 0, status: 'loading' }) : null;
-		const shown = await apply({ toast });
-		if (name !== null && shown === name) saveSelection(name);
+		const toast = needsStyleDownload(target) ? showToast(t('basemap:loading'), { duration: 0, status: 'loading' }) : null;
+		const applied = await apply({ toast });
+		if (name !== null && applied === name) saveSelection(name);
 	};
 
 	const typeBadge = group => `<small class="basemap-badge basemap-badge-type" title="${escapeHtml(t(`basemap:typeTooltip.${group}`))}">${escapeHtml(t(`basemap:types.${group}`))}</small>`;
@@ -208,7 +153,7 @@ export const initBasemapManager = ({ map, toggle, menu, onOpenKeys }) => {
 		const { active: name } = resolveBasemap({ catalog, selected: null, failures });
 		const selectedNow = followsDefault;
 
-		return `<li role="option" data-action="default" class="${['basemap-option', selectedNow ? 'active' : ''].join(' ').trim()}" aria-selected="${selectedNow}" title="${escapeHtml(baseMapInfo[name] ?? '')}"><span>${escapeHtml(t('basemap:default'))} <span class="basemap-default-name">(${escapeHtml(name)})</span></span><span class="basemap-badges">${typeBadge(catalog.listed.find(item => item.name === name).group)}</span></li>`;
+		return `<li role="option" data-action="default" class="${['basemap-option', selectedNow ? 'active' : ''].join(' ').trim()}" aria-selected="${selectedNow}" title="${escapeHtml(basemapInfo[name] ?? '')}"><span>${escapeHtml(t('basemap:default'))} <span class="basemap-default-name">(${escapeHtml(name)})</span></span><span class="basemap-badges">${typeBadge(catalog.listed.find(item => item.name === name).group)}</span></li>`;
 	};
 
 	const itemHtml = ({ name, disabled, group }) => {
@@ -221,7 +166,7 @@ export const initBasemapManager = ({ map, toggle, menu, onOpenKeys }) => {
 		const { current, failed, shownInstead } = basemapItemState(name, state(), failures);
 		const badges = `${failed ? `<small class="basemap-badge basemap-badge-warn">${escapeHtml(t('basemap:unavailable'))}</small>` : ''}${typeBadge(group)}`;
 
-		return `<li role="option" data-basemap="${label}" class="${['basemap-option', current && 'active', shownInstead && 'shown', failed && 'unavailable'].filter(Boolean).join(' ')}" aria-selected="${current}" title="${escapeHtml(baseMapInfo[name] ?? '')}"><span>${label}</span><span class="basemap-badges">${badges}</span></li>`;
+		return `<li role="option" data-basemap="${label}" class="${['basemap-option', current && 'active', shownInstead && 'shown', failed && 'unavailable'].filter(Boolean).join(' ')}" aria-selected="${current}" title="${escapeHtml(basemapInfo[name] ?? '')}"><span>${label}</span><span class="basemap-badges">${badges}</span></li>`;
 	};
 
 	function render() {

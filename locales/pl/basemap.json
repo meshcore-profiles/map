@@ -10,6 +10,7 @@
 	"fallback_other": "Mapy {{failed}} są niedostępne: {{reason}}. Wyświetlamy {{fallback}}.",
 	"using": "Mapa {{failed}} jest niedostępna: {{reason}}. Wyświetlamy {{active}}.",
 	"allFailed": "Nie udało się wczytać żadnej mapy: {{reason}}.",
+	"webglRequired": "Ta przeglądarka nie może wyświetlić mapy, ponieważ nie udostępnia WebGL 2. Włącz akcelerację sprzętową w ustawieniach lub zaktualizuj przeglądarkę.",
 	"failure": {
 		"denied": "serwer odmówił dostępu (HTTP {{status}})",
 		"limit": "zbyt wiele zapytań (HTTP 429), prawdopodobnie osiągnięto limit",
