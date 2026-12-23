@@ -6,6 +6,7 @@ export const PLACE_SEARCH_ORIGIN = 'https://photon.komoot.io';
 export const PLACE_SEARCH_DELAY_MS = 250;
 
 const MIN_QUERY_LENGTH = 3;
+const MAX_QUERY_LENGTH = 100;
 const MAX_PLACES = 6;
 const CACHE_SIZE = 50;
 // The languages Photon has besides the local names, which it uses for any other one.
@@ -13,15 +14,20 @@ const LANGUAGES = ['en', 'de', 'fr'];
 // Closer in, a place nearby wins over the exact name of one far away.
 const MAX_BIAS_ZOOM = 12;
 const KEY_PREFIX_PATTERN = /^[0-9a-f]{8,}$/i;
+// Numbers with nothing but signs and the letters of directions around them. "News" has no number, so it may be a place.
+const COORDINATE_PART_PATTERN = /^(?=\D*\d)[\d\s.,;°'"′″’”“+\-NSEW]+$/i;
+const LINK_PATTERN = /:\/\//;
 // By Photon's type, for places without an extent.
 const TYPE_ZOOMS = { country: 5, state: 7, county: 9, city: 12, district: 13, locality: 14, street: 16, house: 18 };
 const DEFAULT_ZOOM = 14;
 
-// Coordinates and keys of nodes are no places, so they are not sent anywhere.
+// Coordinates (also half-typed), links and keys of nodes are no places, so they are not sent anywhere.
 export const isPlaceQuery = text => {
 	const query = text.trim();
 
-	return query.length >= MIN_QUERY_LENGTH && !KEY_PREFIX_PATTERN.test(query) && !parseCoordinates(query);
+	return query.length >= MIN_QUERY_LENGTH && query.length <= MAX_QUERY_LENGTH
+		&& ![KEY_PREFIX_PATTERN, COORDINATE_PART_PATTERN, LINK_PATTERN].some(pattern => pattern.test(query))
+		&& !parseCoordinates(query);
 };
 
 const toPlace = ({ properties, geometry }) => {

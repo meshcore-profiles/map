@@ -26,6 +26,11 @@ test('isPlaceQuery: names only, no coordinates, keys or single letters', () => {
 	assert.ok(!isPlaceQuery('bf83e1a0'));
 });
 
+test('isPlaceQuery: coordinates on the way and links stay here, names with a number do not', () => {
+	for (const text of ['52.2297', '52.2297, ', '-33.86', 'N 52.1', '52°13\'', 'https://maps.app.goo.gl/abc', 'meshcore://contact/add?name=Jan']) assert.ok(!isPlaceQuery(text), text);
+	for (const text of ['3 Maja', 'News', 'Essen', 'Piła 5']) assert.ok(isPlaceQuery(text), text);
+});
+
 test('a place found twice is listed once, with where it is and what to show', async () => {
 	const { search } = setup([feature(TOWN), feature({ ...TOWN, osm_key: 'boundary' }), feature({ name: 'Rysy', osm_key: 'natural', extent: [1, 2, 3, 0] })]);
 	const [town, peak, ...rest] = await search('zakopane');

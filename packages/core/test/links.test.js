@@ -43,7 +43,7 @@ test('the camera of a tilted view is read back, a 2D map leaves no trace', () =>
 test('the text of the search is read back, a blank one leaves no trace', () => {
 	const read = query => parseSearch(new URLSearchParams(query).get('q'));
 
-	assert.equal(read(buildSearchQuery(' Wałcz & #1 + 50% ')), 'Wałcz & #1 + 50%');
+	assert.equal(read(buildSearchQuery(' Piła & #1 + 50% ')), 'Piła & #1 + 50%');
 	assert.equal(buildSearchQuery('52.1, 21.2'), 'q=52.1,+21.2');
 	assert.equal(buildSearchQuery('  '), '');
 	assert.equal(read('lat=1'), '');

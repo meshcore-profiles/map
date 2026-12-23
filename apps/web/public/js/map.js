@@ -437,7 +437,7 @@ const runFilterPass = () => {
 	refreshMap();
 	syncUrlParams();
 	updateFiltersActiveUI();
-	search.render();
+	search.refresh();
 	renderStats();
 	saveFiltersToStorage();
 };

@@ -40,6 +40,12 @@ test('parseCoordinates: the formats people paste', () => {
 	for (const text of ['Piła', '53.1512', '3dae', 'Dworcowa 5', '95, 10', '10 N 20 N', '52.1.2 21']) assert.equal(parseCoordinates(text), null, text);
 });
 
+test('parseCoordinates: a long pasted text does not freeze the page', () => {
+	const start = performance.now();
+	for (const filler of [' ', ', ', '1', '1 ', '°']) assert.equal(parseCoordinates(`1${filler.repeat(3000)}x`), null);
+	assert.ok(performance.now() - start < 1000);
+});
+
 test('formatDistance / curvatureDrop', () => {
 	assert.equal(formatDistance(999.6), '1000 m');
 	assert.equal(formatDistance(1500), '1.50 km');

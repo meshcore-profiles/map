@@ -259,12 +259,19 @@ export const initSearch = ({ linkedQuery, getNodes, getNear, onSelect, onSelectP
 	});
 
 	return {
-		render,
+		// For a new set of nodes. A list the visitor has closed stays closed.
+		refresh() {
+			if (!list.hidden || document.activeElement === input) render();
+		},
 		getQuery,
 		// node: null once it is closed.
 		setOpenNode(node) {
-			// A click on a marker leaves the focus where it was.
-			if (node) input.blur();
+			if (node) {
+				// A click on a marker leaves the focus where it was.
+				input.blur();
+				// The node came after the text that is still waiting to be reported.
+				clearTimeout(queryTimer);
+			}
 			if (getQuery()) return;
 
 			input.value = node?.public_key ?? '';

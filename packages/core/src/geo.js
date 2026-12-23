@@ -65,7 +65,8 @@ export const parseCoordinates = text => {
 	const link = MAP_LINK.exec(text);
 	if (link) return parseLatLng(`${link[1] ?? link[3]},${link[2] ?? link[4]}`);
 
-	const clean = text.trim().toUpperCase().replace(/''|[″”“]/g, '"').replace(/[′’]/g, '\'').replace(DECIMAL_COMMAS, '$1.$2 $3.$4');
+	// The patterns below take very long to refuse a text with a long run of spaces.
+	const clean = text.trim().replace(/\s+/g, ' ').toUpperCase().replace(/''|[″”“]/g, '"').replace(/[′’]/g, '\'').replace(DECIMAL_COMMAS, '$1.$2 $3.$4');
 	const first = HEMISPHERE_FIRST.exec(clean);
 	const last = first ? null : HEMISPHERE_LAST.exec(clean);
 	if (!first && !last) return null;

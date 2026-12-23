@@ -7,7 +7,7 @@ import { suggestionQuery } from '../src/points.js';
 import { appendRouteToken, lastRouteNode, lastRouteToken, replaceLastRouteToken, resolveRouteToken, routeTokenForNode } from '../src/route.js';
 
 test('nodes are suggested for names and keys, not for coordinates', () => {
-	assert.equal(suggestionQuery(' wałcz '), 'wałcz');
+	assert.equal(suggestionQuery(' piła '), 'piła');
 	assert.equal(suggestionQuery('52.2297, 21.0122'), '');
 	assert.equal(suggestionQuery('   '), '');
 });

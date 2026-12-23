@@ -4,8 +4,8 @@ import { createElement } from '../test-utils/browser-modules.js';
 
 const TEXTS = { places: 'Places', placesSource: 'Photon', searchingPlaces: 'Searching...', placesFailed: 'Failed.', noResults: 'Nothing found.' };
 const MAP_CONFIG = { languageCode: 'pl', i18n: { map: { search: TEXTS } } };
-const NODE = { adv_name: 'Wałcz | RAK3401', public_key: 'a8439964f2'.padEnd(64, '0'), type: 2, status: 'recent' };
-const TOWN = { properties: { name: 'Wałcz', country: 'Polska', type: 'city' }, geometry: { coordinates: [16.47, 53.27] } };
+const NODE = { adv_name: 'Piła | RAK3401', public_key: 'a8439964f2'.padEnd(64, '0'), type: 2, status: 'recent' };
+const TOWN = { properties: { name: 'Piła', country: 'Polska', type: 'city' }, geometry: { coordinates: [16.74, 53.15] } };
 
 const elements = Object.fromEntries(['search-form', 'search-input', 'search-results'].map(id => [id, createElement()]));
 const [form, input, list] = Object.values(elements);
@@ -71,7 +71,7 @@ const setup = (t, linkedQuery = '') => {
 test('the search for places is announced at once and ends with what was found', async t => {
 	const { requests, type, pause } = setup(t);
 
-	type('wałc');
+	type('pił');
 	assert.equal(list.hidden, false);
 	assert.match(list.innerHTML, /RAK3401/);
 	assert.match(list.innerHTML, /Searching\.\.\./);
@@ -81,24 +81,24 @@ test('the search for places is announced at once and ends with what was found', 
 	requests[0].answer([TOWN]);
 	await flush();
 	assert.doesNotMatch(list.innerHTML, /Searching/);
-	assert.match(list.innerHTML, /<b>Wałc<\/b>z<\/h6>\s*<div class="search-area">Polska/);
+	assert.match(list.innerHTML, /<b>Pił<\/b>a<\/h6>\s*<div class="search-area">Polska/);
 });
 
 test('while typing on, only the places that still match stay', async t => {
 	const { requests, type, pause } = setup(t);
-	type('wał');
+	type('pił');
 	pause();
 	requests[0].answer([TOWN]);
 	await flush();
 
-	type('wałcz');
+	type('piła');
 	assert.match(list.innerHTML, /Polska/);
 	assert.match(list.innerHTML, /Searching/);
 
-	type('wałbrzych');
+	type('szczecin');
 	assert.doesNotMatch(list.innerHTML, /Polska/);
 	pause();
-	assert.deepEqual(requests.map(({ query }) => query), ['wał', 'wałbrzych']);
+	assert.deepEqual(requests.map(({ query }) => query), ['pił', 'szczecin']);
 });
 
 test('finding nothing and a failure are both told', async t => {
@@ -110,7 +110,7 @@ test('finding nothing and a failure are both told', async t => {
 	assert.match(list.innerHTML, /Nothing found\./);
 	assert.doesNotMatch(list.innerHTML, /Places/);
 
-	type('wałcz');
+	type('piła');
 	pause();
 	requests[1].fail();
 	await flush();
@@ -133,19 +133,19 @@ test('a key or a cleared field starts no search for places', t => {
 test('the address learns of the text once, after a pause in typing, and of its removal', t => {
 	const { reported, search, type } = setup(t);
 	type('wa');
-	type('wał');
+	type('pił');
 	assert.deepEqual(reported, []);
 
 	t.mock.timers.tick(1000);
 	search.clear();
 	t.mock.timers.tick(1000);
-	assert.deepEqual(reported, ['wał', '']);
+	assert.deepEqual(reported, ['pił', '']);
 });
 
 test('the text of a link is searched for once the nodes are here, also without the focus', async t => {
 	globalThis.document.activeElement = null;
-	const { requests, search, pause } = setup(t, 'wałcz');
-	assert.equal(search.getQuery(), 'wałcz');
+	const { requests, search, pause } = setup(t, 'piła');
+	assert.equal(search.getQuery(), 'piła');
 
 	search.runLinkedQuery();
 	pause();
@@ -155,7 +155,7 @@ test('the text of a link is searched for once the nodes are here, also without t
 });
 
 test('what was typed while the nodes were loading wins over the text of a link', t => {
-	const { search, type, pause } = setup(t, 'wałcz');
+	const { search, type, pause } = setup(t, 'piła');
 	type('a8439964f2');
 	search.runLinkedQuery();
 	pause();
@@ -169,7 +169,7 @@ test('an empty field shows the key of the open node, which is no query', t => {
 	const blur = t.mock.method(input, 'blur');
 	search.setOpenNode(NODE);
 	assert.equal(blur.mock.callCount(), 1);
-	search.render();
+	search.refresh();
 	pause();
 	assert.equal(input.value, NODE.public_key);
 	assert.equal(search.getQuery(), '');
@@ -184,10 +184,30 @@ test('an empty field shows the key of the open node, which is no query', t => {
 	search.setOpenNode(null);
 	assert.equal(input.value, '');
 
-	type('wałcz');
+	type('piła');
 	search.setOpenNode(NODE);
 	search.setOpenNode(null);
-	assert.equal(input.value, 'wałcz');
+	assert.equal(input.value, 'piła');
+});
+
+test('a node opened right after typing is not followed by the report of the text', t => {
+	const { reported, search, type } = setup(t);
+	type('piła');
+	search.setOpenNode(NODE);
+	t.mock.timers.tick(1000);
+	assert.deepEqual(reported, []);
+});
+
+test('a new set of nodes refreshes an open list and leaves a closed one alone', t => {
+	const { search, type, press } = setup(t);
+	type('piła');
+	search.refresh();
+	assert.equal(list.hidden, false);
+
+	globalThis.document.activeElement = null;
+	press('Escape');
+	search.refresh();
+	assert.equal(list.hidden, true);
 });
 
 test('Shift alone goes to the search, as a part of a shortcut it does not', t => {
@@ -219,7 +239,7 @@ test('the connection is prepared once per page, for the first name', t => {
 	type('a8439964f2');
 	assert.equal(links.length, 0);
 
-	type('wałc');
-	type('wałcz');
+	type('pił');
+	type('piła');
 	assert.deepEqual(links.map(({ rel, href, crossOrigin }) => [rel, href, crossOrigin]), [['preconnect', 'https://photon.komoot.io', 'anonymous']]);
 });
