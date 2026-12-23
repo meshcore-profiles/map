@@ -10,6 +10,19 @@ const FLY_SPEED = 3;
 // Rounded, because an animation may end a hair below the level it was going to.
 export const getZoom = map => Number(fromMaplibreZoom(map.getZoom()).toFixed(2));
 
+const sizes = new WeakMap();
+
+// { width, height } in pixels. Kept until the map is resized, because reading it from the page while markers change forces a layout of them all.
+export const getSize = map => {
+	if (!sizes.has(map)) map.on('resize', () => sizes.set(map, null));
+	if (!sizes.get(map)) {
+		const { clientWidth, clientHeight } = map.getContainer();
+		sizes.set(map, { width: clientWidth, height: clientHeight });
+	}
+
+	return sizes.get(map);
+};
+
 // The world repeats sideways, so the longitude of the map itself may go beyond 180.
 export const getCenter = map => map.getCenter().wrap();
 

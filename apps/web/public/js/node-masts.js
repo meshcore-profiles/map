@@ -1,10 +1,12 @@
-import { getZoom } from './map-view.js';
+import { getSize, getZoom } from './map-view.js';
 import { CLUSTER_HALF_PX, ICON_HALF_PX, MAST_HEIGHTS, resetStacking, setStacking, squareAround } from './node-markers.js';
 
 // The pitch at which a mast has its full height; seen from straight above it has none.
 const FULL_HEIGHT_PITCH = 60;
 const MIN_SCALE = 0.35;
 const MAX_SCALE = 1.4;
+// Every change of the scale makes the browser restyle the whole mast. A step moves its top by a pixel or two, and most masts need none in a frame.
+const SCALE_STEP = 0.02;
 // Below this zoom the masts get smaller, down to MIN_ZOOM_SCALE.
 const FULL_SIZE_ZOOM = 15;
 const ZOOM_STEP = 0.09;
@@ -45,19 +47,22 @@ const measureMast = ({ x, y, scale, rise }, type) => {
 // entries: () => [[node or cluster id, marker]] of everything drawn.
 export const createNodeMasts = ({ map, entries }) => {
 	const container = map.getContainer();
+	const scales = new WeakMap();
 	let shown = false;
-	let height = 0;
 
 	const place = onPlaced => {
 		const pitch = map.getPitch();
 		const rise = Math.sin(toRadians(pitch)) / Math.sin(toRadians(FULL_HEIGHT_PITCH));
-		const scaleAt = createMastScale({ height, pitch, fov: map.getVerticalFieldOfView(), zoom: getZoom(map) });
+		const scaleAt = createMastScale({ height: getSize(map).height, pitch, fov: map.getVerticalFieldOfView(), zoom: getZoom(map) });
 		container.style.setProperty('--mast-rise', rise.toFixed(3));
 
 		for (const [key, marker] of entries()) {
 			const { x, y } = map.project(marker.getLngLat());
-			const scale = scaleAt(y);
-			marker.getElement().style.setProperty('--mast-scale', scale.toFixed(3));
+			const scale = Math.round(scaleAt(y) / SCALE_STEP) * SCALE_STEP;
+			if (scales.get(marker) !== scale) {
+				scales.set(marker, scale);
+				marker.getElement().style.setProperty('--mast-scale', scale.toFixed(2));
+			}
 			// The map can be turned, so what is in front follows from the place on the screen.
 			setStacking(marker, Math.max(0, Math.round(y)));
 			onPlaced?.(key, marker, { x, y, scale, rise });
@@ -77,7 +82,6 @@ export const createNodeMasts = ({ map, entries }) => {
 		},
 		// The ones in front come first, because node-names.js lets the earlier ones cover the later.
 		layOut() {
-			height = container.clientHeight;
 			const items = [];
 			place((key, marker, position) => {
 				if (marker.getElement().classList.contains('maplibregl-marker-covered')) return;

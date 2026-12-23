@@ -1,6 +1,6 @@
 import { PALETTE } from '/core/colors.js';
 import { convexHull, createClusterIndex, spreadOffsets } from './cluster-index.js';
-import { getZoom, onBackgroundClick, zoomInto } from './map-view.js';
+import { getSize, getZoom, onBackgroundClick, zoomInto } from './map-view.js';
 import { createClusterMarker, createNodeMarker } from './node-markers.js';
 import { createNodeMasts } from './node-masts.js';
 import { createNodeNames } from './node-names.js';
@@ -38,8 +38,8 @@ const paddedBounds = map => {
 	if (!map.getPitch()) return padded;
 
 	const { lat, lng } = map.getCenter();
-	const { clientWidth, clientHeight } = map.getContainer();
-	const reachLng = TILTED_REACH * Math.max(clientWidth, clientHeight) * 360 / (256 * 2 ** getZoom(map));
+	const { width, height } = getSize(map);
+	const reachLng = TILTED_REACH * Math.max(width, height) * 360 / (256 * 2 ** getZoom(map));
 	const reachLat = reachLng * Math.cos(lat * Math.PI / 180);
 
 	return {
