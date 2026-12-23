@@ -13,8 +13,10 @@ export const OPENFREEMAP_NAME = MAP_PROVIDERS.openFreeMap.maps.light.name;
 
 const ALL_BASEMAPS = Object.entries(MAP_PROVIDERS).flatMap(([provider, { maps }]) => Object.values(maps).map(map => ({ ...map, provider })));
 
-// Every map with the id of its provider, in the order of the switcher: by category, then as in the configuration.
-export const BASEMAPS = BASEMAP_CATEGORIES.flatMap(category => ALL_BASEMAPS.filter(basemap => basemap.category === category));
+// Every map with the id of its provider, in the order of the switcher: by category, then as in the configuration. The app may still keep tiles of a
+// suspended map, which is no longer offered.
+export const KNOWN_BASEMAPS = BASEMAP_CATEGORIES.flatMap(category => ALL_BASEMAPS.filter(basemap => basemap.category === category));
+export const BASEMAPS = KNOWN_BASEMAPS.filter(basemap => !basemap.suspended);
 
 // The names of the maps whose provider does not allow them where the visitor is. places: ISO 3166 codes of the country and, when known, its region.
 export const forbiddenBasemaps = places => BASEMAPS.filter(({ forbiddenIn }) => forbiddenIn?.some(place => places.includes(place))).map(({ name }) => name);

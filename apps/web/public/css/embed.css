@@ -37,12 +37,19 @@ html, body, #map {
 .map-attribution-details summary {
 	display: inline-block;
 	max-width: min(480px, calc(100vw - 130px));
-	overflow: hidden;
-	text-overflow: ellipsis;
+	white-space: normal;
 	vertical-align: bottom;
 	list-style: none;
 	cursor: pointer;
 	color: var(--blue-bright);
+}
+
+@media (max-width: 768px) {
+	.map-attribution-details summary {
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+	}
 }
 
 .map-attribution-details summary:hover {

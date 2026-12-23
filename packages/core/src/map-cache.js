@@ -1,19 +1,19 @@
 // How much of each base map the app keeps on the device, from the tile addresses the native map stores its tiles under.
 import { MAP_PROVIDERS } from './basemap-config.js';
-import { BASEMAPS } from './basemaps.js';
+import { KNOWN_BASEMAPS } from './basemaps.js';
 import { formatDecimal } from './format.js';
 
 const escape = text => text.replace(/[.*+?^${}()|[\]\\]/g, String.raw`\$&`);
 
 // Raster maps are told apart by the part of their address before the coordinates.
-const RASTER = BASEMAPS.filter(({ group }) => group === 'tiles').map(({ name, url }) => {
+const RASTER = KNOWN_BASEMAPS.filter(({ group }) => group === 'tiles').map(({ name, url }) => {
 	const prefix = url.split('{z}')[0];
 
 	return { name, pattern: new RegExp(`^${escape(prefix).replace(String.raw`\{s\}`, '[a-z]')}`) };
 });
 
 // A vector map pulls tiles from addresses known only to its style, so whatever else comes from its provider counts as that map.
-const VECTOR = BASEMAPS.filter(({ group }) => group === 'vector').map(({ name, provider }) => {
+const VECTOR = KNOWN_BASEMAPS.filter(({ group }) => group === 'vector').map(({ name, provider }) => {
 	const hosts = MAP_PROVIDERS[provider].hosts.map(escape).join('|');
 
 	return { name, pattern: new RegExp(`^https://([^/]+\\.)?(${hosts})/`) };

@@ -128,13 +128,18 @@
 .map-attribution-details summary {
 	display: inline-block;
 	max-width: min(640px, calc(100vw - 130px));
-	overflow: hidden;
-	text-overflow: ellipsis;
-	white-space: nowrap;
 	vertical-align: bottom;
 	list-style: none;
 	cursor: pointer;
 	color: var(--red-bright);
+}
+
+@media (max-width: 768px) {
+	.map-attribution-details summary {
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+	}
 }
 
 .map-attribution-details summary:hover,

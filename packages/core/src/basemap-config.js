@@ -1,4 +1,4 @@
-const US_EMBARGOED = ['CU', 'IR', 'KP', 'SY', 'UA-09', 'UA-14', 'UA-40', 'UA-43'];
+const US_EMBARGOED = ['CU', 'IR', 'KP', 'UA-09', 'UA-14', 'UA-40', 'UA-43'];
 
 export const MAP_PROVIDERS = {
 	osm: {
@@ -83,7 +83,7 @@ export const MAP_PROVIDERS = {
 		maps: {
 			hybrid: {
 				name: 'Esri Hybrid',
-				forbiddenIn: [...US_EMBARGOED, 'BY', 'RU'],
+				forbiddenIn: [...US_EMBARGOED, 'BY', 'RU', 'SY'],
 				category: 'satellite',
 				group: 'vector',
 				maxZoom: 18,
@@ -111,6 +111,7 @@ export const MAP_PROVIDERS = {
 			},
 			vector: {
 				name: 'OpenTopoMap Vector (Europe)',
+				suspended: true,
 				category: 'terrain',
 				group: 'vector',
 				maxZoom: 19,
@@ -230,6 +231,6 @@ export const MAP_PROVIDERS = {
 export const BASEMAP_CATEGORIES = ['maps', 'satellite', 'terrain', 'specialty'];
 
 export const BASEMAP_PRIORITY = {
-	web: ['Esri Hybrid', 'MapTiler Hybrid', 'CartoDB Dark', 'OpenFreeMap', 'OpenStreetMap'],
+	web: ['Esri Hybrid', 'MapTiler Hybrid', 'OpenFreeMap', 'OpenStreetMap', 'CartoDB Dark'],
 	app: ['OpenFreeMap', 'OpenStreetMap', 'MapTiler Hybrid', 'CartoDB Dark'],
 };

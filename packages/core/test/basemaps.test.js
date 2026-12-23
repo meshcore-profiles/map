@@ -43,10 +43,10 @@ test('the offline mark follows the provider terms and only applies to a client t
 	assert.ok(createBasemapCatalog(keys).listed.every(item => !item.offline));
 });
 
-test('basemap catalog without keys defaults to the keyless OpenStreetMap', () => {
+test('basemap catalog without keys defaults to the keyless OpenFreeMap', () => {
 	const catalog = createBasemapCatalog({});
-	assert.equal(catalog.defaultName, OPENSTREETMAP_NAME);
-	assert.deepEqual(catalog.fallbackChain, [OPENSTREETMAP_NAME, OPENFREEMAP_NAME]);
+	assert.equal(catalog.defaultName, OPENFREEMAP_NAME);
+	assert.deepEqual(catalog.fallbackChain, [OPENFREEMAP_NAME, OPENSTREETMAP_NAME]);
 	assert.equal(catalog.byName(ESRI_HYBRID_NAME), undefined);
 	assert.equal(catalog.isMissingKey(ESRI_HYBRID_NAME), true);
 	assert.equal(catalog.isMissingKey(OPENSTREETMAP_NAME), false);
@@ -54,13 +54,13 @@ test('basemap catalog without keys defaults to the keyless OpenStreetMap', () =>
 
 	const esri = catalog.listed.find(item => item.name === ESRI_HYBRID_NAME);
 	assert.equal(esri.disabled, true);
-	assert.deepEqual(catalog.listed.find(item => item.name === OPENFREEMAP_NAME), { name: OPENFREEMAP_NAME, group: 'vector', category: 'maps', offline: false, onlineOnly: false, disabled: false, isDefault: false });
+	assert.deepEqual(catalog.listed.find(item => item.name === OPENFREEMAP_NAME), { name: OPENFREEMAP_NAME, group: 'vector', category: 'maps', offline: false, onlineOnly: false, disabled: false, isDefault: true });
 });
 
-test('the default is the first available map by priority: Esri, MapTiler Hybrid, CARTO Dark, OpenStreetMap, OpenFreeMap', () => {
+test('the default is the first available map by priority: Esri, MapTiler Hybrid, CARTO Dark, OpenFreeMap, OpenStreetMap', () => {
 	const all = createBasemapCatalog({ esriApiKey: ' abc ', maptilerApiKey: 'm&t', cartoApiKey: 'ct', maptilerHybridMapId: 'id', mapLanguage: 'pl' });
 	assert.equal(all.defaultName, ESRI_HYBRID_NAME);
-	assert.deepEqual(all.fallbackChain, [ESRI_HYBRID_NAME, MAPTILER_HYBRID_NAME, CARTO_DARK_NAME, OPENSTREETMAP_NAME, OPENFREEMAP_NAME]);
+	assert.deepEqual(all.fallbackChain, [ESRI_HYBRID_NAME, MAPTILER_HYBRID_NAME, CARTO_DARK_NAME, OPENFREEMAP_NAME, OPENSTREETMAP_NAME]);
 	assert.match(all.byName(ESRI_HYBRID_NAME).url, /language=pl&token=abc$/);
 	assert.match(all.byName(MAPTILER_HYBRID_NAME).url, /maps\/id\/style\.json\?key=m%26t$/);
 
@@ -103,8 +103,16 @@ test('vector variants respect keys, offline area support and platform availabili
 		assert.equal(app.byName(name).logo.id, 'maptiler');
 		assert.match(app.byName(name).url, /key=key%26test$/);
 	}
-	assert.equal(web.byName('OpenTopoMap Vector (Europe)').url, '/core/opentopomap.json');
-	assert.equal(app.byName('OpenTopoMap Vector (Europe)').offline, false);
+});
+
+test('a suspended map is not offered, and a saved choice of it follows the default', () => {
+	const { name } = MAP_PROVIDERS.openTopoMap.maps.vector;
+	const catalog = createBasemapCatalog();
+
+	assert.equal(catalog.byName(name), undefined);
+	assert.ok(!catalog.listed.some(item => item.name === name));
+	assert.equal(catalog.isMissingKey(name), false);
+	assert.equal(resolveBasemap({ catalog, selected: name }).active, catalog.defaultName);
 });
 
 test('a map that fails is replaced by the next one by priority', () => {
@@ -118,8 +126,8 @@ test('a map that fails is replaced by the next one by priority', () => {
 	assert.equal(withBasemapFailure(failures, ESRI_HYBRID_NAME, 500), failures);
 
 	failures = withBasemapFailure(failures, CARTO_DARK_NAME, 403);
-	assert.equal(resolveBasemap({ catalog, selected: null, failures }).active, OPENSTREETMAP_NAME);
-	failures = withBasemapFailure(withBasemapFailure(failures, OPENSTREETMAP_NAME, 0), OPENFREEMAP_NAME, 0);
+	assert.equal(resolveBasemap({ catalog, selected: null, failures }).active, OPENFREEMAP_NAME);
+	failures = withBasemapFailure(withBasemapFailure(failures, OPENFREEMAP_NAME, 0), OPENSTREETMAP_NAME, 0);
 	assert.equal(resolveBasemap({ catalog, selected: null, failures }).active, ESRI_HYBRID_NAME);
 });
 

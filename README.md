@@ -32,7 +32,7 @@ If you like this project, give the repository a star! ⭐
 - Search for nodes by name or public key, and on the website also for places and coordinates. You can navigate the search results with the keyboard.
 - Right-click (or long-press) the map on the website to check the coverage or terrain profile from that place, or to copy its coordinates.
 - Download node data in the compact MessagePack format. By default, the Polish version downloads only data for nodes in Poland.
-- Choose from raster basemaps (OpenStreetMap, OpenTopoMap, CyclOSM, Humanitarian OSM) and vector basemaps (OpenFreeMap, VersaTiles, OpenTopoMap for Europe). Esri Hybrid, MapTiler, and CartoDB are also available with the corresponding API keys.
+- Choose from raster basemaps (OpenStreetMap, OpenTopoMap, CyclOSM, Humanitarian OSM) and vector basemaps (OpenFreeMap, VersaTiles). Esri Hybrid, MapTiler, and CartoDB are also available with the corresponding API keys.
 - Switch the website between a 2D map, a globe, and 3D terrain, where nodes stand as masts with their names.
 - Adjust the look of the website: a floating or pinned navigation bar, the accent color, the shape of corners, and opaque panels.
 - Measure distances and plot routes between nodes by name or public key.
@@ -81,14 +81,12 @@ By default, the web version selects the first available basemap in the following
 1. Esri Hybrid (`ESRI_API_KEY`)
 2. MapTiler Hybrid (`MAPTILER_API_KEY`)
 3. CartoDB Dark (`CARTO_API_KEY`)
-4. OpenStreetMap (no key required)
-5. OpenFreeMap (no key required)
+4. OpenFreeMap (no key required)
+5. OpenStreetMap (no key required)
 
-The mobile app defaults to OpenFreeMap, the only basemap you can save for offline use. The app receives separate API keys (`*_MOBILE`) and displays Esri, CARTO, and VersaTiles basemaps only when online.
+The mobile app defaults to OpenFreeMap, the only basemap you can save for offline use. The app receives separate API keys (`*_MOBILE`) and displays Esri, MapTiler, CARTO, and VersaTiles basemaps only when online.
 
 You can enter your own Esri, MapTiler, or CARTO API key in the settings to override the server's key for that provider. The map remembers your basemap selection.
-
-[ZASADY-DOSTAWCOW-MAP.md](ZASADY-DOSTAWCOW-MAP.md) (in Polish) lists what each map provider allows and forbids.
 
 ### Starting the server
 

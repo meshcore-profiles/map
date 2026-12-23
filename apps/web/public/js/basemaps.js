@@ -54,7 +54,7 @@ const loadEsriStyle = async url => {
 	return tidyEsriStyle(style);
 };
 
-// Esri requires the names of its sources to be visible at all times; only what does not fit in the line may wait for a click.
+// Esri requires the names of its sources to be visible at all times; only on a narrow screen may those that do not fit wait for a click.
 const esriAttribution = (style, name) => {
 	const credits = esriSourceCredits(style).map(escapeHtml);
 	if (!credits.length) return attributions[name];
