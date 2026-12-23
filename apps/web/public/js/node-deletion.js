@@ -1,3 +1,4 @@
+import { trapFocus } from './focus-trap.js';
 import { t } from './i18n.js';
 import { initModal } from './modal.js';
 import { loadTurnstile } from './turnstile.js';
@@ -160,16 +161,6 @@ export const initNodeDeletionDialog = () => {
 			event.stopPropagation();
 			modal.dismiss();
 		}
-		if (event.key !== 'Tab') return;
-		const focusable = [...overlay.querySelectorAll('button, a[href], iframe')].filter(element => !element.hidden && !element.closest('[hidden]'));
-		const first = focusable[0];
-		const last = focusable.at(-1);
-		if (event.shiftKey && document.activeElement === first) {
-			event.preventDefault();
-			last.focus();
-		} else if (!event.shiftKey && document.activeElement === last) {
-			event.preventDefault();
-			first.focus();
-		}
+		if (event.key === 'Tab') trapFocus(event, overlay);
 	});
 };

@@ -4,7 +4,7 @@ import { buildContactUrl } from '/core/contact.js';
 import { formatRadioValue, RADIO_DISPLAY_ORDER, RADIO_UNITS, radioValue } from '/core/radio-filter-utils.js';
 import { readStored } from './storage.js';
 import { t } from './i18n.js';
-import { escapeHtml } from './pathtools.js';
+import { escapeHtml } from '/core/node-utils.js';
 import { getPresetLabel } from './radio-presets.js';
 import { ownerCardPlaceholder, spotlightPlaceholder } from './owner-card.js';
 
@@ -28,13 +28,21 @@ const columnOrder = ['public_key', 'link', 'inserted_date', 'updated_date', 'coo
 export const timeAgo = msec => formatTimeAgo(msec, t);
 const getRadioParamKeys = params => RADIO_DISPLAY_ORDER.filter(key => radioValue(params, key) !== 'unknown');
 
+const copyButton = (value, title) => `
+	<button type="button" class="copy-icon-btn" title="${title}" aria-label="${title}" data-copy-value="${escapeHtml(value)}">
+		<svg class="icon" aria-hidden="true"><use href="/icons/icons.svg#copy"></use></svg>
+	</button>`;
+
 const withCopyButton = (displayHtml, copyValue, btnTitle, textTitle = '') => `
 	<span class="copy-cell">
 		<span class="copy-cell-text"${textTitle ? ` title="${textTitle}"` : ''}>${displayHtml}</span>
-		<button type="button" class="copy-icon-btn" title="${btnTitle}" aria-label="${btnTitle}" data-copy-value="${escapeHtml(copyValue)}">
-			<svg class="icon" aria-hidden="true"><use href="/icons/icons.svg#copy"></use></svg>
-		</button>
+		${copyButton(copyValue, btnTitle)}
 	</span>`;
+
+const formatDate = val => {
+	const date = new Date(val);
+	return `<time datetime="${val}" title="${ntools.formatDateTime(date)}">${timeAgo(date.getTime())}</time>`;
+};
 
 const columns = {
 	coords: {
@@ -47,17 +55,11 @@ const columns = {
 	},
 	inserted_date: {
 		label: t('node:fields.added'),
-		value: val => {
-			const dt = new Date(val);
-			return `<time datetime="${val}" title="${ntools.formatDateTime(dt)}">${timeAgo(dt.getTime())}</time>`;
-		},
+		value: formatDate,
 	},
 	updated_date: {
 		label: t('node:fields.updated'),
-		value: val => {
-			const dt = new Date(val);
-			return `<time datetime="${val}" title="${ntools.formatDateTime(dt)}">${timeAgo(dt.getTime())}</time>`;
-		},
+		value: formatDate,
 	},
 	public_key: {
 		label: t('node:fields.publicKey'),
@@ -138,9 +140,7 @@ export const getNodePopupHTML = node => {
 			<div class="node-header-info">
 				<div class="node-title">
 					<span class="node-title-text">${escapeHtml(node.adv_name)}</span>
-					<button type="button" class="copy-icon-btn" title="${t('node:actions.copyNameTooltip')}" aria-label="${t('node:actions.copyNameTooltip')}" data-copy-value="${escapeHtml(node.adv_name)}">
-						<svg class="icon" aria-hidden="true"><use href="/icons/icons.svg#copy"></use></svg>
-					</button>
+					${copyButton(node.adv_name, t('node:actions.copyNameTooltip'))}
 				</div>
 				<div class="node-badges">
 					<span class="badge">${typeName(node.type)}</span>

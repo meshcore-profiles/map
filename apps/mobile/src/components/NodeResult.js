@@ -3,9 +3,9 @@ import { Image, StyleSheet, Text, View } from 'react-native';
 import { discColor, discHue } from '@meshcore-map/core/client-discs';
 import { NODE_TYPE_ICON_NAMES } from '@meshcore-map/core/colors';
 import { getNameIconLabel } from '@meshcore-map/core/node-utils';
+import { Icon } from '@mobile/ui/Icon';
+import { Touchable } from '@mobile/ui/Touchable';
 import { useI18n } from '../i18n';
-import { Icon } from '../ui/Icon';
-import { Touchable } from '../ui/Touchable';
 import { colors, MIN_TOUCH, NODE_TYPE_ICONS, radius, spacing, typography } from '../theme';
 import { NODE_IMAGES } from './nodeImages';
 

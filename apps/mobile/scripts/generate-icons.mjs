@@ -26,8 +26,8 @@ const parseSprite = (file, filter) => {
 		]);
 
 		const spec = { viewBox, nodes };
-		if (stroke) Object.assign(spec, { stroke: true, strokeWidth: Number(strokeWidth) });
-		else if (fill === 'currentColor') spec.fill = true;
+		if (fill === 'currentColor') spec.fill = true;
+		if (stroke === 'currentColor') spec.strokeWidth = Number(strokeWidth ?? 1);
 		result[id] = spec;
 	}
 

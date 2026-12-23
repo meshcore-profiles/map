@@ -67,6 +67,7 @@ import noindex from '../../global/middleware/noindex.js';
 import AppLinksRouter from './routes/AppLinks.js';
 
 import HttpError from './utils/httpError.js';
+import modules, { CORE_DIR } from './utils/modules.js';
 import buildSeo from './utils/seo.js';
 
 // Create an Express app
@@ -83,6 +84,7 @@ app.locals.releaseDate = release.date;
 app.locals.features = features;
 app.locals.toolForms = { BANDWIDTHS, COVERAGE_DEFAULTS, RESOLUTION_LABEL_KEYS, DEFAULT_ANTENNA_HEIGHTS };
 app.locals.buildSeo = buildSeo;
+app.locals.modules = modules;
 
 // Use middlewares
 // Helmet reads the nonce from res.locals when it builds the CSP header.
@@ -119,7 +121,7 @@ app.use(cors({ origin: SAFE_ORIGINS }));
 
 // Static files and app links
 app.use(express.static(path.join(import.meta.dirname, 'public')));
-app.use('/core', express.static(path.join(import.meta.dirname, '../../packages/core/src')));
+app.use('/core', express.static(CORE_DIR));
 app.use(AppLinksRouter);
 
 // Resolve the site and language prefix before language negotiation.

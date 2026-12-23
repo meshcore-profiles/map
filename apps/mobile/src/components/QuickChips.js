@@ -1,14 +1,14 @@
 import { memo, useMemo } from 'react';
 import { ScrollView, StyleSheet, Text } from 'react-native';
 import { countByType } from '@meshcore-map/core/nodes';
+import { Icon } from '@mobile/ui/Icon';
+import { Tooltip } from '@mobile/ui/Tooltip';
 import { useI18n } from '../i18n';
 import { useSettings } from '../state/SettingsContext';
 import { useTheme } from '../state/ThemeContext';
 import { useRegionChoice } from '../state/useRegionChoice';
 import { useRegionSwitch } from '../state/useRegionSwitch';
 import { colors, NODE_TYPE_ICONS, radius, spacing, surface, typography } from '../theme';
-import { Icon } from '../ui/Icon';
-import { Tooltip } from '../ui/Tooltip';
 
 const styles = StyleSheet.create({
 	row: { flexGrow: 1, justifyContent: 'center', gap: spacing.sm, paddingVertical: spacing.sm, paddingHorizontal: spacing.xs },

@@ -1,8 +1,8 @@
 import { createContext, useCallback, useContext, useMemo, useState } from 'react';
 import { ScrollView, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
+import { Button } from '@mobile/ui/Button';
 import { useI18n } from '../i18n';
 import { radius, spacing, surface, typography } from '../theme';
-import { Button } from './Button';
 import { Backdrop, OverlayModal } from './Overlay';
 
 const MAX_WIDTH = 420;

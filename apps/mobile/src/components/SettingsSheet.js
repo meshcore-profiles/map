@@ -1,10 +1,10 @@
 import { MAP_LANGUAGES } from '@meshcore-map/core/map-language';
+import { Button } from '@mobile/ui/Button';
 import { BUGSNAG_API_KEY } from '../config';
 import { useI18n } from '../i18n';
 import { LANGUAGE_NAMES, languageOptions } from '../i18n/languages';
 import { LocationSettings } from '../location/LocationSettings';
 import { useSettings } from '../state/SettingsContext';
-import { Button } from '../ui/Button';
 import { SegmentedControl, SwitchRow } from '../ui/Choice';
 import { Dropdown } from '../ui/Dropdown';
 import { Hint } from '../ui/Field';

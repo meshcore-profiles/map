@@ -1,10 +1,12 @@
 import { MS_PER_DAY, STATS_PERIOD_DAYS, localDayRange, nodesInsertedBetween, nodesInsertedSince } from '/core/nodes.js';
+import { escapeHtml } from '/core/node-utils.js';
 import { t } from './i18n.js';
 import { initModal } from './modal.js';
+import { timeAgo } from './node-popup.js';
 
 const LIST_CHUNK = 40;
 
-export const initStatsModal = ({ getNodes, getRepeaters, escapeHtml, timeAgo, onFocusNode, onShowOnMap }) => {
+export const initStatsModal = ({ getNodes, getRepeaters, onFocusNode, onShowOnMap }) => {
 	const modal = initModal('stats-toggle', 'stats-overlay');
 	const chipEls = {
 		'24h': document.getElementById('stats-chip-24h'),

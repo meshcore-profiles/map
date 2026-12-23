@@ -1,6 +1,6 @@
+import { Button } from '@mobile/ui/Button';
 import { refreshRadioPresets, useRadioPresetsState } from '../data/radioPresets';
 import { useI18n } from '../i18n';
-import { Button } from '../ui/Button';
 import { InfoCard, InfoRow } from './parts';
 
 // The user is never held here: the app keeps trying after the setup.

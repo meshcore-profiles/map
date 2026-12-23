@@ -1,21 +1,22 @@
 // How much of each base map the app keeps on the device, from the tile addresses the native map stores its tiles under.
-import { BASEMAP_DEFINITIONS, MAP_PROVIDERS } from './basemap-config.js';
+import { MAP_PROVIDERS } from './basemap-config.js';
+import { BASEMAPS } from './basemaps.js';
 import { formatDecimal } from './format.js';
 
 const escape = text => text.replace(/[.*+?^${}()|[\]\\]/g, String.raw`\$&`);
 
 // Raster maps are told apart by the part of their address before the coordinates.
-const RASTER = BASEMAP_DEFINITIONS.filter(definition => definition.group === 'tiles').map(definition => {
-	const prefix = definition.url({}).split('{z}')[0];
+const RASTER = BASEMAPS.filter(({ group }) => group === 'tiles').map(({ name, url }) => {
+	const prefix = url.split('{z}')[0];
 
-	return { name: definition.name, pattern: new RegExp(`^${escape(prefix).replace(String.raw`\{s\}`, '[a-z]')}`) };
+	return { name, pattern: new RegExp(`^${escape(prefix).replace(String.raw`\{s\}`, '[a-z]')}`) };
 });
 
 // A vector map pulls tiles from addresses known only to its style, so whatever else comes from its provider counts as that map.
-const VECTOR = BASEMAP_DEFINITIONS.filter(definition => definition.group === 'vector').map(definition => {
-	const hosts = MAP_PROVIDERS[definition.provider].hosts.map(escape).join('|');
+const VECTOR = BASEMAPS.filter(({ group }) => group === 'vector').map(({ name, provider }) => {
+	const hosts = MAP_PROVIDERS[provider].hosts.map(escape).join('|');
 
-	return { name: definition.name, pattern: new RegExp(`^https://([^/]+\\.)?(${hosts})/`) };
+	return { name, pattern: new RegExp(`^https://([^/]+\\.)?(${hosts})/`) };
 });
 
 const MATCHERS = [...RASTER, ...VECTOR];

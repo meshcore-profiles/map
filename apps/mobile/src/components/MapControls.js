@@ -2,11 +2,11 @@ import { useEffect, useState } from 'react';
 import { Animated, Easing, StyleSheet, useWindowDimensions, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { SITES } from '@meshcore-map/core/sites';
+import { animate } from '@mobile/ui/motion';
+import { openLink } from '@mobile/ui/openLink';
 import { useI18n } from '../i18n';
 import { spacing, TOP_BAR_HEIGHT } from '../theme';
 import { Fab, FAB_SIZE } from '../ui/Fab';
-import { animate } from '../ui/motion';
-import { openLink } from '../ui/openLink';
 
 const OPEN_MS = 160;
 const OPEN_SHIFT = 16;

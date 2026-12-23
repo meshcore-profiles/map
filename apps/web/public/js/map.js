@@ -1,6 +1,7 @@
 import { ScaleControl } from 'maplibre-gl';
 import * as ntools from './node-utils.js';
-import { CLUSTERING_ZOOM, collectFilteredNodes as collectFilteredNodesCore, countByType, createDefaultFilters } from '/core/nodes.js';
+import { escapeHtml } from '/core/node-utils.js';
+import { collectFilteredNodes as collectFilteredNodesCore, countByType, createDefaultFilters } from '/core/nodes.js';
 import { pointFromCoords, pointFromNode } from '/core/points.js';
 import { buildCameraParams, buildSearchQuery, parseCamera, parseCoverage, parseMeasure, parsePreviewNodes, parseRoute, parseSearch, parseTerrain, parseView } from '/core/links.js';
 import { readStored, readStoredJson, writeStored } from './storage.js';
@@ -17,7 +18,6 @@ import { initNodeDeletionDialog } from './node-deletion.js';
 import { initRadioFilters } from './radio-filters.js';
 import { loadRadioFilters } from '/core/radio-filter-utils.js';
 import { buildFilterParams, parseSharedFilters } from '/core/filter-share.js';
-import { initLegendPanel } from './legend.js';
 import { initLoadingOverlay } from './loading.js';
 import { initRegionWarning } from './region-warning.js';
 import { initStatsModal } from './stats.js';
@@ -26,9 +26,8 @@ import { initMeasureTool } from './measure.js';
 import { initRouteTool } from './route.js';
 import { initTerrainTool } from './terrain.js';
 import { initCoverageTool } from './coverage.js';
-import { getShareUrl, timeAgo } from './node-popup.js';
-import { getPresets } from './radio-presets.js';
-import { copyText, escapeHtml } from './pathtools.js';
+import { getShareUrl } from './node-popup.js';
+import { copyLink } from './pathtools.js';
 import { createMap } from './create-map.js';
 import { fitPoints, getCenter, getZoom, moveTo, onBackgroundClick, showPlace } from './map-view.js';
 import { createOverlays } from './overlays.js';
@@ -44,6 +43,7 @@ import { initMapMenu } from './map-menu.js';
 import { createSearchPin } from './search-pin.js';
 import { initSearch } from './search.js';
 import { initLanguageMenu } from './language-menu.js';
+import { initDropdown } from './dropdown.js';
 import { positionDropdown } from './dropdown-position.js';
 
 const urlParams = Object.fromEntries(new URLSearchParams(location.search));
@@ -75,10 +75,16 @@ const settingsTabs = initSettingsTabs(document.getElementById('settings-tabs'));
 const compassButton = document.getElementById('map-compass');
 map.addControl(createControl(compassButton), 'bottom-left');
 initMapCompass({ map, button: compassButton });
+const basemapDropdown = initDropdown({
+	toggle: basemapToggle,
+	menu: basemapMenu,
+	position: () => positionDropdown(basemapMenu, basemapToggle, { fullWidthOnMobile: false }),
+});
 const basemapManager = initBasemapManager({
 	map,
 	toggle: basemapToggle,
 	menu: basemapMenu,
+	closeMenu: basemapDropdown.close,
 	startZoom: startView?.zoom,
 	startCamera: parseCamera(urlParams),
 	onOpenKeys: () => {
@@ -87,7 +93,7 @@ const basemapManager = initBasemapManager({
 	},
 });
 initApiKeySettings({ container: document.getElementById('setting-api-keys'), saveButton: document.getElementById('setting-api-keys-save') });
-const legendPanelUi = initLegendPanel();
+const legendModal = initModal('legend-toggle', 'legend-overlay');
 const filterToggle = document.getElementById('filter-toggle');
 const filterActiveDot = document.getElementById('filter-active-dot');
 const filterMenu = document.getElementById('node-filter');
@@ -112,7 +118,8 @@ document.addEventListener('click', e => {
 	if (e.target.closest('button, a, input[type="checkbox"], input[type="radio"], input[type="range"], input[type="date"], .node-results li, #basemap-menu li, #stats-repeater-list li, .modal-overlay')) vibrate();
 }, { passive: true });
 
-const storedRegion = readStored('regionSelected');
+// The Polish site shows either region, the global one only its own.
+const pickRegion = region => regionToggle && (region === 'all' || region === 'pl') ? region : window.MAP_CONFIG.defaultRegion;
 
 const FILTERS_STORAGE_KEY = 'savedFilters';
 
@@ -120,16 +127,23 @@ const loadSavedFilters = () => readStoredJson(FILTERS_STORAGE_KEY) ?? {};
 
 const sharedFilters = parseSharedFilters(urlParams);
 let filtersFromLink = sharedFilters !== null;
-const initialFilters = sharedFilters ?? loadSavedFilters();
-const initialRegion = sharedFilters?.region ?? storedRegion;
+
+// settings: the filters of a link or the saved ones; what they lack gets its default.
+const readFilterSettings = settings => {
+	const defaults = createDefaultFilters();
+
+	return {
+		nodeFilter: settings.nodeFilter ?? defaults.nodeFilter,
+		radioFilters: loadRadioFilters(settings),
+		fromDate: settings.fromDate ?? defaults.fromDate,
+		fromInsertDate: settings.fromInsertDate ?? defaults.fromInsertDate,
+		clusteringZoom: settings.clusteringZoom ?? defaults.clusteringZoom,
+	};
+};
 
 const state = {
-	region: regionToggle && (initialRegion === 'all' || initialRegion === 'pl') ? initialRegion : window.MAP_CONFIG.defaultRegion,
-	nodeFilter: initialFilters.nodeFilter ?? createDefaultFilters().nodeFilter,
-	radioFilters: loadRadioFilters(initialFilters),
-	fromDate: initialFilters.fromDate ?? '',
-	fromInsertDate: initialFilters.fromInsertDate ?? '',
-	clusteringZoom: initialFilters.clusteringZoom ?? CLUSTERING_ZOOM.default,
+	region: pickRegion(sharedFilters?.region ?? readStored('regionSelected')),
+	...readFilterSettings(sharedFilters ?? loadSavedFilters()),
 	nodes: [],
 	nodesByType: {},
 	filteredNodes: [],
@@ -157,11 +171,15 @@ function updateClusteringSlider() {
 	clusteringZoomInput.style.setProperty('--range-progress', `${progress}%`);
 }
 
-nodeTypeCheckboxes.forEach(cb => { cb.checked = state.nodeFilter.includes(cb.value); });
-fromDateInput.value = state.fromDate;
-fromInsertDateInput.value = state.fromInsertDate;
-clusteringZoomInput.value = state.clusteringZoom;
-updateClusteringSlider();
+const showFilterSettings = () => {
+	for (const checkbox of nodeTypeCheckboxes) checkbox.checked = state.nodeFilter.includes(checkbox.value);
+	fromDateInput.value = state.fromDate;
+	fromInsertDateInput.value = state.fromInsertDate;
+	clusteringZoomInput.value = state.clusteringZoom;
+	updateClusteringSlider();
+};
+
+showFilterSettings();
 
 const clusterLabel = count => t('map:nodes.cluster', { count });
 
@@ -202,14 +220,12 @@ const setPicker = handlers => {
 const statsModal = initStatsModal({
 	getNodes: () => state.nodes,
 	getRepeaters: () => state.nodesByType[2] || [],
-	escapeHtml,
-	timeAgo,
 	onFocusNode: node => showNode(node),
 	onShowOnMap: nodes => showNodesHighlight(nodes),
 });
 
 // The changelog is reached from the legend and from the version in the settings; closing it returns to where it was opened from.
-const reopenLegend = () => legendPanelUi.open();
+const reopenLegend = () => legendModal.open();
 let afterChangelog = reopenLegend;
 const changelogModal = initChangelogModal({
 	onDismiss: () => {
@@ -224,24 +240,24 @@ document.getElementById('settings-version').addEventListener('click', () => {
 	settingsModal.toggle.classList.add('active');
 	changelogModal.open();
 });
-const measureTool = initMeasureTool({ map, overlays, setPicker, escapeHtml, getNodes: () => state.nodes, showToast, onChange: () => syncUrlParams() });
-const routeTool = initRouteTool({ map, overlays, getNodes: () => state.nodes, escapeHtml, showToast, onChange: () => syncUrlParams() });
-const terrainTool = initTerrainTool({ map, overlays, setPicker, getNodes: () => state.nodes, showToast });
+const measureTool = initMeasureTool({ map, overlays, setPicker, getNodes: () => state.nodes, onChange: () => syncUrlParams() });
+const routeTool = initRouteTool({ map, overlays, getNodes: () => state.nodes, onChange: () => syncUrlParams() });
+const terrainTool = initTerrainTool({ map, overlays, setPicker, getNodes: () => state.nodes });
 const COVERAGE_STYLES = ['tiles', 'lines'];
 const savedCoverageStyle = readStored('coverageStyle');
 let coverageStyle = COVERAGE_STYLES.includes(savedCoverageStyle) ? savedCoverageStyle : 'tiles';
-const coverageTool = initCoverageTool({ map, overlays, setPicker, getNodes: () => state.nodes, showToast, getLayerStyle: () => coverageStyle, getPresets });
+const coverageTool = initCoverageTool({ map, overlays, setPicker, getNodes: () => state.nodes, getLayerStyle: () => coverageStyle });
 
-const closableTools = [settingsModal, legendPanelUi, statsModal, changelogModal, measureTool, routeTool, terrainTool, coverageTool];
+const closableTools = [settingsModal, legendModal, statsModal, changelogModal, measureTool, routeTool, terrainTool, coverageTool];
 const closeOtherTools = tool => {
 	for (const other of closableTools) if (other !== tool) other.close();
 };
 for (const tool of closableTools) tool.toggle.addEventListener('click', () => closeOtherTools(tool));
 // Registered after the loop above, which has just closed the legend: its button stays lit while its changelog is open.
-changelogModal.toggle.addEventListener('click', () => legendPanelUi.toggle.classList.add('active'));
+changelogModal.toggle.addEventListener('click', () => legendModal.toggle.classList.add('active'));
 
 document.getElementById('settings-close-btn').addEventListener('click', () => settingsModal.close());
-document.getElementById('legend-close-btn').addEventListener('click', () => legendPanelUi.close());
+document.getElementById('legend-close-btn').addEventListener('click', () => legendModal.close());
 document.getElementById('stats-close-btn').addEventListener('click', () => statsModal.close());
 document.getElementById('changelog-close-btn').addEventListener('click', () => changelogModal.dismiss());
 
@@ -397,8 +413,6 @@ const renderStats = () => {
 		<svg class="icon icon-filled pointer-help"><title>${t('map:counts.clientsTooltip')}</title><use href="/icons/node-types.svg#client-plain"></use></svg><b>${clients}</b>&nbsp;|
 		<svg class="icon icon-filled pointer-help"><title>${t('map:counts.repeatersTooltip')}</title><use href="/icons/node-types.svg#repeater-plain"></use></svg><b>${repeaters}</b>&nbsp;|
 		<svg class="icon icon-filled pointer-help"><title>${t('map:counts.roomServersTooltip')}</title><use href="/icons/node-types.svg#room-server-plain"></use></svg><b>${roomServers}</b>`;
-
-	statsModal.render();
 };
 
 let previewKeys = null;
@@ -468,17 +482,8 @@ const applyFilters = ({ silent = false } = {}) => {
 const radioFilters = initRadioFilters(state, { onChange: scheduleFilterSummary });
 
 const applyFilterSettings = settings => {
-	state.nodeFilter = settings.nodeFilter ?? createDefaultFilters().nodeFilter;
-	state.radioFilters = loadRadioFilters(settings);
-	state.fromDate = settings.fromDate ?? '';
-	state.fromInsertDate = settings.fromInsertDate ?? '';
-	state.clusteringZoom = settings.clusteringZoom ?? CLUSTERING_ZOOM.default;
-
-	nodeTypeCheckboxes.forEach(cb => { cb.checked = state.nodeFilter.includes(cb.value); });
-	fromDateInput.value = state.fromDate;
-	fromInsertDateInput.value = state.fromInsertDate;
-	clusteringZoomInput.value = state.clusteringZoom;
-	updateClusteringSlider();
+	Object.assign(state, readFilterSettings(settings));
+	showFilterSettings();
 	document.getElementById('freq-filter-search').value = '';
 	radioFilters.render();
 };
@@ -501,6 +506,7 @@ const loadRegion = async region => {
 	state.nodesByType = data.byType;
 	state.nodes = data.nodes;
 	radioFilters.render(data.radioOptions);
+	statsModal.render();
 	renderLegendUpdatedAt(data.dataUpdatedAt);
 	return true;
 };
@@ -517,33 +523,9 @@ const setRegion = async region => {
 	applyFilters({ silent: !cached });
 };
 
-const closeFilters = () => {
-	filterMenu.hidden = true;
-	filterToggle.setAttribute('aria-expanded', 'false');
-};
+const filterDropdown = initDropdown({ toggle: filterToggle, menu: filterMenu, position: () => positionDropdown(filterMenu) });
 
-filterToggle.addEventListener('click', () => {
-	if (!filterMenu.hidden) {
-		closeFilters();
-		return;
-	}
-
-	filterMenu.hidden = false;
-	filterToggle.setAttribute('aria-expanded', 'true');
-	positionDropdown(filterMenu);
-});
-
-document.getElementById('filters-close').addEventListener('click', () => {
-	closeFilters();
-	filterToggle.focus();
-});
-
-filterMenu.addEventListener('keydown', e => {
-	if (e.key !== 'Escape') return;
-
-	closeFilters();
-	filterToggle.focus();
-});
+document.getElementById('filters-close').addEventListener('click', filterDropdown.close);
 
 nodeTypeCheckboxes.forEach(checkbox => {
 	checkbox.addEventListener('change', () => {
@@ -563,7 +545,7 @@ fromInsertDateInput.addEventListener('change', () => {
 });
 
 filtersShareBtn.addEventListener('click', () => {
-	void copyText(`${location.origin}${location.pathname}?${buildViewQuery({ withFilters: true })}`, showToast, t('filters:share.copied'));
+	void copyLink(buildViewQuery({ withFilters: true }), t('filters:share.copied'));
 });
 
 clusteringZoomInput.addEventListener('input', () => {
@@ -636,7 +618,7 @@ coverageStyleSelect.addEventListener('change', () => {
 
 applyFiltersBtn.addEventListener('click', () => {
 	applyFilters();
-	if (closeFiltersOnApplyCheckbox.checked) closeFilters();
+	if (closeFiltersOnApplyCheckbox.checked) filterDropdown.close();
 });
 
 clearFiltersBtn.addEventListener('click', clearFilters);
@@ -648,9 +630,7 @@ restoreFiltersBtn.addEventListener('click', async () => {
 	restoreFiltersBtn.hidden = true;
 	applyFilterSettings(loadSavedFilters());
 
-	const savedRegion = readStored('regionSelected');
-	const region = regionToggle && (savedRegion === 'all' || savedRegion === 'pl') ? savedRegion : window.MAP_CONFIG.defaultRegion;
-
+	const region = pickRegion(readStored('regionSelected'));
 	if (region === state.region) applyFilters();
 	else await setRegion(region);
 });
@@ -667,23 +647,7 @@ regionToggle?.addEventListener('click', async () => {
 	void setRegion(targetRegion);
 });
 
-basemapToggle.addEventListener('click', () => {
-	const willShow = basemapMenu.hidden;
-	basemapMenu.hidden = !basemapMenu.hidden;
-	if (willShow) positionDropdown(basemapMenu, basemapToggle, { fullWidthOnMobile: false });
-});
-
 initLanguageMenu();
-
-document.addEventListener('click', e => {
-	if (!filterMenu.hidden && !filterMenu.contains(e.target) && !filterToggle.contains(e.target)) closeFilters();
-	if (!basemapMenu.hidden && !basemapMenu.contains(e.target) && !basemapToggle.contains(e.target)) basemapMenu.hidden = true;
-});
-
-window.addEventListener('resize', () => {
-	if (!filterMenu.hidden) positionDropdown(filterMenu);
-	if (!basemapMenu.hidden) positionDropdown(basemapMenu, basemapToggle, { fullWidthOnMobile: false });
-});
 
 map.on('moveend', syncUrlParams);
 map.on('moveend', () => {

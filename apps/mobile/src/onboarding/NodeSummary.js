@@ -3,10 +3,10 @@ import { StyleSheet, Text, View } from 'react-native';
 import { NODE_TYPE_COLORS } from '@meshcore-map/core/colors';
 import { formatDistance } from '@meshcore-map/core/geo';
 import { NEARBY_RADIUS_KM, summarizeNodes } from '@meshcore-map/core/node-summary';
+import { Icon } from '@mobile/ui/Icon';
 import { NODE_IMAGES } from '../components/nodeImages';
 import { useI18n } from '../i18n';
 import { card, colors, NODE_TYPE_ICONS, spacing, typography } from '../theme';
-import { Icon } from '../ui/Icon';
 import { InfoCard, InfoRow } from './parts';
 
 const TYPES = [[2, 'filters:nodeTypes.repeater'], [1, 'filters:nodeTypes.client'], [3, 'filters:nodeTypes.roomServer'], [4, 'filters:nodeTypes.sensor']];

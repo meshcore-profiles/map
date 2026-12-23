@@ -5,7 +5,7 @@ import { ESRI_POWERED_BY, esriSourceCredits, tidyEsriStyle } from '/core/vector-
 import { loadCustomApiKeys } from './api-keys.js';
 import { potatoMode, readMapLanguage } from './preferences.js';
 import { t, tRaw } from './i18n.js';
-import { escapeHtml } from './pathtools.js';
+import { escapeHtml } from '/core/node-utils.js';
 
 // The keys are restricted by referrer, and the page's policy can be overridden on the way (a proxy setting same-origin), which would send none.
 export const REFERRER_POLICY = 'strict-origin-when-cross-origin';
@@ -76,14 +76,15 @@ const vectorStyles = new Map();
 
 export const needsStyleDownload = name => catalog.byName(name)?.group === 'vector' && !vectorStyles.has(name);
 
-// What showing a map takes: { style, attribution }. A downloaded style is kept, one that failed is asked for again.
+// What showing a map takes: { style, attribution, maxZoom }. A downloaded style is kept, one that failed is asked for again.
 export const loadBasemap = async name => {
 	const basemap = catalog.byName(name);
-	if (basemap.group === 'tiles') return { style: rasterStyle(basemap), attribution: attributions[name] };
+	const { maxZoom } = basemap;
+	if (basemap.group === 'tiles') return { style: rasterStyle(basemap), attribution: attributions[name], maxZoom };
 
 	if (!vectorStyles.has(name)) vectorStyles.set(name, loadVectorStyle(basemap));
 	try {
-		return await vectorStyles.get(name);
+		return { ...await vectorStyles.get(name), maxZoom };
 	} catch (err) {
 		vectorStyles.delete(name);
 		throw err;
@@ -146,11 +147,11 @@ const snapZoom = map => {
 };
 
 // Puts a map loaded with loadBasemap under everything else; settles as waitForLoad does.
-export const showBasemap = (map, name, { style }) => {
+export const showBasemap = (map, name, { style, maxZoom }) => {
 	shownBasemap = catalog.byName(name);
 	const isRaster = shownBasemap.group === 'tiles';
 	updatePixelRatio(map);
-	map.setMaxZoom(toMaplibreZoomLimits(shownBasemap.maxZoom).maxZoom);
+	map.setMaxZoom(toMaplibreZoomLimits(maxZoom).maxZoom);
 	map.setZoomSnap(isRaster ? RASTER_ZOOM_SNAP : 0);
 	if (isRaster) snapZoom(map);
 	map.setStyle(style, { diff: false });

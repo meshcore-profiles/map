@@ -15,7 +15,6 @@ const withBrand = shared => ({
 const poland = {
 	...withBrand(SITES.pl),
 	defaultLanguage: 'pl',
-	defaultRadio: 'EU/UK (Narrow)',
 	theme: 'poland',
 	themeColor: '#95010b',
 	languageSwitcher: 'none',
@@ -34,7 +33,6 @@ const poland = {
 const global = {
 	...withBrand(SITES.all),
 	defaultLanguage: 'en',
-	defaultRadio: 'USA/Canada (Recommended)',
 	theme: 'global',
 	themeColor: '#4f46e5',
 	languageSwitcher: 'dropdown',
@@ -57,4 +55,4 @@ const HOSTS = {
 	[global.domain]: global,
 };
 
-export { poland, global, HOSTS, DELETION_EMAIL, poland as default };
+export { poland, global, HOSTS, poland as default };

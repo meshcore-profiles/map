@@ -1,14 +1,14 @@
 import { useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { Button } from '@mobile/ui/Button';
+import { haptics } from '@mobile/ui/haptics';
+import { Icon } from '@mobile/ui/Icon';
+import { useHardwareBack } from '@mobile/ui/useHardwareBack';
 import { useI18n } from '../i18n';
 import { useTheme } from '../state/ThemeContext';
 import { radius, spacing, surface, typography } from '../theme';
-import { Button } from '../ui/Button';
-import { haptics } from '../ui/haptics';
-import { Icon } from '../ui/Icon';
 import { ActionRow } from '../ui/Layout';
-import { useHardwareBack } from '../ui/useHardwareBack';
 
 const PIN_SIZE = 44;
 // The tip of the map-pin icon is at y = 22 in its 24-unit viewBox.

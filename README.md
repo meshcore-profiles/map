@@ -88,6 +88,8 @@ The mobile app defaults to OpenFreeMap, the only basemap you can save for offlin
 
 You can enter your own Esri, MapTiler, or CARTO API key in the settings to override the server's key for that provider. The map remembers your basemap selection.
 
+[ZASADY-DOSTAWCOW-MAP.md](ZASADY-DOSTAWCOW-MAP.md) (in Polish) lists what each map provider allows and forbids.
+
 ### Starting the server
 
 ```bash

@@ -46,4 +46,9 @@ export const control = { minHeight: CONTROL_HEIGHT, borderRadius: radius.md, bor
 export const card = { backgroundColor: colors.bg, borderRadius: radius.md, padding: spacing.md };
 // Whatever floats over the map or the screen: bars, menus, dialogs, notices.
 export const surface = { backgroundColor: colors.panelSolid, borderWidth: 1, borderColor: colors.borderStrong, ...shadow };
+export const buttonVariants = {
+	secondary: { backgroundColor: colors.chip, borderColor: colors.border },
+	ghost: { borderColor: colors.borderStrong },
+	danger: { backgroundColor: colors.red },
+};
 export const tint = color => ({ backgroundColor: `${color}26`, borderColor: `${color}99` });

@@ -1,14 +1,26 @@
 // Base map catalog shared by the website (MapLibre GL JS) and the mobile app (MapLibre Native): key requirements, default and fallback order, failures.
 // Each of them turns the plain descriptors into its own style. The maps and what their providers allow are listed in basemap-config.js.
-import { APP_BASEMAP_PRIORITY, BASEMAP_DEFINITIONS, MAP_PROVIDERS, OPENFREEMAP_NAME, WEB_BASEMAP_PRIORITY } from './basemap-config.js';
+import { BASEMAP_CATEGORIES, BASEMAP_PRIORITY, MAP_PROVIDERS } from './basemap-config.js';
 
-export { BASEMAP_CATEGORIES, CARTO_DARK_NAME, CARTO_POSITRON_NAME, ESRI_HYBRID_NAME, MAPTILER_HYBRID_NAME, MAPTILER_OUTDOOR_NAME, OPENFREEMAP_NAME, OPENSTREETMAP_NAME } from './basemap-config.js';
+export { BASEMAP_CATEGORIES };
+
+// The maps the code treats in a special way.
+export const ESRI_HYBRID_NAME = MAP_PROVIDERS.esri.maps.hybrid.name;
+export const MAPTILER_HYBRID_NAME = MAP_PROVIDERS.maptiler.maps.hybrid.name;
+export const CARTO_DARK_NAME = MAP_PROVIDERS.carto.maps.dark.name;
+export const OPENSTREETMAP_NAME = MAP_PROVIDERS.osm.maps.standard.name;
+export const OPENFREEMAP_NAME = MAP_PROVIDERS.openFreeMap.maps.light.name;
+
+const ALL_BASEMAPS = Object.entries(MAP_PROVIDERS).flatMap(([provider, { maps }]) => Object.values(maps).map(map => ({ ...map, provider })));
+
+// Every map with the id of its provider, in the order of the switcher: by category, then as in the configuration.
+export const BASEMAPS = BASEMAP_CATEGORIES.flatMap(category => ALL_BASEMAPS.filter(basemap => basemap.category === category));
 
 export const normalizeBasemapSelection = value => (typeof value === 'string' && value ? value : null);
 
 // Providers whose maps need a key. A visitor can enter their own (website: localStorage, app: settings); it replaces the one the server hands out,
 // so a shared key that ran out of quota, or one the visitor's plan does not cover, does not lock the map.
-export const API_KEY_PROVIDERS = Object.values(MAP_PROVIDERS).filter(provider => provider.apiKey).map(provider => provider.apiKey);
+export const API_KEY_PROVIDERS = Object.values(MAP_PROVIDERS).filter(provider => provider.apiKey).map(({ name, apiKey }) => ({ ...apiKey, name }));
 
 // Why a map failed, from the HTTP status of the failing request: 0 is a request that never got an answer (offline, timeout), undefined a failure
 // without any status (e.g. the native map or a tile layer only says "failed"). Used to pick the explanation shown to the user.
@@ -67,26 +79,38 @@ export const mergeApiKeys = (serverKeys, customKeys) => {
 	return { ...serverKeys, ...own, ownKeys: Object.keys(own) };
 };
 
+// Replaces the placeholders named in values; those of the tiles ({z}, {s}, {r}...) stay.
+const fillUrl = (url, values) => url.replace(/\{(\w+)\}/g, (placeholder, name) => Object.hasOwn(values, name) ? encodeURIComponent(values[name]) : placeholder);
+
 // options: { esriApiKey, cartoApiKey, maptilerApiKey, ownKeys, maptilerHybridMapId, mapLanguage, cachesTiles, prefetches }. prefetches: the client fetches tiles
 // ahead of the view and cannot stop, so the maps whose provider forbids that do not exist for it. Maps whose key is missing are left out of "basemaps",
 // A client that caches tiles (cachesTiles, the app, which also has its own order of preference) shows the maps that forbid it as online only.
 export const createBasemapCatalog = (options = {}) => {
-	const keys = {
-		...options,
-		esriApiKey: options.esriApiKey?.trim() || null,
-		mapLanguage: options.mapLanguage || 'local',
-	};
+	const keys = { ...options, esriApiKey: options.esriApiKey?.trim() || null };
 
 	const providerOf = definition => MAP_PROVIDERS[definition.provider];
 	const keyOf = definition => providerOf(definition).apiKey?.id;
 	const isOnlineOnly = definition => Boolean(options.cachesTiles && !providerOf(definition).permanentCache);
 	const isAvailable = definition => !keyOf(definition) || Boolean(keys[keyOf(definition)]);
 	const isOffline = definition => Boolean(options.cachesTiles && providerOf(definition).offline && definition.name === OPENFREEMAP_NAME);
-	const definitions = BASEMAP_DEFINITIONS.filter(definition => !(options.prefetches && providerOf(definition).forbidsPrefetch));
-	const basemaps = definitions.filter(isAvailable).map(definition => ({ ...definition, requires: keyOf(definition), usesOwnKey: Boolean(options.ownKeys?.includes(keyOf(definition))), logo: providerOf(definition).logo, offline: isOffline(definition), onlineOnly: isOnlineOnly(definition), url: definition.url(keys) }));
+	const urlOf = definition => fillUrl(definition.url, {
+		key: keys[keyOf(definition)],
+		language: options.mapLanguage || 'local',
+		maptilerHybridMapId: options.maptilerHybridMapId,
+	});
+	const definitions = BASEMAPS.filter(definition => !(options.prefetches && providerOf(definition).forbidsPrefetch));
+	const basemaps = definitions.filter(isAvailable).map(definition => ({
+		...definition,
+		url: urlOf(definition),
+		logo: providerOf(definition).logo,
+		requires: keyOf(definition),
+		usesOwnKey: Boolean(options.ownKeys?.includes(keyOf(definition))),
+		offline: isOffline(definition),
+		onlineOnly: isOnlineOnly(definition),
+	}));
 	const names = new Set(basemaps.map(basemap => basemap.name));
 
-	const priority = options.cachesTiles ? APP_BASEMAP_PRIORITY : WEB_BASEMAP_PRIORITY;
+	const priority = options.cachesTiles ? BASEMAP_PRIORITY.app : BASEMAP_PRIORITY.web;
 	const fallbackChain = priority.filter(name => names.has(name));
 	const defaultName = fallbackChain[0];
 
@@ -107,7 +131,7 @@ export const createBasemapCatalog = (options = {}) => {
 		defaultName,
 		fallbackChain,
 		byName: name => basemaps.find(basemap => basemap.name === name),
-		isMissingKey: name => BASEMAP_DEFINITIONS.some(definition => definition.name === name && !isAvailable(definition)),
+		isMissingKey: name => BASEMAPS.some(definition => definition.name === name && !isAvailable(definition)),
 	};
 };
 

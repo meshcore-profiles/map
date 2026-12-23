@@ -1,8 +1,8 @@
 import { StyleSheet, Text, View } from 'react-native';
+import { haptics } from '@mobile/ui/haptics';
 import { NodeResult } from '../components/NodeResult';
 import { useNodeSearch } from '../components/useNodeSearch';
 import { useI18n } from '../i18n';
-import { haptics } from '../ui/haptics';
 import { card, spacing, typography } from '../theme';
 
 // The list sits inside the scrolled content of a tool panel, so it stays short; typing more narrows it down.

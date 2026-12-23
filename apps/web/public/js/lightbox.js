@@ -1,5 +1,6 @@
+import { escapeHtml } from '/core/node-utils.js';
+import { trapFocus } from './focus-trap.js';
 import { t } from './i18n.js';
-import { escapeHtml } from './pathtools.js';
 
 let active = null;
 
@@ -23,23 +24,6 @@ const show = index => {
 	root.classList.add('is-loading');
 	if (items.length > 1) {
 		for (const offset of [-1, 1]) new Image().src = items[(active.index + offset + items.length) % items.length];
-	}
-};
-
-const trapFocus = e => {
-	const focusable = [...active.root.querySelectorAll('button')].filter(btn => btn.offsetParent !== null);
-	if (!focusable.length) return;
-
-	const first = focusable[0];
-	const last = focusable[focusable.length - 1];
-	const inside = active.root.contains(document.activeElement);
-
-	if (e.shiftKey && (document.activeElement === first || !inside)) {
-		e.preventDefault();
-		last.focus();
-	} else if (!e.shiftKey && (document.activeElement === last || !inside)) {
-		e.preventDefault();
-		first.focus();
 	}
 };
 
@@ -90,7 +74,7 @@ export const openLightbox = (items, index = 0, opener = null) => {
 
 	document.addEventListener('keydown', e => {
 		if (e.key === 'Tab') {
-			trapFocus(e);
+			trapFocus(e, root);
 			return;
 		}
 		if (e.key === 'Escape') close();

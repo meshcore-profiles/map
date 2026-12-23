@@ -1,14 +1,14 @@
 import { version as reactVersion } from 'react';
 import { Platform, StyleSheet, View } from 'react-native';
 import { GITHUB_URL } from '@meshcore-map/core/sites';
+import { Button } from '@mobile/ui/Button';
+import { openLink } from '@mobile/ui/openLink';
 import { APP_VERSION, BUILD, MAPLIBRE_VERSION, SDK_VERSION } from '../config';
 import { useI18n } from '../i18n';
 import { useAppConfig } from '../state/AppConfigContext';
 import { useCopy } from '../state/useCopy';
 import { colors, spacing } from '../theme';
-import { Button } from '../ui/Button';
 import { ValueRow } from '../ui/Layout';
-import { openLink } from '../ui/openLink';
 import { Collapsible, Group } from '../ui/Section';
 import { TextLink } from '../ui/TextLink';
 import { PrivacyPolicyButton } from './PrivacyPolicyButton';

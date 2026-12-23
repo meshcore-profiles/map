@@ -4,7 +4,7 @@ import { createPlaceSearch, isPlaceQuery, PLACE_SEARCH_DELAY_MS, PLACE_SEARCH_OR
 import { describePoint } from '/core/points.js';
 import * as ntools from './node-utils.js';
 import { positionDropdown } from './dropdown-position.js';
-import { escapeHtml } from './pathtools.js';
+import { escapeHtml } from '/core/node-utils.js';
 import { readStored, writeStored } from './storage.js';
 import { showToast } from './toast.js';
 import { t } from './i18n.js';

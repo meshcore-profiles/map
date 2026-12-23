@@ -1,8 +1,8 @@
 import { StyleSheet } from 'react-native';
+import { Icon } from '@mobile/ui/Icon';
+import { Tooltip } from '@mobile/ui/Tooltip';
 import { useTheme } from '../state/ThemeContext';
 import { colors, radius, surface } from '../theme';
-import { Icon } from './Icon';
-import { Tooltip } from './Tooltip';
 
 export const FAB_SIZE = 46;
 

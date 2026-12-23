@@ -1,6 +1,6 @@
+import { Button } from '@mobile/ui/Button';
+import { openLink } from '@mobile/ui/openLink';
 import { useI18n } from '../i18n';
-import { Button } from '../ui/Button';
-import { openLink } from '../ui/openLink';
 
 export const PrivacyPolicyButton = () => {
 	const { language, t } = useI18n();

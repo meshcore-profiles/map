@@ -1,0 +1,11 @@
+{
+  "compilerOptions": {
+    "jsx": "react-native",
+    "module": "preserve",
+    "paths": {
+      "@app/*": ["./src/*"],
+      "@mobile/*": ["../../global/mobile/*"]
+    }
+  },
+  "include": ["App.js", "index.js", "src", "../../global/mobile"]
+}

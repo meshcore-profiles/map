@@ -1,8 +1,8 @@
 import { useEffect, useRef } from 'react';
 import { PixelRatio, useWindowDimensions } from 'react-native';
 import { zoomAtPointer } from '@meshcore-map/core/wheel-zoom';
+import { motionDuration } from '@mobile/ui/motion';
 import MouseWheel from '../../modules/mouse-wheel';
-import { motionDuration } from '../ui/motion';
 
 const EASE_MS = 150;
 // While one roll of the wheel is eased, the next notch builds on where the camera is going, not on where it is; a pause drops that target.

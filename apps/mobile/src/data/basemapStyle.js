@@ -1,14 +1,13 @@
-import { getApiBase } from '../config';
 import { apiFetch, withTimeout } from './http';
+import { refererHeaders } from './mapRequests';
 
 const TIMEOUT_MS = 10000;
 
-// The keys are restricted to the site's origin, hence the Referer.
 // A failure carries the HTTP status, 0 when the request got no answer (offline, timeout). noStore: the answer may not stay in the HTTP cache either.
 export const fetchMapDocument = async (url, { noStore = false } = {}) => {
 	try {
 		return await withTimeout(async signal => {
-			const res = await apiFetch(url, { signal, headers: { Referer: `${getApiBase()}/`, ...(noStore && { 'Cache-Control': 'no-store' }) } });
+			const res = await apiFetch(url, { signal, headers: { ...refererHeaders(url), ...(noStore && { 'Cache-Control': 'no-store' }) } });
 			if (!res.ok) throw Object.assign(new Error(`Map request returned ${res.status}`), { status: res.status });
 
 			const body = await res.json();

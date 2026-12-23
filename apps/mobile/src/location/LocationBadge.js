@@ -1,10 +1,10 @@
 import { StyleSheet, Text, View } from 'react-native';
 import { formatDistance } from '@meshcore-map/core/geo';
 import { isPrecise } from '@meshcore-map/core/location-search';
+import { Icon } from '@mobile/ui/Icon';
+import { Touchable } from '@mobile/ui/Touchable';
 import { useI18n } from '../i18n';
 import { colors, radius, spacing, surface, tint, typography } from '../theme';
-import { Icon } from '../ui/Icon';
-import { Touchable } from '../ui/Touchable';
 import { formatPosition } from './formatPosition';
 
 // The size of the quick chips under the search bar, which the badge on the map sits below.

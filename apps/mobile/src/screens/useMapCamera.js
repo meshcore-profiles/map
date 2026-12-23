@@ -2,9 +2,9 @@ import { useCallback, useEffect, useMemo, useRef } from 'react';
 import { useWindowDimensions } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { isViewInRegion, SITES } from '@meshcore-map/core/sites';
+import { motionDuration } from '@mobile/ui/motion';
 import { DEFAULT_VIEW } from '../config';
 import { spacing, TOP_BAR_HEIGHT } from '../theme';
-import { motionDuration } from '../ui/motion';
 import { DOCKED_MAX_HEIGHT } from '../ui/Sheet';
 
 export const NO_PADDING = { top: 0, right: 0, bottom: 0, left: 0 };

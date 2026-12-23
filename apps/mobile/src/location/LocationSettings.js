@@ -1,12 +1,12 @@
 import { Platform, StyleSheet, Text, View } from 'react-native';
+import { Button } from '@mobile/ui/Button';
+import { Touchable } from '@mobile/ui/Touchable';
 import { useI18n } from '../i18n';
 import { useSettings } from '../state/SettingsContext';
 import { colors, MIN_TOUCH, spacing, typography } from '../theme';
 import { ActionRow } from '../ui/Layout';
-import { Button } from '../ui/Button';
 import { Hint } from '../ui/Field';
 import { Collapsible } from '../ui/Section';
-import { Touchable } from '../ui/Touchable';
 import { GnssDetails } from './GnssDetails';
 import { LocationSummary } from './LocationBadge';
 import { LocationFeedback } from './LocationFeedback';

@@ -1,4 +1,5 @@
 import { isPrecise } from '@meshcore-map/core/location-search';
+import { Button } from '@mobile/ui/Button';
 import { canDownloadAreas } from '../data/offlineAreas';
 import { useI18n } from '../i18n';
 import { formatPosition } from '../location/formatPosition';
@@ -7,7 +8,6 @@ import { LocationBadge } from '../location/LocationBadge';
 import { LocationFeedback } from '../location/LocationFeedback';
 import { useLocationRequest } from '../location/useLocationRequest';
 import { useSettings } from '../state/SettingsContext';
-import { Button } from '../ui/Button';
 import { Hint } from '../ui/Field';
 import { InfoCard, InfoRow } from './parts';
 import { StepLayout } from './StepLayout';

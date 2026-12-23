@@ -1,13 +1,13 @@
 import { useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
+import { haptics } from '@mobile/ui/haptics';
+import { Icon } from '@mobile/ui/Icon';
+import { Touchable } from '@mobile/ui/Touchable';
 import { colors, control, MIN_TOUCH, spacing, typography } from '../theme';
-import { haptics } from '../ui/haptics';
-import { Icon } from '../ui/Icon';
 import { ICONS } from '../ui/iconData';
 import { STATUSES } from '../ui/Notice';
 import { Collapsible, Group } from '../ui/Section';
 import { useToast } from '../ui/Toast';
-import { Touchable } from '../ui/Touchable';
 
 const styles = StyleSheet.create({
 	block: { gap: spacing.sm },

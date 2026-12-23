@@ -23,8 +23,15 @@
           "locationFullAccuracyPermission": false
         }
       ],
-      "./plugins/withAndroidToolchain",
-      "./plugins/withBundleInputs",
+      "../../global/mobile/plugins/withAndroidToolchain.cjs",
+      [
+        "../../global/mobile/plugins/withBundleInputs.cjs",
+        {
+          "folders": [
+            "apps/web/public/icons"
+          ]
+        }
+      ],
       "./plugins/withDarkTheme"
     ],
     "ios": {

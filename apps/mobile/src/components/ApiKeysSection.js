@@ -1,15 +1,15 @@
 import { useEffect, useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import { API_KEY_PROVIDERS, sanitizeApiKey } from '@meshcore-map/core/basemaps';
+import { Button } from '@mobile/ui/Button';
+import { haptics } from '@mobile/ui/haptics';
+import { openLink } from '@mobile/ui/openLink';
+import { Touchable } from '@mobile/ui/Touchable';
 import { useI18n } from '../i18n';
 import { useSettings } from '../state/SettingsContext';
-import { Button } from '../ui/Button';
 import { ErrorText, Field, Hint } from '../ui/Field';
 import { Setting } from '../ui/Section';
-import { haptics } from '../ui/haptics';
-import { Touchable } from '../ui/Touchable';
 import { useToast } from '../ui/Toast';
-import { openLink } from '../ui/openLink';
 import { colors, spacing, typography } from '../theme';
 
 const styles = StyleSheet.create({

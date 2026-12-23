@@ -1,8 +1,8 @@
 import { Text } from 'react-native';
+import { Button } from '@mobile/ui/Button';
 import { PrivacyPolicyButton } from '../components/PrivacyPolicyButton';
 import { useI18n } from '../i18n';
 import { typography } from '../theme';
-import { Button } from '../ui/Button';
 import { StepLayout } from './StepLayout';
 
 export const PrivacyStep = ({ progress, nextLabel, onNext }) => {

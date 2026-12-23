@@ -1,6 +1,6 @@
 import { TransformRequestManager } from '@maplibre/maplibre-react-native';
 import { appIdentityHeaders } from '@meshcore-map/core/app-identity';
-import { BASEMAP_DEFINITIONS, MAP_PROVIDERS } from '@meshcore-map/core/basemap-config';
+import { MAP_PROVIDERS } from '@meshcore-map/core/basemap-config';
 import Constants from 'expo-constants';
 import { Platform } from 'react-native';
 import { ANDROID_CERT_SHA1, getApiBase } from '../config';
@@ -8,16 +8,22 @@ import { getUserAgent } from './http';
 
 const hostPattern = hosts => String.raw`^https://([^/]+\.)?(${hosts.map(host => host.replaceAll('.', String.raw`\.`)).join('|')})/`;
 
-const APP_PROVIDERS = new Set(BASEMAP_DEFINITIONS.map(definition => definition.provider));
-const MAP_HOSTS = hostPattern([...APP_PROVIDERS].flatMap(id => MAP_PROVIDERS[id].hosts));
+const MAP_HOSTS = hostPattern(Object.values(MAP_PROVIDERS).flatMap(({ hosts }) => hosts));
 const CARTO_HOSTS = hostPattern(MAP_PROVIDERS.carto.hosts);
+// Only for keys that may be restricted to the site's origin. OpenStreetMap forbids a Referer from native apps and CARTO one that is not real.
+const REFERER_HOSTS = hostPattern([...MAP_PROVIDERS.esri.hosts, ...MAP_PROVIDERS.maptiler.hosts]);
+const REFERER_PATTERN = new RegExp(REFERER_HOSTS);
+
+const getReferer = () => `${getApiBase()}/`;
+
+export const refererHeaders = url => REFERER_PATTERN.test(url) ? { Referer: getReferer() } : {};
 
 let installed = false;
 
 // Re-adding the same id updates a header in place.
 const addUserAgentHeader = () => TransformRequestManager.addHeader({ id: 'map-user-agent', name: 'User-Agent', value: getUserAgent(), match: MAP_HOSTS });
 
-const addRefererHeader = () => TransformRequestManager.addHeader({ id: 'map-referer', name: 'Referer', value: `${getApiBase()}/`, match: MAP_HOSTS });
+const addRefererHeader = () => TransformRequestManager.addHeader({ id: 'map-referer', name: 'Referer', value: getReferer(), match: REFERER_HOSTS });
 
 // The User-Agent and the Referer follow the region.
 export const updateMapHeaders = () => {
@@ -27,7 +33,7 @@ export const updateMapHeaders = () => {
 	addRefererHeader();
 };
 
-// The map servers answer 403 to MapLibre Native's default requests: the API keys are restricted to the site's origin (the website sends it as the Referer)
+// The map servers answer 403 to MapLibre Native's default requests: an API key can be restricted to the site's origin (the website sends it as the Referer)
 // and the community tile servers (OpenStreetMap and others) require a User-Agent that identifies the app.
 export const installMapRequestHeaders = () => {
 	if (installed) return;

@@ -14,7 +14,6 @@ const KEYS_TTL = 5 * 60 * 1000;
 
 const PROJECTION = {
 	slug: 1,
-	username: 1,
 	createdAt: 1,
 	'verification.status': 1,
 	'profile.avatar.path': 1,
@@ -29,16 +28,25 @@ const PROJECTION = {
 
 const cache = new Map();
 
+// The same users as `listed` of meshcoreprofiles.com (services/profile/publicProfileFilter.js): anyone else has no profile page there.
 const VISIBLE = {
 	'profile.onboarded': true,
 	banned: false,
+	companions: { $elemMatch: { main: true } },
 	'profile.visibility': { $in: [PUBLIC, NOINDEX] },
 	slug: { $type: 'string' },
 };
 
 const isApproved = item => item.public && item.verification?.status === 'approved';
 
-const match = publicKey => ({ publicKey, public: true, 'verification.status': 'approved' });
+const APPROVED = { public: true, 'verification.status': 'approved' };
+
+// Visible users with an approved companion or device that also meets the condition.
+const withApprovedNode = (condition = {}) => {
+	const node = { $elemMatch: { ...condition, ...APPROVED } };
+
+	return { ...VISIBLE, $or: [{ companions: node }, { devices: node }] };
+};
 
 const cleanModel = model => (model ? model.replace(TYPE_SUFFIX, '').trim() || null : null);
 
@@ -58,14 +66,13 @@ const build = (user, publicKey, boardImage) => {
 	const companion = user.companions.find(c => c.publicKey === publicKey);
 	const device = user.devices.find(d => d.publicKey === publicKey);
 	const node = companion || device;
-	const main = user.companions.find(c => c.main) || user.companions[0];
 	const path = companion ? (companion.main ? '' : `/companions/${companion._id}`) : `/devices/${device._id}`;
 	const location = user.profile?.location || {};
 
 	return {
 		owner: {
 			slug: user.slug,
-			nick: main?.name || user.username,
+			nick: user.companions.find(c => c.main).name,
 			avatar: user.profile?.avatar?.path || null,
 			accent: user.profile?.avatar?.colors?.dominant || null,
 			city: location.city || null,
@@ -103,10 +110,7 @@ const build = (user, publicKey, boardImage) => {
 };
 
 const find = async publicKey => {
-	const user = await User.findOne({
-		...VISIBLE,
-		$or: [{ companions: { $elemMatch: match(publicKey) } }, { devices: { $elemMatch: match(publicKey) } }],
-	}, PROJECTION).lean();
+	const user = await User.findOne(withApprovedNode({ publicKey }), PROJECTION).lean();
 
 	if (!user) return null;
 
@@ -118,10 +122,7 @@ let keys = { value: new Set(), expires: 0 };
 let keysLoading = null;
 
 const loadKeys = async () => {
-	const users = await User.find({
-		...VISIBLE,
-		$or: [{ companions: { $elemMatch: { public: true, 'verification.status': 'approved' } } }, { devices: { $elemMatch: { public: true, 'verification.status': 'approved' } } }],
-	}, { 'companions.publicKey': 1, 'companions.public': 1, 'companions.verification.status': 1, 'devices.publicKey': 1, 'devices.public': 1, 'devices.verification.status': 1 }).lean();
+	const users = await User.find(withApprovedNode(), { 'companions.publicKey': 1, 'companions.public': 1, 'companions.verification.status': 1, 'devices.publicKey': 1, 'devices.public': 1, 'devices.verification.status': 1 }).lean();
 
 	const value = new Set();
 	for (const user of users) {

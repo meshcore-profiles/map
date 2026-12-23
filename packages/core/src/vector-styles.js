@@ -5,11 +5,19 @@ const TILEJSON_FIELDS = ['tiles', 'minzoom', 'maxzoom', 'bounds', 'scheme', 'att
 
 const without = (object, ...keys) => Object.fromEntries(Object.entries(object).filter(([key]) => !keys.includes(key)));
 
+const ESRI_IMAGERY_MAX_ZOOM = 18;
+
+const tidyEsriSource = source => ({
+	...without(source, 'copyrightText', ...(source.tiles?.length ? ['url'] : [])),
+	// Closer pictures are missing in many places, so a view closer than that enlarges these.
+	...(source.type === 'raster' && { maxzoom: Math.min(source.maxzoom ?? ESRI_IMAGERY_MAX_ZOOM, ESRI_IMAGERY_MAX_ZOOM) }),
+});
+
 // A copy of an Esri style with roads from the closer zooms only, and sources that need no second request for what they already carry.
 export const tidyEsriStyle = style => ({
 	...style,
 	layers: style.layers.map(layer => ESRI_ROAD_LAYER.test(layer['source-layer'] || '') ? { ...layer, minzoom: Math.max(layer.minzoom || 0, ESRI_ROADS_MIN_ZOOM - 1) } : layer),
-	sources: Object.fromEntries(Object.entries(style.sources).map(([id, source]) => [id, without(source, 'copyrightText', ...(source.tiles?.length ? ['url'] : []))])),
+	sources: Object.fromEntries(Object.entries(style.sources).map(([id, source]) => [id, tidyEsriSource(source)])),
 });
 
 // Esri requires "Powered by Esri" and the credits of the data, which its style lists per source. The list is empty when the style names none.

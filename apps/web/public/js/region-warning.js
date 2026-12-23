@@ -1,11 +1,18 @@
 import { t } from './i18n.js';
+import { initModal } from './modal.js';
 import * as ntools from './node-utils.js';
 
 export const initRegionWarning = ({ apiUrl }) => {
-	const overlay = document.getElementById('region-warning-overlay');
-	const confirmBtn = document.getElementById('region-warning-confirm');
 	const cancelBtn = document.getElementById('region-warning-cancel');
 	const sizeEl = document.getElementById('region-warning-size');
+	let answer = null;
+	const modal = initModal(null, 'region-warning-overlay', { onDismiss: () => answer(false) });
+
+	document.getElementById('region-warning-confirm').addEventListener('click', () => {
+		modal.close();
+		answer(true);
+	});
+	cancelBtn.addEventListener('click', modal.dismiss);
 
 	const fetchSize = async region => {
 		try {
@@ -17,26 +24,8 @@ export const initRegionWarning = ({ apiUrl }) => {
 	};
 
 	const ask = () => new Promise(resolve => {
-		function cleanup(confirmed) {
-			overlay.hidden = true;
-			confirmBtn.removeEventListener('click', onConfirm);
-			cancelBtn.removeEventListener('click', onCancel);
-			overlay.removeEventListener('click', onOverlayClick);
-			document.removeEventListener('keydown', onKeydown);
-			resolve(confirmed);
-		}
-
-		function onConfirm() { cleanup(true); }
-		function onCancel() { cleanup(false); }
-		function onOverlayClick(e) { if (e.target === overlay) cleanup(false); }
-		function onKeydown(e) { if (e.key === 'Escape') cleanup(false); }
-
-		confirmBtn.addEventListener('click', onConfirm);
-		cancelBtn.addEventListener('click', onCancel);
-		overlay.addEventListener('click', onOverlayClick);
-		document.addEventListener('keydown', onKeydown);
-
-		overlay.hidden = false;
+		answer = resolve;
+		modal.open();
 		cancelBtn.focus();
 	});
 

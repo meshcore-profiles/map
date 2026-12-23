@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react';
+import { haptics } from '@mobile/ui/haptics';
 import { useI18n } from '../i18n';
 import { useNodes, useNodesStatus } from '../state/NodesContext';
-import { haptics } from '../ui/haptics';
 import { useToastControls } from '../ui/Toast';
 
 export const NodesNotice = () => {

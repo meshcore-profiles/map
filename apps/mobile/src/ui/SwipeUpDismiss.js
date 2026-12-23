@@ -1,8 +1,8 @@
 import { useEffect, useMemo, useRef } from 'react';
 import { Animated, Easing, PanResponder, StyleSheet } from 'react-native';
+import { haptics } from '@mobile/ui/haptics';
+import { animate } from '@mobile/ui/motion';
 import { useI18n } from '../i18n';
-import { haptics } from './haptics';
-import { animate } from './motion';
 
 const DISMISS_DISTANCE = 36;
 const DISMISS_VELOCITY = 0.5;

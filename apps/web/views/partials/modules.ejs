@@ -1,0 +1,4 @@
+<%# The import map comes first: older browsers ignore one that follows a module or its preload. %>
+<script type="importmap" nonce="<%= cspNonce %>"><%- JSON.stringify({ imports: modules.imports }) %></script>
+<% for (const url of modules.preloads[entry]) { %><link rel="modulepreload" href="<%= url %>">
+<% } %><script src="<%= entry %>" type="module"></script>

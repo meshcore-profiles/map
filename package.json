@@ -36,6 +36,7 @@
     "start": "npm start -w apps/web",
     "test": "npm test --workspaces --if-present",
     "update": "npm run pull && npm ci --omit=dev -w apps/web -w packages/core && pm2 restart mcmap",
+    "mast": "node apps/web/scripts/mast.js",
     "vendor": "node apps/web/scripts/vendor.js"
   },
   "allowScripts": {

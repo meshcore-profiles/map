@@ -1,6 +1,6 @@
+import { Button } from '@mobile/ui/Button';
 import { useI18n } from '../i18n';
 import { useSettings } from '../state/SettingsContext';
-import { Button } from '../ui/Button';
 import { Hint } from '../ui/Field';
 import { InfoCard, InfoRow } from './parts';
 import { StepLayout } from './StepLayout';

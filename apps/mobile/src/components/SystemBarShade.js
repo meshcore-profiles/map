@@ -2,9 +2,9 @@ import { memo, useEffect, useRef, useState } from 'react';
 import { Animated, Easing, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg';
+import { animate } from '@mobile/ui/motion';
 import SystemBars from '../../modules/system-bars';
 import { colors, spacing } from '../theme';
-import { animate } from '../ui/motion';
 
 const OPACITY = 0.75;
 const TOP_FADE = spacing.md;

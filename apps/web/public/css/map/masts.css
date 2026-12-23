@@ -21,10 +21,13 @@
 }
 
 .node-masts .svg-node-icon.on-lattice::before {
-	width: 30px;
-	margin-left: -15px;
+	bottom: calc(50% - var(--mast-height) * 14 / 128);
+	width: calc(var(--mast-height) * 44 / 128);
+	height: calc(var(--mast-height) * 142 / 128);
+	margin-left: calc(var(--mast-height) * -22 / 128);
 	border-radius: 0;
-	background: url("/icons/mast.svg") center / 100% 100% no-repeat;
+	background: url("/icons/mast.svg") calc(var(--mast-frame, 0) * 100% / 11) 0 / 1200% 100% no-repeat;
+	transform-origin: 50% calc(100% * 128 / 142);
 }
 
 .node-masts .svg-node-icon::after {
@@ -42,9 +45,15 @@
 }
 
 .node-masts .svg-node-icon.on-lattice::after {
-	width: 46px;
-	height: 46px;
-	margin: -23px 0 0 -23px;
+	width: 84px;
+	height: 36px;
+	margin: -18px 0 0 -18px;
+	border-radius: 0;
+	background:
+		radial-gradient(closest-side, rgba(0, 0, 0, 0.34), rgba(0, 0, 0, 0.2) 60%, transparent) 0 0 / 36px 36px no-repeat,
+		radial-gradient(farthest-side at 0 50%, rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.14) 55%, transparent) 18px 50% / 66px 22px no-repeat;
+	transform: scale(var(--mast-scale, 1), calc(var(--mast-scale, 1) * 0.5)) rotate(-37deg);
+	transform-origin: 18px 50%;
 }
 
 .node-masts .svg-node-icon svg {

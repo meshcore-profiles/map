@@ -1,7 +1,11 @@
 // Areas of OpenFreeMap saved by the app for use without a connection: how big a download of an area gets, and how the map is kept pointing at the saved tiles.
-import { MAP_PROVIDERS, OPENFREEMAP_TILE_SOURCE } from './basemap-config.js';
+import { MAP_PROVIDERS } from './basemap-config.js';
 
-export const OFFLINE_DOWNLOAD = MAP_PROVIDERS.openFreeMap.offlineDownload;
+const { openFreeMap } = MAP_PROVIDERS;
+
+export const OFFLINE_DOWNLOAD = openFreeMap.offlineDownload;
+export const OFFLINE_STYLE_URL = openFreeMap.maps.light.url;
+export const OFFLINE_TILEJSON_URL = openFreeMap.tileJson;
 
 // A running download is checked only now and then, so it is stopped this far short of the provider's size limit.
 const STOP_MARGIN_BYTES = 2_000_000;
@@ -91,7 +95,7 @@ export const isTileJson = tileJson => tilePrefix(tileJson) !== null;
 export const pinStyle = (style, tileJson) => {
 	const { tiles, minzoom, maxzoom, bounds, attribution } = tileJson;
 
-	return { ...style, sources: { ...style.sources, [OPENFREEMAP_TILE_SOURCE]: { type: 'vector', tiles, minzoom, maxzoom, bounds, attribution } } };
+	return { ...style, sources: { ...style.sources, [openFreeMap.tileSource]: { type: 'vector', tiles, minzoom, maxzoom, bounds, attribution } } };
 };
 
 // A rewrite of network requests from the pinned tile address to the current one, so tiles not saved yet come from the data the provider serves now

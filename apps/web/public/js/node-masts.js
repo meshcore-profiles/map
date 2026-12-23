@@ -15,6 +15,9 @@ const MIN_ZOOM_SCALE = 0.55;
 const NAME_MIN_SCALE = 0.55;
 // Half the width of a mast, somewhere between its feet and its top.
 const MAST_HALF_WIDTH = 7;
+// icons/mast.svg (scripts/mast.js) holds a quarter turn of the lattice mast; the other three look the same.
+const FRAMES = 12;
+const FRAME_TURN = 90 / FRAMES;
 
 const clamp = (value, min, max) => Math.min(Math.max(value, min), max);
 const toRadians = degrees => degrees * Math.PI / 180;
@@ -44,6 +47,8 @@ const measureMast = ({ x, y, scale, rise }, type) => {
 	};
 };
 
+export const mastFrame = bearing => ((Math.round(bearing / FRAME_TURN) % FRAMES) + FRAMES) % FRAMES;
+
 // entries: () => [[node or cluster id, marker]] of everything drawn.
 export const createNodeMasts = ({ map, entries }) => {
 	const container = map.getContainer();
@@ -55,6 +60,7 @@ export const createNodeMasts = ({ map, entries }) => {
 		const rise = Math.sin(toRadians(pitch)) / Math.sin(toRadians(FULL_HEIGHT_PITCH));
 		const scaleAt = createMastScale({ height: getSize(map).height, pitch, fov: map.getVerticalFieldOfView(), zoom: getZoom(map) });
 		container.style.setProperty('--mast-rise', rise.toFixed(3));
+		container.style.setProperty('--mast-frame', mastFrame(map.getBearing()));
 
 		for (const [key, marker] of entries()) {
 			const { x, y } = map.project(marker.getLngLat());

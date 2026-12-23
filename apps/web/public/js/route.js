@@ -4,13 +4,16 @@ import { initNodeSuggestions } from './node-suggest.js';
 import { buildRoute, lastRouteToken, replaceLastRouteToken, routeTokenForNode } from '/core/route.js';
 import { buildRouteQuery } from '/core/links.js';
 import { PALETTE } from '/core/colors.js';
-import { createPathLayer, formatDistance } from './pathtools.js';
+import { formatDistance } from '/core/geo.js';
+import { escapeHtml } from '/core/node-utils.js';
+import { createPathLayer } from './pathtools.js';
 import { readStored, removeStored, writeStored } from './storage.js';
+import { showToast } from './toast.js';
 
 const STORAGE_KEY = 'routeToolInput';
 
 // onChange() runs when what getLinkQuery() gives may have changed.
-export const initRouteTool = ({ map, overlays, getNodes, escapeHtml, showToast, onChange }) => {
+export const initRouteTool = ({ map, overlays, getNodes, onChange }) => {
 	const modal = initModal('route-toggle', 'route-overlay');
 	const closeBtn = document.getElementById('route-close-btn');
 	const inputEl = document.getElementById('route-input');

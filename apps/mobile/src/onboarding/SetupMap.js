@@ -3,6 +3,7 @@ import { StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Camera, Map as MapView } from '@maplibre/maplibre-react-native';
 import { toMaplibreView } from '@meshcore-map/core/sites';
+import { motionDuration } from '@mobile/ui/motion';
 import { MapAttribution } from '../components/MapAttribution';
 import { OverlayLayer } from '../components/OverlayLayer';
 import { SystemBarShade } from '../components/SystemBarShade';
@@ -17,7 +18,6 @@ import { useSettings } from '../state/SettingsContext';
 import { useTheme } from '../state/ThemeContext';
 import { colors, spacing } from '../theme';
 import { areaFeatures } from '../tools/pathFeatures';
-import { motionDuration } from '../ui/motion';
 
 const PLACE_ZOOM = 12;
 const MOVE_MS = 900;

@@ -1,15 +1,15 @@
 import { useMemo } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import { formatTimeAgo, localDayRange, MS_PER_DAY, nodesInsertedBetween, nodesInsertedSince, STATS_PERIOD_DAYS } from '@meshcore-map/core/nodes';
+import { Button } from '@mobile/ui/Button';
+import { Icon } from '@mobile/ui/Icon';
+import { Touchable } from '@mobile/ui/Touchable';
 import { useI18n } from '../i18n';
 import { useTheme } from '../state/ThemeContext';
 import { colors, control, MIN_TOUCH, spacing, tint, typography } from '../theme';
-import { Button } from '../ui/Button';
 import { Chip, ChipRow } from '../ui/Chip';
 import { Field } from '../ui/Field';
-import { Icon } from '../ui/Icon';
 import { Sheet } from '../ui/Sheet';
-import { Touchable } from '../ui/Touchable';
 import { useRememberedState } from '../ui/viewMemory';
 
 const LIST_CHUNK = 30;

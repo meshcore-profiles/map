@@ -3,7 +3,7 @@ import { test } from 'node:test';
 import { createElement, createEventTarget } from '../test-utils/browser-modules.js';
 
 const { createClusterMarker, createNodeMarker } = await import('../public/js/node-markers.js');
-const { createMastScale, createNodeMasts } = await import('../public/js/node-masts.js');
+const { createMastScale, createNodeMasts, mastFrame } = await import('../public/js/node-masts.js');
 const { createNodeNames } = await import('../public/js/node-names.js');
 
 const HEIGHT = 800;
@@ -17,6 +17,7 @@ const setup = (nodes, { pitch = 60, zoom = 15, clusters = [], onMasts = true } =
 	const map = createEventTarget({
 		getContainer: () => container,
 		getPitch: () => pitch,
+		getBearing: () => 0,
 		getZoom: () => zoom - 1,
 		getVerticalFieldOfView: () => 36.87,
 		project: ({ lng, lat }) => ({ x: lng, y: lat }),
@@ -66,6 +67,11 @@ test('masts rise with the tilt of the map', () => {
 
 	assert.equal(riseAt(60), '1.000');
 	assert.equal(riseAt(0), '0.000');
+});
+
+test('masts turn with the map and look the same after a quarter turn', () => {
+	assert.deepEqual([0, 7.5, 45, 86, 90, 97.5, 180].map(mastFrame), [0, 1, 6, 11, 0, 1, 0]);
+	assert.deepEqual([-1, -7.5, -90, -180].map(mastFrame), [0, 11, 0, 0]);
 });
 
 test('the mast in front covers the others and keeps its name', () => {

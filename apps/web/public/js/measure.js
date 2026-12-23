@@ -1,8 +1,10 @@
 import { t } from './i18n.js';
-import { copyText, createPathLayer, formatDistance } from './pathtools.js';
+import { copyLink, copyText, createPathLayer } from './pathtools.js';
 import { readStored, readStoredJson, removeStored, writeStored } from './storage.js';
 import { buildMeasureQuery } from '/core/links.js';
 import { PALETTE } from '/core/colors.js';
+import { formatDistance } from '/core/geo.js';
+import { escapeHtml } from '/core/node-utils.js';
 import { pointFromCoords, pointFromLink, pointFromNode } from '/core/points.js';
 import { buildMeshCorePath, DEFAULT_PATH_HASH_SIZE, MEASURE_LABEL_MODES, measureLabelModeKey, measurePointLabel, PATH_HASH_SIZES } from '/core/measure.js';
 import { getZoom, moveTo } from './map-view.js';
@@ -20,7 +22,7 @@ const loadSavedPoints = () => {
 };
 
 // onChange() runs when what getLinkQuery() gives may have changed.
-export const initMeasureTool = ({ map, overlays, setPicker, escapeHtml, getNodes, showToast, onChange }) => {
+export const initMeasureTool = ({ map, overlays, setPicker, getNodes, onChange }) => {
 	const toggle = document.getElementById('measure-toggle');
 	const panel = document.getElementById('measure-panel');
 	const closeBtn = document.getElementById('measure-close-btn');
@@ -199,12 +201,12 @@ export const initMeasureTool = ({ map, overlays, setPicker, escapeHtml, getNodes
 	});
 
 	copyPathBtn.addEventListener('click', () => {
-		if (meshPath) void copyText(meshPath, showToast, t('measure:path.copied'));
+		if (meshPath) void copyText(meshPath, t('measure:path.copied'));
 	});
 
 	shareBtn.addEventListener('click', () => {
 		const points = path.getPoints();
-		if (points.length) void copyText(`${location.origin}${location.pathname}?${buildMeasureQuery(points)}`, showToast);
+		if (points.length) void copyLink(buildMeasureQuery(points));
 	});
 
 	const savedPoints = loadSavedPoints();

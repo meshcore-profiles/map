@@ -1,7 +1,6 @@
 <% const releaseDateText = releaseDate && new Intl.DateTimeFormat(languageCode, { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(releaseDate)); -%>
 <!DOCTYPE html>
 <% const _curMeta = languages.find(l => l.code === languageCode) || languages[0];
-const _titleBrand = site.shortName || site.brandName;
 const seo = buildSeo(locals); %>
 <html lang="<%= _curMeta.htmlLang %>" data-theme="<%= site.theme %>">
 <head>
@@ -73,7 +72,7 @@ const seo = buildSeo(locals); %>
 			<span id="region-toggle-label"><%= t('map:region.polandOnly') %></span>
 		</button>
 	<% } %>
-	<button type="button" class="region-toggle-btn" id="basemap-toggle" title="<%= t('basemap:change') %>" aria-label="<%= t('basemap:change') %>">
+	<button type="button" class="region-toggle-btn" id="basemap-toggle" title="<%= t('basemap:change') %>" aria-label="<%= t('basemap:change') %>" aria-expanded="false" aria-controls="basemap-menu">
 		<svg class="icon" aria-hidden="true"><use href="/icons/icons.svg#layers"></use></svg>
 		<span id="basemap-toggle-label"><%= t('basemap:change') %></span>
 	</button>
@@ -805,16 +804,7 @@ const promo = site.playBanner
 		i18n: <%- JSON.stringify(i18nBundle) %>,
 	};
 </script>
-<script type="importmap" nonce="<%= cspNonce %>">
-	{
-        "imports": {
-            "kdbush": "/vendor/supercluster/kdbush.mjs",
-            "maplibre-gl": "/vendor/maplibre/maplibre-gl.mjs"
-        }
-    }
-</script>
-<link rel="modulepreload" href="/vendor/maplibre/maplibre-gl.mjs">
-<script src="/js/map.js" type="module"></script>
+<%- include('partials/modules.ejs', { entry: '/js/map.js' }) %>
 <script src="https://cdn.sefinek.net/js/console.js" data-start-year="2026" data-license="MIT" defer></script>
 </body>
 </html>

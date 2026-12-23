@@ -1,6 +1,6 @@
 import { Popup } from 'maplibre-gl';
 import { renderSVG as renderQrSvg } from '../vendor/uqr/uqr.mjs';
-import { onBackgroundClick } from './map-view.js';
+import { getSize, onBackgroundClick } from './map-view.js';
 import { initModal } from './modal.js';
 import { getNodePopupHTML } from './node-popup.js';
 import { hydrateOwnerCard, loadOwner, peekOwner } from './owner-card.js';
@@ -13,6 +13,8 @@ const POPUP_WIDTH_WITH_OWNER = 880;
 const POPUP_VIEWPORT_GUTTER = 32;
 const POPUP_OFFSET = 16;
 const OWNER_PRELOAD_MS = 600;
+const MAX_PAN_CORRECTIONS = 3;
+const PAN_TOLERANCE = 60;
 
 const renderQrCode = qrEl => {
 	if (!qrEl) return;
@@ -42,6 +44,7 @@ export const initNodeView = ({ map, nodeLayer, onChange }) => {
 	const popup = new Popup({ anchor: 'bottom', offset: POPUP_OFFSET, closeOnClick: false, focusAfterOpen: false, maxWidth: 'none', className: 'node-popup' });
 	let popupNode = null;
 	let popupMarker = null;
+	let popupOffset = POPUP_OFFSET;
 	let openedNode = null;
 	let openToken = 0;
 
@@ -57,15 +60,21 @@ export const initNodeView = ({ map, nodeLayer, onChange }) => {
 		const element = popupMarker.getElement();
 		const { top, height } = element.getBoundingClientRect();
 		const iconTop = element.querySelector('svg').getBoundingClientRect().top;
-		popup.setOffset(Math.max(POPUP_OFFSET, Math.round(top + height / 2 - iconTop)));
+		const offset = Math.max(POPUP_OFFSET, Math.round(top + height / 2 - iconTop));
+		if (offset === popupOffset) return;
+
+		popupOffset = offset;
+		popup.setOffset(offset);
 	};
 
-	map.on('moveend', liftPopup);
+	map.on('move', liftPopup);
 
 	const setPopupWidth = width => map.getContainer().style.setProperty('--node-popup-width', `${width}px`);
 
 	// MapLibre knows nothing about the fixed stats bar and does not move the map for a popup.
-	const panPopupIntoView = (center = false) => {
+	// On a tilted map a mast grows on its way down the screen and takes the popup up with it, and hills shift the node, so what is still missing at the end
+	// is corrected by another pan. previous: the one before, { node, center, x, y: the place it was to bring the node to, correctionsLeft }.
+	const panPopupIntoView = (center = false, previous = null) => {
 		const rect = popup.getElement().getBoundingClientRect();
 		const mapRect = map.getContainer().getBoundingClientRect();
 		const minTop = statsBar.getBoundingClientRect().bottom + POPUP_VIEW_PADDING;
@@ -86,8 +95,23 @@ export const initNodeView = ({ map, nodeLayer, onChange }) => {
 			if (rect.top - dy < minTop) dy = rect.top - minTop;
 		}
 
-		if (dx || dy) map.panBy([dx, dy], { animate: !center && !potatoMode });
+		if (Math.abs(dx) < 1 && Math.abs(dy) < 1) return;
+
+		// panBy moves only the center of a tilted map by that many pixels, so the node itself is put in its place.
+		const lngLat = popupMarker.getLngLat();
+		const from = previous ?? map.project(lngLat);
+		const nodePan = { node: popupNode, center, x: from.x - dx, y: from.y - dy, correctionsLeft: previous ? previous.correctionsLeft - 1 : MAX_PAN_CORRECTIONS };
+		const { width, height } = getSize(map);
+		map.easeTo({ center: lngLat, offset: [nodePan.x - width / 2, nodePan.y - height / 2], animate: !center && !potatoMode }, { nodePan });
 	};
+
+	map.on('moveend', ({ nodePan }) => {
+		if (!nodePan?.correctionsLeft || nodePan.node !== popupNode) return;
+
+		// Far from its place means that the visitor has taken over the map on the way.
+		const { x, y } = map.project(popupMarker.getLngLat());
+		if (Math.hypot(x - nodePan.x, y - nodePan.y) <= PAN_TOLERANCE) panPopupIntoView(nodePan.center, nodePan);
+	});
 
 	popup.on('close', () => {
 		const closedNode = popupNode;

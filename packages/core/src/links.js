@@ -2,6 +2,7 @@
 import { MAX_EMBED_NODES } from './embed.js';
 import { parseSharedFilters } from './filter-share.js';
 import { splitRouteTokens } from './route.js';
+import { MAX_VIEW_ZOOM } from './sites.js';
 
 const KEY_PATTERN = /^[0-9a-f]{64}$/i;
 const MAX_MEASURE_POINTS = 100;
@@ -92,7 +93,7 @@ export const parseView = ({ lat, lon, zoom }) => {
 	if (!point) return null;
 
 	const level = toNumber(zoom);
-	return { lat: point.lat, lon: point.lng, zoom: level !== null && level >= 0 && level <= 22 ? level : null };
+	return { lat: point.lat, lon: point.lng, zoom: level !== null && level >= 0 && level <= MAX_VIEW_ZOOM ? level : null };
 };
 
 // ?view=globe|terrain&tilt=<degrees>&heading=<degrees>: how the website looks at the map. A 2D map needs none of it.

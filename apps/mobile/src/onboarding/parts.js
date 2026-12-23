@@ -1,9 +1,9 @@
 import { useContext } from 'react';
 import { Image, StyleSheet, Text, View } from 'react-native';
 import { BlurView } from 'expo-blur';
+import { Icon } from '@mobile/ui/Icon';
 import { useTheme } from '../state/ThemeContext';
 import { card, colors, radius, spacing, tint, typography } from '../theme';
-import { Icon } from '../ui/Icon';
 import { ValueRow } from '../ui/Layout';
 import { BackdropContext } from './SetupBackground';
 

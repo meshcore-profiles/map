@@ -1,15 +1,18 @@
-export const initModal = (toggleId, overlayId, { closeOnOutsideClick = false, onDismiss } = {}) => {
+// onClose runs however the modal is closed, onDismiss only when the visitor closes it.
+export const initModal = (toggleId, overlayId, { closeOnOutsideClick = false, onOpen, onClose, onDismiss } = {}) => {
 	const toggle = toggleId ? document.getElementById(toggleId) : null;
 	const overlay = document.getElementById(overlayId);
 
 	const close = () => {
 		overlay.hidden = true;
 		toggle?.classList.remove('active');
+		onClose?.();
 	};
 
 	const open = () => {
 		overlay.hidden = false;
 		toggle?.classList.add('active');
+		onOpen?.();
 	};
 
 	const dismiss = () => {

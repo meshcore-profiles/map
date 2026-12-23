@@ -1,9 +1,9 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import { LayoutAnimation, StyleSheet, View } from 'react-native';
 import { toastDuration } from '@meshcore-map/core/toast';
+import { haptics } from '@mobile/ui/haptics';
+import { motionDuration } from '@mobile/ui/motion';
 import { spacing } from '../theme';
-import { haptics } from './haptics';
-import { motionDuration } from './motion';
 import { Notice } from './Notice';
 import { SwipeUpDismiss } from './SwipeUpDismiss';
 

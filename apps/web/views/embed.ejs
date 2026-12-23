@@ -30,15 +30,7 @@ window.MAP_CONFIG = {
 	i18n: <%- JSON.stringify(i18nBundle) %>,
 };
 </script>
-<script type="application/json" id="embed-points"><%- JSON.stringify(points).replace(/</g, '\u003c') %></script>
-<script type="importmap" nonce="<%= cspNonce %>">
-{
-	"imports": {
-		"maplibre-gl": "/vendor/maplibre/maplibre-gl.mjs"
-	}
-}
-</script>
-<link rel="modulepreload" href="/vendor/maplibre/maplibre-gl.mjs">
-<script src="/js/embed.js" type="module"></script>
+<script type="application/json" id="embed-points"><%- JSON.stringify(points).replace(/</g, '\\u003c') %></script>
+<%- include('partials/modules.ejs', { entry: '/js/embed.js' }) %>
 </body>
 </html>

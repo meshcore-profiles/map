@@ -1,12 +1,23 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { APP_BASEMAP_PRIORITY, BASEMAP_DEFINITIONS, MAP_PROVIDERS, WEB_BASEMAP_PRIORITY } from '../src/basemap-config.js';
-import { BASEMAP_CATEGORIES, basemapFailureKey, basemapFailureReason, basemapItemState, basemapPixelRatio, basemapRetryDelay, CARTO_DARK_NAME, createBasemapCatalog, ESRI_HYBRID_NAME, isPublicKeyFailure, MAPTILER_HYBRID_NAME, mergeApiKeys, normalizeBasemapSelection, OPENFREEMAP_NAME, OPENSTREETMAP_NAME, rasterTileUrls, resolveBasemap, sanitizeApiKey, sanitizeCustomApiKeys, withBasemapFailure, withoutBasemapFailure } from '../src/basemaps.js';
+import { BASEMAP_PRIORITY, MAP_PROVIDERS } from '../src/basemap-config.js';
+import { BASEMAP_CATEGORIES, BASEMAPS, basemapFailureKey, basemapFailureReason, basemapItemState, basemapPixelRatio, basemapRetryDelay, CARTO_DARK_NAME, createBasemapCatalog, ESRI_HYBRID_NAME, isPublicKeyFailure, MAPTILER_HYBRID_NAME, mergeApiKeys, normalizeBasemapSelection, OPENFREEMAP_NAME, OPENSTREETMAP_NAME, rasterTileUrls, resolveBasemap, sanitizeApiKey, sanitizeCustomApiKeys, withBasemapFailure, withoutBasemapFailure } from '../src/basemaps.js';
 
-test('basemap config: every map has a known provider, and only a cacheable one may be offered offline', () => {
-	for (const definition of BASEMAP_DEFINITIONS) assert.ok(MAP_PROVIDERS[definition.provider], definition.name);
+test('basemap config: names are unique, categories and priorities exist, and only a cacheable map may be offered offline', () => {
+	const maps = Object.values(MAP_PROVIDERS).flatMap(provider => Object.values(provider.maps));
+	const names = maps.map(map => map.name);
+
+	assert.equal(new Set(names).size, names.length);
+	for (const { name, category } of maps) assert.ok(BASEMAP_CATEGORIES.includes(category), name);
 	for (const [id, provider] of Object.entries(MAP_PROVIDERS)) assert.ok(provider.permanentCache || !provider.offline, id);
-	for (const name of [...WEB_BASEMAP_PRIORITY, ...APP_BASEMAP_PRIORITY]) assert.ok(BASEMAP_DEFINITIONS.some(definition => definition.name === name), name);
+	for (const name of [...BASEMAP_PRIORITY.web, ...BASEMAP_PRIORITY.app]) assert.ok(names.includes(name), name);
+});
+
+test('only the placeholders of the tiles are left in the address of a map', () => {
+	const { basemaps } = createBasemapCatalog({ esriApiKey: 'abcdefgh', maptilerApiKey: 'abcdefgh', cartoApiKey: 'abcdefgh', maptilerHybridMapId: 'id' });
+
+	assert.equal(basemaps.length, BASEMAPS.length);
+	for (const { name, group, url } of basemaps) assert.doesNotMatch(group === 'tiles' ? url.replace(/\{[zxysr]\}/g, '') : url, /[{}]|undefined|null/, name);
 });
 
 test('raster tile addresses are written out for every subdomain, with the retina suffix in its place', () => {
@@ -69,7 +80,7 @@ test('the app defaults to the map it can save for use without a connection, with
 });
 
 test('the switcher groups variants in the same order on both platforms regardless of keys', () => {
-	const expected = BASEMAP_DEFINITIONS.map(item => item.name);
+	const expected = BASEMAPS.map(item => item.name);
 	for (const options of [{}, { cachesTiles: true, maptilerApiKey: 'key' }]) {
 		const { listed } = createBasemapCatalog(options);
 		assert.deepEqual(listed.map(item => item.name), expected);

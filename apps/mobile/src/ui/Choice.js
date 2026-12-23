@@ -1,10 +1,10 @@
 import { StyleSheet, Switch, Text, View } from 'react-native';
+import { haptics } from '@mobile/ui/haptics';
+import { Icon } from '@mobile/ui/Icon';
+import { Touchable } from '@mobile/ui/Touchable';
 import { useTheme } from '../state/ThemeContext';
 import { colors, control, CONTROL_HEIGHT, MIN_TOUCH, radius, spacing, tint, typography } from '../theme';
 import { Hint } from './Field';
-import { haptics } from './haptics';
-import { Icon } from './Icon';
-import { Touchable } from './Touchable';
 
 const SEGMENT_INSET = 3;
 

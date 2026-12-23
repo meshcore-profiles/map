@@ -1,4 +1,5 @@
 import { normalizeMapLanguage } from '/core/map-language.js';
+import { MAX_VIEW_ZOOM } from '/core/sites.js';
 import { readStored, readStoredJson, removeStored, writeStored } from './storage.js';
 
 const VIEW_KEY = 'lastView';
@@ -32,7 +33,7 @@ export const initPotatoModeSetting = input => {
 
 export const readSavedView = () => {
 	const view = readStoredJson(VIEW_KEY);
-	const valid = Number.isFinite(view?.lat) && Number.isFinite(view?.lon) && Number.isFinite(view?.zoom) && Math.abs(view.lat) <= 90 && Math.abs(view.lon) <= 200 && view.zoom >= 0 && view.zoom <= 20;
+	const valid = Number.isFinite(view?.lat) && Number.isFinite(view?.lon) && Number.isFinite(view?.zoom) && Math.abs(view.lat) <= 90 && Math.abs(view.lon) <= 200 && view.zoom >= 0 && view.zoom <= MAX_VIEW_ZOOM;
 	return valid ? view : null;
 };
 

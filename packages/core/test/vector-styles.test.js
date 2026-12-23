@@ -29,7 +29,7 @@ test('an unstored style leaves the native map nothing but volatile tiles to ask 
 	});
 
 	assert.deepEqual(asked, ['https://provider.test/labels/VectorTileServer/']);
-	assert.deepEqual(result.sources.imagery, { type: 'raster', tiles: ['https://provider.test/{z}/{y}/{x}'], volatile: true });
+	assert.deepEqual(result.sources.imagery, { type: 'raster', tiles: ['https://provider.test/{z}/{y}/{x}'], maxzoom: 18, volatile: true });
 	assert.deepEqual(result.sources.labels, { type: 'vector', tiles: ['https://provider.test/labels/VectorTileServer/tile/{z}/{y}/{x}.pbf'], maxzoom: 19, volatile: true });
 	assert.equal('sprite' in result, false);
 	assert.equal(result.glyphs, 'https://fonts.test/{fontstack}/{range}.pbf');

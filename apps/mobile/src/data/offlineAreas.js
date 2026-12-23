@@ -1,6 +1,5 @@
 import { OfflineManager, TransformRequestManager } from '@maplibre/maplibre-react-native';
-import { OPENFREEMAP_STYLE_URL, OPENFREEMAP_TILEJSON_URL } from '@meshcore-map/core/basemap-config';
-import { isTileJson, OFFLINE_DOWNLOAD, tileVersionRewrite } from '@meshcore-map/core/offline-areas';
+import { isTileJson, OFFLINE_DOWNLOAD, OFFLINE_STYLE_URL, OFFLINE_TILEJSON_URL, tileVersionRewrite } from '@meshcore-map/core/offline-areas';
 import MapOffline from '../../modules/map-offline';
 import { deleteFile, readJson, writeJson } from '../storage/files';
 import { fetchMapDocument } from './basemapStyle';
@@ -23,7 +22,7 @@ export const readPin = async () => {
 };
 
 const createPin = async () => {
-	const [style, tileJson] = await Promise.all([fetchMapDocument(OPENFREEMAP_STYLE_URL), fetchMapDocument(OPENFREEMAP_TILEJSON_URL)]);
+	const [style, tileJson] = await Promise.all([fetchMapDocument(OFFLINE_STYLE_URL), fetchMapDocument(OFFLINE_TILEJSON_URL)]);
 	if (!isTileJson(tileJson)) throw new Error('Unexpected TileJSON of OpenFreeMap.');
 
 	return { style, tileJson, createdAt: Date.now() };
@@ -31,7 +30,7 @@ const createPin = async () => {
 
 // Sends requests for the pinned tile version to the one served now. Without a connection nothing changes, and nothing needs to.
 export const followCurrentTiles = async pin => {
-	const rewrite = pin ? tileVersionRewrite(pin.tileJson, await fetchMapDocument(OPENFREEMAP_TILEJSON_URL)) : null;
+	const rewrite = pin ? tileVersionRewrite(pin.tileJson, await fetchMapDocument(OFFLINE_TILEJSON_URL)) : null;
 
 	if (rewrite) TransformRequestManager.addUrlTransform({ id: REWRITE_ID, match: rewrite.find, ...rewrite });
 	else TransformRequestManager.removeUrlTransform(REWRITE_ID);
@@ -71,12 +70,12 @@ export const createArea = async ({ name, bounds, maxZoom }, onError) => {
 	if (!saved) await writeJson(PIN_FILE, pin);
 
 	await followCurrentTiles(pin).catch(err => console.warn('Current tile version unknown:', err.message));
-	await MapOffline.putResource(OPENFREEMAP_STYLE_URL, JSON.stringify(pin.style), DOCUMENT_MAX_AGE_S);
-	await MapOffline.putResource(OPENFREEMAP_TILEJSON_URL, JSON.stringify(pin.tileJson), DOCUMENT_MAX_AGE_S);
+	await MapOffline.putResource(OFFLINE_STYLE_URL, JSON.stringify(pin.style), DOCUMENT_MAX_AGE_S);
+	await MapOffline.putResource(OFFLINE_TILEJSON_URL, JSON.stringify(pin.tileJson), DOCUMENT_MAX_AGE_S);
 	await limitRequests(true);
 
 	const pack = await OfflineManager.createPack(
-		{ mapStyle: OPENFREEMAP_STYLE_URL, bounds, minZoom: 0, maxZoom, metadata: { name, createdAt: Date.now(), maxZoom } },
+		{ mapStyle: OFFLINE_STYLE_URL, bounds, minZoom: 0, maxZoom, metadata: { name, createdAt: Date.now(), maxZoom } },
 		ignoreProgress,
 		(_, error) => onError(error.message)
 	);

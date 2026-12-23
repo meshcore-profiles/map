@@ -1,7 +1,7 @@
 import { useCallback, useMemo, useRef, useState } from 'react';
+import { haptics } from '@mobile/ui/haptics';
+import { motionDuration } from '@mobile/ui/motion';
 import { boundsOf } from '../tools/pathFeatures';
-import { haptics } from '../ui/haptics';
-import { motionDuration } from '../ui/motion';
 import { NO_PADDING } from './useMapCamera';
 
 // A tool that picks points registers its handlers with setPicker; while it is set, taps go to it instead of selecting nodes.

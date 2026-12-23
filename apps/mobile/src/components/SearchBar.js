@@ -1,11 +1,11 @@
 import { useCallback, useState } from 'react';
 import { FlatList, Keyboard, StyleSheet, Text, TextInput, View } from 'react-native';
+import { haptics } from '@mobile/ui/haptics';
+import { Icon } from '@mobile/ui/Icon';
+import { Spinner } from '@mobile/ui/Spinner';
+import { Touchable } from '@mobile/ui/Touchable';
 import { useI18n } from '../i18n';
 import { useTheme } from '../state/ThemeContext';
-import { haptics } from '../ui/haptics';
-import { Icon } from '../ui/Icon';
-import { Spinner } from '../ui/Spinner';
-import { Touchable } from '../ui/Touchable';
 import { colors, MIN_TOUCH, radius, SEARCH_BAR_HEIGHT, spacing, surface, typography } from '../theme';
 import { NodeResult } from './NodeResult';
 import { useNodeSearch } from './useNodeSearch';

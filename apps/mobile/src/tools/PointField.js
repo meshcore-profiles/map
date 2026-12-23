@@ -1,12 +1,12 @@
 import { useState } from 'react';
 import { Keyboard, StyleSheet, View } from 'react-native';
 import { describePoint, pointFromNode, suggestionQuery } from '@meshcore-map/core/points';
+import { Icon } from '@mobile/ui/Icon';
+import { Touchable } from '@mobile/ui/Touchable';
 import { useI18n } from '../i18n';
 import { useTheme } from '../state/ThemeContext';
 import { colors, control, CONTROL_HEIGHT, spacing, tint } from '../theme';
 import { Field, Hint } from '../ui/Field';
-import { Icon } from '../ui/Icon';
-import { Touchable } from '../ui/Touchable';
 import { NodeSuggestions } from './NodeSuggestions';
 
 const styles = StyleSheet.create({

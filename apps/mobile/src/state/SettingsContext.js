@@ -1,9 +1,9 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
+import { setHapticsEnabled } from '@mobile/ui/haptics';
 import { setApiRegion } from '../config';
 import { setUserAgentRegion } from '../data/http';
 import { updateMapHeaders } from '../data/mapRequests';
 import { createDefaultSettings, loadSettings, saveSettings } from '../storage/settings';
-import { setHapticsEnabled } from '../ui/haptics';
 import { useDebouncedSave } from './useDebouncedSave';
 
 const SettingsContext = createContext(null);

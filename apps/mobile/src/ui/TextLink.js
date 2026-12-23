@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Text } from 'react-native';
-import { openLink } from './openLink';
+import { openLink } from '@mobile/ui/openLink';
 
 export const TextLink = ({ url, color, children }) => {
 	const [pressed, setPressed] = useState(false);

@@ -1,16 +1,16 @@
 import { StyleSheet, Text, View } from 'react-native';
 import { BASEMAP_CATEGORIES, basemapItemState } from '@meshcore-map/core/basemaps';
 import { toMegabytes } from '@meshcore-map/core/map-cache';
+import { Icon } from '@mobile/ui/Icon';
+import { Touchable } from '@mobile/ui/Touchable';
 import { useI18n } from '../i18n';
 import { useOfflineAreas } from '../state/OfflineAreasContext';
 import { colors, control, spacing, typography } from '../theme';
 import { Badge } from '../ui/Badge';
 import { Option } from '../ui/Choice';
 import { Hint } from '../ui/Field';
-import { Icon } from '../ui/Icon';
 import { Heading } from '../ui/Section';
 import { Sheet } from '../ui/Sheet';
-import { Touchable } from '../ui/Touchable';
 
 const styles = StyleSheet.create({
 	group: { gap: spacing.sm },

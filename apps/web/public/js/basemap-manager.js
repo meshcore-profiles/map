@@ -4,7 +4,7 @@ import { t } from './i18n.js';
 import { readStored, removeStored, writeStored } from './storage.js';
 import { createBasemapCredits } from './map-controls.js';
 import { initMapPerspective } from './map-perspective.js';
-import { escapeHtml } from './pathtools.js';
+import { escapeHtml } from '/core/node-utils.js';
 import { readFlag, writeFlag } from './preferences.js';
 import { showToast, updateToast } from './toast.js';
 
@@ -28,7 +28,7 @@ const failureReason = (name, status) => t(basemapFailureKey(catalog, name, statu
 const ownKeysPath = () => [t('settings:title'), t('settings:tabs.maps.label'), t('settings:apiKeys.label')].map(escapeHtml).join(' &gt; ');
 
 // startZoom: the zoom of the link or the saved view the map opens with, undefined for the default view. startCamera: see map-perspective.js.
-export const initBasemapManager = ({ map, toggle, menu, startZoom, startCamera, onOpenKeys }) => {
+export const initBasemapManager = ({ map, toggle, menu, closeMenu, startZoom, startCamera, onOpenKeys }) => {
 	let selected = normalizeBasemapSelection(readStored(STORAGE_KEY));
 	let failures = {};
 	let requestId = 0;
@@ -43,7 +43,7 @@ export const initBasemapManager = ({ map, toggle, menu, startZoom, startCamera, 
 			showToast(t('basemap:view.hint'), { status: 'info', duration: TILT_HINT_MS });
 		}
 	};
-	const perspective = initMapPerspective({ map, menu, showCredits, notify: notifyPerspective, startZoom, startCamera });
+	const perspective = initMapPerspective({ map, menu, closeMenu, showCredits, notify: notifyPerspective, startZoom, startCamera });
 	const list = menu.querySelector('ul');
 
 	const state = () => resolveBasemap({ catalog, selected, failures });
@@ -168,9 +168,8 @@ export const initBasemapManager = ({ map, toggle, menu, startZoom, startCamera, 
 	const defaultEntryHtml = () => {
 		const { followsDefault } = state();
 		const { active: name } = resolveBasemap({ catalog, selected: null, failures });
-		const selectedNow = followsDefault;
 
-		return `<li role="option" data-action="default" class="${['basemap-option', selectedNow ? 'active' : ''].join(' ').trim()}" aria-selected="${selectedNow}" title="${escapeHtml(basemapInfo[name] ?? '')}"><span>${escapeHtml(t('basemap:default'))} <span class="basemap-default-name">(${escapeHtml(name)})</span></span><span class="basemap-badges">${typeBadge(catalog.listed.find(item => item.name === name).group)}</span></li>`;
+		return `<li role="option" data-action="default" class="basemap-option${followsDefault ? ' active' : ''}" aria-selected="${followsDefault}" title="${escapeHtml(basemapInfo[name] ?? '')}"><span>${escapeHtml(t('basemap:default'))} <span class="basemap-default-name">(${escapeHtml(name)})</span></span><span class="basemap-badges">${typeBadge(catalog.byName(name).group)}</span></li>`;
 	};
 
 	const itemHtml = ({ name, disabled, group }) => {
@@ -189,9 +188,8 @@ export const initBasemapManager = ({ map, toggle, menu, startZoom, startCamera, 
 	function render() {
 		const { wanted, active, usingFallback } = state();
 
-		const status = usingFallback
-			? `<li class="basemap-status" role="status">${escapeHtml(t('basemap:using', { active, failed: wanted, reason: failureReason(wanted, failures[wanted]?.status) }))}</li>`
-			: '';
+		const fallbackText = usingFallback ? t('basemap:using', { active, failed: wanted, reason: failureReason(wanted, failures[wanted]?.status) }) : null;
+		const status = fallbackText ? `<li class="basemap-status" role="status">${escapeHtml(fallbackText)}</li>` : '';
 
 		const groups = BASEMAP_CATEGORIES.map(category => {
 			const items = catalog.listed.filter(item => item.category === category);
@@ -200,14 +198,14 @@ export const initBasemapManager = ({ map, toggle, menu, startZoom, startCamera, 
 
 		list.innerHTML = status + defaultEntryHtml() + groups.join('');
 		toggle.classList.toggle('warn', usingFallback);
-		toggle.title = usingFallback ? t('basemap:using', { active, failed: wanted, reason: failureReason(wanted, failures[wanted]?.status) }) : t('basemap:change');
+		toggle.title = fallbackText ?? t('basemap:change');
 	}
 
 	menu.addEventListener('click', event => {
 		const row = event.target.closest('[data-action], li[data-basemap]');
 		if (!row) return;
 
-		menu.hidden = true;
+		closeMenu();
 		if (row.dataset.action === 'keys') onOpenKeys();
 		else void choose(row.dataset.action === 'default' ? null : row.dataset.basemap);
 	});

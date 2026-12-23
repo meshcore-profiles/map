@@ -2,11 +2,11 @@ import { memo, useMemo } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { SvgXml } from 'react-native-svg';
+import { openLink } from '@mobile/ui/openLink';
+import { Touchable } from '@mobile/ui/Touchable';
 import { useTheme } from '../state/ThemeContext';
 import { colors, radius, spacing } from '../theme';
-import { openLink } from '../ui/openLink';
 import { TextLink } from '../ui/TextLink';
-import { Touchable } from '../ui/Touchable';
 import { MAP_LOGOS } from './mapLogos';
 
 const CONTROLS_WIDTH = 72;

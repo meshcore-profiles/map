@@ -16,7 +16,7 @@ import { ThemeProvider } from './src/state/ThemeContext';
 import { DialogProvider } from './src/ui/Dialog';
 import { ErrorBoundary } from './src/ui/ErrorBoundary';
 import { ToastProvider } from './src/ui/Toast';
-import { observeMotion } from './src/ui/motion';
+import { observeMotion } from './src/ui/systemMotion';
 
 installMapRequestHeaders();
 

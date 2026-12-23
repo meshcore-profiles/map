@@ -38,5 +38,4 @@ const languageNegotiation = (req, res, next) => {
 	next();
 };
 
-export { LANG_COOKIE_OPTIONS };
 export default languageNegotiation;

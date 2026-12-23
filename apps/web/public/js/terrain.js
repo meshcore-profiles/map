@@ -2,15 +2,15 @@ import { t } from './i18n.js';
 import { initModal } from './modal.js';
 import { initNodeSuggestions } from './node-suggest.js';
 import { fitPoints } from './map-view.js';
-import { copyText, createModalPicker, createPathLayer, formatDistance } from './pathtools.js';
+import { copyLink, createModalPicker, createPathLayer } from './pathtools.js';
 import { readStoredJson, removeStored, writeStored } from './storage.js';
+import { showToast } from './toast.js';
 import { buildTerrainQuery } from '/core/links.js';
 import { NEUTRALS, PALETTE } from '/core/colors.js';
-import { haversineDistance } from '/core/geo.js';
+import { formatDistance, haversineDistance } from '/core/geo.js';
 import { describePoint, pointFromCoords, pointFromLink, pointFromNode, pointFromText } from '/core/points.js';
 import { analyzeLineOfSight, clearanceAt, LOS_MIN_DISTANCE_M, LOS_SAMPLE_COUNT, sampleLine, tooCloseForSight } from '/core/los.js';
 import { ELEVATION_PROVIDER, fetchElevations, requireFeature } from './elevation.js';
-
 
 const getCssVar = (name, fallback) => getComputedStyle(document.documentElement).getPropertyValue(name).trim() || fallback;
 
@@ -71,8 +71,7 @@ const buildChartSvg = ({ samples, distances, total, elevA, elevB, obstructed }) 
 const STORAGE_KEY = 'terrainToolState';
 const HEIGHTS_STORAGE_KEY = 'terrainToolHeights';
 
-export const initTerrainTool = ({ map, overlays, setPicker, getNodes, showToast }) => {
-	const modal = initModal('terrain-toggle', 'terrain-overlay');
+export const initTerrainTool = ({ map, overlays, setPicker, getNodes }) => {
 	const titleEl = document.getElementById('terrain-title');
 	const closeBtn = document.getElementById('terrain-close-btn');
 	const inputA = document.getElementById('terrain-point-a-input');
@@ -90,14 +89,13 @@ export const initTerrainTool = ({ map, overlays, setPicker, getNodes, showToast 
 	preview.hide();
 
 	const points = { a: null, b: null };
-	const picker = createModalPicker({ map, setPicker, modal });
 
-	const isAvailable = () => requireFeature('terrain', showToast);
+	let picker = null;
 
-	new MutationObserver(() => {
-		if (modal.overlay.hidden) {
-			if (!picker.isActive()) preview.hide();
-		} else {
+	const isAvailable = () => requireFeature('terrain');
+
+	const modal = initModal('terrain-toggle', 'terrain-overlay', {
+		onOpen: () => {
 			if (!isAvailable()) {
 				modal.close();
 				return;
@@ -105,8 +103,12 @@ export const initTerrainTool = ({ map, overlays, setPicker, getNodes, showToast 
 
 			preview.show();
 			titleEl.textContent = t('terrain:titleWithSource', { source: ELEVATION_PROVIDER.label });
-		}
-	}).observe(modal.overlay, { attributes: true, attributeFilter: ['hidden'] });
+		},
+		onClose: () => {
+			if (!picker.isActive()) preview.hide();
+		},
+	});
+	picker = createModalPicker({ map, setPicker, modal });
 
 	const inputs = { a: inputA, b: inputB };
 	const pickBtns = { a: pickBtnA, b: pickBtnB };
@@ -301,7 +303,7 @@ export const initTerrainTool = ({ map, overlays, setPicker, getNodes, showToast 
 	shareBtn.addEventListener('click', () => {
 		if (!points.a || !points.b) return;
 
-		void copyText(`${location.origin}${location.pathname}?${buildTerrainQuery([points.a, points.b], [heightAInput.value, heightBInput.value])}`, showToast);
+		void copyLink(buildTerrainQuery([points.a, points.b], [heightAInput.value, heightBInput.value]));
 	});
 
 	const loadFromUrlState = ({ a: pointA, b: pointB, heightA, heightB }) => {

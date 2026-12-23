@@ -54,6 +54,7 @@ const setup = ({ saved, savedRelief, startZoom, startCamera } = {}) => {
 		getProjection() { return this.projection; },
 		setProjection(projection) { this.projection = projection; },
 		setMinZoom(value) { this.minZoom = value; },
+		setMaxZoom(value) { this.maxZoom = value; },
 		setMaxPitch(value) { this.maxPitch = value; },
 		setTerrain(value) { this.terrain = value; },
 		easeTo(camera) {
@@ -67,14 +68,16 @@ const setup = ({ saved, savedRelief, startZoom, startCamera } = {}) => {
 	const view = initMapPerspective({
 		map,
 		menu: { querySelectorAll: () => Object.values(buttons), querySelector: () => reliefSwitch },
+		closeMenu: () => undefined,
 		showCredits: (_, text) => { shown.credits = text; },
 		notify: message => messages.push(message),
 		startZoom,
 		startCamera,
 	});
-	const load = (name, { baseLayers = [], needsShading = false, projection } = {}) => {
-		const base = { style: { layers: baseLayers, projection }, attribution: name, needsShading };
-		const { style } = view.prepare(name, base);
+	const load = (name, { baseLayers = [], needsShading = false, projection, maxZoom = 19 } = {}) => {
+		const base = { style: { layers: baseLayers, projection }, attribution: name, needsShading, maxZoom };
+		const { style, maxZoom: shownMaxZoom } = view.prepare(name, base);
+		shown.maxZoom = shownMaxZoom;
 		assert.ok(buttons.globe.disabled);
 		assert.ok(reliefSwitch.disabled);
 		sources.clear();
@@ -150,6 +153,19 @@ test('changing the view keeps the place and the zoom', () => {
 	for (const name of ['globe', 'terrain', 'globe', 'flat', 'terrain', 'flat']) click(name);
 	assert.equal(cameras.length, 6);
 	assert.ok(cameras.every(camera => !('zoom' in camera) && !('center' in camera)));
+});
+
+test('3D terrain comes closer than the last tiles of the map', () => {
+	const { map, shown, load, click } = setup();
+
+	load('Street');
+	assert.equal(shown.maxZoom, 19);
+	click('terrain');
+	assert.equal(map.maxZoom, 20);
+	load('Satellite', { maxZoom: 18 });
+	assert.equal(shown.maxZoom, 20);
+	click('flat');
+	assert.equal(map.maxZoom, 17);
 });
 
 test('the relief is on only in 3D terrain, until it is switched, and each view remembers its own', () => {

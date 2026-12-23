@@ -64,7 +64,7 @@ export default [
 		languageOptions: { sourceType: 'module' },
 	},
 	{
-		files: ['apps/mobile/**/*.js'],
+		files: ['apps/mobile/**/*.js', 'global/mobile/**/*.{js,jsx}'],
 		languageOptions: {
 			sourceType: 'module',
 			globals: { ...globals.commonjs, __dirname: 'readonly', __DEV__: 'readonly' },

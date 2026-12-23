@@ -1,12 +1,12 @@
 import { useRef, useState } from 'react';
 import { ScrollView, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { Chevron } from '@mobile/ui/Chevron';
+import { Icon } from '@mobile/ui/Icon';
+import { Touchable } from '@mobile/ui/Touchable';
 import { useTheme } from '../state/ThemeContext';
 import { colors, control, MIN_TOUCH, radius, spacing, surface, typography } from '../theme';
-import { Chevron } from './Chevron';
-import { Icon } from './Icon';
 import { Backdrop, OverlayModal } from './Overlay';
-import { Touchable } from './Touchable';
 
 const MENU_MAX_HEIGHT = 280;
 const MENU_GAP = 4;

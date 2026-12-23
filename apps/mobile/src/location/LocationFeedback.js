@@ -1,8 +1,8 @@
 import { Linking, StyleSheet, View } from 'react-native';
 import { formatDistance } from '@meshcore-map/core/geo';
+import { Button } from '@mobile/ui/Button';
 import { useI18n } from '../i18n';
 import { spacing } from '../theme';
-import { Button } from '../ui/Button';
 import { ErrorText, Hint } from '../ui/Field';
 
 const NEEDS_SETTINGS = ['blocked', 'approximateOnly'];

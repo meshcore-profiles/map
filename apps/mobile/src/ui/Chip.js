@@ -1,8 +1,8 @@
 import { StyleSheet, Text, View } from 'react-native';
+import { Icon } from '@mobile/ui/Icon';
+import { Touchable } from '@mobile/ui/Touchable';
 import { useTheme } from '../state/ThemeContext';
 import { colors, radius, spacing, tint, typography } from '../theme';
-import { Icon } from './Icon';
-import { Touchable } from './Touchable';
 
 const styles = StyleSheet.create({
 	chip: { minHeight: 36, paddingHorizontal: spacing.md, borderRadius: radius.full, borderWidth: 1, borderColor: colors.border, flexDirection: 'row', gap: 6, alignItems: 'center', justifyContent: 'center' },

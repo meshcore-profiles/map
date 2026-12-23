@@ -1,5 +1,5 @@
 import { useCallback } from 'react';
-import { setStringAsync } from 'expo-clipboard';
+import { copyText } from '@mobile/ui/copyText';
 import { useI18n } from '../i18n';
 import { useToast } from '../ui/Toast';
 
@@ -9,7 +9,7 @@ export const useCopy = () => {
 
 	return useCallback(async (text, message = t('common:clipboard.copied')) => {
 		try {
-			if (!await setStringAsync(text)) throw new Error('Clipboard write failed');
+			await copyText(text);
 			showToast(message);
 		} catch (err) {
 			console.warn('Not copied:', err.message);

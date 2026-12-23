@@ -5,16 +5,17 @@ import { fitPoints, moveTo } from './map-view.js';
 import { initModal } from './modal.js';
 import { initNodeSuggestions } from './node-suggest.js';
 import { geojsonSource, lineFeature, OVERLAY_ORDER, pointFeature, polygonFeature } from './overlays.js';
-import { copyText, createModalPicker, formatDistance } from './pathtools.js';
+import { copyLink, createModalPicker } from './pathtools.js';
 import { readStoredJson, removeStored, writeStored } from './storage.js';
 import { buildCoverageQuery } from '/core/links.js';
 import { ELEVATION_PROVIDER, fetchElevationsChunked, requireFeature } from './elevation.js';
 import { buildCoverageGrid, buildRayPoints, computeCoverage, coverageBounds, GRID_SHADES, gridAlpha, MAX_RANGE_M, parseCoverageForm, planCoverage, RESOLUTIONS, summarizeRanges } from '/core/coverage.js';
-import { destinationPoint } from '/core/geo.js';
-import { truncateKey } from './node-utils.js';
+import { destinationPoint, formatDistance } from '/core/geo.js';
+import { truncateKey } from '/core/node-utils.js';
 import { NODE_TYPE_ICON_NAMES, PALETTE } from '/core/colors.js';
 import { describePoint, pointFromCoords, pointFromLink, pointFromNode, pointFromText } from '/core/points.js';
-import { updateToast } from './toast.js';
+import { getPresets } from './radio-presets.js';
+import { showToast, updateToast } from './toast.js';
 
 const COLOR_OPTICAL = PALETTE.blue;
 const COLOR_FRESNEL = PALETTE.green;
@@ -47,8 +48,7 @@ const BUDGET_LAYERS = [{ type: 'line', layout: { 'line-cap': 'round' }, paint: {
 
 const STORAGE_KEY = 'coverageToolState';
 
-export const initCoverageTool = ({ map, overlays, setPicker, getNodes, showToast, getLayerStyle, getPresets }) => {
-	const modal = initModal('coverage-toggle', 'coverage-overlay');
+export const initCoverageTool = ({ map, overlays, setPicker, getNodes, getLayerStyle }) => {
 	const titleEl = document.getElementById('coverage-title');
 	const closeBtn = document.getElementById('coverage-close-btn');
 	const pointInput = document.getElementById('coverage-point-input');
@@ -56,14 +56,18 @@ export const initCoverageTool = ({ map, overlays, setPicker, getNodes, showToast
 	const pointIconUse = document.getElementById('coverage-point-icon-use');
 	const pickBtn = document.getElementById('coverage-pick-btn');
 	const presetSelect = document.getElementById('coverage-preset');
-	const txHeightInput = document.getElementById('coverage-tx-height');
-	const rxHeightInput = document.getElementById('coverage-rx-height');
-	const freqInput = document.getElementById('coverage-freq');
-	const resolutionSelect = document.getElementById('coverage-resolution');
-	const marginInput = document.getElementById('coverage-terrain-margin');
-	const erpInput = document.getElementById('coverage-erp');
-	const sfInput = document.getElementById('coverage-sf');
-	const bwInput = document.getElementById('coverage-bw');
+	// By the names of the form in /core/coverage.js and /core/links.js.
+	const fields = {
+		txHeight: document.getElementById('coverage-tx-height'),
+		rxHeight: document.getElementById('coverage-rx-height'),
+		freq: document.getElementById('coverage-freq'),
+		resolution: document.getElementById('coverage-resolution'),
+		margin: document.getElementById('coverage-terrain-margin'),
+		erp: document.getElementById('coverage-erp'),
+		sf: document.getElementById('coverage-sf'),
+		bw: document.getElementById('coverage-bw'),
+	};
+	const { freq: freqInput, sf: sfInput, bw: bwInput } = fields;
 	const estimateEl = document.getElementById('coverage-estimate');
 	const computeBtn = document.getElementById('coverage-compute-btn');
 	const shareBtn = document.getElementById('coverage-share-btn');
@@ -76,7 +80,6 @@ export const initCoverageTool = ({ map, overlays, setPicker, getNodes, showToast
 	const legendEl = document.createElement('div');
 	legendEl.className = 'coverage-legend';
 	const legendControl = createControl(legendEl);
-	const picker = createModalPicker({ map, setPicker, modal });
 	let presetEntries = [];
 	let presetsLoaded = false;
 	let populatingPromise = null;
@@ -122,10 +125,10 @@ export const initCoverageTool = ({ map, overlays, setPicker, getNodes, showToast
 		return populatingPromise;
 	};
 
-	const isAvailable = () => requireFeature('coverage', showToast);
+	const isAvailable = () => requireFeature('coverage');
 
-	new MutationObserver(() => {
-		if (!modal.overlay.hidden) {
+	const modal = initModal('coverage-toggle', 'coverage-overlay', {
+		onOpen: () => {
 			if (!isAvailable()) {
 				modal.close();
 				return;
@@ -133,8 +136,9 @@ export const initCoverageTool = ({ map, overlays, setPicker, getNodes, showToast
 
 			titleEl.textContent = t('coverage:titleWithSource', { source: ELEVATION_PROVIDER.label });
 			populatePresets();
-		}
-	}).observe(modal.overlay, { attributes: true, attributeFilter: ['hidden'] });
+		},
+	});
+	const picker = createModalPicker({ map, setPicker, modal });
 
 	const clearLayer = () => {
 		for (const id of [GRID_ID, RANGES_ID, BUDGET_ID]) overlays.remove(id);
@@ -166,23 +170,11 @@ export const initCoverageTool = ({ map, overlays, setPicker, getNodes, showToast
 		shareBtn.hidden = !origin || resultEl.hidden;
 	};
 
-	const saveState = () => {
-		if (!origin) {
-			removeStored(STORAGE_KEY);
-			return;
-		}
+	const readForm = () => Object.fromEntries(Object.entries(fields).map(([name, { value }]) => [name, value]));
 
-		writeStored(STORAGE_KEY, JSON.stringify({
-			origin,
-			txHeight: txHeightInput.value,
-			rxHeight: rxHeightInput.value,
-			freq: freqInput.value,
-			resolution: resolutionSelect.value,
-			terrainMargin: marginInput.value,
-			erp: erpInput.value,
-			sf: sfInput.value,
-			bw: bwInput.value,
-		}));
+	const saveState = () => {
+		if (origin) writeStored(STORAGE_KEY, JSON.stringify({ origin, ...readForm() }));
+		else removeStored(STORAGE_KEY);
 	};
 
 	const updatePointIcon = type => {
@@ -227,34 +219,33 @@ export const initCoverageTool = ({ map, overlays, setPicker, getNodes, showToast
 
 	initNodeSuggestions({ input: pointInput, getNodes, onSelect: node => setOriginFromPick(pointFromNode(node)) });
 
-	const readForm = () => ({
-		txHeight: txHeightInput.value,
-		rxHeight: rxHeightInput.value,
-		margin: marginInput.value,
-		erp: erpInput.value,
-		freq: freqInput.value,
-		sf: sfInput.value,
-		bw: bwInput.value,
-		resolution: resolutionSelect.value,
-	});
-
 	const updateEstimate = () => {
 		estimateEl.textContent = t('coverage:estimate', { count: planCoverage(readForm()).totalPoints });
 	};
 
-	[resolutionSelect, freqInput, erpInput, sfInput, bwInput].forEach(el => el.addEventListener('change', updateEstimate));
-	updateEstimate();
+	const onFormChange = () => {
+		updateEstimate();
+		saveState();
+	};
 
-	[txHeightInput, rxHeightInput, freqInput, marginInput, erpInput, sfInput, bwInput].forEach(el => el.addEventListener('change', saveState));
-	resolutionSelect.addEventListener('change', saveState);
+	// Values missing from the saved state or the link leave their fields as they are.
+	const fillForm = values => {
+		for (const [name, field] of Object.entries(fields)) {
+			const usable = name === 'resolution' ? Object.hasOwn(RESOLUTIONS, values[name] ?? '') : values[name];
+			if (usable) field.value = values[name];
+		}
+		onFormChange();
+	};
+
+	for (const field of Object.values(fields)) field.addEventListener('change', onFormChange);
+	updateEstimate();
 
 	presetSelect.addEventListener('change', () => {
 		const entry = presetEntries[Number(presetSelect.value)];
 		if (!entry) return;
 
 		applyPreset(entry);
-		updateEstimate();
-		saveState();
+		onFormChange();
 	});
 
 	[freqInput, sfInput, bwInput].forEach(el => el.addEventListener('change', () => {
@@ -466,7 +457,7 @@ export const initCoverageTool = ({ map, overlays, setPicker, getNodes, showToast
 	shareBtn.addEventListener('click', () => {
 		if (!origin) return;
 
-		void copyText(`${location.origin}${location.pathname}?${buildCoverageQuery(origin, readForm())}`, showToast);
+		void copyLink(buildCoverageQuery(origin, readForm()));
 	});
 
 	const restoreState = () => {
@@ -474,15 +465,8 @@ export const initCoverageTool = ({ map, overlays, setPicker, getNodes, showToast
 		if (!saved?.origin) return;
 
 		setOriginFromPick(saved.origin);
-		if (saved.txHeight) txHeightInput.value = saved.txHeight;
-		if (saved.rxHeight) rxHeightInput.value = saved.rxHeight;
-		if (saved.freq) freqInput.value = saved.freq;
-		if (saved.resolution) resolutionSelect.value = saved.resolution;
-		if (saved.terrainMargin) marginInput.value = saved.terrainMargin;
-		if (saved.erp) erpInput.value = saved.erp;
-		if (saved.sf) sfInput.value = saved.sf;
-		if (saved.bw) bwInput.value = saved.bw;
-		updateEstimate();
+		// States saved by earlier versions call the margin "terrainMargin".
+		fillForm({ ...saved, margin: saved.margin ?? saved.terrainMargin });
 	};
 
 	restoreState();
@@ -490,13 +474,7 @@ export const initCoverageTool = ({ map, overlays, setPicker, getNodes, showToast
 
 	const loadFromUrlState = ({ origin: { lat, lng }, form }) => {
 		setOriginFromPick(pointFromLink({ lat, lng }, getNodes()));
-		const fields = { txHeight: txHeightInput, rxHeight: rxHeightInput, freq: freqInput, margin: marginInput, erp: erpInput, sf: sfInput, bw: bwInput };
-		for (const [name, input] of Object.entries(fields)) {
-			if (name in form) input.value = form[name];
-		}
-		if (Object.hasOwn(RESOLUTIONS, form.resolution ?? '')) resolutionSelect.value = form.resolution;
-		updateEstimate();
-		saveState();
+		fillForm(form);
 		modal.open();
 		moveTo(map, { lat, lng, zoom: 12 });
 	};

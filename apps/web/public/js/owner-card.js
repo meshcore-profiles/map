@@ -1,5 +1,5 @@
 import { t } from './i18n.js';
-import { escapeHtml } from './pathtools.js';
+import { escapeHtml } from '/core/node-utils.js';
 import { openLightbox } from './lightbox.js';
 import { PATH_HASH_SIZES } from '/core/measure.js';
 
@@ -133,21 +133,18 @@ const buildGallery = (photos, name) => (photos.length ? `
 		${photos.map((src, i) => `<button type="button" data-photo="${i}" aria-label="${escapeHtml(t('node:ownerCard.openPhotoAriaLabel', { n: i + 1, total: photos.length }))}"><img src="${escapeHtml(src)}" alt="${escapeHtml(name)}" loading="lazy" decoding="async"></button>`).join('')}
 	</div>` : '');
 
-const buildSpotlight = ({ node, owner, profileUrl }) => {
-	const href = `${profileUrl}/profile/${encodeURIComponent(owner.slug)}${node.path}`;
+const profileHref = ({ owner, profileUrl }) => `${profileUrl}/profile/${encodeURIComponent(owner.slug)}`;
 
-	return `
-		<a class="node-spotlight" href="${escapeHtml(href)}" target="_blank" rel="noopener">
-			<span class="node-spotlight__title">${t('node:spotlight.title')}</span>
-			<span class="node-spotlight__text">${t('node:spotlight.text')}</span>
-			<span class="node-spotlight__cta">${t('node:spotlight.open')}<svg class="icon" aria-hidden="true"><use href="/icons/icons.svg#chevron-right"></use></svg></span>
-		</a>`;
-};
+const buildSpotlight = data => `
+	<a class="node-spotlight" href="${escapeHtml(profileHref(data) + data.node.path)}" target="_blank" rel="noopener">
+		<span class="node-spotlight__title">${t('node:spotlight.title')}</span>
+		<span class="node-spotlight__text">${t('node:spotlight.text')}</span>
+		<span class="node-spotlight__cta">${t('node:spotlight.open')}<svg class="icon" aria-hidden="true"><use href="/icons/icons.svg#chevron-right"></use></svg></span>
+	</a>`;
 
 const photoUrls = ({ node, profileUrl }) => node.photos.map(photo => assetUrl(profileUrl, photo.path)).filter(Boolean);
 
 const buildCard = ({ owner, node, profileUrl }) => {
-	const profileHref = `${profileUrl}/profile/${encodeURIComponent(owner.slug)}`;
 	const avatar = assetUrl(profileUrl, owner.avatar);
 	const photos = photoUrls({ node, profileUrl });
 	const place = [owner.city, owner.country].filter(Boolean).join(', ');
@@ -163,10 +160,9 @@ const buildCard = ({ owner, node, profileUrl }) => {
 
 	const websites = owner.websites.map(domain => `<a class="owner-site" href="https://${escapeHtml(domain)}" target="_blank" rel="noopener noreferrer nofollow">${escapeHtml(domain)}</a>`).join('');
 
-	return {
-		html: `
+	return `
 		<div class="owner-card__eyebrow">${t('node:ownerCard.operatorOf')}</div>
-		<a class="owner-card__main" href="${escapeHtml(profileHref)}" target="_blank" rel="noopener" title="${t('node:ownerCard.viewProfileTooltip')}">
+		<a class="owner-card__main" href="${escapeHtml(profileHref({ owner, profileUrl }))}" target="_blank" rel="noopener" title="${t('node:ownerCard.viewProfileTooltip')}">
 			<span class="owner-avatar">${avatar ? `<img src="${escapeHtml(avatar)}" alt="" width="72" height="72" loading="lazy" decoding="async">` : initial(owner.nick)}</span>
 			<span class="owner-id">
 				<span class="owner-name">
@@ -184,20 +180,11 @@ const buildCard = ({ owner, node, profileUrl }) => {
 			${power ? `<dl class="owner-node__details">${power}</dl>` : ''}` : `${buildGallery(photos, node.name)}
 			${device || power ? `<dl class="owner-node__details">${device}${power}</dl>` : ''}`}
 			${node.note ? `<p class="owner-note">${escapeHtml(node.note)}</p>` : ''}
-		</div>` : ''}`,
-	};
+		</div>` : ''}`;
 };
 
-const accentOf = data => (COLOR_REGEX.test(data.owner.accent) ? data.owner.accent : null);
-
-const accentAttr = data => {
-	const accent = accentOf(data);
-	return accent ? ` data-accent="${accent}"` : '';
-};
-
-const applyAccent = (root, data) => {
-	const accent = accentOf(data);
-	if (!accent) return;
+const applyAccent = (root, { owner: { accent } }) => {
+	if (!COLOR_REGEX.test(accent)) return;
 
 	for (const el of root.querySelectorAll('.owner-card, .node-spotlight-slot')) el.style.setProperty('--owner-accent', accent);
 };
@@ -207,12 +194,12 @@ export const ownerCardPlaceholder = publicKey => {
 	const data = peekOwner(publicKey);
 	if (!data) return `<section class="owner-card" data-owner-key="${key}" aria-label="${t('node:ownerCard.ariaLabel')}" hidden></section>`;
 
-	return `<section class="owner-card" data-owner-key="${key}" data-ready aria-label="${t('node:ownerCard.ariaLabel')}"${accentAttr(data)}>${buildCard(data).html}</section>`;
+	return `<section class="owner-card" data-owner-key="${key}" data-ready aria-label="${t('node:ownerCard.ariaLabel')}">${buildCard(data)}</section>`;
 };
 
 export const spotlightPlaceholder = publicKey => {
 	const data = peekOwner(publicKey);
-	return data ? `<div class="node-spotlight-slot"${accentAttr(data)}>${buildSpotlight(data)}</div>` : '<div class="node-spotlight-slot" hidden></div>';
+	return data ? `<div class="node-spotlight-slot">${buildSpotlight(data)}</div>` : '<div class="node-spotlight-slot" hidden></div>';
 };
 
 const bindGallery = (slot, data) => {
@@ -257,7 +244,7 @@ export const hydrateOwnerCard = async (root, onChange) => {
 		return;
 	}
 
-	slot.innerHTML = buildCard(data).html;
+	slot.innerHTML = buildCard(data);
 	bindGallery(slot, data);
 
 	const spotlight = root.querySelector('.node-spotlight-slot');

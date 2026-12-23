@@ -1,4 +1,4 @@
-import { haptics } from '../ui/haptics';
+import { haptics } from '@mobile/ui/haptics';
 
 const listeners = new Set();
 let fatal = null;

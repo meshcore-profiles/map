@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { haptics } from '@mobile/ui/haptics';
 import { useSettings } from '../state/SettingsContext';
-import { haptics } from '../ui/haptics';
 import { locateDevice } from './device';
 
 // It may take a while, so it can be canceled, and leaving the screen cancels it: a late result never replaces what the user did meanwhile.

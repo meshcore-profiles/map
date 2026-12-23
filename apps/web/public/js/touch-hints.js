@@ -1,5 +1,5 @@
 import { showToast, dismissToast } from './toast.js';
-import { escapeHtml } from './pathtools.js';
+import { escapeHtml } from '/core/node-utils.js';
 
 const HINT_SELECTOR = '.owner-tag[title], .param-chip[title]';
 const HINT_DURATION_MS = 3500;

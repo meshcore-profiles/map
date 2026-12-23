@@ -16,7 +16,7 @@
     "@bugsnag/expo": "^58.0.1",
     "@maplibre/maplibre-react-native": "^11.5.2",
     "@meshcore-map/core": "*",
-    "expo": "^58.1.4",
+    "expo": "^58.1.5",
     "expo-blur": "~58.0.7",
     "expo-clipboard": "~58.0.4",
     "expo-constants": "~58.0.16",

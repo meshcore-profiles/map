@@ -4,14 +4,15 @@ import { PALETTE } from '/core/colors.js';
 import { createDot, createLabel } from './map-marks.js';
 import { fitPoints, getZoom, moveTo } from './map-view.js';
 import { geojsonSource, lineFeature, OVERLAY_ORDER } from './overlays.js';
+import { showToast } from './toast.js';
 
-export { formatDistance } from '/core/geo.js';
-export { escapeHtml } from '/core/node-utils.js';
-
-export const copyText = (text, showToast, message = t('common:clipboard.copied')) => navigator.clipboard.writeText(text).then(
+export const copyText = (text, message = t('common:clipboard.copied')) => navigator.clipboard.writeText(text).then(
 	() => showToast(message),
 	() => showToast(t('common:clipboard.failed'), { status: 'error' })
 );
+
+// query: what one of the builders in /core/links.js gives.
+export const copyLink = (query, message) => copyText(`${location.origin}${location.pathname}?${query}`, message);
 
 // Picking a point on the map for a tool in a modal: the modal steps aside until the map or a node is clicked.
 // toggle(button, handlers) starts it for the field of that button; the same button again gives up.

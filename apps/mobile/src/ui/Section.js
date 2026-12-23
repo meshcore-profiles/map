@@ -1,8 +1,8 @@
 import { Children, Fragment } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
+import { Chevron } from '@mobile/ui/Chevron';
+import { Touchable } from '@mobile/ui/Touchable';
 import { card, colors, MIN_TOUCH, spacing, typography } from '../theme';
-import { Chevron } from './Chevron';
-import { Touchable } from './Touchable';
 import { useRememberedState } from './viewMemory';
 
 const styles = StyleSheet.create({

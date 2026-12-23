@@ -1,9 +1,9 @@
 import { StyleSheet, Text, View } from 'react-native';
+import { Icon } from '@mobile/ui/Icon';
+import { Spinner } from '@mobile/ui/Spinner';
+import { Touchable } from '@mobile/ui/Touchable';
 import { useTheme } from '../state/ThemeContext';
 import { colors, MIN_TOUCH, radius, spacing, surface, typography } from '../theme';
-import { Icon } from './Icon';
-import { Spinner } from './Spinner';
-import { Touchable } from './Touchable';
 
 const MAX_WIDTH = 480;
 const ICON_SIZE = 20;

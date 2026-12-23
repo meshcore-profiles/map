@@ -1,5 +1,5 @@
 import { MAX_TILT } from '/core/links.js';
-import { toMaplibreZoom, toMaplibreZoomLimits } from '/core/sites.js';
+import { MAX_VIEW_ZOOM, toMaplibreZoom, toMaplibreZoomLimits } from '/core/sites.js';
 import { getZoom } from './map-view.js';
 import { MAP_PERSPECTIVE_KEY, MAP_RELIEF_KEY, potatoMode } from './preferences.js';
 import { readStored, readStoredJson, removeStored, writeStored } from './storage.js';
@@ -19,6 +19,8 @@ const HEIGHTS = {
 const SHADING_LAYER = { id: SHADING, type: 'hillshade', source: SHADING, paint: { 'hillshade-exaggeration': 0.35 } };
 const TERRAIN_CREDIT = '<a href="https://mapterhorn.com/attribution/">Mapterhorn</a>';
 const TERRAIN_PITCH = 60;
+// How much closer than its last tiles a map can be seen in the 3D terrain, where the tilt makes things look further away. The tiles are enlarged there.
+const TERRAIN_EXTRA_ZOOM = 2;
 const SKY = { 'atmosphere-blend': 0.9, 'sky-color': '#6296c9', 'horizon-color': '#e5f1ff', 'sky-horizon-blend': 0.65 };
 
 const DEFAULT_RELIEF = { flat: false, globe: false, terrain: true };
@@ -41,7 +43,7 @@ const saveView = view => {
 };
 
 // startCamera: the view a link asks for (parseCamera in /core/links.js), which is not saved; null for the one used last.
-export const initMapPerspective = ({ map, menu, showCredits, notify, startZoom, startCamera = null }) => {
+export const initMapPerspective = ({ map, menu, closeMenu, showCredits, notify, startZoom, startCamera = null }) => {
 	const buttons = [...menu.querySelectorAll('[data-view]')];
 	const reliefSwitch = menu.querySelector('.map-relief input');
 	let mode = startCamera?.view ?? readView();
@@ -56,6 +58,8 @@ export const initMapPerspective = ({ map, menu, showCredits, notify, startZoom, 
 
 	// Never the one of the style: that of VersaTiles would turn the 2D map into a globe.
 	const projection = () => ({ type: mode === 'globe' ? 'globe' : 'mercator' });
+
+	const maxZoomOf = basemap => Math.min(basemap.maxZoom + (mode === 'terrain' ? TERRAIN_EXTRA_ZOOM : 0), MAX_VIEW_ZOOM);
 
 	const defaultPitch = () => mode === 'terrain' ? TERRAIN_PITCH : 0;
 
@@ -128,12 +132,13 @@ export const initMapPerspective = ({ map, menu, showCredits, notify, startZoom, 
 	// Changes only how the map is drawn: the visitor stays at the same place and zoom.
 	const select = next => {
 		if (!base) return;
-		menu.hidden = true;
+		closeMenu();
 		map.stop();
 		mode = next;
 		heightsFailed = false;
 		apply();
 		map.setMinZoom(mode === 'globe' ? toMaplibreZoom(0) : toMaplibreZoomLimits().minZoom);
+		map.setMaxZoom(toMaplibreZoomLimits(maxZoomOf(base)).maxZoom);
 		allowTilt(mode !== 'flat');
 		viewHandler?.(mode);
 		map.easeTo({ pitch: defaultPitch(), bearing: 0, animate: !potatoMode, duration: 650 });
@@ -198,7 +203,7 @@ export const initMapPerspective = ({ map, menu, showCredits, notify, startZoom, 
 			updateControls();
 			showCredits(name, basemap.attribution);
 
-			return { ...basemap, style: { ...basemap.style, projection: projection(), ...(mode === 'globe' && { sky: SKY }) } };
+			return { ...basemap, maxZoom: maxZoomOf(basemap), style: { ...basemap.style, projection: projection(), ...(mode === 'globe' && { sky: SKY }) } };
 		},
 		ready(name, basemap) {
 			base = { name, ...basemap };

@@ -1,3 +1,4 @@
+import { initDropdown } from './dropdown.js';
 import { positionDropdown } from './dropdown-position.js';
 
 // The language dropdown of the header; sites without a switcher have none.
@@ -6,22 +7,7 @@ export const initLanguageMenu = () => {
 	const menu = document.getElementById('lang-menu');
 	if (!toggle || !menu) return;
 
-	const position = () => positionDropdown(menu, toggle, { fullWidthOnMobile: false });
-
-	const close = () => {
-		menu.hidden = true;
-		toggle.setAttribute('aria-expanded', 'false');
-	};
-
-	const closeWhenOutside = e => {
-		if (!menu.hidden && !menu.contains(e.target) && !toggle.contains(e.target)) close();
-	};
-
-	toggle.addEventListener('click', () => {
-		menu.hidden = !menu.hidden;
-		toggle.setAttribute('aria-expanded', String(!menu.hidden));
-		if (!menu.hidden) position();
-	});
+	initDropdown({ toggle, menu, position: () => positionDropdown(menu, toggle, { fullWidthOnMobile: false }) });
 
 	// The links are plain paths for crawlers; a normal click goes through ?setlang= so the choice is stored in the cookie.
 	menu.addEventListener('click', e => {
@@ -35,29 +21,17 @@ export const initLanguageMenu = () => {
 	});
 
 	menu.addEventListener('keydown', e => {
-		if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
-			e.preventDefault();
-			const links = [...menu.querySelectorAll('a')];
-			const index = links.indexOf(document.activeElement);
-			links[(index + (e.key === 'ArrowDown' ? 1 : -1) + links.length) % links.length].focus();
-		}
-		if (e.key !== 'Escape') return;
-		close();
-		toggle.focus();
+		if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
+		e.preventDefault();
+		const links = [...menu.querySelectorAll('a')];
+		const index = links.indexOf(document.activeElement);
+		links[(index + (e.key === 'ArrowDown' ? 1 : -1) + links.length) % links.length].focus();
 	});
 
 	toggle.addEventListener('keydown', e => {
-		if (e.key === 'Escape') close();
 		if (e.key !== 'ArrowDown') return;
 		e.preventDefault();
 		if (menu.hidden) toggle.click();
 		menu.querySelector('a').focus();
-	});
-
-	document.addEventListener('click', closeWhenOutside);
-	document.addEventListener('focusin', closeWhenOutside);
-
-	window.addEventListener('resize', () => {
-		if (!menu.hidden) position();
 	});
 };

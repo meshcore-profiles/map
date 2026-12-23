@@ -1,5 +1,5 @@
 import { GPUInitializationError, Map as MapLibreMap } from 'maplibre-gl';
-import { toMaplibreView, toMaplibreZoomLimits } from '/core/sites.js';
+import { MAX_VIEW_ZOOM, toMaplibreView, toMaplibreZoomLimits } from '/core/sites.js';
 import { followPixelRatio, REFERRER_POLICY } from './basemaps.js';
 import { t } from './i18n.js';
 import { potatoMode } from './preferences.js';
@@ -21,7 +21,8 @@ export const createMap = ({ view, ...options }) => {
 			container,
 			style: { version: 8, sources: {}, layers: [] },
 			...toMaplibreView(view),
-			...toMaplibreZoomLimits(),
+			// The limit of the shown map follows with its style; a lower one here would cut the zoom of a link to the 3D terrain.
+			...toMaplibreZoomLimits(MAX_VIEW_ZOOM),
 			attributionControl: false,
 			dragRotate: false,
 			touchPitch: false,

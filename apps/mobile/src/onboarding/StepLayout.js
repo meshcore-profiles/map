@@ -1,13 +1,13 @@
 import { createContext, useContext, useEffect, useState } from 'react';
 import { Animated, ScrollView, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { Icon } from '@mobile/ui/Icon';
+import { animate } from '@mobile/ui/motion';
+import { Touchable } from '@mobile/ui/Touchable';
 import { useI18n } from '../i18n';
 import { useTheme } from '../state/ThemeContext';
 import { colors, MIN_TOUCH, radius, spacing, surface, tint, typography } from '../theme';
-import { Icon } from '../ui/Icon';
-import { animate } from '../ui/motion';
 import { SHEET_BLEED, sheetEdges } from '../ui/Sheet';
-import { Touchable } from '../ui/Touchable';
 import { Blur } from './parts';
 
 const MAX_WIDTH = 480;

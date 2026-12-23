@@ -1,7 +1,7 @@
 import { Animated, Modal, Pressable, StyleSheet } from 'react-native';
 import { SafeAreaProvider, useSafeAreaInsets } from 'react-native-safe-area-context';
+import { useMotionScale } from '@mobile/ui/motion';
 import { colors, spacing } from '../theme';
-import { useMotionScale } from './motion';
 import { ToastViewport } from './Toast';
 
 const styles = StyleSheet.create({

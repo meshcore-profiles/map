@@ -46,6 +46,9 @@ export const toMaplibreZoom = zoom => zoom - 1;
 export const fromMaplibreZoom = zoom => zoom + 1;
 export const toMaplibreView = ({ lat, lon, zoom }) => ({ center: [lon, lat], zoom: toMaplibreZoom(zoom) });
 
+// The closest zoom of any view, also in links and saved views.
+export const MAX_VIEW_ZOOM = 22;
+
 // The website's zoom limits in MapLibre's levels; basemapMaxZoom is the deepest level the basemap has tiles for.
 export const toMaplibreZoomLimits = (basemapMaxZoom = 20) => ({ minZoom: 1, maxZoom: toMaplibreZoom(basemapMaxZoom) });
 

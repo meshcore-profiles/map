@@ -1,14 +1,14 @@
 import { Image, StyleSheet, Text, View } from 'react-native';
 import { SITES } from '@meshcore-map/core/sites';
+import { Button } from '@mobile/ui/Button';
+import { openLink } from '@mobile/ui/openLink';
+import { Touchable } from '@mobile/ui/Touchable';
 import { canDownloadAreas } from '../data/offlineAreas';
 import { useI18n } from '../i18n';
 import { languageOptions } from '../i18n/languages';
 import { useSettings } from '../state/SettingsContext';
 import { radius, spacing, typography } from '../theme';
-import { Button } from '../ui/Button';
 import { SegmentedControl } from '../ui/Choice';
-import { openLink } from '../ui/openLink';
-import { Touchable } from '../ui/Touchable';
 import { InfoCard, InfoRow, Surface, translucent } from './parts';
 import { StepDescription, StepLayout } from './StepLayout';
 

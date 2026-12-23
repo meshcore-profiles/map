@@ -1,9 +1,9 @@
 import { StyleSheet, Text, View } from 'react-native';
+import { Icon } from '@mobile/ui/Icon';
+import { Touchable } from '@mobile/ui/Touchable';
 import { useI18n } from '../i18n';
 import { useTheme } from '../state/ThemeContext';
 import { colors, MIN_TOUCH, spacing, typography } from '../theme';
-import { Icon } from './Icon';
-import { Touchable } from './Touchable';
 
 const GRIP_HEIGHT = spacing.sm + 4;
 export const SHEET_HEADER_HEIGHT = GRIP_HEIGHT + MIN_TOUCH;

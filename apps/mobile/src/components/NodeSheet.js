@@ -6,6 +6,10 @@ import { CONTACT_ADDABLE_TYPES, NODE_TYPE_KEYS, formatTimeAgo } from '@meshcore-
 import { truncateKey } from '@meshcore-map/core/node-utils';
 import { radioPresetName } from '@meshcore-map/core/radio-preset-utils';
 import { formatRadioValue, RADIO_DISPLAY_ORDER } from '@meshcore-map/core/radio-filter-utils';
+import { Button } from '@mobile/ui/Button';
+import { Icon } from '@mobile/ui/Icon';
+import { Tooltip } from '@mobile/ui/Tooltip';
+import { Touchable } from '@mobile/ui/Touchable';
 import { getApiBase } from '../config';
 import { useRadioPresets } from '../data/radioPresets';
 import { useI18n } from '../i18n';
@@ -13,14 +17,10 @@ import { NodeDeletionDialog } from './NodeDeletionDialog';
 import { useTheme } from '../state/ThemeContext';
 import { useCopy } from '../state/useCopy';
 import { card, colors, MIN_TOUCH, NODE_TYPE_ICONS, radius, spacing, typography } from '../theme';
-import { Button } from '../ui/Button';
 import { useDialog } from '../ui/Dialog';
-import { Icon } from '../ui/Icon';
 import { ActionRow } from '../ui/Layout';
 import { QrCode } from '../ui/QrCode';
-import { Tooltip } from '../ui/Tooltip';
 import { DockedSheet } from '../ui/Sheet';
-import { Touchable } from '../ui/Touchable';
 
 const styles = StyleSheet.create({
 	meta: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm, flexWrap: 'wrap' },

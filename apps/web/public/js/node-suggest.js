@@ -1,6 +1,6 @@
 import { searchNodes } from '/core/nodes.js';
 import { suggestionQuery } from '/core/points.js';
-import { escapeHtml } from './pathtools.js';
+import { escapeHtml } from '/core/node-utils.js';
 import { nodeResultItems } from './search.js';
 import { t } from './i18n.js';
 

@@ -8,6 +8,7 @@ on:
       - apps/mobile/**
       - packages/*/src/**
       - packages/*/package.json
+      - global
       - .tool-versions
       - .github/workflows/mobile.yml
       - '!apps/mobile/test/**'
