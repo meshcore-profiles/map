@@ -14,6 +14,8 @@
 	"search": {
 		"placeholder": "Szukaj węzłów...",
 		"placeholderWithPlaces": "Węzeł, klucz, miejscowość lub współrzędne...",
+		"fieldAriaLabel": "Szukaj węzła lub miejsca",
+		"resultsAriaLabel": "Wyniki wyszukiwania",
 		"shiftHint": "Możesz też wkleić klucz publiczny węzła lub współrzędne. Wciśnij Shift, aby przejść od razu do wyszukiwania.",
 		"coordinates": "Współrzędne",
 		"places": "Miejsca",

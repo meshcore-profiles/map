@@ -59,7 +59,7 @@ const seo = buildSeo(locals); %>
 	<span class="spacer" id="spacer-1"></span>
 	<form id="search-form">
 		<svg class="icon" id="search-icon" aria-hidden="true"><use href="/icons/icons.svg#search"></use></svg>
-		<input type="text" class="text-input" id="search-input" placeholder="<%= t('map:search.placeholderWithPlaces') %>" autocomplete="off">
+		<input type="text" class="text-input" id="search-input" placeholder="<%= t('map:search.placeholderWithPlaces') %>" aria-label="<%= t('map:search.fieldAriaLabel') %>" role="combobox" aria-expanded="false" aria-controls="search-results" aria-autocomplete="list" autocomplete="off" spellcheck="false">
 		<button type="button" id="filter-toggle" title="<%= t('filters:toggleTooltip') %>" aria-label="<%= t('filters:toggleTooltip') %>" aria-expanded="false" aria-controls="node-filter">
 			<svg class="icon" aria-hidden="true"><use href="/icons/icons.svg#filter"></use></svg>
 			<span id="filter-active-dot" hidden></span>
@@ -170,7 +170,7 @@ const seo = buildSeo(locals); %>
 	</div>
 </section>
 
-<ul id="search-results" class="node-results" hidden></ul>
+<ul id="search-results" class="node-results" role="listbox" aria-label="<%= t('map:search.resultsAriaLabel') %>" hidden></ul>
 
 <div id="map-menu" class="dropdown-menu" role="group" aria-labelledby="map-menu-name-text map-menu-place-text" hidden>
 	<div id="map-menu-header">

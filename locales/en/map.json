@@ -14,6 +14,8 @@
 	"search": {
 		"placeholder": "Search nodes...",
 		"placeholderWithPlaces": "Node, key, place, or coordinates...",
+		"fieldAriaLabel": "Search for a node or a place",
+		"resultsAriaLabel": "Search results",
 		"shiftHint": "You can also paste a node's public key or coordinates. Press Shift to jump straight to search.",
 		"coordinates": "Coordinates",
 		"places": "Places",

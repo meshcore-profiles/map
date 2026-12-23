@@ -24,6 +24,8 @@ test('isPlaceQuery: names only, no coordinates, keys or single letters', () => {
 	assert.ok(!isPlaceQuery(' Pi '));
 	assert.ok(!isPlaceQuery('52.1, 21.2'));
 	assert.ok(!isPlaceQuery('bf83e1a0'));
+	assert.ok(!isPlaceQuery('3dae'));
+	assert.ok(isPlaceQuery('Bad'));
 });
 
 test('isPlaceQuery: coordinates on the way and links stay here, names with a number do not', () => {

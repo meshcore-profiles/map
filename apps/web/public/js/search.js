@@ -53,10 +53,10 @@ const placeResultItems = (places, query, firstIndex, icon) => places.map(({ name
 const placesHeading = searching => {
 	const note = searching ? `<span class="toast-spinner"></span>${t('map:search.searchingPlaces')}` : t('map:search.placesSource');
 
-	return `<li class="search-heading">${t('map:search.places')}<span class="search-note">${note}</span></li>`;
+	return `<li class="search-heading" role="presentation">${t('map:search.places')}<span class="search-note">${note}</span></li>`;
 };
 
-const messageItem = message => `<li class="node-results-empty">${message}</li>`;
+const messageItem = message => `<li class="node-results-empty" role="presentation">${message}</li>`;
 
 // The connection is ready by the time the visitor stops typing.
 const preconnectPlaceSearch = () => {
@@ -95,8 +95,20 @@ export const initSearch = ({ linkedQuery, getNodes, getNear, onSelect, onSelectP
 		if (!results.length) return;
 		activeIndex = Math.max(0, Math.min(index, results.length - 1));
 		const items = [...list.querySelectorAll('li[data-index]')];
-		items.forEach((li, i) => li.classList.toggle('active', i === activeIndex));
+		items.forEach((li, i) => {
+			li.id = `search-result-${i}`;
+			li.setAttribute('role', 'option');
+			li.setAttribute('aria-selected', String(i === activeIndex));
+			li.classList.toggle('active', i === activeIndex);
+		});
 		items[activeIndex].scrollIntoView({ block: 'nearest' });
+		input.setAttribute('aria-activedescendant', items[activeIndex].id);
+	};
+
+	const setListOpen = open => {
+		list.hidden = !open;
+		input.setAttribute('aria-expanded', String(open));
+		if (!open) input.setAttribute('aria-activedescendant', '');
 	};
 
 	const render = (index = 0) => {
@@ -111,8 +123,9 @@ export const initSearch = ({ linkedQuery, getNodes, getNear, onSelect, onSelectP
 			...places.map(place => () => onSelectPlace(place)),
 		];
 		const searching = placeStatus === 'searching';
-		list.hidden = !results.length && !placeStatus;
+		setListOpen(results.length > 0 || placeStatus !== null);
 		if (!list.hidden) positionDropdown(list);
+		if (!results.length) input.setAttribute('aria-activedescendant', '');
 		list.innerHTML = placeResultItems(points, query, 0, 'locate')
 			+ nodeResultItems(nodes, query, points.length)
 			+ (searching || places.length ? placesHeading(searching) + placeResultItems(places, query.trim(), points.length + nodes.length, 'map-pin') : '')
@@ -207,7 +220,7 @@ export const initSearch = ({ linkedQuery, getNodes, getNear, onSelect, onSelectP
 
 	input.addEventListener('keydown', e => {
 		if (e.key === 'Escape') {
-			list.hidden = true;
+			setListOpen(false);
 			input.blur();
 			return;
 		}
@@ -251,7 +264,7 @@ export const initSearch = ({ linkedQuery, getNodes, getNear, onSelect, onSelectP
 	document.addEventListener('wheel', usedWithShift, { passive: true });
 
 	document.addEventListener('click', e => {
-		if (!list.hidden && !list.contains(e.target) && !form.contains(e.target)) list.hidden = true;
+		if (!list.hidden && !list.contains(e.target) && !form.contains(e.target)) setListOpen(false);
 	});
 
 	window.addEventListener('resize', () => {

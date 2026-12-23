@@ -13,7 +13,8 @@ const CACHE_SIZE = 50;
 const LANGUAGES = ['en', 'de', 'fr'];
 // Closer in, a place nearby wins over the exact name of one far away.
 const MAX_BIAS_ZOOM = 12;
-const KEY_PREFIX_PATTERN = /^[0-9a-f]{8,}$/i;
+// Short ones need a digit, because "Bad" may be the beginning of a town.
+const KEY_PREFIX_PATTERN = /^(?:[0-9a-f]{8,}|(?=.*\d)[0-9a-f]+)$/i;
 // Numbers with nothing but signs and the letters of directions around them. "News" has no number, so it may be a place.
 const COORDINATE_PART_PATTERN = /^(?=\D*\d)[\d\s.,;°'"′″’”“+\-NSEW]+$/i;
 const LINK_PATTERN = /:\/\//;

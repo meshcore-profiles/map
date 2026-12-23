@@ -210,6 +210,17 @@ test('a new set of nodes refreshes an open list and leaves a closed one alone', 
 	assert.equal(list.hidden, true);
 });
 
+test('screen readers are told whether the list is open and which result is active', t => {
+	const { type, press } = setup(t);
+	type('piła');
+	assert.equal(input.attributes['aria-expanded'], 'true');
+	assert.equal(input.attributes['aria-activedescendant'], 'search-result-0');
+
+	press('Escape');
+	assert.equal(input.attributes['aria-expanded'], 'false');
+	assert.equal(input.attributes['aria-activedescendant'], '');
+});
+
 test('Shift alone goes to the search, as a part of a shortcut it does not', t => {
 	setup(t);
 	const focus = t.mock.fn();
