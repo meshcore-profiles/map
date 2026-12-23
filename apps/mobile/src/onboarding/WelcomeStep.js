@@ -1,5 +1,9 @@
 import { Image, StyleSheet, Text, View } from 'react-native';
 import { SITES } from '@meshcore-map/core/sites';
+import appIcon from '../../Assets/icon.png';
+import sefinekLogo from '../../Assets/credits/sefinek.png';
+import meshCorePolskaLogo from '../../Assets/credits/meshcore-polska.png';
+import meshCoreProfilesLogo from '../../Assets/credits/meshcore-profiles.png';
 import { Button } from '@mobile/ui/Button';
 import { openLink } from '@mobile/ui/openLink';
 import { Touchable } from '@mobile/ui/Touchable';
@@ -12,11 +16,10 @@ import { SegmentedControl } from '../ui/Choice';
 import { InfoCard, InfoRow, Surface, translucent } from './parts';
 import { StepDescription, StepLayout } from './StepLayout';
 
-const APP_ICON = require('../../Assets/icon.png');
 const getCredits = t => [
-	{ name: 'Sefinek', url: 'https://sefinek.net', logo: require('../../Assets/credits/sefinek.png'), size: 36 },
-	{ name: t('onboarding:welcome.meshCorePoland'), url: SITES.pl.brandUrl, logo: require('../../Assets/credits/meshcore-polska.png'), size: 42 },
-	{ name: 'MeshCore Profiles', url: SITES.all.brandUrl, logo: require('../../Assets/credits/meshcore-profiles.png'), size: 56 },
+	{ name: 'Sefinek', url: 'https://sefinek.net', logo: sefinekLogo, size: 36 },
+	{ name: t('onboarding:welcome.meshCorePoland'), url: SITES.pl.brandUrl, logo: meshCorePolskaLogo, size: 42 },
+	{ name: 'MeshCore Profiles', url: SITES.all.brandUrl, logo: meshCoreProfilesLogo, size: 56 },
 ];
 
 const FEATURES = [
@@ -42,7 +45,7 @@ export const WelcomeStep = ({ progress, nextLabel, onNext }) => {
 	return (
 		<StepLayout
 			progress={progress}
-			media={<Image source={APP_ICON} style={styles.icon} accessibilityIgnoresInvertColors />}
+			media={<Image source={appIcon} style={styles.icon} accessibilityIgnoresInvertColors />}
 			title={t('onboarding:welcome.title')}
 			text={t('onboarding:welcome.text')}
 			footer={<Button label={nextLabel} onPress={onNext} />}

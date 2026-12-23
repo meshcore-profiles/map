@@ -23,16 +23,16 @@
           "locationFullAccuracyPermission": false
         }
       ],
-      "../../global/mobile/plugins/withAndroidToolchain.cjs",
+      "../../global/mobile/plugins/withAndroidToolchain.mjs",
       [
-        "../../global/mobile/plugins/withBundleInputs.cjs",
+        "../../global/mobile/plugins/withBundleInputs.mjs",
         {
           "folders": [
             "apps/web/public/icons"
           ]
         }
       ],
-      "./plugins/withDarkTheme"
+      "./plugins/withDarkTheme.mjs"
     ],
     "ios": {
       "bundleIdentifier": "com.sefinek.meshcoremap"

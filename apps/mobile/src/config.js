@@ -3,7 +3,7 @@ import { SITES, toMaplibreView } from '@meshcore-map/core/sites';
 
 const extra = Constants.expoConfig?.extra ?? {};
 
-// A value app.config.js left empty arrives as {} here, not as null.
+// A value app.config.mjs left empty arrives as {} here, not as null.
 const text = value => (typeof value === 'string' && value ? value : null);
 
 export const APP_VERSION = Constants.expoConfig?.version ?? '0';
@@ -25,7 +25,7 @@ export const getApiHost = () => new URL(getApiBase()).host;
 export const SEFINEK_API = extra.sefinekApi ?? null;
 // SHA-1 of the release signing certificate (public); CARTO checks it for a key restricted to mobile apps.
 export const ANDROID_CERT_SHA1 = extra.androidCertSha1 ?? null;
-// When this build was made and from which commit (app.config.js); null in a build made outside a git checkout.
+// When this build was made and from which commit (app.config.mjs); null in a build made outside a git checkout.
 export const SDK_VERSION = Constants.expoConfig?.sdkVersion ?? null;
 export const MAPLIBRE_VERSION = extra.mapLibreVersion ?? null;
 export const BUILD = { time: extra.buildTime ? new Date(extra.buildTime) : null, commit: text(extra.commit) };
