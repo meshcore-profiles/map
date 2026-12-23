@@ -1,6 +1,7 @@
 import { Router } from 'express';
 import HttpError from '../utils/httpError.js';
 import clientBundle from '../utils/clientBundle.js';
+import { getSiteBasemaps } from '../utils/basemapConfig.js';
 import { MAX_EMBED_NODES } from '@meshcore-map/core/embed';
 
 const router = Router();
@@ -55,9 +56,10 @@ router.get('/embed', (req, res) => {
 	if (!points.length) return HttpError(res, 400);
 
 	allowFraming(res);
-	res.set('Cache-Control', isProd ? 'public, max-age=60' : 'no-store');
+	// Private, because the page depends on the country of the visitor.
+	res.set('Cache-Control', isProd ? 'private, max-age=60' : 'no-store');
 	res.set('X-Robots-Tag', 'noindex');
-	res.render('embed.ejs', { points, cover: req.query.view === 'cover', i18nBundle: clientBundle(res.locals.languageCode, 'embed') });
+	res.render('embed.ejs', { points, basemaps: getSiteBasemaps(req), cover: req.query.view === 'cover', i18nBundle: clientBundle(res.locals.languageCode, 'embed') });
 });
 
 export default router;

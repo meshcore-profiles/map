@@ -5,6 +5,7 @@ import getRadioPresets from '../services/radioPresets.js';
 import getNodeBundle from '../services/nodeBundle.js';
 import { createHealthHandler, createNodesHandler } from '../utils/nodeHandlers.js';
 import { fail, getRegion } from '../utils/api.js';
+import { getAppBasemaps } from '../utils/basemapConfig.js';
 import features from '../config/features.js';
 import { PROFILES_URL } from '../config/profiles.js';
 import getNodeProfile, { getProfileKeys } from '../services/nodeProfile.js';
@@ -40,16 +41,10 @@ router.get('/nodes', createNodesHandler(nodeSources));
 
 router.get('/health', createHealthHandler({ getLastRefreshedAt }));
 
-// Basemap keys for the mobile app: its own keys (*_MOBILE, created for the app without the website's referrer restriction), never the site's.
-const getBasemapConfig = () => ({
-	esriApiKey: process.env.ESRI_API_KEY_MOBILE || null,
-	cartoApiKey: process.env.CARTO_API_KEY_MOBILE || null,
-	maptilerApiKey: process.env.MAPTILER_API_KEY_MOBILE || null,
-});
-
 router.get('/app-config', (req, res) => {
-	res.set('Cache-Control', 'public, max-age=300');
-	res.json({ success: true, status: 200, message: 'OK', data: { version: pkg.version, features, sefinekApi: process.env.SEFINEK_API || null, basemaps: getBasemapConfig() } });
+	// Private, because the answer depends on the country of the visitor.
+	res.set('Cache-Control', 'private, max-age=300');
+	res.json({ success: true, status: 200, message: 'OK', data: { version: pkg.version, features, sefinekApi: process.env.SEFINEK_API || null, basemaps: getAppBasemaps(req) } });
 });
 
 router.get('/node-profile-keys', nodeProfileLimiter, async (req, res) => {

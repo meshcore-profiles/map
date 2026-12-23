@@ -20,9 +20,7 @@
 <script nonce="<%= cspNonce %>">
 window.MAP_CONFIG = {
 	mapLanguage: <%- JSON.stringify(site.mapLanguage || null) %>,
-	esriApiKey: <%- JSON.stringify(process.env.ESRI_API_KEY || null) %>,
-	cartoApiKey: <%- JSON.stringify(process.env.CARTO_API_KEY || null) %>,
-	maptilerApiKey: <%- JSON.stringify(process.env.MAPTILER_API_KEY || null) %>,
+	basemaps: <%- JSON.stringify(basemaps) %>,
 	maptilerHybridMapId: <%- JSON.stringify(site.maptilerHybridMapId) %>,
 	cover: <%- JSON.stringify(cover) %>,
 	languageCode: <%- JSON.stringify(languageCode) %>,

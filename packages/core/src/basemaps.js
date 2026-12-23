@@ -16,6 +16,19 @@ const ALL_BASEMAPS = Object.entries(MAP_PROVIDERS).flatMap(([provider, { maps }]
 // Every map with the id of its provider, in the order of the switcher: by category, then as in the configuration.
 export const BASEMAPS = BASEMAP_CATEGORIES.flatMap(category => ALL_BASEMAPS.filter(basemap => basemap.category === category));
 
+// The names of the maps whose provider does not allow them where the visitor is. places: ISO 3166 codes of the country and, when known, its region.
+export const forbiddenBasemaps = places => BASEMAPS.filter(({ forbiddenIn }) => forbiddenIn?.some(place => places.includes(place))).map(({ name }) => name);
+
+// keys: { [key id]: key }. A provider with at least one map left keeps its key.
+export const allowedApiKeys = (keys, forbidden) => {
+	const needed = new Set(BASEMAPS.filter(({ name }) => !forbidden.includes(name)).map(({ provider }) => MAP_PROVIDERS[provider].apiKey?.id));
+
+	return Object.fromEntries(Object.entries(keys).map(([id, key]) => [id, needed.has(id) ? key : null]));
+};
+
+// HTTP 451 "Unavailable For Legal Reasons". A forbidden map fails with it without any request being sent.
+export const FORBIDDEN_STATUS = 451;
+
 export const normalizeBasemapSelection = value => (typeof value === 'string' && value ? value : null);
 
 // Providers whose maps need a key. A visitor can enter their own (website: localStorage, app: settings); it replaces the one the server hands out,
@@ -28,6 +41,7 @@ export const API_KEY_PROVIDERS = Object.values(MAP_PROVIDERS).filter(provider =>
 export const basemapFailureReason = (status, { requiresKey = false } = {}) => {
 	if (status === 0) return 'network';
 	if (status === 429) return 'limit';
+	if (status === FORBIDDEN_STATUS) return 'country';
 	if ([401, 403, 498, 499].includes(status)) return 'denied';
 	if (status >= 500) return 'server';
 	return status === undefined && requiresKey ? 'keyRejected' : 'unknown';
@@ -82,7 +96,8 @@ export const mergeApiKeys = (serverKeys, customKeys) => {
 // Replaces the placeholders named in values; those of the tiles ({z}, {s}, {r}...) stay.
 const fillUrl = (url, values) => url.replace(/\{(\w+)\}/g, (placeholder, name) => Object.hasOwn(values, name) ? encodeURIComponent(values[name]) : placeholder);
 
-// options: { esriApiKey, cartoApiKey, maptilerApiKey, ownKeys, maptilerHybridMapId, mapLanguage, cachesTiles, prefetches }. prefetches: the client fetches tiles
+// options: { esriApiKey, cartoApiKey, maptilerApiKey, ownKeys, maptilerHybridMapId, mapLanguage, forbidden, cachesTiles, prefetches }.
+// forbidden: the names from forbiddenBasemaps; such maps stay in the catalog, so that choosing one can be answered with the reason. prefetches: the client fetches tiles
 // ahead of the view and cannot stop, so the maps whose provider forbids that do not exist for it. Maps whose key is missing are left out of "basemaps",
 // A client that caches tiles (cachesTiles, the app, which also has its own order of preference) shows the maps that forbid it as online only.
 export const createBasemapCatalog = (options = {}) => {
@@ -91,7 +106,9 @@ export const createBasemapCatalog = (options = {}) => {
 	const providerOf = definition => MAP_PROVIDERS[definition.provider];
 	const keyOf = definition => providerOf(definition).apiKey?.id;
 	const isOnlineOnly = definition => Boolean(options.cachesTiles && !providerOf(definition).permanentCache);
-	const isAvailable = definition => !keyOf(definition) || Boolean(keys[keyOf(definition)]);
+	const isForbidden = definition => Boolean(options.forbidden?.includes(definition.name));
+	// The server withholds the key of a forbidden map, which must not look like a map that only lacks one.
+	const isAvailable = definition => !keyOf(definition) || Boolean(keys[keyOf(definition)]) || isForbidden(definition);
 	const isOffline = definition => Boolean(options.cachesTiles && providerOf(definition).offline && definition.name === OPENFREEMAP_NAME);
 	const urlOf = definition => fillUrl(definition.url, {
 		key: keys[keyOf(definition)],
@@ -105,6 +122,7 @@ export const createBasemapCatalog = (options = {}) => {
 		logo: providerOf(definition).logo,
 		requires: keyOf(definition),
 		usesOwnKey: Boolean(options.ownKeys?.includes(keyOf(definition))),
+		forbidden: isForbidden(definition),
 		offline: isOffline(definition),
 		onlineOnly: isOnlineOnly(definition),
 	}));

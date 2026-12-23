@@ -13,10 +13,10 @@
 	},
 	"search": {
 		"placeholder": "Szukaj węzłów...",
-		"placeholderWithPlaces": "Węzeł, klucz, miejscowość lub współrzędne...",
+		"placeholderWithPlaces": "Węzeł, klucz, miejsce lub współrzędne...",
 		"fieldAriaLabel": "Szukaj węzła lub miejsca",
 		"resultsAriaLabel": "Wyniki wyszukiwania",
-		"shiftHint": "Możesz też wkleić klucz publiczny węzła lub współrzędne. Wciśnij Shift, aby przejść od razu do wyszukiwania.",
+		"shiftHint": "Możesz też wkleić klucz publiczny węzła lub współrzędne. Naciśnij Shift, aby od razu przejść do pola wyszukiwania.",
 		"coordinates": "Współrzędne",
 		"places": "Miejsca",
 		"placesSource": "Photon, © OpenStreetMap",

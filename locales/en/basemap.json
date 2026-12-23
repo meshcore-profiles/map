@@ -4,10 +4,10 @@
 		"flat": "2D map",
 		"globe": "Globe",
 		"terrain": "3D terrain",
-		"hint": "Drag with the right mouse button or two fingers to turn or tilt the map.",
-		"northTooltip": "Turn the map north up. Click again to see it from straight above.",
+		"hint": "To rotate or tilt the map, drag with two fingers or hold down the right mouse button and drag.",
+		"northTooltip": "Click to rotate the map so north is at the top. If the map already faces north, clicking resets the tilt.",
 		"relief": "Terrain relief",
-		"reliefTooltip": "This setting is remembered separately for each view. On the 2D map it works only with street maps.",
+		"reliefTooltip": "This setting is saved separately for each view. In 2D, it only works on street maps.",
 		"failed": "Terrain relief failed to load. The map still works without it."
 	},
 	"change": "Change map",
@@ -17,14 +17,17 @@
 	"unavailable": "unavailable",
 	"fallback_one": "The {{failed}} map is unavailable: {{reason}}. Showing {{fallback}} instead.",
 	"fallback_other": "The {{failed}} maps are unavailable: {{reason}}. Showing {{fallback}} instead.",
+	"forbidden_one": "The {{failed}} map is not available in your country. Showing {{fallback}} instead.",
+	"forbidden_other": "The {{failed}} maps are not available in your country. Showing {{fallback}} instead.",
 	"using": "The {{failed}} map is unavailable: {{reason}}. Showing {{active}} instead.",
 	"allFailed": "No map could be loaded: {{reason}}.",
-	"webglRequired": "This browser can't show the map because WebGL 2 is not available. Turn on hardware acceleration in the settings or update the browser.",
+	"webglRequired": "The map requires WebGL 2, which is unavailable in this browser. Turn on hardware acceleration in your browser settings or update to the latest browser version.",
 	"failure": {
 		"denied": "the server denied access (HTTP {{status}})",
 		"limit": "too many requests (HTTP 429), the limit has probably been reached",
 		"server": "server error (HTTP {{status}})",
 		"network": "no connection to the server",
+		"country": "the provider does not offer it in your country",
 		"unknown": "no valid response (possibly due to a request limit or a connection problem)",
 		"publicKey": {
 			"denied": "the public API key was rejected (HTTP {{status}}), possibly because its quota is exhausted",
@@ -61,7 +64,7 @@
 		"CartoDB Dark": "Dark street map from CARTO. Needs an API key; the free tier covers 5 million tile requests a month for non-commercial use and 1 million for commercial use, shared by all of a customer's keys.",
 		"CartoDB Positron": "Light, minimalist street map from CARTO. Needs an API key; the free tier covers 5 million tile requests a month for non-commercial use and 1 million for commercial use, shared by all of a customer's keys.",
 		"OpenStreetMap": "Standard OpenStreetMap map from the official tile server. A best-effort service for interactive viewing: no bulk downloads or prefetching, and heavy use may be blocked.",
-		"Esri Hybrid": "Esri satellite imagery with boundaries and place labels overlaid. Needs an ArcGIS API key (free monthly tier). Esri's terms do not allow storing its map data, so it is meant for online use. Using it, you have to follow the ArcGIS Location Platform agreement.",
+		"Esri Hybrid": "Esri satellite imagery with boundaries and place labels overlaid. Needs an ArcGIS API key (free monthly tier). Works online only, because Esri does not allow saving its maps for offline use. Using it, you have to follow the ArcGIS Location Platform agreement.",
 		"OpenTopoMap": "Topographic map served by a community server with limited bandwidth. Avoid generating heavy traffic.",
 		"MapTiler Outdoor": "MapTiler outdoor map with roads, trails and topographic information. Requires an API key. The free plan is for non-commercial use, has a monthly quota and allows only temporary caching.",
 		"MapTiler Hybrid": "MapTiler satellite imagery with boundaries and local place labels overlaid. Requires an API key. The free plan is for non-commercial use, has a monthly quota and allows only temporary caching.",
@@ -73,7 +76,7 @@
 		"VersaTiles Dark": "Dark street map using the VersaTiles Colorful Dark style.",
 		"MapTiler Topo": "Topographic map with contour lines. Requires a MapTiler API key.",
 		"MapTiler Topo Dark": "Dark topographic map with contour lines. Requires a MapTiler API key.",
-		"OpenTopoMap Vector (Europe)": "Vector map of Europe with hillshading and elevation colors. No coverage outside Europe."
+		"OpenTopoMap Vector (Europe)": "Vector map with hillshading and color-coded elevation. Covers Europe only."
 	},
 	"sources": "Sources",
 	"attribution": {

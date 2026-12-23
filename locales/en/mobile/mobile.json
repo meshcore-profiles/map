@@ -94,7 +94,7 @@
 			"CartoDB Dark": "Dark street map. Requires an API key.",
 			"CartoDB Positron": "Light, minimalist street map. Requires an API key.",
 			"OpenTopoMap": "Community-driven topographic map.",
-			"OpenTopoMap Vector (Europe)": "European map with hillshading and elevation colors. No coverage outside Europe.",
+			"OpenTopoMap Vector (Europe)": "Map with hillshading and color-coded elevation. Covers Europe only.",
 			"MapTiler Outdoor": "Outdoor map with trails. Requires an API key. The free plan is for non-commercial use only.",
 			"CyclOSM": "Community-driven cycling map.",
 			"Humanitarian OSM": "Community-driven map designed to support humanitarian efforts.",

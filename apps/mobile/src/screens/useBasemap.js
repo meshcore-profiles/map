@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useEffectEvent, useMemo, useRef, useState } from 'react';
 import { AppState } from 'react-native';
-import { basemapFailureKey, basemapRetryDelay, ESRI_HYBRID_NAME, failuresByName, isPublicKeyFailure, mergeApiKeys, OPENFREEMAP_NAME, resolveBasemap, withBasemapFailure, withoutBasemapFailure } from '@meshcore-map/core/basemaps';
+import { basemapFailureKey, basemapRetryDelay, ESRI_HYBRID_NAME, failuresByName, FORBIDDEN_STATUS, isPublicKeyFailure, mergeApiKeys, OPENFREEMAP_NAME, resolveBasemap, withBasemapFailure, withoutBasemapFailure } from '@meshcore-map/core/basemaps';
 import { localizeMapStyle } from '@meshcore-map/core/map-language';
 import { isRefusal, loadWithSavedCopy } from '@meshcore-map/core/saved-fallback';
 import { SITES, toMaplibreZoomLimits } from '@meshcore-map/core/sites';
@@ -33,7 +33,7 @@ const fetchStyle = async (url, options) => {
 const loadUnstoredStyle = async ({ provider, url }) => {
 	const style = await fetchStyle(url, { noStore: true });
 
-	return toUnstoredStyle(provider === 'esri' ? tidyEsriStyle(style) : style, { glyphs: GLYPHS_URL, loadDocument: source => fetchMapDocument(source, { noStore: true }) });
+	return toUnstoredStyle(provider === 'esri' ? tidyEsriStyle(style) : style, { glyphs: provider === 'maptiler' ? null : GLYPHS_URL, loadDocument: source => fetchMapDocument(source, { noStore: true }) });
 };
 
 // A copy is saved with its address, which changes with the key, the region and, for some maps, the language. Earlier versions saved the bare style.
@@ -112,7 +112,8 @@ export const useBasemap = ({ config, settings, update, enabled = true }) => {
 	// With saved areas OpenFreeMap is drawn with the style they were saved with, which needs no request.
 	const offlineAreas = useOfflineAreas();
 	const savedStyle = active === OPENFREEMAP_NAME ? offlineAreas.style : null;
-	const url = !savedStyle && typeof activeBasemap.style === 'string' ? activeBasemap.style : null;
+	const { forbidden } = activeBasemap;
+	const url = !savedStyle && !forbidden && typeof activeBasemap.style === 'string' ? activeBasemap.style : null;
 
 	const failureText = useCallback((name, status) => t(basemapFailureKey(basemaps, name, status), { status }), [basemaps, t]);
 	const describeFailure = useCallback(name => failures[name] ? failureText(name, failures[name].status) : null, [failures, failureText]);
@@ -129,6 +130,11 @@ export const useBasemap = ({ config, settings, update, enabled = true }) => {
 		announced.current.add(name);
 		const reason = failureText(name, status);
 		const { active: fallback } = resolveBasemap({ catalog: basemaps, selected, failures: failuresByName(basemaps, next) });
+		if (status === FORBIDDEN_STATUS && fallback !== name) {
+			showToast(t('basemap:forbidden', { count: 1, failed: name, fallback }), { status: 'info', group: 'basemap' });
+			return;
+		}
+
 		const summary = fallback === name ? t('basemap:allFailed', { reason }) : t('basemap:fallback', { count: 1, failed: name, reason, fallback });
 		const path = [t('settings:title'), t('mobile:settings.advanced'), t('settings:apiKeys.label')].join(' > ');
 		const message = isPublicKeyFailure(basemaps, name, status) ? `${summary} ${t('basemap:ownKeyHint', { path })}` : summary;
@@ -156,6 +162,10 @@ export const useBasemap = ({ config, settings, update, enabled = true }) => {
 		setChoice(name ?? undefined);
 		if (name === null) update({ basemap: null });
 	}, [basemaps, retry, update]);
+
+	useEffect(() => {
+		if (enabled && forbidden) fail(active, FORBIDDEN_STATUS);
+	}, [enabled, forbidden, active, fail]);
 
 	// The map fails like any other, though its saved style was shown in the meantime. By then the address may belong to no map any more.
 	const refuseLate = useEffectEvent((name, address, status) => {
@@ -232,7 +242,7 @@ export const useBasemap = ({ config, settings, update, enabled = true }) => {
 	const localKey = useMemo(() => typeof activeBasemap.style === 'string' ? null : JSON.stringify(activeBasemap.style), [activeBasemap.style]);
 	const localStyle = useMemo(() => localKey && JSON.parse(localKey), [localKey]);
 	// Nothing is shown until it is known whether there are saved areas: the map would otherwise start with a style it then has to replace.
-	const readyStyle = offlineAreas.loaded ? savedStyle ?? (url ? fetched[url] ?? null : localStyle) : null;
+	const readyStyle = offlineAreas.loaded && !forbidden ? savedStyle ?? (url ? fetched[url] ?? null : localStyle) : null;
 
 	useEffect(() => {
 		if (!choice || active !== choice || !readyStyle) return;

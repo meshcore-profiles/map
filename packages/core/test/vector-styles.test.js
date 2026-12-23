@@ -29,7 +29,7 @@ test('an unstored style leaves the native map nothing but volatile tiles to ask 
 	});
 
 	assert.deepEqual(asked, ['https://provider.test/labels/VectorTileServer/']);
-	assert.deepEqual(result.sources.imagery, { type: 'raster', tiles: ['https://provider.test/{z}/{y}/{x}'], maxzoom: 18, volatile: true });
+	assert.deepEqual(result.sources.imagery, { type: 'raster', tiles: ['https://provider.test/{z}/{y}/{x}'], attribution: 'x', maxzoom: 18, volatile: true });
 	assert.deepEqual(result.sources.labels, { type: 'vector', tiles: ['https://provider.test/labels/VectorTileServer/tile/{z}/{y}/{x}.pbf'], maxzoom: 19, volatile: true });
 	assert.equal('sprite' in result, false);
 	assert.equal(result.glyphs, 'https://fonts.test/{fontstack}/{range}.pbf');
@@ -39,10 +39,20 @@ test('an unstored style leaves the native map nothing but volatile tiles to ask 
 	assert.deepEqual(result.layers[2].layout, { 'text-field': '{name}', 'text-font': ['Noto Sans Bold'] });
 });
 
+test('without replacement fonts an unstored style keeps the look of its provider', async () => {
+	const result = await toUnstoredStyle(style, { glyphs: null, loadDocument: async () => ({ tiles: ['https://provider.test/{z}/{x}/{y}.pbf'] }) });
+
+	assert.ok(Object.values(result.sources).every(source => source.volatile && source.tiles.length));
+	assert.deepEqual({ ...result, sources: null }, { ...style, sources: null });
+});
+
 test('a source without tiles fails instead of being left for the native map to fetch and store', async () => {
 	await assert.rejects(toUnstoredStyle(style, { glyphs: '', loadDocument: async () => ({}) }), /lists no tiles/);
 });
 
 test('the Esri data credits are those of the style sources, each once', () => {
+	const tidied = tidyEsriStyle({ layers: [], sources: { a: { attribution: 'Esri', copyrightText: 'old' }, b: { copyrightText: 'Vantor' }, c: { copyrightText: '' } } });
+	assert.deepEqual(esriSourceCredits(tidied), ['Esri', 'Vantor']);
+	assert.deepEqual(tidied.sources.c, {});
 	assert.deepEqual(esriSourceCredits({ sources: { a: { attribution: 'Esri' }, b: { attribution: 'Esri' }, c: {}, d: { attribution: 'TomTom' } } }), ['Esri', 'TomTom']);
 });

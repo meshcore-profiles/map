@@ -34,11 +34,11 @@
 	},
 	"dockedHeader": {
 		"label": "Pin the bar to the top of the page",
-		"desc": "The bar takes the full width of the window and sits against its top edge instead of floating over the map."
+		"desc": "The bar spans the full width of the window along the top edge."
 	},
 	"hideCounts": {
 		"label": "Hide node counts in the bar",
-		"desc": "Leaves more room for the search, especially on a phone."
+		"desc": "Frees up space for the search box, especially on phones."
 	},
 	"accent": {
 		"label": "Accent color",
@@ -73,11 +73,11 @@
 	},
 	"showScale": {
 		"label": "Show map scale",
-		"desc": "A bar in the bottom-left corner that shows how many meters or kilometers on the ground its length covers. On a tilted map, it applies to the center of the screen."
+		"desc": "The scale bar in the lower-left corner shows distance in meters or kilometers. When the map is tilted, it shows the scale at the center of the screen."
 	},
 	"showNodeNames": {
 		"label": "Show node names",
-		"desc": "Names next to node icons, visible when the map is zoomed in and on the masts in the 3D terrain view. Names that would overlap are hidden."
+		"desc": "Node names appear next to icons when you zoom in and on masts in the 3D terrain view. Overlapping labels are hidden."
 	},
 	"showAddButton": {
 		"label": "Show add node button",

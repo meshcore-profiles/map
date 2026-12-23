@@ -2,10 +2,11 @@ import { Router } from 'express';
 import { LANGUAGES, langPath } from '../../../global/utils/languageResolver.js';
 import { createSitemap } from '../../../global/utils/sitemap.js';
 import { createRobots } from '../../../global/utils/robots.js';
+import { getSiteBasemaps } from '../utils/basemapConfig.js';
 
 const router = Router();
 
-router.get('/', (req, res) => res.render('index.ejs'));
+router.get('/', (req, res) => res.render('index.ejs', { basemaps: getSiteBasemaps(req) }));
 if (process.env.NODE_ENV !== 'production') router.get('/test', (req, res) => res.render('test.ejs'));
 
 router.get('/robots.txt', createRobots({ allow: ['/api/v1/nodes', '/api/v1/radio-presets'], disallow: ['/api/'] }));

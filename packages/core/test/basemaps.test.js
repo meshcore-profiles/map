@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { BASEMAP_PRIORITY, MAP_PROVIDERS } from '../src/basemap-config.js';
-import { BASEMAP_CATEGORIES, BASEMAPS, basemapFailureKey, basemapFailureReason, basemapItemState, basemapPixelRatio, basemapRetryDelay, CARTO_DARK_NAME, createBasemapCatalog, ESRI_HYBRID_NAME, isPublicKeyFailure, MAPTILER_HYBRID_NAME, mergeApiKeys, normalizeBasemapSelection, OPENFREEMAP_NAME, OPENSTREETMAP_NAME, rasterTileUrls, resolveBasemap, sanitizeApiKey, sanitizeCustomApiKeys, withBasemapFailure, withoutBasemapFailure } from '../src/basemaps.js';
+import { BASEMAP_CATEGORIES, BASEMAPS, basemapFailureKey, basemapFailureReason, basemapItemState, basemapPixelRatio, basemapRetryDelay, CARTO_DARK_NAME, createBasemapCatalog, ESRI_HYBRID_NAME, FORBIDDEN_STATUS, forbiddenBasemaps, isPublicKeyFailure, MAPTILER_HYBRID_NAME, mergeApiKeys, normalizeBasemapSelection, OPENFREEMAP_NAME, OPENSTREETMAP_NAME, rasterTileUrls, resolveBasemap, sanitizeApiKey, sanitizeCustomApiKeys, withBasemapFailure, withoutBasemapFailure } from '../src/basemaps.js';
 
 test('basemap config: names are unique, categories and priorities exist, and only a cacheable map may be offered offline', () => {
 	const maps = Object.values(MAP_PROVIDERS).flatMap(provider => Object.values(provider.maps));
@@ -142,8 +142,9 @@ test('a client that keeps tiles stores nothing it may not keep: such maps are on
 	const cached = createBasemapCatalog({ ...options, cachesTiles: true });
 	assert.deepEqual([cached.byName(ESRI_HYBRID_NAME).onlineOnly, cached.byName(ESRI_HYBRID_NAME).offline], [true, false]);
 	assert.deepEqual([cached.byName(CARTO_DARK_NAME).onlineOnly, cached.byName(CARTO_DARK_NAME).offline], [true, false]);
-	assert.equal(cached.byName(MAPTILER_HYBRID_NAME).onlineOnly, false);
-	assert.deepEqual(cached.fallbackChain, [OPENFREEMAP_NAME, MAPTILER_HYBRID_NAME, OPENSTREETMAP_NAME, CARTO_DARK_NAME]);
+	assert.deepEqual([cached.byName(MAPTILER_HYBRID_NAME).onlineOnly, cached.byName(MAPTILER_HYBRID_NAME).offline], [true, false]);
+	assert.equal(cached.byName(OPENSTREETMAP_NAME).onlineOnly, false);
+	assert.deepEqual(cached.fallbackChain, [OPENFREEMAP_NAME, OPENSTREETMAP_NAME, MAPTILER_HYBRID_NAME, CARTO_DARK_NAME]);
 	assert.ok(createBasemapCatalog(options).basemaps.every(basemap => !basemap.onlineOnly));
 	assert.ok(cached.byName(MAPTILER_HYBRID_NAME));
 });
@@ -159,6 +160,26 @@ test('a failed map is explained by the status of the request that failed', () =>
 	assert.equal(basemapFailureReason(undefined, { requiresKey: true }), 'keyRejected');
 	assert.equal(basemapFailureReason(0, { requiresKey: true }), 'network');
 	assert.equal(basemapFailureReason(404, { requiresKey: true }), 'unknown');
+});
+
+test('a map forbidden where the visitor is stays listed, and says so instead of blaming the key', () => {
+	const forbidden = forbiddenBasemaps(['BY']);
+	const catalog = createBasemapCatalog({ esriApiKey: null, maptilerApiKey: 'abcdefgh', forbidden });
+	assert.equal(catalog.isMissingKey(ESRI_HYBRID_NAME), false);
+	assert.equal(catalog.listed.find(({ name }) => name === ESRI_HYBRID_NAME).disabled, false);
+
+	assert.deepEqual(forbidden, [ESRI_HYBRID_NAME]);
+	assert.equal(catalog.defaultName, ESRI_HYBRID_NAME);
+	assert.deepEqual(catalog.basemaps.filter(basemap => basemap.forbidden).map(({ name }) => name), forbidden);
+	assert.equal(basemapFailureKey(catalog, ESRI_HYBRID_NAME, FORBIDDEN_STATUS), 'basemap:failure.country');
+	assert.equal(isPublicKeyFailure(catalog, ESRI_HYBRID_NAME, FORBIDDEN_STATUS), false);
+});
+
+test('every order of preference has a map allowed in every country', () => {
+	const maps = Object.values(MAP_PROVIDERS).flatMap(provider => Object.values(provider.maps));
+	const everywhere = forbiddenBasemaps(maps.flatMap(map => map.forbiddenIn ?? []));
+
+	for (const names of Object.values(BASEMAP_PRIORITY)) assert.ok(names.some(name => !everywhere.includes(name)));
 });
 
 test('a failed map is retried less and less often, up to a limit', () => {

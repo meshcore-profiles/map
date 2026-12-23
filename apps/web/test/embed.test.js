@@ -10,6 +10,7 @@ const render = points => ejs.renderFile(VIEW, {
 	points,
 	modules,
 	cover: false,
+	basemaps: { forbidden: [] },
 	site: { theme: 'global' },
 	languageCode: 'en',
 	i18nBundle: {},

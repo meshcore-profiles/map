@@ -1,4 +1,4 @@
-import { basemapPixelRatio, createBasemapCatalog, ESRI_HYBRID_NAME, mergeApiKeys, rasterTileUrls } from '/core/basemaps.js';
+import { basemapPixelRatio, createBasemapCatalog, ESRI_HYBRID_NAME, FORBIDDEN_STATUS, mergeApiKeys, rasterTileUrls } from '/core/basemaps.js';
 import { localizeMapStyle } from '/core/map-language.js';
 import { toMaplibreZoomLimits } from '/core/sites.js';
 import { ESRI_POWERED_BY, esriSourceCredits, tidyEsriStyle } from '/core/vector-styles.js';
@@ -16,11 +16,7 @@ const mapLanguage = readMapLanguage() || window.MAP_CONFIG.mapLanguage || 'local
 
 // Names, URLs, default and fallback order are shared with the mobile app (packages/core/src/basemaps.js). Keys the visitor entered replace the server's.
 export const catalog = createBasemapCatalog({
-	...mergeApiKeys({
-		esriApiKey: window.MAP_CONFIG.esriApiKey,
-		cartoApiKey: window.MAP_CONFIG.cartoApiKey,
-		maptilerApiKey: window.MAP_CONFIG.maptilerApiKey,
-	}, loadCustomApiKeys()),
+	...mergeApiKeys(window.MAP_CONFIG.basemaps, loadCustomApiKeys()),
 	maptilerHybridMapId: window.MAP_CONFIG.maptilerHybridMapId,
 	mapLanguage,
 });
@@ -58,14 +54,20 @@ const loadEsriStyle = async url => {
 	return tidyEsriStyle(style);
 };
 
-const esriAttribution = style => `${ESRI_POWERED_BY} | ` +
-	`<details class="map-attribution-details"><summary>${escapeHtml(t('basemap:sources'))}</summary>` +
-	`<div class="map-attribution-sources">${esriSourceCredits(style).map(escapeHtml).join('<br>')}</div></details>`;
+// Esri requires the names of its sources to be visible at all times; only what does not fit in the line may wait for a click.
+const esriAttribution = (style, name) => {
+	const credits = esriSourceCredits(style).map(escapeHtml);
+	if (!credits.length) return attributions[name];
+
+	return `${ESRI_POWERED_BY} | ` +
+		`<details class="map-attribution-details"><summary>${escapeHtml(t('basemap:sources'))}: ${credits.join(', ')}</summary>` +
+		`<div class="map-attribution-sources">${credits.join('<br>')}</div></details>`;
+};
 
 const loadVectorStyle = async ({ name, url }) => {
 	if (name === ESRI_HYBRID_NAME) {
 		const style = await loadEsriStyle(url);
-		return { style, attribution: esriAttribution(style) };
+		return { style, attribution: esriAttribution(style, name) };
 	}
 
 	const style = await fetchStyleJson(url);
@@ -74,12 +76,17 @@ const loadVectorStyle = async ({ name, url }) => {
 
 const vectorStyles = new Map();
 
-export const needsStyleDownload = name => catalog.byName(name)?.group === 'vector' && !vectorStyles.has(name);
+export const needsStyleDownload = name => {
+	const { group, forbidden } = catalog.byName(name) ?? {};
+
+	return group === 'vector' && !forbidden && !vectorStyles.has(name);
+};
 
 // What showing a map takes: { style, attribution, maxZoom }. A downloaded style is kept, one that failed is asked for again.
 export const loadBasemap = async name => {
 	const basemap = catalog.byName(name);
 	const { maxZoom } = basemap;
+	if (basemap.forbidden) throw Object.assign(new Error(`Base map "${name}" is not allowed in this country`), { status: FORBIDDEN_STATUS });
 	if (basemap.group === 'tiles') return { style: rasterStyle(basemap), attribution: attributions[name], maxZoom };
 
 	if (!vectorStyles.has(name)) vectorStyles.set(name, loadVectorStyle(basemap));

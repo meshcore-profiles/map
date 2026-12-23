@@ -37,8 +37,8 @@
 		"desc": "Pasek zajmuje całą szerokość okna i przylega do jego górnej krawędzi, zamiast unosić się nad mapą."
 	},
 	"hideCounts": {
-		"label": "Ukryj liczby węzłów na pasku",
-		"desc": "Zostawia więcej miejsca na wyszukiwarkę, zwłaszcza na telefonie."
+		"label": "Ukryj liczniki węzłów na pasku",
+		"desc": "Na pasku zostanie więcej miejsca na wyszukiwarkę, zwłaszcza na telefonie."
 	},
 	"accent": {
 		"label": "Kolor akcentu",
@@ -73,11 +73,11 @@
 	},
 	"showScale": {
 		"label": "Pokaż podziałkę mapy",
-		"desc": "Linijka w lewym dolnym rogu, która pokazuje, ile metrów lub kilometrów w terenie ma odcinek tej długości. Na pochylonej mapie dotyczy środka ekranu."
+		"desc": "Podziałka w lewym dolnym rogu pokazuje odległość w metrach lub kilometrach. Przy nachylonej mapie wskazuje skalę na środku ekranu."
 	},
 	"showNodeNames": {
 		"label": "Pokaż nazwy węzłów",
-		"desc": "Nazwy przy ikonach węzłów, widoczne po przybliżeniu mapy i na masztach w widoku terenu 3D. Nazwy, które by się nakładały, są ukrywane."
+		"desc": "Po przybliżeniu mapy nazwy pojawiają się przy ikonach węzłów, a w widoku terenu 3D na masztach. Etykiety, które na siebie nachodzą, są ukrywane."
 	},
 	"showAddButton": {
 		"label": "Pokaż przycisk dodawania węzła",

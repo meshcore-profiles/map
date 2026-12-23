@@ -4,11 +4,11 @@
 		"flat": "Mapa 2D",
 		"globe": "Globus",
 		"terrain": "Teren 3D",
-		"hint": "Przeciągnij prawym przyciskiem myszy lub dwoma palcami, aby obrócić albo pochylić mapę.",
-		"northTooltip": "Ustaw mapę północą do góry. Kliknij ponownie, aby spojrzeć na nią prosto z góry.",
+		"hint": "Aby obrócić lub pochylić mapę, przeciągnij ją dwoma palcami lub z wciśniętym prawym przyciskiem myszy.",
+		"northTooltip": "Kliknij, aby ustawić mapę północą do góry. Jeśli mapa jest już tak ustawiona, kliknięcie wyzeruje jej nachylenie.",
 		"relief": "Ukształtowanie terenu",
-		"reliefTooltip": "Ustawienie jest zapamiętywane osobno dla każdego widoku. Na mapie 2D działa tylko z mapami ulicznymi.",
-		"failed": "Nie udało się wczytać ukształtowania terenu. Mapa działa dalej bez niego."
+		"reliefTooltip": "Każdy widok zapamiętuje to ustawienie osobno. W widoku 2D opcja działa tylko na mapach ulicznych.",
+		"failed": "Nie udało się wczytać danych o ukształtowaniu terenu. Nadal możesz korzystać z mapy."
 	},
 	"change": "Zmień mapę",
 	"default": "Domyślna",
@@ -19,14 +19,19 @@
 	"fallback_few": "Mapy {{failed}} są niedostępne: {{reason}}. Wyświetlamy {{fallback}}.",
 	"fallback_many": "Mapy {{failed}} są niedostępne: {{reason}}. Wyświetlamy {{fallback}}.",
 	"fallback_other": "Mapy {{failed}} są niedostępne: {{reason}}. Wyświetlamy {{fallback}}.",
+	"forbidden_one": "Mapa {{failed}} nie jest dostępna w Twoim kraju. Wyświetlamy {{fallback}}.",
+	"forbidden_few": "Mapy {{failed}} nie są dostępne w Twoim kraju. Wyświetlamy {{fallback}}.",
+	"forbidden_many": "Mapy {{failed}} nie są dostępne w Twoim kraju. Wyświetlamy {{fallback}}.",
+	"forbidden_other": "Mapy {{failed}} nie są dostępne w Twoim kraju. Wyświetlamy {{fallback}}.",
 	"using": "Mapa {{failed}} jest niedostępna: {{reason}}. Wyświetlamy {{active}}.",
 	"allFailed": "Nie udało się wczytać żadnej mapy: {{reason}}.",
-	"webglRequired": "Ta przeglądarka nie może wyświetlić mapy, ponieważ nie udostępnia WebGL 2. Włącz akcelerację sprzętową w ustawieniach lub zaktualizuj przeglądarkę.",
+	"webglRequired": "Nie można wyświetlić mapy, ponieważ WebGL 2 jest niedostępny. Włącz akcelerację sprzętową w ustawieniach przeglądarki lub ją zaktualizuj do najnowszej wersji.",
 	"failure": {
 		"denied": "serwer odmówił dostępu (HTTP {{status}})",
 		"limit": "zbyt wiele zapytań (HTTP 429), prawdopodobnie osiągnięto limit",
 		"server": "błąd serwera (HTTP {{status}})",
 		"network": "brak połączenia z serwerem",
+		"country": "dostawca nie udostępnia jej w Twoim kraju",
 		"unknown": "brak poprawnej odpowiedzi (możliwy limit lub problem z połączeniem)",
 		"publicKey": {
 			"denied": "publiczny klucz API został odrzucony (HTTP {{status}}), możliwe, że osiągnięto jego limit",
@@ -63,7 +68,7 @@
 		"CartoDB Dark": "Ciemna mapa uliczna CARTO. Wymaga klucza API. Darmowy plan obejmuje miesięcznie 5 mln żądań kafelków przy użytku niekomercyjnym i 1 mln przy komercyjnym. Limit jest wspólny dla wszystkich kluczy danego klienta.",
 		"CartoDB Positron": "Jasna, minimalistyczna mapa uliczna CARTO. Wymaga klucza API. Darmowy plan obejmuje miesięcznie 5 mln żądań kafelków przy użytku niekomercyjnym i 1 mln przy komercyjnym. Limit jest wspólny dla wszystkich kluczy danego klienta.",
 		"OpenStreetMap": "Standardowa mapa OpenStreetMap z oficjalnego serwera kafelków. Służy do interaktywnego przeglądania, bez gwarancji dostępności. Masowe pobieranie i pobieranie na zapas są niedozwolone, a intensywne korzystanie z usługi może skutkować blokadą.",
-		"Esri Hybrid": "Zdjęcia satelitarne Esri z nałożonymi granicami i nazwami miejsc. Wymaga klucza API ArcGIS (darmowy miesięczny limit). Regulamin Esri nie pozwala przechowywać jej danych mapowych, dlatego mapa jest przeznaczona do użytku online. Korzystając z niej, musisz przestrzegać umowy ArcGIS Location Platform.",
+		"Esri Hybrid": "Zdjęcia satelitarne Esri z nałożonymi granicami i nazwami miejsc. Wymaga klucza API ArcGIS (darmowy miesięczny limit). Działa tylko online, bo Esri nie pozwala zapisywać map do użytku bez internetu. Korzystając z niej, musisz przestrzegać umowy ArcGIS Location Platform.",
 		"OpenTopoMap": "Mapa topograficzna udostępniana przez serwer społecznościowy o ograniczonej przepustowości. Należy unikać generowania dużego ruchu.",
 		"MapTiler Outdoor": "Mapa terenowa MapTiler z drogami, szlakami i informacjami topograficznymi. Wymaga klucza API. Darmowy plan jest przeznaczony do użytku niekomercyjnego, ma miesięczny limit i pozwala jedynie na tymczasowe przechowywanie danych w pamięci podręcznej.",
 		"MapTiler Hybrid": "Zdjęcia satelitarne MapTiler z nałożonymi granicami i lokalnymi nazwami miejsc. Wymaga klucza API. Darmowy plan jest przeznaczony do użytku niekomercyjnego, ma miesięczny limit i pozwala jedynie na tymczasowe przechowywanie danych w pamięci podręcznej.",
@@ -75,7 +80,7 @@
 		"VersaTiles Dark": "Ciemna mapa uliczna VersaTiles w stylu Colorful Dark.",
 		"MapTiler Topo": "Mapa topograficzna z poziomicami. Wymaga klucza MapTiler.",
 		"MapTiler Topo Dark": "Ciemna mapa topograficzna z poziomicami. Wymaga klucza MapTiler.",
-		"OpenTopoMap Vector (Europe)": "Mapa wektorowa Europy z cieniowaniem i kolorami wysokości. Poza Europą brak danych."
+		"OpenTopoMap Vector (Europe)": "Mapa wektorowa z cieniowaną rzeźbą terenu i wysokością oznaczoną kolorami. Obejmuje tylko Europę."
 	},
 	"sources": "Źródła",
 	"attribution": {

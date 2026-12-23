@@ -35,7 +35,11 @@ html, body, #map {
 }
 
 .map-attribution-details summary {
-	display: inline;
+	display: inline-block;
+	max-width: min(480px, calc(100vw - 130px));
+	overflow: hidden;
+	text-overflow: ellipsis;
+	vertical-align: bottom;
 	list-style: none;
 	cursor: pointer;
 	color: var(--blue-bright);

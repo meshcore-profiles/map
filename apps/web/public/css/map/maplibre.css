@@ -126,7 +126,12 @@
 }
 
 .map-attribution-details summary {
-	display: inline;
+	display: inline-block;
+	max-width: min(640px, calc(100vw - 130px));
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+	vertical-align: bottom;
 	list-style: none;
 	cursor: pointer;
 	color: var(--red-bright);

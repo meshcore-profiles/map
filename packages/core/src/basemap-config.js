@@ -1,3 +1,5 @@
+const US_EMBARGOED = ['CU', 'IR', 'KP', 'SY', 'UA-09', 'UA-14', 'UA-40', 'UA-43'];
+
 export const MAP_PROVIDERS = {
 	osm: {
 		name: 'OpenStreetMap',
@@ -72,7 +74,7 @@ export const MAP_PROVIDERS = {
 
 	esri: {
 		name: 'Esri',
-		terms: 'https://www.esri.com/legal/scope-of-use',
+		terms: 'https://www.esri.com/content/dam/esrisites/en-us/media/legal/platform/platform-legal.pdf',
 		hosts: ['arcgis.com'],
 		permanentCache: false,
 		offline: false,
@@ -81,6 +83,7 @@ export const MAP_PROVIDERS = {
 		maps: {
 			hybrid: {
 				name: 'Esri Hybrid',
+				forbiddenIn: [...US_EMBARGOED, 'BY', 'RU'],
 				category: 'satellite',
 				group: 'vector',
 				maxZoom: 18,
@@ -120,7 +123,7 @@ export const MAP_PROVIDERS = {
 		name: 'MapTiler',
 		terms: 'https://www.maptiler.com/terms/cloud/',
 		hosts: ['maptiler.com'],
-		permanentCache: true,
+		permanentCache: false,
 		offline: false,
 		forbidsPrefetch: false,
 		apiKey: { id: 'maptilerApiKey', url: 'https://cloud.maptiler.com/account/keys' },
@@ -135,6 +138,7 @@ export const MAP_PROVIDERS = {
 		maps: {
 			hybrid: {
 				name: 'MapTiler Hybrid',
+				forbiddenIn: US_EMBARGOED,
 				category: 'satellite',
 				group: 'vector',
 				maxZoom: 20,
@@ -176,6 +180,7 @@ export const MAP_PROVIDERS = {
 		maps: {
 			positron: {
 				name: 'CartoDB Positron',
+				forbiddenIn: US_EMBARGOED,
 				category: 'maps',
 				group: 'tiles',
 				maxZoom: 20,
@@ -184,6 +189,7 @@ export const MAP_PROVIDERS = {
 			},
 			dark: {
 				name: 'CartoDB Dark',
+				forbiddenIn: US_EMBARGOED,
 				category: 'maps',
 				group: 'tiles',
 				maxZoom: 20,
@@ -224,6 +230,6 @@ export const MAP_PROVIDERS = {
 export const BASEMAP_CATEGORIES = ['maps', 'satellite', 'terrain', 'specialty'];
 
 export const BASEMAP_PRIORITY = {
-	web: ['Esri Hybrid', 'MapTiler Hybrid', 'CartoDB Dark', 'OpenStreetMap', 'OpenFreeMap'],
-	app: ['OpenFreeMap', 'MapTiler Hybrid', 'OpenStreetMap', 'CartoDB Dark'],
+	web: ['Esri Hybrid', 'MapTiler Hybrid', 'CartoDB Dark', 'OpenFreeMap', 'OpenStreetMap'],
+	app: ['OpenFreeMap', 'OpenStreetMap', 'MapTiler Hybrid', 'CartoDB Dark'],
 };

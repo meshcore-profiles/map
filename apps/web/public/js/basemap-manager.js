@@ -1,4 +1,4 @@
-import { BASEMAP_CATEGORIES, basemapFailureKey, basemapItemState, isPublicKeyFailure, normalizeBasemapSelection, resolveBasemap, withBasemapFailure } from '/core/basemaps.js';
+import { BASEMAP_CATEGORIES, basemapFailureKey, basemapItemState, FORBIDDEN_STATUS, isPublicKeyFailure, normalizeBasemapSelection, resolveBasemap, withBasemapFailure } from '/core/basemaps.js';
 import { basemapInfo, catalog, loadBasemap, needsStyleDownload, showBasemap } from './basemaps.js';
 import { t } from './i18n.js';
 import { readStored, removeStored, writeStored } from './storage.js';
@@ -98,14 +98,16 @@ export const initBasemapManager = ({ map, toggle, menu, closeMenu, startZoom, st
 		const { active } = state();
 		const reasons = names.map(name => failureReason(name, failures[name].status));
 		const reason = new Set(reasons).size === 1 ? reasons[0] : names.map((name, i) => `${name} - ${reasons[i]}`).join('; ');
+		const allForbidden = names.every(name => failures[name].status === FORBIDDEN_STATUS);
 		const summary = active === wanted
 			? t('basemap:allFailed', { reason })
-			: t('basemap:fallback', { count: names.length, failed: listFormat.format(names), reason, fallback: active });
+			: t(allForbidden ? 'basemap:forbidden' : 'basemap:fallback', { count: names.length, failed: listFormat.format(names), reason, fallback: active });
+		const status = allForbidden ? 'info' : 'error';
 		const suggestOwnKeys = names.some(name => isPublicKeyFailure(catalog, name, failures[name].status));
 		const message = suggestOwnKeys ? `${summary} ${t('basemap:ownKeyHint', { path: ownKeysPath() })}` : summary;
 
-		if (toast) updateToast(toast, message, { status: 'error' });
-		else showToast(message, { status: 'error' });
+		if (toast) updateToast(toast, message, { status });
+		else showToast(message, { status });
 	};
 
 	// Shows the active map; one that fails is recorded and the next is tried, so the visitor always ends up with a working map.
@@ -188,7 +190,11 @@ export const initBasemapManager = ({ map, toggle, menu, closeMenu, startZoom, st
 	function render() {
 		const { wanted, active, usingFallback } = state();
 
-		const fallbackText = usingFallback ? t('basemap:using', { active, failed: wanted, reason: failureReason(wanted, failures[wanted]?.status) }) : null;
+		const wantedStatus = failures[wanted]?.status;
+		const describeFallback = () => wantedStatus === FORBIDDEN_STATUS
+			? t('basemap:forbidden', { count: 1, failed: wanted, fallback: active })
+			: t('basemap:using', { active, failed: wanted, reason: failureReason(wanted, wantedStatus) });
+		const fallbackText = usingFallback ? describeFallback() : null;
 		const status = fallbackText ? `<li class="basemap-status" role="status">${escapeHtml(fallbackText)}</li>` : '';
 
 		const groups = BASEMAP_CATEGORIES.map(category => {
