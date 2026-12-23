@@ -2,6 +2,11 @@ name: Release
 
 on:
   workflow_dispatch:
+    inputs:
+      ios:
+        description: Add an unsigned IPA to the release
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -18,6 +23,6 @@ jobs:
     with:
       app-name: MeshCore Map
       slug: mcmap
-      ios: true
+      ios: ${{ inputs.ios }}
       check-android-cert: true
     secrets: inherit
