@@ -21,7 +21,7 @@ for (const [name, theme] of Object.entries(THEMES)) {
 }
 
 test('the red and indigo accents of the settings are the themes of the two sites', () => {
-	const css = readFileSync(new URL('../../../apps/web/public/css/components/appearance.css', import.meta.url), 'utf8');
+	const css = readFileSync(new URL('../../../apps/web/public/css/components/appearance.css', import.meta.url), 'utf8').replaceAll('\r\n', '\n');
 	for (const [accent, name] of [['red', 'poland'], ['indigo', 'global']]) {
 		const theme = readCssVariables(`themes/${name}`);
 		const rule = css.match(new RegExp(`:root\\[data-accent="${accent}"\\][^{]*\\{([^}]*)\\}`))[1];
