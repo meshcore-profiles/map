@@ -1,4 +1,15 @@
 {
+	"view": {
+		"label": "Widok mapy",
+		"flat": "Mapa 2D",
+		"globe": "Globus",
+		"terrain": "Teren 3D",
+		"hint": "Przeciągnij prawym przyciskiem myszy lub dwoma palcami, aby obrócić albo pochylić mapę.",
+		"northTooltip": "Ustaw mapę północą do góry. Kliknij ponownie, aby spojrzeć na nią prosto z góry.",
+		"relief": "Ukształtowanie terenu",
+		"reliefTooltip": "Ustawienie jest zapamiętywane osobno dla każdego widoku. Na mapie 2D działa tylko z mapami ulicznymi.",
+		"failed": "Nie udało się wczytać ukształtowania terenu. Mapa działa dalej bez niego."
+	},
 	"change": "Zmień mapę",
 	"default": "Domyślna",
 	"loading": "Wczytywanie mapy...",
@@ -35,8 +46,10 @@
 		"badge": "wymaga klucza API"
 	},
 	"categories": {
-		"maps": "Mapy",
-		"satellite": "Satelitarne"
+		"maps": "Uliczne",
+		"satellite": "Satelitarne",
+		"terrain": "Topograficzne",
+		"specialty": "Tematyczne"
 	},
 	"types": {
 		"tiles": "raster",
@@ -56,7 +69,13 @@
 		"MapTiler Hybrid": "Zdjęcia satelitarne MapTiler z nałożonymi granicami i lokalnymi nazwami miejsc. Wymaga klucza API. Darmowy plan jest przeznaczony do użytku niekomercyjnego, ma miesięczny limit i pozwala jedynie na tymczasowe przechowywanie danych w pamięci podręcznej.",
 		"CyclOSM": "Mapa rowerowa oparta na danych OpenStreetMap. Korzysta z serwera społecznościowego openstreetmap.fr, dlatego należy zachować umiarkowany poziom ruchu.",
 		"Humanitarian OSM": "Styl mapy OpenStreetMap opracowany przez HOT na potrzeby działań humanitarnych. Korzysta z serwera społecznościowego openstreetmap.fr, dlatego należy unikać generowania dużego ruchu.",
-		"OpenFreeMap": "Wektorowa mapa uliczna wyświetlana przez MapLibre. Bezpłatna, bez klucza API i bez deklarowanego limitu zapytań. Wymaga obsługi WebGL i może bardziej obciążać urządzenie."
+		"OpenFreeMap": "Wektorowa mapa uliczna wyświetlana przez MapLibre. Bezpłatna, bez klucza API i bez deklarowanego limitu zapytań. Wymaga obsługi WebGL i może bardziej obciążać urządzenie.",
+		"OpenFreeMap Dark": "Ciemna mapa uliczna OpenFreeMap dostępna online.",
+		"VersaTiles": "Jasna mapa uliczna VersaTiles w stylu Colorful.",
+		"VersaTiles Dark": "Ciemna mapa uliczna VersaTiles w stylu Colorful Dark.",
+		"MapTiler Topo": "Mapa topograficzna z poziomicami. Wymaga klucza MapTiler.",
+		"MapTiler Topo Dark": "Ciemna mapa topograficzna z poziomicami. Wymaga klucza MapTiler.",
+		"OpenTopoMap Vector (Europe)": "Mapa wektorowa Europy z cieniowaniem i kolorami wysokości. Poza Europą brak danych."
 	},
 	"sources": "Źródła",
 	"attribution": {
@@ -69,6 +88,12 @@
 		"MapTiler Hybrid": "Kafelki: &copy; <a href=\"https://www.maptiler.com/copyright\">MapTiler</a> &copy; <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>",
 		"CyclOSM": "Kafelki: &copy; <a href=\"https://www.cyclosm.org\">CyclOSM</a> &copy; <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>",
 		"Humanitarian OSM": "Kafelki: &copy; <a href=\"https://www.hotosm.org\">HOT</a> &copy; <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>",
-		"OpenFreeMap": "Kafelki: &copy; <a href=\"https://openfreemap.org\">OpenFreeMap</a> &copy; <a href=\"https://www.openmaptiles.org\">OpenMapTiles</a> Dane: &copy; <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>"
+		"OpenFreeMap": "Kafelki: &copy; <a href=\"https://openfreemap.org\">OpenFreeMap</a> &copy; <a href=\"https://www.openmaptiles.org\">OpenMapTiles</a> Dane: &copy; <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>",
+		"OpenFreeMap Dark": "Kafelki: &copy; <a href=\"https://openfreemap.org\">OpenFreeMap</a> &copy; <a href=\"https://www.openmaptiles.org\">OpenMapTiles</a> Dane: &copy; <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>",
+		"VersaTiles Dark": "<a href=\"https://versatiles.org/\">VersaTiles</a> | &copy; <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>, <a href=\"https://esa-worldcover.org/en/data-access\">ESA WorldCover 2021</a> (<a href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0</a>)",
+		"VersaTiles": "<a href=\"https://versatiles.org/\">VersaTiles</a> | &copy; <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>, <a href=\"https://esa-worldcover.org/en/data-access\">ESA WorldCover 2021</a> (<a href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0</a>)",
+		"MapTiler Topo Dark": "Kafelki: &copy; <a href=\"https://www.maptiler.com/copyright\">MapTiler</a> &copy; <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>",
+		"MapTiler Topo": "Kafelki: &copy; <a href=\"https://www.maptiler.com/copyright\">MapTiler</a> &copy; <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>",
+		"OpenTopoMap Vector (Europe)": "Zmodyfikowany styl &copy; <a href=\"https://opentopomap.org/about\">OpenTopoMap</a> (<a href=\"https://creativecommons.org/licenses/by-sa/3.0/\">CC BY-SA 3.0</a>) | &copy; <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>, <a href=\"https://mapterhorn.com/attribution/\">Mapterhorn</a>"
 	}
 }

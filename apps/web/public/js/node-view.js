@@ -41,6 +41,7 @@ export const initNodeView = ({ map, nodeLayer, onChange }) => {
 	// The popup always opens upward: panPopupIntoView makes the room, and one that turned around on the way would jump.
 	const popup = new Popup({ anchor: 'bottom', offset: POPUP_OFFSET, closeOnClick: false, focusAfterOpen: false, maxWidth: 'none', className: 'node-popup' });
 	let popupNode = null;
+	let popupMarker = null;
 	let openedNode = null;
 	let openToken = 0;
 
@@ -48,6 +49,18 @@ export const initNodeView = ({ map, nodeLayer, onChange }) => {
 		openedNode = null;
 		onChange(null);
 	};
+
+	// The icon may stand at the top of a mast, whose height follows the tilt of the map.
+	const liftPopup = () => {
+		if (!popupNode) return;
+
+		const element = popupMarker.getElement();
+		const { top, height } = element.getBoundingClientRect();
+		const iconTop = element.querySelector('svg').getBoundingClientRect().top;
+		popup.setOffset(Math.max(POPUP_OFFSET, Math.round(top + height / 2 - iconTop)));
+	};
+
+	map.on('moveend', liftPopup);
 
 	const setPopupWidth = width => map.getContainer().style.setProperty('--node-popup-width', `${width}px`);
 
@@ -97,10 +110,11 @@ export const initNodeView = ({ map, nodeLayer, onChange }) => {
 		}
 
 		popup.remove();
-		const marker = nodeLayer.reveal(node, () => popup.remove());
+		popupMarker = nodeLayer.reveal(node, () => popup.remove());
 		popupNode = node;
 		setPopupWidth(peekOwner(node.public_key) ? ownerPopupWidth() : POPUP_WIDTH);
-		popup.setHTML(getNodePopupHTML(node)).setLngLat(marker.getLngLat()).addTo(map);
+		popup.setHTML(getNodePopupHTML(node)).setLngLat(popupMarker.getLngLat()).addTo(map);
+		liftPopup();
 
 		requestAnimationFrame(() => {
 			if (!isShown()) return;
@@ -141,5 +155,12 @@ export const initNodeView = ({ map, nodeLayer, onChange }) => {
 		else showPopup(node, center);
 	};
 
-	return { show };
+	const close = () => {
+		popup.remove();
+		modal.close();
+		// Still waiting for its owner, so there was no popup to close.
+		if (openedNode) forget();
+	};
+
+	return { show, close };
 };

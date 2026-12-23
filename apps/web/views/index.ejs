@@ -27,6 +27,11 @@ const seo = buildSeo(locals); %>
 	<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,500;0,600;0,700;1,800&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
 	<link rel="stylesheet" href="/vendor/maplibre/maplibre-gl.css">
 	<%- include('partials/stylesheets.ejs', { theme: site.theme }) %>
+	<script nonce="<%= cspNonce %>">
+		try {
+			Object.assign(document.documentElement.dataset, JSON.parse(localStorage.getItem('appearance')));
+		} catch { /* storage unavailable */ }
+	</script>
 </head>
 <body>
 <main id="map"></main>
@@ -54,7 +59,7 @@ const seo = buildSeo(locals); %>
 	<span class="spacer" id="spacer-1"></span>
 	<form id="search-form">
 		<svg class="icon" id="search-icon" aria-hidden="true"><use href="/icons/icons.svg#search"></use></svg>
-		<input type="text" class="text-input" id="search-input" placeholder="<%= t('map:search.placeholder') %>" autocomplete="off">
+		<input type="text" class="text-input" id="search-input" placeholder="<%= t('map:search.placeholderWithPlaces') %>" autocomplete="off">
 		<button type="button" id="filter-toggle" title="<%= t('filters:toggleTooltip') %>" aria-label="<%= t('filters:toggleTooltip') %>" aria-expanded="false" aria-controls="node-filter">
 			<svg class="icon" aria-hidden="true"><use href="/icons/icons.svg#filter"></use></svg>
 			<span id="filter-active-dot" hidden></span>
@@ -167,7 +172,32 @@ const seo = buildSeo(locals); %>
 
 <ul id="search-results" class="node-results" hidden></ul>
 
-<ul id="basemap-menu" class="dropdown-menu" hidden></ul>
+<div id="map-menu" class="dropdown-menu" role="group" aria-labelledby="map-menu-name-text map-menu-place-text" hidden>
+	<div id="map-menu-header">
+		<% ['map-menu-name', 'map-menu-place'].forEach(id => { %>
+		<div id="<%= id %>" class="map-menu-row">
+			<span id="<%= id %>-text"></span>
+			<button type="button" class="copy-icon-btn"><svg class="icon" aria-hidden="true"><use href="/icons/icons.svg#copy"></use></svg></button>
+		</div>
+		<% }) %>
+	</div>
+	<% [['coverage', 'coverage', 'map:menu.coverage'], ['profileFrom', 'terrain', 'map:menu.profileFrom'], ['profileTo', 'map-pin', 'map:menu.profileTo'], ['removePin', 'trash', 'map:menu.removePin']].forEach(([action, icon, label]) => { %>
+	<button type="button" data-action="<%= action %>"><svg class="icon" aria-hidden="true"><use href="/icons/icons.svg#<%= icon %>"></use></svg><%= t(label) %></button>
+	<% }) %>
+</div>
+
+<div id="basemap-menu" class="dropdown-menu" hidden>
+	<div class="map-views" role="group" aria-label="<%= t('basemap:view.label') %>">
+		<button type="button" class="btn" data-view="flat" aria-pressed="true" disabled><%= t('basemap:view.flat') %></button>
+		<button type="button" class="btn" data-view="globe" aria-pressed="false" disabled><%= t('basemap:view.globe') %></button>
+		<button type="button" class="btn" data-view="terrain" aria-pressed="false" disabled><%= t('basemap:view.terrain') %></button>
+	</div>
+	<label class="map-relief" title="<%= t('basemap:view.reliefTooltip') %>">
+		<span><%= t('basemap:view.relief') %></span>
+		<input type="checkbox" role="switch" autocomplete="off" disabled>
+	</label>
+	<ul role="listbox" aria-label="<%= t('basemap:change') %>"></ul>
+</div>
 <% if (site.languageSwitcher === 'dropdown') { %>
 	<ul id="lang-menu" class="dropdown-menu" aria-label="<%= t('common:language') %>" hidden>
 		<% languages.forEach(l => { %><li><a href="<%= site.crossLinks?.[l.code] || langPath(l.code, '/') %>" lang="<%= l.code %>" <%- site.crossLinks?.[l.code] ? '' : `data-setlang="${l.code}" ` %><%- l.code === languageCode ? 'class="active" aria-current="true"' : '' %>><%= l.name %></a></li><% }); %>
@@ -175,6 +205,17 @@ const seo = buildSeo(locals); %>
 <% } %>
 
 <div id="fab-stack">
+	<button type="button" class="fab fab-secondary" id="map-compass" title="<%= t('basemap:view.northTooltip') %>" aria-label="<%= t('basemap:view.northTooltip') %>" hidden>
+		<svg viewBox="0 0 48 48" aria-hidden="true">
+			<g fill="none" stroke="currentColor" stroke-linecap="round">
+				<path stroke-width="1.8" d="M43 24h-4M24 43v-4M5 24h4"/>
+				<path stroke-width="1.2" opacity=".5" d="m37.4 10.6-1.8 1.8M37.4 37.4l-1.8-1.8M10.6 37.4l1.8-1.8M10.6 10.6l1.8 1.8"/>
+			</g>
+			<path class="compass-north" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M21.4 10.5v-6l5.2 6v-6"/>
+			<path class="compass-needle" d="M24 13.5 28.5 24h-9z"/>
+			<path fill="currentColor" opacity=".85" d="M24 34.5 19.5 24h9z"/>
+		</svg>
+	</button>
 	<button type="button" class="fab fab-secondary" id="terrain-toggle" title="<%= t('terrain:toggleTooltip') %>" aria-label="<%= t('terrain:toggleTooltip') %>">
 		<svg class="icon" aria-hidden="true"><use href="/icons/icons.svg#terrain"></use></svg>
 	</button>
@@ -288,7 +329,7 @@ const promo = site.playBanner
 		<aside class="settings-sidebar">
 			<div class="modal-title" id="settings-title"><%= t('settings:title') %></div>
 			<div class="settings-tabs" id="settings-tabs" role="tablist" aria-orientation="vertical" aria-label="<%= t('settings:tabs.ariaLabel') %>">
-				<% [{ id: 'general', icon: 'settings', }, { id: 'tools', icon: 'wrench', }, { id: 'maps', icon: 'layers', }, { id: 'data', icon: 'info', }].forEach((tab, i) => { %>
+				<% [{ id: 'general', icon: 'settings', }, { id: 'appearance', icon: 'palette', }, { id: 'tools', icon: 'wrench', }, { id: 'maps', icon: 'layers', }, { id: 'data', icon: 'info', }].forEach((tab, i) => { %>
 				<button type="button" class="settings-tab" role="tab" id="settings-tab-<%= tab.id %>" aria-controls="settings-pane-<%= tab.id %>" aria-selected="<%= i === 0 %>" tabindex="<%= i === 0 ? 0 : -1 %>">
 					<svg class="icon" aria-hidden="true"><use href="/icons/icons.svg#<%= tab.icon %>"></use></svg>
 					<span><%= t(`settings:tabs.${tab.id}.label`) %></span>
@@ -303,118 +344,144 @@ const promo = site.playBanner
 
 		<div class="settings-content">
 			<section class="settings-pane" role="tabpanel" id="settings-pane-general" aria-labelledby="settings-tab-general">
-				<h2 class="settings-pane-title"><%= t('settings:tabs.general.label') %></h2>
-				<p class="settings-pane-desc"><%= t('settings:tabs.general.desc') %></p>
-				<div class="settings-group-title"><%= t('settings:groups.view') %></div>
-				<div class="settings-card">
-					<div class="settings-row">
-						<div class="settings-row-text">
-							<label class="checkbox-label"><input type="checkbox" id="setting-remember-view" aria-describedby="setting-remember-view-desc"> <%= t('settings:rememberView.label') %></label>
-							<p class="setting-desc" id="setting-remember-view-desc"><%= t('settings:rememberView.desc') %></p>
-						</div>
+				<header class="settings-pane-header">
+					<h2 class="settings-pane-title"><%= t('settings:tabs.general.label') %></h2>
+					<p class="settings-pane-desc"><%= t('settings:tabs.general.desc') %></p>
+				</header>
+				<div class="settings-pane-body">
+					<div class="settings-group-title"><%= t('settings:groups.view') %></div>
+					<div class="settings-card">
+						<%- include('partials/setting-switch.ejs', { name: 'remember-view', key: 'rememberView' }) %>
 					</div>
-					<div class="settings-row">
-						<div class="settings-row-text">
-							<label class="checkbox-label"><input type="checkbox" id="setting-show-scale" aria-describedby="setting-show-scale-desc"> <%= t('settings:showScale.label') %></label>
-							<p class="setting-desc" id="setting-show-scale-desc"><%= t('settings:showScale.desc') %></p>
-						</div>
+					<div class="settings-group-title"><%= t('settings:groups.controls') %></div>
+					<div class="settings-card">
+						<%- include('partials/setting-switch.ejs', { name: 'close-filters-on-apply', key: 'closeFilters' }) %>
+						<%- include('partials/setting-switch.ejs', { name: 'haptics', key: 'haptics' }) %>
 					</div>
-					<div class="settings-row">
-						<div class="settings-row-text">
-							<label class="checkbox-label"><input type="checkbox" id="setting-show-add-button" aria-describedby="setting-show-add-button-desc"> <%= t('settings:showAddButton.label') %></label>
-							<p class="setting-desc" id="setting-show-add-button-desc"><%= t('settings:showAddButton.desc') %></p>
-						</div>
+					<div class="settings-group-title"><%= t('settings:groups.performance') %></div>
+					<div class="settings-card">
+						<%- include('partials/setting-switch.ejs', { name: 'potato-mode', key: 'potatoMode' }) %>
 					</div>
 				</div>
-				<div class="settings-group-title"><%= t('settings:groups.controls') %></div>
-				<div class="settings-card">
-					<div class="settings-row">
-						<div class="settings-row-text">
-							<label class="checkbox-label"><input type="checkbox" id="setting-close-filters-on-apply" checked aria-describedby="setting-close-filters-desc"> <%= t('settings:closeFilters.label') %></label>
-							<p class="setting-desc" id="setting-close-filters-desc"><%= t('settings:closeFilters.desc') %></p>
+			</section>
+
+			<section class="settings-pane" role="tabpanel" id="settings-pane-appearance" aria-labelledby="settings-tab-appearance" hidden>
+				<header class="settings-pane-header">
+					<h2 class="settings-pane-title"><%= t('settings:tabs.appearance.label') %></h2>
+					<p class="settings-pane-desc"><%= t('settings:tabs.appearance.desc') %></p>
+				</header>
+				<div class="settings-pane-body">
+					<div class="settings-group-title"><%= t('settings:groups.style') %></div>
+					<div class="settings-card">
+						<% const siteAccent = { poland: 'red', global: 'indigo' }[site.theme];
+						if (siteAccent) { %>
+						<div class="settings-row">
+							<div class="settings-row-label" id="setting-accent-label"><%= t('settings:accent.label') %></div>
+							<p class="setting-desc" id="setting-accent-desc"><%= t('settings:accent.desc') %></p>
+							<div class="accent-options" role="radiogroup" aria-labelledby="setting-accent-label" aria-describedby="setting-accent-desc">
+								<% [siteAccent, ...['red', 'orange', 'green', 'teal', 'blue', 'indigo', 'pink'].filter(accent => accent !== siteAccent)].forEach(accent => {
+								const label = accent === siteAccent ? t('settings:accent.default') : t(`settings:accent.${accent}`); %>
+								<input type="radio" name="accent" value="<%= accent === siteAccent ? '' : accent %>" data-appearance="accent" data-accent="<%= accent %>" title="<%= label %>" aria-label="<%= label %>">
+								<% }) %>
+							</div>
 						</div>
+						<% } %>
+						<div class="settings-row">
+							<label for="setting-corners" class="settings-row-label"><%= t('settings:corners.label') %></label>
+							<p class="setting-desc" id="setting-corners-desc"><%= t('settings:corners.desc') %></p>
+							<select class="date-input" id="setting-corners" data-appearance="corners" aria-describedby="setting-corners-desc">
+								<option value=""><%= t('settings:corners.rounded') %></option>
+								<option value="slight"><%= t('settings:corners.slight') %></option>
+								<option value="sharp"><%= t('settings:corners.sharp') %></option>
+							</select>
+						</div>
+						<%- include('partials/setting-switch.ejs', { name: 'solid-panels', key: 'solidPanels', appearance: 'panels', value: 'solid' }) %>
 					</div>
-					<div class="settings-row" id="setting-haptics-row">
-						<div class="settings-row-text">
-							<label class="checkbox-label"><input type="checkbox" id="setting-haptics" aria-describedby="setting-haptics-desc"> <%= t('settings:haptics.label') %></label>
-							<p class="setting-desc" id="setting-haptics-desc"><%= t('settings:haptics.desc') %></p>
-						</div>
+					<div class="settings-group-title"><%= t('settings:groups.header') %></div>
+					<div class="settings-card">
+						<%- include('partials/setting-switch.ejs', { name: 'docked-header', key: 'dockedHeader', appearance: 'header', value: 'docked' }) %>
+						<%- include('partials/setting-switch.ejs', { name: 'hide-counts', key: 'hideCounts', appearance: 'counts', value: 'hidden' }) %>
 					</div>
-				</div>
-				<div class="settings-group-title"><%= t('settings:groups.performance') %></div>
-				<div class="settings-card">
-					<div class="settings-row">
-						<div class="settings-row-text">
-							<label class="checkbox-label"><input type="checkbox" id="setting-potato-mode" aria-describedby="setting-potato-mode-desc"> <%= t('settings:potatoMode.label') %></label>
-							<p class="setting-desc" id="setting-potato-mode-desc"><%= t('settings:potatoMode.desc') %></p>
-						</div>
+					<div class="settings-group-title"><%= t('settings:groups.onMap') %></div>
+					<div class="settings-card">
+						<%- include('partials/setting-switch.ejs', { name: 'show-node-names', key: 'showNodeNames' }) %>
+						<%- include('partials/setting-switch.ejs', { name: 'show-scale', key: 'showScale' }) %>
+						<%- include('partials/setting-switch.ejs', { name: 'show-add-button', key: 'showAddButton' }) %>
 					</div>
 				</div>
 			</section>
 
 			<section class="settings-pane" role="tabpanel" id="settings-pane-tools" aria-labelledby="settings-tab-tools" hidden>
-				<h2 class="settings-pane-title"><%= t('settings:tabs.tools.label') %></h2>
-				<p class="settings-pane-desc"><%= t('settings:tabs.tools.desc') %></p>
-				<div class="settings-card">
-					<div class="settings-row settings-row-stack">
-						<label for="setting-coverage-style" class="settings-row-label"><%= t('settings:coverageStyle.label') %></label>
-						<p class="setting-desc" id="setting-coverage-style-desc"><%= t('settings:coverageStyle.desc') %></p>
-						<select class="date-input settings-row-control" id="setting-coverage-style" aria-describedby="setting-coverage-style-desc">
-							<option value="tiles" selected><%= t('settings:coverageStyle.tiles') %></option>
-							<option value="lines"><%= t('settings:coverageStyle.lines') %></option>
-						</select>
+				<header class="settings-pane-header">
+					<h2 class="settings-pane-title"><%= t('settings:tabs.tools.label') %></h2>
+					<p class="settings-pane-desc"><%= t('settings:tabs.tools.desc') %></p>
+				</header>
+				<div class="settings-pane-body">
+					<div class="settings-card">
+						<div class="settings-row">
+							<label for="setting-coverage-style" class="settings-row-label"><%= t('settings:coverageStyle.label') %></label>
+							<p class="setting-desc" id="setting-coverage-style-desc"><%= t('settings:coverageStyle.desc') %></p>
+							<select class="date-input" id="setting-coverage-style" aria-describedby="setting-coverage-style-desc">
+								<option value="tiles" selected><%= t('settings:coverageStyle.tiles') %></option>
+								<option value="lines"><%= t('settings:coverageStyle.lines') %></option>
+							</select>
+						</div>
 					</div>
 				</div>
 			</section>
 
 			<section class="settings-pane" role="tabpanel" id="settings-pane-maps" aria-labelledby="settings-tab-maps" hidden>
-				<h2 class="settings-pane-title"><%= t('settings:tabs.maps.label') %></h2>
-				<p class="settings-pane-desc"><%= t('settings:tabs.maps.desc') %></p>
-				<div class="settings-group-title"><%= t('settings:mapAppearance') %></div>
-				<div class="settings-card">
-					<div class="settings-row settings-row-stack">
-						<label for="setting-map-language" class="settings-row-label"><%= t('settings:mapLanguage.label') %></label>
-						<p class="setting-desc" id="setting-map-language-desc"><%= t('settings:mapLanguage.desc') %></p>
-						<select class="date-input settings-row-control" id="setting-map-language" aria-describedby="setting-map-language-desc">
-							<option value="auto"><%= t('settings:mapLanguage.auto') %></option>
-							<option value="local"><%= t('settings:mapLanguage.local') %></option>
-							<option value="pl">Polski</option>
-							<option value="en">English</option>
-						</select>
+				<header class="settings-pane-header">
+					<h2 class="settings-pane-title"><%= t('settings:tabs.maps.label') %></h2>
+					<p class="settings-pane-desc"><%= t('settings:tabs.maps.desc') %></p>
+				</header>
+				<div class="settings-pane-body">
+					<div class="settings-group-title"><%= t('settings:mapAppearance') %></div>
+					<div class="settings-card">
+						<div class="settings-row">
+							<label for="setting-map-language" class="settings-row-label"><%= t('settings:mapLanguage.label') %></label>
+							<p class="setting-desc" id="setting-map-language-desc"><%= t('settings:mapLanguage.desc') %></p>
+							<select class="date-input" id="setting-map-language" aria-describedby="setting-map-language-desc">
+								<option value="auto"><%= t('settings:mapLanguage.auto') %></option>
+								<option value="local"><%= t('settings:mapLanguage.local') %></option>
+								<option value="pl">Polski</option>
+								<option value="en">English</option>
+							</select>
+						</div>
 					</div>
-				</div>
-				<div class="settings-group-title" id="setting-api-keys-label"><%= t('settings:apiKeys.label') %></div>
-				<div class="settings-card">
-					<div class="settings-row settings-row-block">
-						<p class="setting-desc"><%= t('settings:apiKeys.desc') %></p>
-					</div>
-					<div id="setting-api-keys" role="group" aria-labelledby="setting-api-keys-label"></div>
-					<div class="settings-row settings-row-footer">
-						<button type="button" class="apply-filters-btn settings-save-btn" id="setting-api-keys-save"><%= t('settings:apiKeys.save') %></button>
+					<div class="settings-group-title" id="setting-api-keys-label"><%= t('settings:apiKeys.label') %></div>
+					<div class="settings-card">
+						<div class="settings-row">
+							<p class="setting-desc"><%= t('settings:apiKeys.desc') %></p>
+						</div>
+						<div id="setting-api-keys" role="group" aria-labelledby="setting-api-keys-label"></div>
+						<div class="settings-row settings-row-footer">
+							<button type="button" class="apply-filters-btn settings-save-btn" id="setting-api-keys-save"><%= t('settings:apiKeys.save') %></button>
+						</div>
 					</div>
 				</div>
 			</section>
 
 			<section class="settings-pane" role="tabpanel" id="settings-pane-data" aria-labelledby="settings-tab-data" hidden>
-				<h2 class="settings-pane-title"><%= t('settings:tabs.data.label') %></h2>
-				<p class="settings-pane-desc"><%= t('settings:tabs.data.desc') %></p>
-				<div class="settings-card">
-					<div class="settings-row">
-						<div class="settings-row-text">
+				<header class="settings-pane-header">
+					<h2 class="settings-pane-title"><%= t('settings:tabs.data.label') %></h2>
+					<p class="settings-pane-desc"><%= t('settings:tabs.data.desc') %></p>
+				</header>
+				<div class="settings-pane-body">
+					<div class="settings-card">
+						<div class="settings-row">
 							<div class="settings-row-label"><%= t('settings:reset.label') %></div>
 							<p class="setting-desc"><%= t('settings:reset.desc') %></p>
+							<button type="button" class="settings-btn" id="setting-reset"><%= t('settings:reset.button') %></button>
 						</div>
-						<button type="button" class="settings-btn" id="setting-reset"><%= t('settings:reset.button') %></button>
-					</div>
-					<div class="settings-row">
-						<div class="settings-row-text">
+						<div class="settings-row">
 							<div class="settings-row-label"><%= t('settings:clearData.label') %></div>
 							<p class="setting-desc"><%= t('settings:clearData.desc') %></p>
+							<button type="button" class="settings-btn settings-btn-danger" id="setting-clear-data"><%= t('settings:clearData.button') %></button>
 						</div>
-						<button type="button" class="settings-btn settings-btn-danger" id="setting-clear-data"><%= t('settings:clearData.button') %></button>
 					</div>
+					<p class="settings-footnote" id="setting-storage-usage"></p>
 				</div>
-				<p class="settings-footnote" id="setting-storage-usage"></p>
 			</section>
 		</div>
 	</div>

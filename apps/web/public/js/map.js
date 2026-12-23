@@ -1,10 +1,12 @@
 import { ScaleControl } from 'maplibre-gl';
 import * as ntools from './node-utils.js';
 import { CLUSTERING_ZOOM, collectFilteredNodes as collectFilteredNodesCore, countByType, createDefaultFilters } from '/core/nodes.js';
-import { parseCoverage, parseMeasure, parsePreviewNodes, parseRoute, parseTerrain, parseView } from '/core/links.js';
+import { pointFromCoords, pointFromNode } from '/core/points.js';
+import { buildCameraParams, buildSearchQuery, parseCamera, parseCoverage, parseMeasure, parsePreviewNodes, parseRoute, parseSearch, parseTerrain, parseView } from '/core/links.js';
 import { readStored, readStoredJson, writeStored } from './storage.js';
 import { t } from './i18n.js';
 import { initApiKeySettings } from './api-keys.js';
+import { initAppearanceSettings } from './appearance.js';
 import { initModal } from './modal.js';
 import { initMeshCoreMapBanner, initPlayBanner } from './app-banner.js';
 import { initTouchHints } from './touch-hints.js';
@@ -28,30 +30,30 @@ import { getShareUrl, timeAgo } from './node-popup.js';
 import { getPresets } from './radio-presets.js';
 import { copyText, escapeHtml } from './pathtools.js';
 import { createMap } from './create-map.js';
-import { fitPoints, getCenter, getZoom, moveTo, onBackgroundClick } from './map-view.js';
+import { fitPoints, getCenter, getZoom, moveTo, onBackgroundClick, showPlace } from './map-view.js';
 import { createOverlays } from './overlays.js';
 import { initBasemapManager } from './basemap-manager.js';
 import { showToast, updateToast, showActionToast, dismissToast } from './toast.js';
 import { apiUrl, initNodeDownload } from './node-download.js';
+import { initMapCompass } from './map-compass.js';
+import { createControl } from './map-controls.js';
 import { createNodeLayer } from './node-layer.js';
 import { initNodeView } from './node-view.js';
 import { initNodeActions } from './node-actions.js';
+import { initMapMenu } from './map-menu.js';
+import { createSearchPin } from './search-pin.js';
 import { initSearch } from './search.js';
 import { initLanguageMenu } from './language-menu.js';
 import { positionDropdown } from './dropdown-position.js';
 
 const urlParams = Object.fromEntries(new URLSearchParams(location.search));
-let initialView = window.MAP_CONFIG.defaultView;
 let rememberView = readFlag('rememberView', false);
 const linkedView = parseView(urlParams);
-if (linkedView?.zoom) {
-	initialView = linkedView;
-} else if (rememberView) {
-	// A link with a position wins; otherwise the map returns to where it was left.
-	initialView = readSavedView() ?? initialView;
-}
+// A link with a position wins; otherwise the map returns to where it was left.
+const savedView = rememberView ? readSavedView() : null;
+const startView = Number.isFinite(linkedView?.zoom) ? linkedView : savedView;
 
-const map = createMap({ view: initialView });
+const map = createMap({ view: startView ?? window.MAP_CONFIG.defaultView });
 const overlays = createOverlays(map);
 
 const loading = initLoadingOverlay();
@@ -70,10 +72,15 @@ if (window.MAP_CONFIG.features?.appBanner) initMeshCoreMapBanner();
 initPlayBanner();
 initTouchHints();
 const settingsTabs = initSettingsTabs(document.getElementById('settings-tabs'));
-initBasemapManager({
+const compassButton = document.getElementById('map-compass');
+map.addControl(createControl(compassButton), 'bottom-left');
+initMapCompass({ map, button: compassButton });
+const basemapManager = initBasemapManager({
 	map,
 	toggle: basemapToggle,
 	menu: basemapMenu,
+	startZoom: startView?.zoom,
+	startCamera: parseCamera(urlParams),
 	onOpenKeys: () => {
 		settingsModal.open();
 		settingsTabs.selectById('maps');
@@ -226,11 +233,10 @@ let coverageStyle = COVERAGE_STYLES.includes(savedCoverageStyle) ? savedCoverage
 const coverageTool = initCoverageTool({ map, overlays, setPicker, getNodes: () => state.nodes, showToast, getLayerStyle: () => coverageStyle, getPresets });
 
 const closableTools = [settingsModal, legendPanelUi, statsModal, changelogModal, measureTool, routeTool, terrainTool, coverageTool];
-for (const a of closableTools) {
-	for (const b of closableTools) {
-		if (a !== b) a.toggle.addEventListener('click', () => b.close());
-	}
-}
+const closeOtherTools = tool => {
+	for (const other of closableTools) if (other !== tool) other.close();
+};
+for (const tool of closableTools) tool.toggle.addEventListener('click', () => closeOtherTools(tool));
 // Registered after the loop above, which has just closed the legend: its button stays lit while its changelog is open.
 changelogModal.toggle.addEventListener('click', () => legendPanelUi.toggle.classList.add('active'));
 
@@ -245,6 +251,7 @@ const buildViewQuery = ({ withFilters }) => {
 		lat: center.lat.toFixed(4),
 		lon: center.lng.toFixed(4),
 		zoom: getZoom(map),
+		...buildCameraParams(basemapManager.getCamera()),
 	});
 
 	if (withFilters) {
@@ -255,23 +262,16 @@ const buildViewQuery = ({ withFilters }) => {
 };
 
 let openedNode = null;
-
-function syncUrlParams() {
-	if (openedNode) return history.replaceState({}, '', getShareUrl(openedNode));
-	// The address also carries the route or measurement on the map, so copying it shares them.
-	const toolQuery = measureTool.getLinkQuery() || routeTool.getLinkQuery();
-	history.replaceState({}, '', `${location.pathname}?${[buildViewQuery({ withFilters: filtersFromLink }), toolQuery].filter(Boolean).join('&')}`);
-}
+// The address follows what came last: an opened node or a text typed into the search.
+let nodeCameLast = false;
 
 const nodeLayer = createNodeLayer({ map, overlays, clusterLabel, animate: !potatoMode });
+basemapManager.onView(view => nodeLayer.setMasts(view === 'terrain'));
 
 const nodeView = initNodeView({
 	map,
 	nodeLayer,
-	onChange: node => {
-		openedNode = node;
-		syncUrlParams();
-	},
+	onChange: onNodeChange,
 });
 
 nodeLayer.onNodeClick(node => {
@@ -286,7 +286,73 @@ function refreshMap() {
 	nodeLayer.setNodes(focusedNodes ?? state.filteredNodes, state.clusteringZoom);
 }
 
-const search = initSearch({ getNodes: () => state.filteredNodes, onSelect: node => showNode(node) });
+const searchPin = createSearchPin(map);
+
+const mapMenu = initMapMenu({
+	map,
+	getPoint: ({ lngLat, originalEvent: { clientX, clientY } }) => {
+		// The event of a long press has no target.
+		const target = document.elementFromPoint(clientX, clientY);
+		const node = nodeLayer.nodeAt(target);
+
+		return node ? pointFromNode(node) : searchPin.pointAt(target) ?? pointFromCoords(lngLat.wrap());
+	},
+	actions: {
+		coverage: {
+			run: point => {
+				closeOtherTools(coverageTool);
+				coverageTool.openAt(point);
+			},
+		},
+		profileFrom: {
+			run: point => {
+				closeOtherTools(terrainTool);
+				terrainTool.startAt(point);
+			},
+		},
+		profileTo: {
+			isShown: terrainTool.hasStart,
+			run: point => {
+				closeOtherTools(terrainTool);
+				terrainTool.endAt(point);
+			},
+		},
+		removePin: { isShown: searchPin.isPin, run: searchPin.remove },
+	},
+});
+
+const search = initSearch({
+	linkedQuery: parseSearch(urlParams.q),
+	onQueryChange: () => {
+		if (search.getQuery()) nodeCameLast = false;
+		syncUrlParams();
+	},
+	getNodes: () => state.filteredNodes,
+	getNear: () => ({ ...getCenter(map), zoom: getZoom(map) }),
+	onSelect: node => showNode(node),
+	onSelectPlace: place => {
+		search.clear();
+		nodeView.close();
+		searchPin.show(place, mapMenu.open);
+		showPlace(map, place);
+	},
+});
+
+function syncUrlParams() {
+	const searchQuery = buildSearchQuery(search.getQuery());
+	if (openedNode && (nodeCameLast || !searchQuery)) return history.replaceState({}, '', getShareUrl(openedNode));
+	// The address also carries the route or measurement on the map, so copying it shares them.
+	const toolQuery = measureTool.getLinkQuery() || routeTool.getLinkQuery();
+	history.replaceState({}, '', `${location.pathname}?${[buildViewQuery({ withFilters: filtersFromLink }), toolQuery, searchQuery].filter(Boolean).join('&')}`);
+}
+
+// node: null once it is closed.
+function onNodeChange(node) {
+	openedNode = node;
+	nodeCameLast = node !== null;
+	search.setOpenNode(node);
+	syncUrlParams();
+}
 
 function showNode(node) {
 	if (focusedNodes) {
@@ -296,8 +362,8 @@ function showNode(node) {
 
 	moveTo(map, { lat: node.lat, lng: node.lon, zoom: 19 }, { animate: false });
 
-	nodeView.show(node, { center: true });
 	search.clear();
+	nodeView.show(node, { center: true });
 }
 
 const updateRegionToggleUI = () => {
@@ -538,6 +604,7 @@ const bindFlagSetting = (id, key, fallback, onChange) => {
 };
 
 bindFlagSetting('setting-show-scale', 'showScale', false, toggleScale);
+bindFlagSetting('setting-show-node-names', 'showNodeNames', true, nodeLayer.setNames);
 bindFlagSetting('setting-show-add-button', 'showAddButton', true, enabled => {
 	document.getElementById('fab-primary').hidden = !enabled;
 });
@@ -550,6 +617,7 @@ bindFlagSetting('setting-haptics', 'haptics', true, enabled => {
 });
 if (!navigator.vibrate) document.getElementById('setting-haptics-row').hidden = true;
 
+initAppearanceSettings(document.querySelectorAll('[data-appearance]'));
 initMapLanguageSetting(document.getElementById('setting-map-language'));
 initPotatoModeSetting(document.getElementById('setting-potato-mode'));
 initDataSettings({
@@ -667,4 +735,6 @@ loadRegion(state.region).then(loaded => {
 
 	const coverage = parseCoverage(urlParams.coverage);
 	if (coverage) coverageTool.loadFromUrlState(coverage);
+
+	search.runLinkedQuery();
 });

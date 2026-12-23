@@ -35,7 +35,7 @@
 	height: 24px;
 }
 
-#fab-primary[hidden] {
+.fab[hidden] {
 	display: none;
 }
 
@@ -50,14 +50,14 @@
 
 .fab-secondary {
 	border: 1px solid var(--border);
-	background: rgba(26, 29, 38, 0.65);
+	background: var(--bg-control);
 	color: var(--text);
 	-webkit-backdrop-filter: blur(6px);
 	backdrop-filter: blur(6px);
 }
 
 .fab-secondary:hover {
-	background: rgba(38, 43, 56, 0.75);
+	background: var(--bg-control-hover);
 }
 
 .fab-secondary.active {

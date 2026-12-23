@@ -33,18 +33,16 @@ time[title] {
 	padding: 0;
 	border: none;
 	background: none;
-	color: var(--red-bright);
+	color: var(--danger-bright);
 	font: inherit;
-	transition: color 0.15s ease;
 	cursor: pointer;
 }
 
 .node-deletion-btn:hover {
-	color: var(--red-light);
 	text-decoration: underline;
 }
 
 .node-deletion-btn:active {
-	color: var(--red-dark);
+	color: var(--danger);
 	text-decoration: none;
 }

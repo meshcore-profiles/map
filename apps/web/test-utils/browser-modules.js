@@ -21,13 +21,22 @@ export const createElement = () => {
 	const classes = new Set();
 	const attributes = {};
 
+	const children = {};
+
 	return {
-		style: { setProperty: () => undefined },
+		style: { setProperty(name, value) { this[name] = value; } },
 		dataset: {},
 		offsetWidth: 0,
 		attributes,
 		classes,
-		classList: { add: name => classes.add(name), remove: name => classes.delete(name) },
+		classList: {
+			add: name => classes.add(name),
+			remove: name => classes.delete(name),
+			contains: name => classes.has(name),
+			toggle: (name, on) => (on ? classes.add(name) : classes.delete(name)),
+		},
+		// One element per selector, whatever the HTML holds.
+		querySelector: selector => children[selector] ??= createElement(),
 		setAttribute(name, value) { attributes[name] = value; },
 		addEventListener: events.listen,
 		dispatch: events.emit,

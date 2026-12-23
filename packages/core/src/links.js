@@ -7,6 +7,7 @@ const KEY_PATTERN = /^[0-9a-f]{64}$/i;
 const MAX_MEASURE_POINTS = 100;
 const MAX_ROUTE_TOKENS = 100;
 const MAX_OWNER_LENGTH = 64;
+const MAX_SEARCH_LENGTH = 100;
 // The order of the values after the position in ?coverage=.
 const COVERAGE_FIELDS = ['txHeight', 'rxHeight', 'freq', 'resolution', 'margin', 'erp', 'sf', 'bw'];
 
@@ -92,6 +93,31 @@ export const parseView = ({ lat, lon, zoom }) => {
 
 	const level = toNumber(zoom);
 	return { lat: point.lat, lon: point.lng, zoom: level !== null && level >= 0 && level <= 22 ? level : null };
+};
+
+// ?view=globe|terrain&tilt=<degrees>&heading=<degrees>: how the website looks at the map. A 2D map needs none of it.
+const TILTED_VIEWS = ['globe', 'terrain'];
+export const MAX_TILT = 80;
+
+export const buildCameraParams = ({ view, tilt, heading }) => TILTED_VIEWS.includes(view)
+	? { view, tilt: Math.round(tilt), ...(Math.round(heading) !== 0 && { heading: Math.round(heading) }) }
+	: {};
+
+// { view, tilt, heading } (a missing or impossible tilt is null), or null for a link without a view.
+export const parseCamera = ({ view, tilt, heading }) => {
+	if (!TILTED_VIEWS.includes(view)) return null;
+
+	const degrees = toNumber(tilt);
+	return { view, tilt: degrees !== null && degrees >= 0 && degrees <= MAX_TILT ? degrees : null, heading: (toNumber(heading) ?? 0) % 360 };
+};
+
+// ?q=<text>: what is typed into the search of the website. Both return an empty result for a blank text.
+export const parseSearch = value => String(value ?? '').trim().slice(0, MAX_SEARCH_LENGTH);
+
+export const buildSearchQuery = text => {
+	const query = parseSearch(text);
+
+	return query && new URLSearchParams({ q: query }).toString().replaceAll('%2C', ',');
 };
 
 // What a link to the map asks for, from the same parameters the website mirrors into its URL: an object with any of

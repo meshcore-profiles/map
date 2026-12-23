@@ -1,0 +1,118 @@
+:root[data-header="docked"] #stats-bar {
+	top: 0;
+	right: 0;
+	left: 0;
+	border-width: 0 0 1px;
+	border-radius: 0;
+}
+
+:root[data-counts="hidden"] #stats-divider, :root[data-counts="hidden"] #stats-counts {
+	display: none;
+}
+
+:root[data-corners="slight"] {
+	--radius: 6px;
+	--radius-sm: 4px;
+}
+
+:root[data-corners="sharp"] {
+	--radius: 0;
+	--radius-sm: 0;
+}
+
+:root[data-panels="solid"] {
+	--bg-panel: var(--bg-panel-solid);
+	--bg-control: var(--bg-panel-solid);
+	--bg-control-hover: var(--bg-panel-hover);
+}
+
+[data-accent="red"] {
+	--accent: #e01230;
+}
+
+[data-accent="orange"] {
+	--accent: #c2410c;
+}
+
+[data-accent="green"] {
+	--accent: #15803d;
+}
+
+[data-accent="teal"] {
+	--accent: #0f766e;
+}
+
+[data-accent="blue"] {
+	--accent: #2563eb;
+}
+
+[data-accent="indigo"] {
+	--accent: #6366f1;
+}
+
+[data-accent="pink"] {
+	--accent: #be185d;
+}
+
+:root[data-accent]:not([data-theme="mourning"]) {
+	--red: var(--accent);
+	--red-bright: color-mix(in srgb, var(--accent) 65%, #fff);
+	--red-light: color-mix(in srgb, var(--accent) 40%, #fff);
+	--red-dark: color-mix(in srgb, var(--accent) 80%, #000);
+	--red-glow: color-mix(in srgb, var(--accent) 35%, transparent);
+	--brand-gradient: initial;
+}
+
+:root[data-accent="red"]:not([data-theme="mourning"]) {
+	--red-bright: #ff3352;
+	--red-light: #ff7d92;
+	--red-dark: #b30d26;
+}
+
+:root[data-accent="indigo"]:not([data-theme="mourning"]) {
+	--red-bright: #818cf8;
+	--red-light: #c7d2fe;
+	--red-dark: #4338ca;
+	--brand-gradient: linear-gradient(135deg, #7c3aed, #4f46e5, #0891b2);
+}
+
+.accent-options {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 12px;
+	margin-top: 10px;
+}
+
+.accent-options input {
+	width: 32px;
+	height: 32px;
+	margin: 0;
+	border: 2px solid transparent;
+	border-radius: 50%;
+	background: var(--accent);
+	background-clip: padding-box;
+	box-shadow: 0 0 0 1px var(--border-strong);
+	cursor: pointer;
+	appearance: none;
+	-webkit-appearance: none;
+}
+
+@media (max-width: 720px) {
+	.accent-options {
+		gap: 8px;
+	}
+
+	.accent-options input {
+		width: 30px;
+		height: 30px;
+	}
+}
+
+.accent-options input:checked {
+	box-shadow: 0 0 0 2px var(--text);
+}
+
+.accent-options input:focus-visible {
+	outline: 2px solid var(--text);
+	outline-offset: 4px;
+}

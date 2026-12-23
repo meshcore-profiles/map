@@ -228,11 +228,11 @@ export const useBasemap = ({ config, settings, update, enabled = true }) => {
 
 	useOnResume(() => void recover({ now: true }));
 
-	// Raster styles are built locally; comparing the serialized form keeps the map from reloading an identical one when the config arrives.
-	const rasterKey = typeof activeBasemap.style === 'string' ? null : JSON.stringify(activeBasemap.style);
-	const rasterStyle = useMemo(() => rasterKey && JSON.parse(rasterKey), [rasterKey]);
+	// Some styles are bundled or built locally; comparing the serialized form keeps the map from reloading an identical one when the config arrives.
+	const localKey = useMemo(() => typeof activeBasemap.style === 'string' ? null : JSON.stringify(activeBasemap.style), [activeBasemap.style]);
+	const localStyle = useMemo(() => localKey && JSON.parse(localKey), [localKey]);
 	// Nothing is shown until it is known whether there are saved areas: the map would otherwise start with a style it then has to replace.
-	const readyStyle = offlineAreas.loaded ? savedStyle ?? (url ? fetched[url] ?? null : rasterStyle) : null;
+	const readyStyle = offlineAreas.loaded ? savedStyle ?? (url ? fetched[url] ?? null : localStyle) : null;
 
 	useEffect(() => {
 		if (!choice || active !== choice || !readyStyle) return;
@@ -241,7 +241,7 @@ export const useBasemap = ({ config, settings, update, enabled = true }) => {
 		setChoice(undefined);
 	}, [choice, active, readyStyle, update]);
 
-	const translated = Boolean(savedStyle) || (typeof activeBasemap.style === 'string' && !activeBasemap.localizedByUrl);
+	const translated = Boolean(savedStyle) || (activeBasemap.group === 'vector' && !activeBasemap.localizedByUrl);
 	const localizedStyle = useMemo(() => readyStyle && translated ? localizeMapStyle(readyStyle, language) : readyStyle, [readyStyle, translated, language]);
 
 	// While the next style is being fetched the previous one stays: without a style the map would be unmounted and come back at its launch position.

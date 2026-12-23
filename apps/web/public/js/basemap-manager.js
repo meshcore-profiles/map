@@ -3,10 +3,14 @@ import { basemapInfo, catalog, loadBasemap, needsStyleDownload, showBasemap } fr
 import { t } from './i18n.js';
 import { readStored, removeStored, writeStored } from './storage.js';
 import { createBasemapCredits } from './map-controls.js';
+import { initMapPerspective } from './map-perspective.js';
 import { escapeHtml } from './pathtools.js';
+import { readFlag, writeFlag } from './preferences.js';
 import { showToast, updateToast } from './toast.js';
 
 const STORAGE_KEY = 'baseMapSelected';
+const TILT_HINT_KEY = 'tiltHintShown';
+const TILT_HINT_MS = 12000;
 
 // null stands for "follow the default", which is stored as no value, so the visitor gets a new default if it ever changes.
 const saveSelection = name => {
@@ -23,13 +27,24 @@ const failureReason = (name, status) => t(basemapFailureKey(catalog, name, statu
 
 const ownKeysPath = () => [t('settings:title'), t('settings:tabs.maps.label'), t('settings:apiKeys.label')].map(escapeHtml).join(' &gt; ');
 
-export const initBasemapManager = ({ map, toggle, menu, onOpenKeys }) => {
+// startZoom: the zoom of the link or the saved view the map opens with, undefined for the default view. startCamera: see map-perspective.js.
+export const initBasemapManager = ({ map, toggle, menu, startZoom, startCamera, onOpenKeys }) => {
 	let selected = normalizeBasemapSelection(readStored(STORAGE_KEY));
 	let failures = {};
 	let requestId = 0;
 	// The map on the screen: { name, loaded: promise }, null once it failed.
 	let shown = null;
 	const showCredits = createBasemapCredits(map, { creditsPosition: 'bottom-left', logoPosition: 'bottom-left' });
+	const notifyPerspective = message => {
+		if (message === 'failed') {
+			showToast(t('basemap:view.failed'), { status: 'error' });
+		} else if (!readFlag(TILT_HINT_KEY, false)) {
+			writeFlag(TILT_HINT_KEY, true);
+			showToast(t('basemap:view.hint'), { status: 'info', duration: TILT_HINT_MS });
+		}
+	};
+	const perspective = initMapPerspective({ map, menu, showCredits, notify: notifyPerspective, startZoom, startCamera });
+	const list = menu.querySelector('ul');
 
 	const state = () => resolveBasemap({ catalog, selected, failures });
 
@@ -38,8 +53,7 @@ export const initBasemapManager = ({ map, toggle, menu, onOpenKeys }) => {
 		if (id !== requestId) return false;
 
 		if (shown?.name !== name) {
-			showCredits(name, basemap.attribution);
-			shown = { name, loaded: showBasemap(map, name, basemap) };
+			shown = { name, loaded: showBasemap(map, name, perspective.prepare(name, basemap)) };
 		}
 		try {
 			await shown.loaded;
@@ -49,7 +63,10 @@ export const initBasemapManager = ({ map, toggle, menu, onOpenKeys }) => {
 			shown = null;
 			throw err;
 		}
-		return id === requestId;
+		if (id !== requestId) return false;
+		// The other maps have shading of their own, or show the relief in the pictures.
+		perspective.ready(name, { ...basemap, needsShading: catalog.byName(name).category === 'maps' });
+		return true;
 	};
 
 	// A failure is announced once per browser session (and map), not on every page load; choosing the map again resets it.
@@ -181,8 +198,7 @@ export const initBasemapManager = ({ map, toggle, menu, onOpenKeys }) => {
 			return items.length ? `<li class="basemap-category" role="presentation">${escapeHtml(t(`basemap:categories.${category}`))}</li>${items.map(itemHtml).join('')}` : '';
 		});
 
-		menu.setAttribute('role', 'listbox');
-		menu.innerHTML = status + defaultEntryHtml() + groups.join('');
+		list.innerHTML = status + defaultEntryHtml() + groups.join('');
 		toggle.classList.toggle('warn', usingFallback);
 		toggle.title = usingFallback ? t('basemap:using', { active, failed: wanted, reason: failureReason(wanted, failures[wanted]?.status) }) : t('basemap:change');
 	}
@@ -204,4 +220,6 @@ export const initBasemapManager = ({ map, toggle, menu, onOpenKeys }) => {
 	}
 
 	void apply();
+
+	return { onView: perspective.onView, getCamera: perspective.getCamera };
 };

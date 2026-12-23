@@ -13,7 +13,20 @@
 	},
 	"search": {
 		"placeholder": "Search nodes...",
-		"shiftHint": "Tip: press Shift to jump straight to search"
+		"placeholderWithPlaces": "Node, key, place, or coordinates...",
+		"shiftHint": "You can also paste a node's public key or coordinates. Press Shift to jump straight to search.",
+		"coordinates": "Coordinates",
+		"places": "Places",
+		"placesSource": "Photon, © OpenStreetMap",
+		"searchingPlaces": "Searching...",
+		"placesFailed": "Could not search for places. Try again in a moment.",
+		"noResults": "Nothing found."
+	},
+	"menu": {
+		"coverage": "Coverage from here",
+		"profileFrom": "Terrain profile from here",
+		"profileTo": "Terrain profile to here",
+		"removePin": "Remove pin"
 	},
 	"addNodeTooltip": "Add a node to the map",
 	"nodes": {

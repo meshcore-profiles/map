@@ -8,6 +8,7 @@ import pkg from '../../package.json' with { type: 'json' };
 import { parseAppVersion } from '@meshcore-map/core/version';
 import { BANDWIDTHS, COVERAGE_DEFAULTS, RESOLUTION_LABEL_KEYS } from '@meshcore-map/core/coverage';
 import { DEFAULT_ANTENNA_HEIGHTS } from '@meshcore-map/core/los';
+import { PLACE_SEARCH_ORIGIN } from '@meshcore-map/core/places';
 
 // Site configuration
 import features from './config/features.js';
@@ -45,6 +46,9 @@ const TILE_HOSTS = [
 	'https://*.basemaps.cartocdn.com',
 	'https://api.maptiler.com',
 	'https://tiles.openfreemap.org',
+	'https://tiles.versatiles.org',
+	'https://opentopomap.org',
+	'https://tiles.mapterhorn.com',
 ];
 
 // Database and Redis
@@ -101,7 +105,7 @@ app.use(helmet({
 			styleSrc: ['\'self\'', 'https://fonts.googleapis.com', (req, res) => `'nonce-${res.locals.cspNonce}'`],
 			fontSrc: ['\'self\'', 'https://fonts.gstatic.com'],
 			imgSrc: ['\'self\'', 'data:', 'blob:', 'https://meshcorepolska.org', PROFILES_ORIGIN, FLASHER_ORIGIN, ...TILE_HOSTS],
-			connectSrc: ['\'self\'', TURNSTILE_ORIGIN, 'https://meshcorepolska.org', ...(process.env.SEFINEK_API ? [process.env.SEFINEK_API] : []), ...TILE_HOSTS],
+			connectSrc: ['\'self\'', TURNSTILE_ORIGIN, 'https://meshcorepolska.org', ...(process.env.SEFINEK_API ? [process.env.SEFINEK_API] : []), PLACE_SEARCH_ORIGIN, ...TILE_HOSTS],
 			workerSrc: ['\'self\'', 'blob:'],
 			childSrc: ['\'self\'', 'blob:'],
 			frameSrc: ['\'self\'', 'blob:', TURNSTILE_ORIGIN],

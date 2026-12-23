@@ -26,6 +26,9 @@ export const createMap = ({ view, ...options }) => {
 			dragRotate: false,
 			touchPitch: false,
 			maxPitch: 0,
+			// Degrees per pixel of a drag with the right button. The defaults (0.8 and -0.5) go from flat to the full tilt in 160 pixels.
+			rotateSpeed: 0.3,
+			pitchSpeed: -0.2,
 			// The default 4096 lowers the pixel ratio on 5K screens, which blurs the map.
 			maxCanvasSize: [5120, 5120],
 			locale: { 'Popup.Close': t('common:close') },

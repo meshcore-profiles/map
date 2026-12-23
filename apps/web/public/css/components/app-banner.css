@@ -24,6 +24,10 @@
 	max-width: 660px;
 }
 
+body:has(.node-popup, #node-overlay:not([hidden])) .promo-banner {
+	display: none;
+}
+
 @keyframes app-banner-in {
 	from {
 		opacity: 0;

@@ -9,6 +9,7 @@ export const initSettingsTabs = tabList => {
 			item.tabIndex = active ? 0 : -1;
 			document.getElementById(item.getAttribute('aria-controls')).hidden = !active;
 		}
+		tab.scrollIntoView({ block: 'nearest', inline: 'nearest' });
 		if (focus) tab.focus();
 	};
 

@@ -2,10 +2,15 @@ import { PALETTE } from '/core/colors.js';
 import { convexHull, createClusterIndex, spreadOffsets } from './cluster-index.js';
 import { getZoom, onBackgroundClick, zoomInto } from './map-view.js';
 import { createClusterMarker, createNodeMarker } from './node-markers.js';
+import { createNodeMasts } from './node-masts.js';
+import { createNodeNames } from './node-names.js';
 import { geojsonSource, lineFeature, OVERLAY_ORDER, polygonFeature } from './overlays.js';
 
 // Drawn beyond the edges of the view, so a short pan does not show an empty strip.
 const VIEW_PADDING = 0.25;
+// How far from the center nodes are drawn on a tilted map, in lengths of its longer side. The bounds of such a view reach the horizon, which covers
+// tens of times the area seen from above.
+const TILTED_REACH = 1.5;
 const CLUSTER_ZOOM_PADDING = 40;
 const SPREAD_CLUSTER_OPACITY = '0.3';
 // As long as the transition of .node-moving in css/map/maplibre.css.
@@ -29,7 +34,20 @@ const paddedBounds = map => {
 	const dx = (east - west) * VIEW_PADDING;
 	const dy = (north - south) * VIEW_PADDING;
 
-	return { west: west - dx, south: south - dy, east: east + dx, north: north + dy };
+	const padded = { west: west - dx, south: south - dy, east: east + dx, north: north + dy };
+	if (!map.getPitch()) return padded;
+
+	const { lat, lng } = map.getCenter();
+	const { clientWidth, clientHeight } = map.getContainer();
+	const reachLng = TILTED_REACH * Math.max(clientWidth, clientHeight) * 360 / (256 * 2 ** getZoom(map));
+	const reachLat = reachLng * Math.cos(lat * Math.PI / 180);
+
+	return {
+		west: Math.max(padded.west, lng - reachLng),
+		south: Math.max(padded.south, lat - reachLat),
+		east: Math.min(padded.east, lng + reachLng),
+		north: Math.min(padded.north, lat + reachLat),
+	};
 };
 
 // The nodes on the map, clustered. Markers exist only for what is in view, so the number of nodes does not decide how many objects the map holds.
@@ -48,6 +66,10 @@ export const createNodeLayer = ({ map, overlays, clusterLabel, animate = true })
 	const moving = new Set();
 	const leaving = new Set();
 	let moveTimer = null;
+
+	const entries = () => [...drawn, ...(spread?.parts ?? [])];
+	const masts = createNodeMasts({ map, entries });
+	const names = createNodeNames({ map, entries, masts });
 
 	const finishMoves = () => {
 		clearTimeout(moveTimer);
@@ -134,6 +156,7 @@ export const createNodeLayer = ({ map, overlays, clusterLabel, animate = true })
 		cluster.setOpacity(SPREAD_CLUSTER_OPACITY);
 		cluster.getElement().setAttribute('aria-expanded', 'true');
 		spread = { id, cluster, parts };
+		names.refresh();
 	};
 
 	const activateCluster = id => {
@@ -205,6 +228,7 @@ export const createNodeLayer = ({ map, overlays, clusterLabel, animate = true })
 		}
 
 		for (const key of gone) remove(key);
+		names.refresh();
 	};
 
 	map.on('moveend', render);
@@ -238,10 +262,24 @@ export const createNodeLayer = ({ map, overlays, clusterLabel, animate = true })
 				spreadOut(spot, drawn.get(spot));
 			}
 
-			const marker = spread?.parts.get(node) ?? drawn.get(node) ?? drawNode(node);
+			const shown = spread?.parts.get(node) ?? drawn.get(node);
+			const marker = shown ?? drawNode(node);
+			if (!shown) names.refresh();
 			held = { node, onHidden };
 			return marker;
 		},
+		nodeAt(element) {
+			const [key] = entries().find(([, marker]) => marker.getElement().contains(element)) ?? [];
+
+			return typeof key === 'object' ? key : null;
+		},
+		setMasts(shown) {
+			if (shown === masts.isShown()) return;
+
+			masts.setShown(shown);
+			names.refresh();
+		},
+		setNames: names.setEnabled,
 		release(node) {
 			if (held?.node === node) held = null;
 		},

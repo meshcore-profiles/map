@@ -14,6 +14,7 @@ const createMap = () => {
 		getContainer: () => container,
 		getBounds: () => ({ getWest: () => box.west, getSouth: () => box.south, getEast: () => box.east, getNorth: () => box.north }),
 		getZoom: () => zoom - 1,
+		getPitch: () => 0,
 		linkZoom: () => zoom,
 		cameraForBounds: () => ({ zoom: 5 }),
 		project: ({ lng, lat }) => ({ x: lng * 1000, y: lat * 1000 }),
@@ -88,6 +89,16 @@ test('the layer holds markers only for what is in view and keeps those that stay
 	assert.deepEqual(titles(), ['a', 'b', 'c', 'far']);
 	layer.setNodes([], 11);
 	assert.deepEqual(titles(), []);
+});
+
+test('a tilted map holds markers only around its center, not up to the horizon', () => {
+	const { map, layer } = setup();
+	Object.assign(map.getContainer(), { clientWidth: 1000, clientHeight: 800 });
+	Object.assign(map, { getPitch: () => 60, getCenter: () => ({ lat: 52, lng: 21 }) });
+
+	layer.setNodes([...NODES, node('distant', 54, 21)], 11);
+	map.move(WORLD, 12);
+	assert.deepEqual(titles(), ['a', 'b', 'c']);
 });
 
 test('a marker is a button that answers to the keyboard', () => {

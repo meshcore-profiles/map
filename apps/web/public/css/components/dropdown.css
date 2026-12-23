@@ -53,7 +53,100 @@
 }
 
 #basemap-menu {
-	width: 270px;
+	width: 340px;
+	overflow-y: auto;
+	overscroll-behavior: contain;
+}
+
+#basemap-menu ul {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.map-views {
+	display: grid;
+	grid-template-columns: repeat(3, 1fr);
+	gap: 4px;
+}
+
+.map-views .btn {
+	padding: 9px 4px;
+	background: transparent;
+	color: var(--text);
+}
+
+.map-views .btn:hover {
+	background: var(--bg-panel-hover);
+}
+
+.map-views .btn[aria-pressed="true"] {
+	background: var(--red-glow);
+	color: #fff;
+}
+
+.map-relief {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	gap: 10px;
+	margin-bottom: 4px;
+	padding: 10px;
+	border-bottom: 1px solid var(--border);
+	color: var(--text);
+	font-size: 14px;
+	cursor: pointer;
+}
+
+.map-relief:has(input:disabled) {
+	color: var(--text-muted);
+	cursor: default;
+}
+
+.map-relief input {
+	position: relative;
+	flex-shrink: 0;
+	width: 36px;
+	height: 20px;
+	margin: 0;
+	border: 1px solid var(--border-strong);
+	border-radius: 999px;
+	background: var(--chip-bg);
+	transition: background-color 0.15s ease, border-color 0.15s ease;
+	cursor: inherit;
+	appearance: none;
+	-webkit-appearance: none;
+}
+
+.map-relief input::before {
+	position: absolute;
+	top: 2px;
+	left: 2px;
+	width: 14px;
+	height: 14px;
+	border-radius: 50%;
+	background: var(--text-muted);
+	content: '';
+	transition: transform 0.15s ease, background-color 0.15s ease;
+}
+
+.map-relief input:checked {
+	border-color: var(--red);
+	background: var(--red);
+}
+
+.map-relief input:checked::before {
+	background: #fff;
+	transform: translateX(16px);
+}
+
+.map-relief input:focus-visible {
+	outline: none;
+	box-shadow: var(--focus-ring);
+}
+
+.map-relief input:disabled {
+	opacity: 0.5;
 }
 
 #basemap-menu li.basemap-option, #basemap-menu li.locked {

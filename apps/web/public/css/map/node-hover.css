@@ -1,0 +1,67 @@
+@property --node-hover {
+	inherits: false;
+	initial-value: 0;
+	syntax: '<number>';
+}
+
+.map-marker.svg-node-icon svg, .map-marker .node-name {
+	transition: --node-hover 0.25s var(--ease), opacity 0.15s ease, border-color 0.15s ease;
+}
+
+.map-marker.svg-node-icon svg {
+	border-radius: 50%;
+}
+
+.map-marker.svg-node-icon:focus-visible {
+	z-index: 1900000 !important;
+}
+
+.map-marker.svg-node-icon:focus-visible svg, .map-marker.svg-node-icon:focus-visible .node-name {
+	--node-hover: 1;
+}
+
+.map-marker.svg-node-icon:focus-visible .node-name {
+	border-color: var(--node-color, #667b89);
+}
+
+@media (hover: hover) {
+	.map-marker.svg-node-icon:hover {
+		z-index: 1900000 !important;
+	}
+
+	.map-marker.svg-node-icon:hover svg, .map-marker.svg-node-icon:hover .node-name {
+		--node-hover: 1;
+	}
+
+	.map-marker.svg-node-icon:hover svg {
+		animation: node-signal 1.6s ease-out infinite;
+	}
+
+	.map-marker.svg-node-icon:hover .node-name {
+		border-color: var(--node-color, #667b89);
+	}
+}
+
+@keyframes node-signal {
+	from {
+		box-shadow: 0 0 0 0 var(--node-color, #667b89), 0 0 0 0 var(--node-color, #667b89);
+	}
+
+	50% {
+		box-shadow: 0 0 0 9px color-mix(in srgb, var(--node-color, #667b89) 45%, transparent), 0 0 0 0 var(--node-color, #667b89);
+	}
+
+	to {
+		box-shadow: 0 0 0 18px transparent, 0 0 0 9px transparent;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.map-marker.svg-node-icon svg, .map-marker .node-name {
+		transition: none;
+	}
+
+	.map-marker.svg-node-icon:hover svg {
+		animation: none;
+	}
+}

@@ -1,0 +1,40 @@
+.map-label {
+	overflow: hidden;
+	box-sizing: border-box;
+	border: 1px solid var(--border-strong);
+	border-radius: 6px;
+	color: var(--text);
+	font-family: var(--font-body);
+	font-weight: 600;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.node-name {
+	display: none;
+}
+
+.node-names .node-name {
+	position: absolute;
+	top: calc(50% + 17px);
+	left: 50%;
+	display: block;
+	max-width: 170px;
+	padding: 1px 7px;
+	background: var(--bg-panel);
+	font-size: 12px;
+	line-height: 16px;
+	pointer-events: auto;
+	transform: translateX(-50%) scale(calc(1 + 0.08 * var(--node-hover, 0)));
+	transform-origin: top;
+}
+
+.node-names .node-name-hidden {
+	opacity: 0;
+	pointer-events: none;
+}
+
+.node-names .svg-node-icon:hover .node-name, .node-names .svg-node-icon:focus-visible .node-name {
+	background: var(--bg-panel-solid);
+	opacity: 1;
+}

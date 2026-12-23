@@ -72,24 +72,99 @@
 	cursor: default;
 }
 
+.search-text {
+	min-width: 0;
+}
+
+.search-text h6, .search-pkey, .search-area {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
 .search-text h6 {
-	margin: 0;
+	margin: 0 0 2px;
 	color: var(--text);
 	font-size: 14px;
+	font-weight: 600;
+}
+
+.search-pkey, .search-area {
+	color: var(--text-muted);
+	font-size: 12px;
 }
 
 .search-pkey {
-	overflow: hidden;
-	max-width: 400px;
-	color: var(--text-muted);
 	font-family: var(--font-mono);
-	font-size: 12px;
-	text-overflow: ellipsis;
+}
+
+.search-place-icon {
+	padding: 5px;
+	border-radius: 50%;
+	background: var(--chip-bg);
+	color: var(--text);
+}
+
+.node-results li.search-heading {
+	position: sticky;
+	top: -4px;
+	bottom: -4px;
+	z-index: 1;
+	overflow: visible;
+	justify-content: space-between;
+	margin: 0 -4px;
+	padding: 8px 14px 6px;
+	border-radius: 0;
+	background: none;
+	color: var(--text-muted);
+	font-size: 14px;
+	font-weight: 600;
+	container-type: scroll-state;
+}
+
+.search-heading::before {
+	position: absolute;
+	z-index: -1;
+	background: var(--bg-panel-solid);
+	content: '';
+	inset: -1px 0 0;
+}
+
+@supports (container-type: scroll-state) {
+	.search-heading::before {
+		opacity: 0;
+	}
+
+	@container scroll-state((stuck: top) or (stuck: bottom)) {
+		.search-heading::before {
+			opacity: 1;
+		}
+	}
+}
+
+.node-results li.search-heading:not(:first-child) {
+	margin-top: 4px;
+	border-top: 1px solid var(--border);
+}
+
+.search-note {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	font-size: 13px;
+	font-weight: 400;
+}
+
+.search-note .toast-spinner {
+	width: 12px;
+	height: 12px;
+}
+
+.search-heading ~ li {
+	scroll-margin-top: 40px;
 }
 
 .search-text b, .search-pkey b {
-	border-radius: 3px;
-	background-color: var(--red-glow);
-	color: #fff;
-	font-weight: 700;
+	color: var(--red-bright);
+	font-weight: inherit;
 }

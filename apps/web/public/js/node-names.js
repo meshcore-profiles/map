@@ -1,0 +1,77 @@
+import { getZoom } from './map-view.js';
+import { CLUSTER_HALF_PX, ICON_HALF_PX, squareAround } from './node-markers.js';
+
+// Zoomed out further, a 2D map has too many nodes to name them.
+const NAMES_ZOOM = 12;
+// As in css/map/node-names.css.
+const NAME_HEIGHT_PX = 20;
+const NAME_GAP_PX = 17;
+const REPEATER = 2;
+
+const overlaps = (a, b) => a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom;
+
+// entries: () => [[node or cluster id, marker]] of everything drawn.
+export const createNodeNames = ({ map, entries, masts }) => {
+	const container = map.getContainer();
+	const widths = new WeakMap();
+	let enabled = false;
+
+	const layOutFlat = () => {
+		const items = entries().map(([key, marker]) => {
+			const { x, y } = map.project(marker.getLngLat());
+			const named = typeof key === 'object';
+
+			return { marker, named, first: named && key.type === REPEATER, x, y, bodies: [squareAround(x, y, named ? ICON_HALF_PX : CLUSTER_HALF_PX)], nameBottom: y + NAME_GAP_PX + NAME_HEIGHT_PX };
+		});
+
+		return items.sort((a, b) => b.first - a.first || b.y - a.y);
+	};
+
+	const arrange = (items, taken) => {
+		const labels = items.map(({ marker }) => marker.getElement().querySelector('.node-name'));
+		// All the widths are read before anything is written, so the page is laid out once.
+		items.forEach(({ marker }, i) => {
+			if (labels[i] && !widths.has(marker)) widths.set(marker, labels[i].offsetWidth);
+		});
+
+		items.forEach(({ marker, named, x, nameBottom, bodies }, i) => {
+			if (labels[i]) {
+				const half = widths.get(marker) / 2;
+				const box = { left: x - half, right: x + half, top: nameBottom - NAME_HEIGHT_PX, bottom: nameBottom };
+				const fits = named && !taken.some(other => overlaps(box, other));
+				if (fits) taken.push(box);
+				labels[i].classList.toggle('node-name-hidden', !fits);
+			}
+			// A mast stands in front of the names that come after it.
+			if (masts.isShown()) taken.push(...bodies);
+		});
+	};
+
+	// To be called whenever markers were added or the map came to rest.
+	const refresh = () => {
+		const onMasts = masts.isShown();
+		const shown = enabled && (onMasts || getZoom(map) >= NAMES_ZOOM);
+		container.classList.toggle('node-names', shown);
+
+		if (onMasts) {
+			const items = masts.layOut();
+			if (shown) arrange(items, []);
+		} else if (shown) {
+			const items = layOutFlat();
+			arrange(items, items.flatMap(({ bodies }) => bodies));
+		}
+	};
+
+	// Heights of the terrain that come later move the masts and what hides behind a hill.
+	map.on('idle', () => {
+		if (masts.isShown()) refresh();
+	});
+
+	return {
+		refresh,
+		setEnabled(value) {
+			enabled = value;
+			refresh();
+		},
+	};
+};

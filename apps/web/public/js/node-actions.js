@@ -1,20 +1,7 @@
-import { COPY_FEEDBACK_MS } from '/core/toast.js';
+import { markCopied } from './copy-feedback.js';
 import { initModal } from './modal.js';
 import { dismissToast, showToast } from './toast.js';
 import { t } from './i18n.js';
-
-const markCopied = button => {
-	const use = button.querySelector('use');
-	if (!use) return;
-
-	clearTimeout(button.copiedTimer);
-	use.setAttribute('href', '/icons/icons.svg#check');
-	button.classList.add('copied');
-	button.copiedTimer = setTimeout(() => {
-		use.setAttribute('href', '/icons/icons.svg#copy');
-		button.classList.remove('copied');
-	}, COPY_FEEDBACK_MS);
-};
 
 export const initNodeActions = () => {
 	const errorText = document.getElementById('contact-error-text');
@@ -26,8 +13,8 @@ export const initNodeActions = () => {
 		if (!button) return;
 
 		navigator.clipboard.writeText(button.dataset.copyValue).then(() => {
-			showToast(t('common:clipboard.copied'));
-			markCopied(button);
+			if (button.classList.contains('copy-icon-btn')) markCopied(button);
+			else showToast(t('common:clipboard.copied'));
 		}).catch(err => {
 			console.error('Failed to copy:', err);
 			showToast(t('common:clipboard.failed'), { status: 'error' });

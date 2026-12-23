@@ -96,9 +96,15 @@
 			"CartoDB Dark": "Ciemna mapa uliczna. Wymaga klucza API.",
 			"CartoDB Positron": "Jasna, minimalistyczna mapa uliczna. Wymaga klucza API.",
 			"OpenTopoMap": "Mapa topograficzna tworzona przez społeczność.",
+			"OpenTopoMap Vector (Europe)": "Mapa Europy z cieniowaniem i kolorami wysokości. Poza Europą brak danych.",
 			"MapTiler Outdoor": "Mapa terenowa ze szlakami. Wymaga klucza API. Bezpłatny plan wyłącznie do użytku niekomercyjnego.",
 			"CyclOSM": "Mapa rowerowa tworzona przez społeczność.",
-			"Humanitarian OSM": "Mapa tworzona przez społeczność na potrzeby działań humanitarnych."
+			"Humanitarian OSM": "Mapa tworzona przez społeczność na potrzeby działań humanitarnych.",
+			"OpenFreeMap Dark": "Ciemna mapa uliczna OpenFreeMap dostępna online.",
+			"VersaTiles": "Jasna mapa uliczna VersaTiles w stylu Colorful.",
+			"VersaTiles Dark": "Ciemna mapa uliczna VersaTiles w stylu Colorful Dark.",
+			"MapTiler Topo": "Mapa topograficzna z poziomicami. Wymaga klucza MapTiler.",
+			"MapTiler Topo Dark": "Ciemna mapa topograficzna z poziomicami. Wymaga klucza MapTiler."
 		},
 		"whyOfflineTitle": "Dlaczego tylko OpenFreeMap działa offline?",
 		"whyOffline": [

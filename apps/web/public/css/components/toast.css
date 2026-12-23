@@ -54,6 +54,10 @@
 	height: 18px;
 }
 
+.toast-error .toast-icon {
+	color: var(--danger-bright);
+}
+
 .toast-success .toast-icon {
 	color: var(--green-bright);
 }

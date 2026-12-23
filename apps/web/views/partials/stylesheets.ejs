@@ -1,9 +1,9 @@
 <%
 const sheets = [
 	'global', 'components/loading', 'map/header', 'map/toggles', 'components/fab', 'map/filters', 'map/search',
-	'components/dropdown', 'map/maplibre', 'map/node-panel', 'map/owner-card', 'map/user-actions', 'map/responsive',
+	'components/dropdown', 'map/maplibre', 'map/node-names', 'map/masts', 'map/node-hover','map/map-menu', 'map/node-panel', 'map/owner-card', 'map/user-actions', 'map/responsive',
 	'themes/' + theme,
-	'map/legend', 'components/modal', 'components/node-deletion', 'components/settings', 'components/tester', 'map/stats', 'components/toast', 'components/app-banner', 'map/tools', 'map/measure',
+	'map/legend', 'components/modal', 'components/node-deletion', 'components/settings', 'components/appearance','components/tester', 'map/stats', 'components/toast', 'components/app-banner', 'map/tools', 'map/measure',
 ];
 -%>
 <% sheets.forEach(sheet => { %><link rel="stylesheet" href="/css/<%= sheet %>.css">

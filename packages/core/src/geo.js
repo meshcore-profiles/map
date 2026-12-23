@@ -45,6 +45,43 @@ export const parseLatLng = text => {
 	return { lat, lng };
 };
 
+const NUMBER = '\\d+(?:\\.\\d+)?';
+const ANGLE = `([-+]?${NUMBER})\\s*°?(?:\\s*(${NUMBER})\\s*')?(?:\\s*(${NUMBER})\\s*")?`;
+const SEPARATOR = '(?:[\\s,;]+|(?<=[NSEW°\'"]))';
+const HEMISPHERE_FIRST = new RegExp(`^([NSEW])\\s*${ANGLE}${SEPARATOR}([NSEW])\\s*${ANGLE}$`);
+const HEMISPHERE_LAST = new RegExp(`^${ANGLE}\\s*([NSEW]?)${SEPARATOR}${ANGLE}\\s*([NSEW]?)$`);
+const MAP_LINK = /@(-?\d+(?:\.\d+)?),(-?\d+(?:\.\d+)?)|[?&#]m?lat=(-?\d+(?:\.\d+)?)&m?(?:lon|lng)=(-?\d+(?:\.\d+)?)/i;
+const DECIMAL_COMMAS = /^(-?\d+),(\d+)[\s;]+(-?\d+),(\d+)$/;
+
+const toDegrees = (hemisphere, degrees, minutes = 0, seconds = 0) => {
+	const value = Math.abs(degrees) + minutes / 60 + seconds / 3600;
+
+	return degrees.startsWith('-') || hemisphere === 'S' || hemisphere === 'W' ? -value : value;
+};
+
+// The coordinates people paste: whatever parseLatLng takes, "52.1 21.2", "52,1 21,2", "52°6'0\"N 21°12'0\"E", "N 52.1 E 21.2" and links of maps.
+// The latitude comes first unless the letters say otherwise.
+export const parseCoordinates = text => {
+	const link = MAP_LINK.exec(text);
+	if (link) return parseLatLng(`${link[1] ?? link[3]},${link[2] ?? link[4]}`);
+
+	const clean = text.trim().toUpperCase().replace(/''|[″”“]/g, '"').replace(/[′’]/g, '\'').replace(DECIMAL_COMMAS, '$1.$2 $3.$4');
+	const first = HEMISPHERE_FIRST.exec(clean);
+	const last = first ? null : HEMISPHERE_LAST.exec(clean);
+	if (!first && !last) return null;
+
+	const [a, b] = first
+		? [first.slice(1, 5), first.slice(5, 9)]
+		: [[last[4], ...last.slice(1, 4)], [last[8], ...last.slice(5, 8)]];
+	const isLongitude = ([hemisphere]) => hemisphere === 'E' || hemisphere === 'W';
+	const isLatitude = ([hemisphere]) => hemisphere === 'N' || hemisphere === 'S';
+	if ((isLongitude(a) && isLongitude(b)) || (isLatitude(a) && isLatitude(b))) return null;
+
+	const [lat, lng] = (isLongitude(a) || isLatitude(b) ? [b, a] : [a, b]).map(parts => toDegrees(...parts));
+
+	return Math.abs(lat) > 90 || Math.abs(lng) > 180 ? null : { lat, lng };
+};
+
 export const formatDistance = meters => meters >= 1000 ? `${formatDecimal(meters / 1000, 2)} km` : `${Math.round(meters)} m`;
 
 // The stretches between consecutive points: { from, to, distance }.

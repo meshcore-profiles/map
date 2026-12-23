@@ -1,0 +1,65 @@
+.node-masts .svg-node-icon {
+	--mast-top: calc(var(--mast-height) * var(--mast-scale, 1) * var(--mast-rise, 1));
+	--mast-icon-scale: max(0.6, var(--mast-scale, 1) * 0.9);
+	outline: none;
+	pointer-events: none;
+}
+
+.node-masts .svg-node-icon::before {
+	position: absolute;
+	bottom: 50%;
+	left: 50%;
+	width: 5px;
+	height: var(--mast-height);
+	margin-left: -2.5px;
+	border-radius: 2px;
+	background: linear-gradient(90deg, #f3f5f9, #8e98ab 60%, #4b5467);
+	content: '';
+	pointer-events: auto;
+	transform: scale(var(--mast-scale, 1), calc(var(--mast-scale, 1) * var(--mast-rise, 1)));
+	transform-origin: bottom;
+}
+
+.node-masts .svg-node-icon.on-lattice::before {
+	width: 30px;
+	margin-left: -15px;
+	border-radius: 0;
+	background: url("/icons/mast.svg") center / 100% 100% no-repeat;
+}
+
+.node-masts .svg-node-icon::after {
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	z-index: -1;
+	width: 18px;
+	height: 18px;
+	margin: -9px 0 0 -9px;
+	border-radius: 50%;
+	background: radial-gradient(closest-side, rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.3) 60%, transparent);
+	content: '';
+	transform: scale(var(--mast-scale, 1), calc(var(--mast-scale, 1) * 0.4));
+}
+
+.node-masts .svg-node-icon.on-lattice::after {
+	width: 46px;
+	height: 46px;
+	margin: -23px 0 0 -23px;
+}
+
+.node-masts .svg-node-icon svg {
+	position: relative;
+	pointer-events: auto;
+	transform: translateY(calc(-1 * var(--mast-top) - 14px * var(--mast-icon-scale) * var(--mast-rise, 1))) scale(calc(var(--mast-icon-scale) * (1 + 0.14 * var(--node-hover, 0))));
+}
+
+.node-masts .svg-node-icon:focus-visible svg {
+	box-shadow: var(--focus-ring);
+}
+
+.node-masts .node-name {
+	top: auto;
+	bottom: 50%;
+	transform: translate(-50%, calc(-1 * var(--mast-top) - 34px * var(--mast-icon-scale))) scale(calc(1 + 0.08 * var(--node-hover, 0)));
+	transform-origin: bottom;
+}

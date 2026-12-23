@@ -68,15 +68,32 @@ test('the app defaults to the map it can save for use without a connection, with
 	}
 });
 
-test('maps are listed in the order of the priority list, the ones it does not name after them', () => {
-	for (const [cachesTiles, priority] of [[false, WEB_BASEMAP_PRIORITY], [true, APP_BASEMAP_PRIORITY]]) {
-		const { listed } = createBasemapCatalog({ cachesTiles });
-		for (const category of BASEMAP_CATEGORIES) {
-			const names = listed.filter(item => item.category === category).map(item => item.name);
-			const defined = BASEMAP_DEFINITIONS.filter(definition => definition.category === category).map(definition => definition.name);
-			assert.deepEqual(names, [...priority.filter(name => defined.includes(name)), ...defined.filter(name => !priority.includes(name))]);
+test('the switcher groups variants in the same order on both platforms regardless of keys', () => {
+	const expected = BASEMAP_DEFINITIONS.map(item => item.name);
+	for (const options of [{}, { cachesTiles: true, maptilerApiKey: 'key' }]) {
+		const { listed } = createBasemapCatalog(options);
+		assert.deepEqual(listed.map(item => item.name), expected);
+		for (const name of ['OpenFreeMap', 'VersaTiles', 'MapTiler Topo']) {
+			assert.equal(expected[expected.indexOf(name) + 1], name + ' Dark');
 		}
 	}
+});
+
+test('vector variants respect keys, offline area support and platform availability', () => {
+	const web = createBasemapCatalog();
+	const app = createBasemapCatalog({ cachesTiles: true, maptilerApiKey: 'key&test' });
+	for (const name of ['VersaTiles', 'VersaTiles Dark', 'OpenFreeMap Dark']) {
+		assert.equal(web.byName(name).group, 'vector');
+		assert.equal(app.byName(name).offline, false);
+		assert.equal(app.byName(name).onlineOnly, name.startsWith('VersaTiles'));
+	}
+	for (const name of ['MapTiler Topo', 'MapTiler Topo Dark']) {
+		assert.equal(web.isMissingKey(name), true);
+		assert.equal(app.byName(name).logo.id, 'maptiler');
+		assert.match(app.byName(name).url, /key=key%26test$/);
+	}
+	assert.equal(web.byName('OpenTopoMap Vector (Europe)').url, '/core/opentopomap.json');
+	assert.equal(app.byName('OpenTopoMap Vector (Europe)').offline, false);
 });
 
 test('a map that fails is replaced by the next one by priority', () => {

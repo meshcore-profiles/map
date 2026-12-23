@@ -17,6 +17,8 @@
 	--blue-light: #eee;
 	--blue-dark: #aaa;
 	--blue-glow: rgba(200, 200, 200, 0.15);
+	--danger: #777;
+	--danger-bright: #d0d0d0;
 	--brand-gradient: linear-gradient(135deg, #555, #222);
 }
 

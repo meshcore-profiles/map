@@ -13,7 +13,20 @@
 	},
 	"search": {
 		"placeholder": "Szukaj węzłów...",
-		"shiftHint": "Wskazówka: wciśnij Shift, aby przejść od razu do wyszukiwania"
+		"placeholderWithPlaces": "Węzeł, klucz, miejscowość lub współrzędne...",
+		"shiftHint": "Możesz też wkleić klucz publiczny węzła lub współrzędne. Wciśnij Shift, aby przejść od razu do wyszukiwania.",
+		"coordinates": "Współrzędne",
+		"places": "Miejsca",
+		"placesSource": "Photon, © OpenStreetMap",
+		"searchingPlaces": "Szukam...",
+		"placesFailed": "Nie udało się wyszukać miejsc. Spróbuj ponownie za chwilę.",
+		"noResults": "Nic nie znaleziono."
+	},
+	"menu": {
+		"coverage": "Zasięg z tego miejsca",
+		"profileFrom": "Profil terenu stąd",
+		"profileTo": "Profil terenu dotąd",
+		"removePin": "Usuń znacznik"
 	},
 	"addNodeTooltip": "Dodaj węzeł do mapy",
 	"nodes": {

@@ -7,6 +7,10 @@
 			"label": "General",
 			"desc": "Map and panel behavior."
 		},
+		"appearance": {
+			"label": "Appearance",
+			"desc": "Make the site look the way you like. Changes show right away."
+		},
 		"tools": {
 			"label": "Tools",
 			"desc": "Appearance of terrain and coverage analysis tools."
@@ -23,7 +27,41 @@
 	"groups": {
 		"view": "Map view",
 		"controls": "Controls",
-		"performance": "Performance"
+		"performance": "Performance",
+		"header": "Navigation bar",
+		"style": "Colors and shapes",
+		"onMap": "On the map"
+	},
+	"dockedHeader": {
+		"label": "Pin the bar to the top of the page",
+		"desc": "The bar takes the full width of the window and sits against its top edge instead of floating over the map."
+	},
+	"hideCounts": {
+		"label": "Hide node counts in the bar",
+		"desc": "Leaves more room for the search, especially on a phone."
+	},
+	"accent": {
+		"label": "Accent color",
+		"desc": "The color of buttons, node clusters, and selected items.",
+		"default": "Default",
+		"red": "Red",
+		"orange": "Orange",
+		"green": "Green",
+		"teal": "Teal",
+		"blue": "Blue",
+		"indigo": "Indigo",
+		"pink": "Pink"
+	},
+	"corners": {
+		"label": "Corners",
+		"desc": "The shape of panels, windows, and buttons.",
+		"rounded": "Rounded",
+		"slight": "Slightly rounded",
+		"sharp": "Sharp"
+	},
+	"solidPanels": {
+		"label": "Opaque panels",
+		"desc": "The map does not show through the bar, menus, and windows, which makes text easier to read."
 	},
 	"closeFilters": {
 		"label": "Close filter panel after applying",
@@ -35,7 +73,11 @@
 	},
 	"showScale": {
 		"label": "Show map scale",
-		"desc": "Metric scale bar in the bottom-left corner of the map."
+		"desc": "A bar in the bottom-left corner that shows how many meters or kilometers on the ground its length covers. On a tilted map, it applies to the center of the screen."
+	},
+	"showNodeNames": {
+		"label": "Show node names",
+		"desc": "Names next to node icons, visible when the map is zoomed in and on the masts in the 3D terrain view. Names that would overlap are hidden."
 	},
 	"showAddButton": {
 		"label": "Show add node button",

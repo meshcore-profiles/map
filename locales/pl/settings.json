@@ -7,6 +7,10 @@
 			"label": "Ogólne",
 			"desc": "Działanie mapy i jej paneli."
 		},
+		"appearance": {
+			"label": "Wygląd",
+			"desc": "Dopasuj wygląd strony do siebie. Zmiany widać od razu."
+		},
 		"tools": {
 			"label": "Narzędzia",
 			"desc": "Wygląd narzędzi do analizy terenu i zasięgu."
@@ -23,7 +27,41 @@
 	"groups": {
 		"view": "Widok mapy",
 		"controls": "Obsługa",
-		"performance": "Wydajność"
+		"performance": "Wydajność",
+		"header": "Pasek nawigacji",
+		"style": "Kolory i kształty",
+		"onMap": "Elementy na mapie"
+	},
+	"dockedHeader": {
+		"label": "Przypnij pasek do góry strony",
+		"desc": "Pasek zajmuje całą szerokość okna i przylega do jego górnej krawędzi, zamiast unosić się nad mapą."
+	},
+	"hideCounts": {
+		"label": "Ukryj liczby węzłów na pasku",
+		"desc": "Zostawia więcej miejsca na wyszukiwarkę, zwłaszcza na telefonie."
+	},
+	"accent": {
+		"label": "Kolor akcentu",
+		"desc": "Kolor przycisków, grup węzłów i zaznaczonych elementów.",
+		"default": "Domyślny",
+		"red": "Czerwony",
+		"orange": "Pomarańczowy",
+		"green": "Zielony",
+		"teal": "Morski",
+		"blue": "Niebieski",
+		"indigo": "Indygo",
+		"pink": "Różowy"
+	},
+	"corners": {
+		"label": "Narożniki",
+		"desc": "Kształt paneli, okien i przycisków.",
+		"rounded": "Zaokrąglone",
+		"slight": "Lekko zaokrąglone",
+		"sharp": "Ostre"
+	},
+	"solidPanels": {
+		"label": "Nieprzezroczyste panele",
+		"desc": "Mapa nie prześwituje przez pasek, menu i okna, dzięki czemu tekst jest czytelniejszy."
 	},
 	"closeFilters": {
 		"label": "Zamykaj panel filtrów po zastosowaniu",
@@ -35,7 +73,11 @@
 	},
 	"showScale": {
 		"label": "Pokaż podziałkę mapy",
-		"desc": "Podziałka w jednostkach metrycznych w lewym dolnym rogu mapy."
+		"desc": "Linijka w lewym dolnym rogu, która pokazuje, ile metrów lub kilometrów w terenie ma odcinek tej długości. Na pochylonej mapie dotyczy środka ekranu."
+	},
+	"showNodeNames": {
+		"label": "Pokaż nazwy węzłów",
+		"desc": "Nazwy przy ikonach węzłów, widoczne po przybliżeniu mapy i na masztach w widoku terenu 3D. Nazwy, które by się nakładały, są ukrywane."
 	},
 	"showAddButton": {
 		"label": "Pokaż przycisk dodawania węzła",

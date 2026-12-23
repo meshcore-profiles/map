@@ -137,7 +137,10 @@ export const initTerrainTool = ({ map, overlays, setPicker, getNodes, showToast 
 	};
 
 	const choosePoint = (key, point) => {
-		if (!setPoint(key, point)) warnTooClose();
+		const chosen = setPoint(key, point);
+		if (!chosen) warnTooClose();
+
+		return chosen;
 	};
 
 	const startPicking = key => picker.toggle(pickBtns[key], {
@@ -222,7 +225,7 @@ export const initTerrainTool = ({ map, overlays, setPicker, getNodes, showToast 
 	restoreState();
 	updateShareButton();
 
-	analyzeBtn.addEventListener('click', async () => {
+	const analyze = async () => {
 		if (!points.a || !points.b) {
 			showToast(t('terrain:errors.selectBothPoints'), { status: 'warning' });
 			return;
@@ -282,10 +285,13 @@ export const initTerrainTool = ({ map, overlays, setPicker, getNodes, showToast 
 		} finally {
 			analyzeBtn.disabled = false;
 		}
-	});
+	};
+
+	analyzeBtn.addEventListener('click', analyze);
 
 	const closeAndSave = () => {
 		picker.stop();
+		preview.hide();
 		saveState();
 		modal.close();
 	};
@@ -312,5 +318,27 @@ export const initTerrainTool = ({ map, overlays, setPicker, getNodes, showToast 
 		fitPoints(map, [pointA, pointB]);
 	};
 
-	return { ...modal, close: closeAndSave, loadFromUrlState };
+	const profileTo = point => {
+		if (choosePoint('b', point)) void analyze();
+	};
+
+	// A new profile: the other end is picked on the map next.
+	const startAt = point => {
+		if (!isAvailable()) return;
+
+		reset();
+		setPoint('a', point);
+		preview.show();
+		picker.toggle(pickBtns.b, { onMap: latlng => profileTo(pointFromCoords(latlng)), onNode: node => profileTo(pointFromNode(node)) });
+		showToast(t('terrain:pickEnd'), { status: 'info' });
+	};
+
+	const endAt = point => {
+		if (!isAvailable()) return;
+
+		modal.open();
+		profileTo(point);
+	};
+
+	return { ...modal, close: closeAndSave, loadFromUrlState, startAt, endAt, hasStart: () => points.a !== null };
 };

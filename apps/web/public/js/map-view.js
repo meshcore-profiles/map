@@ -4,6 +4,9 @@ import { potatoMode } from './preferences.js';
 
 // Zoom levels here are those of links and saved views (packages/core/src/sites.js), not MapLibre's.
 
+// With the default 1.2 a flight across Poland takes over 5 seconds.
+const FLY_SPEED = 3;
+
 // Rounded, because an animation may end a hair below the level it was going to.
 export const getZoom = map => Number(fromMaplibreZoom(map.getZoom()).toFixed(2));
 
@@ -12,7 +15,7 @@ export const getCenter = map => map.getCenter().wrap();
 
 export const moveTo = (map, { lat, lng, zoom }, { animate = true } = {}) => {
 	const camera = { center: [lng, lat], zoom: toMaplibreZoom(zoom) };
-	if (animate && !potatoMode) map.flyTo(camera);
+	if (animate && !potatoMode) map.flyTo({ ...camera, speed: FLY_SPEED });
 	else map.jumpTo(camera);
 };
 
@@ -25,6 +28,17 @@ export const fitPoints = (map, points, { padding = 60, maxZoom, animate = true }
 	animate: animate && !potatoMode,
 	...(maxZoom !== undefined && { maxZoom: toMaplibreZoom(maxZoom) }),
 });
+
+// place: one of /core/places.js.
+export const showPlace = (map, { lat, lng, bounds, zoom }) => {
+	if (!bounds) {
+		moveTo(map, { lat, lng, zoom });
+		return;
+	}
+
+	const [west, south, east, north] = bounds;
+	fitPoints(map, [{ lat: south, lng: west }, { lat: north, lng: east }], { maxZoom: 17 });
+};
 
 // Goes to the zoom that shows all the points, kept between minZoom and maxZoom even if that cuts some of them off.
 export const zoomInto = (map, points, { padding, minZoom, maxZoom }) => {

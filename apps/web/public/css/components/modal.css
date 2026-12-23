@@ -109,7 +109,7 @@ body:has(.modal-overlay:not([hidden])) .modal-overlay[hidden]:not(.modal-stacked
 	flex-shrink: 0;
 	justify-content: center;
 	align-items: center;
-	color: var(--red-bright);
+	color: var(--danger-bright);
 }
 
 .modal-warning-icon .icon {

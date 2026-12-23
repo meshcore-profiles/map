@@ -365,7 +365,7 @@
 }
 
 .measure-note.warning {
-	color: var(--red-bright);
+	color: var(--danger-bright);
 }
 
 .measure-actions {

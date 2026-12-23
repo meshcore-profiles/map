@@ -1,4 +1,5 @@
 import { createBasemapCatalog, rasterTileUrls } from '@meshcore-map/core/basemaps';
+import topoStyle from '@meshcore-map/core/opentopomap.json';
 import { SITES } from '@meshcore-map/core/sites';
 
 // Raster styles carry no fonts, and the node layers draw text (cluster counts, client initials). Without `glyphs` a single text layer makes the
@@ -25,7 +26,11 @@ const rasterStyle = (basemap, attribution) => {
 export const createBasemaps = (keys, region, mapLanguage, attributions = {}, prefetches = false) => {
 	const site = SITES[region];
 	const catalog = createBasemapCatalog({ ...keys, maptilerHybridMapId: site.maptilerHybridMapId, mapLanguage, cachesTiles: true, prefetches });
-	const all = catalog.basemaps.map(basemap => ({ ...basemap, style: basemap.group === 'tiles' ? rasterStyle(basemap, attributions[basemap.name]) : basemap.url }));
+	const all = catalog.basemaps.map(basemap => {
+		if (basemap.group === 'tiles') return { ...basemap, style: rasterStyle(basemap, attributions[basemap.name]) };
+
+		return { ...basemap, style: basemap.provider === 'openTopoMap' ? topoStyle : basemap.url };
+	});
 
 	return { ...catalog, all, byName: name => all.find(basemap => basemap.name === name) };
 };

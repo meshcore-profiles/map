@@ -162,6 +162,7 @@
 	color: var(--text);
 	font: inherit;
 	font-size: 14px;
+	text-overflow: ellipsis;
 }
 
 #search-form .text-input:focus {

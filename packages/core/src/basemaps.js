@@ -1,6 +1,6 @@
 // Base map catalog shared by the website (MapLibre GL JS) and the mobile app (MapLibre Native): key requirements, default and fallback order, failures.
 // Each of them turns the plain descriptors into its own style. The maps and what their providers allow are listed in basemap-config.js.
-import { APP_BASEMAP_PRIORITY, BASEMAP_CATEGORIES, BASEMAP_DEFINITIONS, MAP_PROVIDERS, WEB_BASEMAP_PRIORITY } from './basemap-config.js';
+import { APP_BASEMAP_PRIORITY, BASEMAP_DEFINITIONS, MAP_PROVIDERS, OPENFREEMAP_NAME, WEB_BASEMAP_PRIORITY } from './basemap-config.js';
 
 export { BASEMAP_CATEGORIES, CARTO_DARK_NAME, CARTO_POSITRON_NAME, ESRI_HYBRID_NAME, MAPTILER_HYBRID_NAME, MAPTILER_OUTDOOR_NAME, OPENFREEMAP_NAME, OPENSTREETMAP_NAME } from './basemap-config.js';
 
@@ -81,7 +81,7 @@ export const createBasemapCatalog = (options = {}) => {
 	const keyOf = definition => providerOf(definition).apiKey?.id;
 	const isOnlineOnly = definition => Boolean(options.cachesTiles && !providerOf(definition).permanentCache);
 	const isAvailable = definition => !keyOf(definition) || Boolean(keys[keyOf(definition)]);
-	const isOffline = definition => Boolean(options.cachesTiles && providerOf(definition).offline);
+	const isOffline = definition => Boolean(options.cachesTiles && providerOf(definition).offline && definition.name === OPENFREEMAP_NAME);
 	const definitions = BASEMAP_DEFINITIONS.filter(definition => !(options.prefetches && providerOf(definition).forbidsPrefetch));
 	const basemaps = definitions.filter(isAvailable).map(definition => ({ ...definition, requires: keyOf(definition), usesOwnKey: Boolean(options.ownKeys?.includes(keyOf(definition))), logo: providerOf(definition).logo, offline: isOffline(definition), onlineOnly: isOnlineOnly(definition), url: definition.url(keys) }));
 	const names = new Set(basemaps.map(basemap => basemap.name));
@@ -90,9 +90,6 @@ export const createBasemapCatalog = (options = {}) => {
 	const fallbackChain = priority.filter(name => names.has(name));
 	const defaultName = fallbackChain[0];
 
-	// Every known map, the unavailable ones included, so a UI can list them as disabled instead of hiding them. Grouped by category; within a group the maps
-	// of the priority list come first, in its order, then the others as they are defined (the sort is stable).
-	const rank = ({ name }) => priority.includes(name) ? priority.indexOf(name) : priority.length;
 	// disabled: no API key. offline: the app advertises offline use; onlineOnly: the app does not cache the map.
 	const listed = definitions.map(definition => ({
 		name: definition.name,
@@ -102,7 +99,7 @@ export const createBasemapCatalog = (options = {}) => {
 		onlineOnly: isOnlineOnly(definition),
 		disabled: !isAvailable(definition),
 		isDefault: definition.name === defaultName,
-	})).sort((a, b) => BASEMAP_CATEGORIES.indexOf(a.category) - BASEMAP_CATEGORIES.indexOf(b.category) || rank(a) - rank(b));
+	}));
 
 	return {
 		basemaps,

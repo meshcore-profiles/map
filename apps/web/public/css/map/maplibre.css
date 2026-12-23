@@ -2,9 +2,45 @@
 	isolation: isolate;
 }
 
+.maplibregl-marker-covered {
+	visibility: hidden;
+}
+
 .maplibregl-ctrl-bottom-left {
 	position: fixed;
 	z-index: 1000;
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+}
+
+#map-compass {
+	order: -1;
+	margin: 0 0 12px 10px;
+	padding: 0;
+}
+
+#map-compass svg {
+	width: 100%;
+	height: 100%;
+}
+
+.compass-north {
+	stroke: var(--red-bright);
+}
+
+.compass-needle {
+	fill: var(--red-bright);
+}
+
+:root:has(#measure-panel:not([hidden])) #map-compass {
+	margin-left: 450px;
+}
+
+@media (max-width: 560px) {
+	:root:has(#measure-panel:not([hidden])) #map-compass {
+		display: none;
+	}
 }
 
 .map-attribution {
@@ -35,20 +71,49 @@
 }
 
 .maplibregl-ctrl-scale {
-	padding: 0 2px 1px;
-	border: 2px solid var(--text);
-	border-top: none;
-	background: transparent;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 4px;
+	padding: 0;
+	border: none;
+	background: none;
 	color: var(--text);
 	font-family: var(--font-body);
-	font-size: 11px;
+	font-size: 12px;
 	font-weight: 600;
-	line-height: 1.3;
-	text-shadow: 0 0 3px #000, 0 0 3px #000, 0 1px 2px #000;
+	font-variant-numeric: tabular-nums;
+	line-height: 1;
 	transition: width 0.12s ease-out;
 }
 
-.maplibregl-ctrl-bottom-left .maplibregl-ctrl-scale, .maplibregl-ctrl-bottom-left .basemap-logo {
+.maplibregl-ctrl-scale::before {
+	position: absolute;
+	z-index: -1;
+	border: 1px solid var(--border);
+	border-radius: var(--radius-sm);
+	background: var(--bg-control);
+	box-shadow: var(--shadow-lg);
+	content: '';
+	inset: -7px -10px -8px;
+	-webkit-backdrop-filter: blur(6px);
+	backdrop-filter: blur(6px);
+}
+
+.maplibregl-ctrl-scale::after {
+	box-sizing: border-box;
+	width: 100%;
+	height: 6px;
+	border: 1px solid var(--text);
+	background: linear-gradient(90deg, var(--text) 25%, transparent 25% 50%, var(--text) 50% 75%, transparent 75%);
+	content: '';
+}
+
+.maplibregl-ctrl-bottom-left .maplibregl-ctrl-scale {
+	margin: 7px 0 18px 20px;
+}
+
+.maplibregl-ctrl-bottom-left .basemap-logo {
 	margin: 0 0 8px 10px;
 }
 
@@ -110,6 +175,7 @@
 
 .map-marker.svg-node-icon svg {
 	display: block;
+	transform: scale(calc(1 + 0.14 * var(--node-hover, 0)));
 }
 
 .maplibregl-marker.node-moving {

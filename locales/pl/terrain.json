@@ -9,6 +9,7 @@
 		"b": "Wysokość anteny B (m)"
 	},
 	"analyze": "Analizuj",
+	"pickEnd": "Wskaż na mapie drugi koniec profilu.",
 	"errors": {
 		"selectBothPoints": "Wybierz oba punkty: A i B",
 		"pointsTooClose": "Punkty A i B są zbyt blisko siebie."

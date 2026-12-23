@@ -21,15 +21,17 @@ export const MAP_PROVIDERS = {
 	// Free, non-profit apps with their own User-Agent; nothing about offline use.
 	// CyclOSM states a fair use policy that points to the one of OpenStreetMap.
 	osmFrance: { permanentCache: true, offline: false, forbidsPrefetch: true, hosts: ['openstreetmap.fr'], terms: 'https://www.openstreetmap.fr/usage/' },
-	// Apps are fine without bulk downloading; nothing about offline use.
-	openTopoMap: { permanentCache: true, offline: false, hosts: ['opentopomap.org'], terms: 'https://opentopomap.org/about' },
+	// Apps are fine without bulk downloading; nothing about offline use. The vector map also takes heights from Mapterhorn, which is open data and states
+	// no rules for its tile server.
+	openTopoMap: { permanentCache: true, offline: false, hosts: ['opentopomap.org', 'mapterhorn.com'], terms: 'https://opentopomap.org/about' },
+	// Nothing about keeping tiles on a device, so the app does not store them. The operator asks to be told about apps that use the server.
+	versaTiles: { permanentCache: false, offline: false, hosts: ['versatiles.org'], terms: 'https://versatiles.org/terms/' },
 	// Allows even deliberate offline downloads: started by the user, each within "offlineDownload", with a User-Agent identifying the app. Larger areas are
 	// saved as several separate downloads.
 	openFreeMap: { permanentCache: true, offline: true, hosts: ['openfreemap.org'], terms: 'https://openfreemap.org/tos/', offlineDownload: { maxTiles: 3000, maxBytes: 50_000_000, parallelRequests: 4 } },
 };
 
-// What a map shows, which is how the maps are grouped for the user (not how they are rendered): street and terrain maps are one group.
-export const BASEMAP_CATEGORIES = ['maps', 'satellite'];
+export const BASEMAP_CATEGORIES = ['maps', 'satellite', 'terrain', 'specialty'];
 
 export const ESRI_HYBRID_NAME = 'Esri Hybrid';
 export const MAPTILER_HYBRID_NAME = 'MapTiler Hybrid';
@@ -48,16 +50,25 @@ export const OPENFREEMAP_TILE_SOURCE = 'openmaptiles';
 // "localizedByUrl": the address asks for the label language, so the style is not translated afterward.
 // A map of a provider with an apiKey needs that key among the catalog options. {r} marks where "@2x" goes in the address of a sharper tile.
 export const BASEMAP_DEFINITIONS = [
-	{ name: CARTO_DARK_NAME, provider: 'carto', category: 'maps', group: 'tiles', maxZoom: 20, subdomains: 'abcd', url: ({ cartoApiKey }) => `https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png?key=${encodeURIComponent(cartoApiKey)}` },
-	{ name: CARTO_POSITRON_NAME, provider: 'carto', category: 'maps', group: 'tiles', maxZoom: 20, subdomains: 'abcd', url: ({ cartoApiKey }) => `https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png?key=${encodeURIComponent(cartoApiKey)}` },
 	{ name: OPENSTREETMAP_NAME, provider: 'osm', category: 'maps', group: 'tiles', maxZoom: 19, url: () => 'https://tile.openstreetmap.org/{z}/{x}/{y}.png' },
-	{ name: 'OpenTopoMap', provider: 'openTopoMap', category: 'maps', group: 'tiles', maxZoom: 17, subdomains: 'abc', url: () => 'https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png' },
-	{ name: MAPTILER_OUTDOOR_NAME, provider: 'maptiler', category: 'maps', group: 'tiles', maxZoom: 20, tileSize: 512, url: ({ maptilerApiKey }) => `https://api.maptiler.com/maps/outdoor-v4/{z}/{x}/{y}.jpg?key=${encodeURIComponent(maptilerApiKey)}` },
-	{ name: 'CyclOSM', provider: 'osmFrance', category: 'maps', group: 'tiles', maxZoom: 20, subdomains: 'abc', url: () => 'https://{s}.tile-cyclosm.openstreetmap.fr/cyclosm/{z}/{x}/{y}.png' },
-	{ name: 'Humanitarian OSM', provider: 'osmFrance', category: 'maps', group: 'tiles', maxZoom: 20, subdomains: 'abc', url: () => 'https://{s}.tile.openstreetmap.fr/hot/{z}/{x}/{y}.png' },
+	{ name: OPENFREEMAP_NAME, provider: 'openFreeMap', category: 'maps', group: 'vector', maxZoom: 20, url: () => OPENFREEMAP_STYLE_URL },
+	{ name: 'OpenFreeMap Dark', provider: 'openFreeMap', category: 'maps', group: 'vector', maxZoom: 20, url: () => 'https://tiles.openfreemap.org/styles/dark' },
+	{ name: 'VersaTiles', provider: 'versaTiles', category: 'maps', group: 'vector', maxZoom: 20, url: () => 'https://tiles.versatiles.org/assets/styles/colorful/style.json' },
+	{ name: 'VersaTiles Dark', provider: 'versaTiles', category: 'maps', group: 'vector', maxZoom: 20, url: () => 'https://tiles.versatiles.org/assets/styles/colorful-dark/style.json' },
+	{ name: CARTO_POSITRON_NAME, provider: 'carto', category: 'maps', group: 'tiles', maxZoom: 20, subdomains: 'abcd', url: ({ cartoApiKey }) => `https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png?key=${encodeURIComponent(cartoApiKey)}` },
+	{ name: CARTO_DARK_NAME, provider: 'carto', category: 'maps', group: 'tiles', maxZoom: 20, subdomains: 'abcd', url: ({ cartoApiKey }) => `https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png?key=${encodeURIComponent(cartoApiKey)}` },
+
 	{ name: ESRI_HYBRID_NAME, provider: 'esri', category: 'satellite', group: 'vector', maxZoom: 18, localizedByUrl: true, url: ({ esriApiKey, mapLanguage }) => `https://basemapstyles-api.arcgis.com/arcgis/rest/services/styles/v2/styles/arcgis/imagery?language=${encodeURIComponent(mapLanguage)}&token=${encodeURIComponent(esriApiKey)}` },
 	{ name: MAPTILER_HYBRID_NAME, provider: 'maptiler', category: 'satellite', group: 'vector', maxZoom: 20, url: ({ maptilerHybridMapId, maptilerApiKey }) => `https://api.maptiler.com/maps/${maptilerHybridMapId}/style.json?key=${encodeURIComponent(maptilerApiKey)}` },
-	{ name: OPENFREEMAP_NAME, provider: 'openFreeMap', category: 'maps', group: 'vector', maxZoom: 20, url: () => OPENFREEMAP_STYLE_URL },
+
+	{ name: 'OpenTopoMap', provider: 'openTopoMap', category: 'terrain', group: 'tiles', maxZoom: 17, subdomains: 'abc', url: () => 'https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png' },
+	{ name: 'OpenTopoMap Vector (Europe)', provider: 'openTopoMap', category: 'terrain', group: 'vector', maxZoom: 19, url: () => '/core/opentopomap.json' },
+	{ name: 'MapTiler Topo', provider: 'maptiler', category: 'terrain', group: 'vector', maxZoom: 20, url: ({ maptilerApiKey }) => `https://api.maptiler.com/maps/topo-v4/style.json?key=${encodeURIComponent(maptilerApiKey)}` },
+	{ name: 'MapTiler Topo Dark', provider: 'maptiler', category: 'terrain', group: 'vector', maxZoom: 20, url: ({ maptilerApiKey }) => `https://api.maptiler.com/maps/topo-v4-dark/style.json?key=${encodeURIComponent(maptilerApiKey)}` },
+	{ name: MAPTILER_OUTDOOR_NAME, provider: 'maptiler', category: 'terrain', group: 'tiles', maxZoom: 20, tileSize: 512, url: ({ maptilerApiKey }) => `https://api.maptiler.com/maps/outdoor-v4/{z}/{x}/{y}.jpg?key=${encodeURIComponent(maptilerApiKey)}` },
+
+	{ name: 'CyclOSM', provider: 'osmFrance', category: 'specialty', group: 'tiles', maxZoom: 20, subdomains: 'abc', url: () => 'https://{s}.tile-cyclosm.openstreetmap.fr/cyclosm/{z}/{x}/{y}.png' },
+	{ name: 'Humanitarian OSM', provider: 'osmFrance', category: 'specialty', group: 'tiles', maxZoom: 20, subdomains: 'abc', url: () => 'https://{s}.tile.openstreetmap.fr/hot/{z}/{x}/{y}.png' },
 ];
 
 // The orders of preference: the first available map is the default, and a map that fails is replaced by the next one. Each list contains maps

@@ -61,7 +61,7 @@
 }
 
 .tool-panel-list li.tool-panel-error {
-	color: var(--red-bright);
+	color: var(--danger-bright);
 }
 
 .tool-modal {

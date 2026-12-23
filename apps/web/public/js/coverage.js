@@ -501,5 +501,10 @@ export const initCoverageTool = ({ map, overlays, setPicker, getNodes, showToast
 		moveTo(map, { lat, lng, zoom: 12 });
 	};
 
-	return { ...modal, close: closeAndSave, loadFromUrlState, refreshLayer };
+	const openAt = point => {
+		setOriginFromPick(point);
+		modal.open();
+	};
+
+	return { ...modal, close: closeAndSave, loadFromUrlState, openAt, refreshLayer };
 };

@@ -9,6 +9,7 @@
 		"b": "Antenna B height (m)"
 	},
 	"analyze": "Analyze",
+	"pickEnd": "Pick the other end of the profile on the map.",
 	"errors": {
 		"selectBothPoints": "Select both points: A and B",
 		"pointsTooClose": "Points A and B are too close to each other."

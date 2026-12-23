@@ -20,6 +20,18 @@ for (const [name, theme] of Object.entries(THEMES)) {
 	});
 }
 
+test('the red and indigo accents of the settings are the themes of the two sites', () => {
+	const css = readFileSync(new URL('../../../apps/web/public/css/components/appearance.css', import.meta.url), 'utf8');
+	for (const [accent, name] of [['red', 'poland'], ['indigo', 'global']]) {
+		const theme = readCssVariables(`themes/${name}`);
+		const rule = css.match(new RegExp(`:root\\[data-accent="${accent}"\\][^{]*\\{([^}]*)\\}`))[1];
+		const own = Object.fromEntries([...rule.matchAll(/(--[a-z-]+):\s*([^;]+);/g)].map(([, key, value]) => [key, value]));
+
+		assert.ok(css.includes(`[data-accent="${accent}"] {\n\t--accent: ${theme['--red']};`), accent);
+		for (const variable of ['--red-bright', '--red-light', '--red-dark', '--brand-gradient']) assert.equal(own[variable], theme[variable], `${accent} ${variable}`);
+	}
+});
+
 test('neutral colors match the website CSS', () => {
 	const css = readCssVariables('global');
 	for (const [key, variable] of Object.entries(NEUTRAL_VARIABLES)) assert.equal(NEUTRALS[key], css[variable], key);

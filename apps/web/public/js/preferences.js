@@ -3,9 +3,13 @@ import { readStored, readStoredJson, removeStored, writeStored } from './storage
 
 const VIEW_KEY = 'lastView';
 const MAP_LANGUAGE_KEY = 'mapLanguage';
+export const MAP_PERSPECTIVE_KEY = 'mapPerspective';
+export const MAP_RELIEF_KEY = 'mapRelief';
+// The head of index.ejs reads the same key.
+export const APPEARANCE_KEY = 'appearance';
 
 // Keys restored by "Reset settings" (filters and tool data stay).
-export const SETTING_KEYS = ['closeFiltersOnApply', 'coverageStyle', 'customApiKeys', 'baseMapSelected', 'haptics', 'rememberView', 'showScale', 'showAddButton', 'potatoMode', MAP_LANGUAGE_KEY, VIEW_KEY];
+export const SETTING_KEYS = ['closeFiltersOnApply', 'coverageStyle', 'customApiKeys', 'baseMapSelected', 'haptics', 'rememberView', 'showScale', 'showNodeNames', 'showAddButton', 'potatoMode', APPEARANCE_KEY, MAP_LANGUAGE_KEY, MAP_PERSPECTIVE_KEY, MAP_RELIEF_KEY, VIEW_KEY];
 
 export const readFlag = (key, fallback) => {
 	const value = readStored(key);
@@ -28,7 +32,7 @@ export const initPotatoModeSetting = input => {
 
 export const readSavedView = () => {
 	const view = readStoredJson(VIEW_KEY);
-	const valid = Number.isFinite(view?.lat) && Number.isFinite(view?.lon) && Number.isFinite(view?.zoom) && Math.abs(view.lat) <= 90 && Math.abs(view.lon) <= 200 && view.zoom >= 2 && view.zoom <= 20;
+	const valid = Number.isFinite(view?.lat) && Number.isFinite(view?.lon) && Number.isFinite(view?.zoom) && Math.abs(view.lat) <= 90 && Math.abs(view.lon) <= 200 && view.zoom >= 0 && view.zoom <= 20;
 	return valid ? view : null;
 };
 

@@ -94,9 +94,15 @@
 			"CartoDB Dark": "Dark street map. Requires an API key.",
 			"CartoDB Positron": "Light, minimalist street map. Requires an API key.",
 			"OpenTopoMap": "Community-driven topographic map.",
+			"OpenTopoMap Vector (Europe)": "European map with hillshading and elevation colors. No coverage outside Europe.",
 			"MapTiler Outdoor": "Outdoor map with trails. Requires an API key. The free plan is for non-commercial use only.",
 			"CyclOSM": "Community-driven cycling map.",
-			"Humanitarian OSM": "Community-driven map designed to support humanitarian efforts."
+			"Humanitarian OSM": "Community-driven map designed to support humanitarian efforts.",
+			"OpenFreeMap Dark": "Dark OpenFreeMap street map for online use.",
+			"VersaTiles": "Light street map using the VersaTiles Colorful style.",
+			"VersaTiles Dark": "Dark street map using the VersaTiles Colorful Dark style.",
+			"MapTiler Topo": "Topographic map with contour lines. Requires a MapTiler API key.",
+			"MapTiler Topo Dark": "Dark topographic map with contour lines. Requires a MapTiler API key."
 		},
 		"whyOfflineTitle": "Why is only OpenFreeMap available offline?",
 		"whyOffline": [

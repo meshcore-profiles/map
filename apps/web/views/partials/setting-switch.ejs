@@ -1,0 +1,6 @@
+<% const id = `setting-${name}`; -%>
+<div class="settings-row" id="<%= id %>-row">
+	<label for="<%= id %>" class="settings-row-label"><%= t(`settings:${key}.label`) %></label>
+	<p class="setting-desc" id="<%= id %>-desc"><%= t(`settings:${key}.desc`) %></p>
+	<input type="checkbox" role="switch" class="settings-switch" id="<%= id %>"<% if (locals.appearance) { %> data-appearance="<%= appearance %>" value="<%= value %>"<% } %> aria-describedby="<%= id %>-desc">
+</div>

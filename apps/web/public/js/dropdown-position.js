@@ -6,9 +6,9 @@ export const positionDropdown = (el, anchor = searchForm, { fullWidthOnMobile = 
 	const rect = anchor.getBoundingClientRect();
 	el.style.top = `${rect.bottom + 10}px`;
 
-	if (el === filterMenu) {
+	if (el === filterMenu || el.id === 'basemap-menu') {
 		const availableHeight = window.innerHeight - rect.bottom - 24;
-		el.style.maxHeight = `${Math.max(0, Math.min(780, availableHeight))}px`;
+		el.style.maxHeight = `${Math.max(0, el === filterMenu ? Math.min(780, availableHeight) : availableHeight)}px`;
 	}
 
 	if (el === searchResults) {
