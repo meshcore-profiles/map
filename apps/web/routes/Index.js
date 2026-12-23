@@ -33,8 +33,8 @@ router.get('/manifest.webmanifest', (req, res) => {
 		background_color: site.themeColor,
 		theme_color: site.themeColor,
 		icons: [
-			{ src: site.icon192, sizes: '192x192', type: 'image/png', purpose: 'any maskable' },
-			{ src: site.icon512, sizes: '512x512', type: 'image/png', purpose: 'any maskable' },
+			{ src: site.icon192, sizes: '192x192', purpose: 'any maskable' },
+			{ src: site.icon512, sizes: '512x512', purpose: 'any maskable' },
 		],
 	});
 });
