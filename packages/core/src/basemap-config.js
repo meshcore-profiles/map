@@ -42,7 +42,7 @@ export const MAP_PROVIDERS = {
 				category: 'maps',
 				group: 'vector',
 				maxZoom: 20,
-				url: 'https://tiles.openfreemap.org/styles/dark',
+				url: '/core/openfreemap-dark.json',
 			},
 		},
 	},
@@ -231,6 +231,6 @@ export const MAP_PROVIDERS = {
 export const BASEMAP_CATEGORIES = ['maps', 'satellite', 'terrain', 'specialty'];
 
 export const BASEMAP_PRIORITY = {
-	web: ['Esri Hybrid', 'MapTiler Hybrid', 'OpenFreeMap', 'OpenStreetMap', 'CartoDB Dark'],
-	app: ['OpenFreeMap', 'OpenStreetMap', 'MapTiler Hybrid', 'CartoDB Dark'],
+	web: ['Esri Hybrid', 'MapTiler Hybrid', 'OpenFreeMap Dark', 'OpenStreetMap', 'CartoDB Dark'],
+	app: ['OpenFreeMap Dark', 'OpenStreetMap', 'MapTiler Hybrid', 'CartoDB Dark'],
 };

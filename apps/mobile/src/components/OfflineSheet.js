@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
-import { OPENFREEMAP_NAME } from '@meshcore-map/core/basemaps';
+import { drawsSavedAreas } from '@meshcore-map/core/basemaps';
 import { toMegabytes } from '@meshcore-map/core/map-cache';
 import { detailLevel, OFFLINE_DOWNLOAD, reachesSizeLimit } from '@meshcore-map/core/offline-areas';
 import { Button } from '@mobile/ui/Button';
@@ -80,7 +80,7 @@ export const OfflineSheet = ({ activeBasemap, onClose, onPickArea, onShowArea, o
 	return (
 		<Sheet memoryKey="offline" title={t('offlineAreas:title')} onClose={onClose} footer={footer}>
 			<Hint>{t('offlineAreas:intro')}</Hint>
-			{areas.length > 0 && activeBasemap !== OPENFREEMAP_NAME && (
+			{areas.length > 0 && !drawsSavedAreas(activeBasemap) && (
 				<View style={styles.card}>
 					<Hint style={styles.warning}>{t('offlineAreas:otherMap', { map: activeBasemap })}</Hint>
 					<Button variant="secondary" label={t('offlineAreas:switchMap')} onPress={onSwitchMap} />

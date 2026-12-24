@@ -197,9 +197,10 @@ export const OfflineAreasProvider = ({ children }) => {
 		}
 	}, [activeId, finish, dropUnusedPin, report, t]);
 
-	const style = useMemo(() => (pin ? pinStyle(pin.style, pin.tileJson) : null), [pin]);
+	// The style of a map that draws the saved areas: the one saved with them, or the one bundled with the app. null without saved areas.
+	const styleFor = useCallback(({ style }) => (pin ? pinStyle(typeof style === 'string' ? pin.style : style, pin.tileJson) : null), [pin]);
 
-	const value = useMemo(() => ({ areas, loaded: pin !== undefined, style, savedAt: pin?.createdAt ?? null, start, resume, pause, remove, reload }), [areas, pin, style, start, resume, pause, remove, reload]);
+	const value = useMemo(() => ({ areas, loaded: pin !== undefined, styleFor, savedAt: pin?.createdAt ?? null, start, resume, pause, remove, reload }), [areas, pin, styleFor, start, resume, pause, remove, reload]);
 
 	return (
 		<OfflineAreasContext.Provider value={value}>

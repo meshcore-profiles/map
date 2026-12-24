@@ -12,6 +12,7 @@ const createMap = () => {
 	const container = createElement();
 	const map = createEventTarget({
 		getContainer: () => container,
+		getCanvasContainer: () => createElement(),
 		getBounds: () => ({ getWest: () => box.west, getSouth: () => box.south, getEast: () => box.east, getNorth: () => box.north }),
 		getZoom: () => zoom - 1,
 		getPitch: () => 0,

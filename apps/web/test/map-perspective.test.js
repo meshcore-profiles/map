@@ -124,6 +124,29 @@ test('globe and terrain survive a change of the basemap', () => {
 	assert.equal(shown.credits, 'Esri');
 });
 
+test('the tilt limit of a flat map waits until the map has been laid flat', () => {
+	const { map, load, click } = setup();
+
+	load('Esri');
+	click('terrain');
+	click('flat');
+	assert.equal(map.maxPitch, 80);
+	map.fire('moveend');
+	assert.equal(map.maxPitch, 0);
+});
+
+test('going back to 3D before the map is flat keeps it tiltable', () => {
+	const { map, load, click } = setup();
+
+	load('Esri');
+	click('terrain');
+	click('flat');
+	map.stop = () => map.fire('moveend');
+	click('terrain');
+	map.fire('moveend');
+	assert.equal(map.maxPitch, 80);
+});
+
 test('a style that brings a globe of its own does not bend the other views', () => {
 	const { map, load, click } = setup();
 

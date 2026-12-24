@@ -53,6 +53,9 @@ export const createNodeNames = ({ map, entries, masts }) => {
 		const shown = enabled && (onMasts || getZoom(map) >= NAMES_ZOOM);
 		container.classList.toggle('node-names', shown);
 
+		// The markers are hidden then, so their names have no width to measure. The end of the movement refreshes them.
+		if (masts.isPainting()) return;
+
 		if (onMasts) {
 			const items = masts.layOut();
 			if (shown) arrange(items, []);

@@ -1,11 +1,12 @@
 import { useCallback, useEffect, useEffectEvent, useMemo, useRef, useState } from 'react';
 import { AppState } from 'react-native';
-import { basemapFailureKey, basemapRetryDelay, ESRI_HYBRID_NAME, failuresByName, FORBIDDEN_STATUS, isPublicKeyFailure, mergeApiKeys, OPENFREEMAP_NAME, resolveBasemap, withBasemapFailure, withoutBasemapFailure } from '@meshcore-map/core/basemaps';
+import { basemapFailureKey, basemapRetryDelay, drawsSavedAreas, ESRI_HYBRID_NAME, failuresByName, FORBIDDEN_STATUS, isPublicKeyFailure, mergeApiKeys, OPENFREEMAP_NAME, resolveBasemap, withBasemapFailure, withoutBasemapFailure } from '@meshcore-map/core/basemaps';
 import { localizeMapStyle } from '@meshcore-map/core/map-language';
+import { isTileJson } from '@meshcore-map/core/offline-areas';
 import { isRefusal, loadWithSavedCopy } from '@meshcore-map/core/saved-fallback';
 import { SITES, toMaplibreZoomLimits } from '@meshcore-map/core/sites';
 import { ESRI_POWERED_BY, esriSourceCredits, tidyEsriStyle, toUnstoredStyle } from '@meshcore-map/core/vector-styles';
-import { createBasemaps, GLYPHS_URL } from '../data/basemaps';
+import { createBasemaps, GLYPHS_URL, needsRequest } from '../data/basemaps';
 import { mapPrefetches } from '../data/mapOffline';
 import { fetchMapDocument } from '../data/basemapStyle';
 import { useI18n } from '../i18n';
@@ -36,30 +37,41 @@ const loadUnstoredStyle = async ({ provider, url }) => {
 	return toUnstoredStyle(provider === 'esri' ? tidyEsriStyle(style) : style, { glyphs: provider === 'maptiler' ? null : GLYPHS_URL, loadDocument: source => fetchMapDocument(source, { noStore: true }) });
 };
 
+// The native map says nothing when it cannot read a source, so a bundled style is used only after its TileJSON has answered here.
+const fetchStoredStyle = async ({ url, style, tileJson }) => {
+	if (!tileJson) return fetchStyle(url);
+	if (!isTileJson(await fetchMapDocument(tileJson))) throw new Error('Invalid map source');
+
+	return style;
+};
+
 // A copy is saved with its address, which changes with the key, the region and, for some maps, the language. Earlier versions saved the bare style.
-const readSavedStyle = async (name, url) => {
+// Of a bundled style only the address is saved: it means that the native cache has the TileJSON, which the light OpenFreeMap leaves there as well.
+const readSavedStyle = async ({ name, url, style, tileJson }) => {
 	const saved = await readJson(styleFile(name));
+	if (tileJson) return saved?.url === tileJson || await readJson(styleFile(OPENFREEMAP_NAME)) ? { value: style, current: true } : null;
 	if (!saved) return null;
 
 	return saved.style ? { value: saved.style, current: saved.url === url } : { value: saved, current: false };
 };
 
-const saveStyle = (name, url, style) => writeJson(styleFile(name), { url, style }).catch(err => console.warn('Basemap style not saved:', err.message));
+const saveStyle = ({ name, url, tileJson }, style) => writeJson(styleFile(name), tileJson ? { url: tileJson } : { url, style })
+	.catch(err => console.warn('Basemap style not saved:', err.message));
 
 // Asks the provider itself, since a saved copy says nothing about whether a failed map works again.
-const fetchAnew = async (name, basemap) => {
+const fetchAnew = async basemap => {
 	if (basemap.onlineOnly) return loadUnstoredStyle(basemap);
 
-	const style = await fetchStyle(basemap.url);
-	void saveStyle(name, basemap.url, style);
+	const style = await fetchStoredStyle(basemap);
+	void saveStyle(basemap, style);
 
 	return style;
 };
 
-const loadStoredStyle = (name, url, onLateRefusal) => loadWithSavedCopy({
-	load: () => fetchStyle(url),
-	readSaved: () => readSavedStyle(name, url),
-	save: style => saveStyle(name, url, style),
+const loadStoredStyle = (basemap, onLateRefusal) => loadWithSavedCopy({
+	load: () => fetchStoredStyle(basemap),
+	readSaved: () => readSavedStyle(basemap),
+	save: style => saveStyle(basemap, style),
 	graceMs: SAVED_STYLE_GRACE_MS,
 	onLateRefusal,
 });
@@ -109,11 +121,12 @@ export const useBasemap = ({ config, settings, update, enabled = true }) => {
 	const { wanted, active, usingFallback, followsDefault } = useMemo(() => resolveBasemap({ catalog: basemaps, selected, failures }), [basemaps, selected, failures]);
 	const own = useMemo(() => resolveBasemap({ catalog: basemaps, selected: chosen, failures }).active, [basemaps, chosen, failures]);
 	const activeBasemap = basemaps.byName(active);
-	// With saved areas OpenFreeMap is drawn with the style they were saved with, which needs no request.
+	// With saved areas OpenFreeMap is drawn from the tiles they were saved with, which needs no request.
 	const offlineAreas = useOfflineAreas();
-	const savedStyle = active === OPENFREEMAP_NAME ? offlineAreas.style : null;
+	const { styleFor } = offlineAreas;
+	const savedStyle = useMemo(() => drawsSavedAreas(active) ? styleFor(activeBasemap) : null, [active, activeBasemap, styleFor]);
 	const { forbidden } = activeBasemap;
-	const url = !savedStyle && !forbidden && typeof activeBasemap.style === 'string' ? activeBasemap.style : null;
+	const url = !savedStyle && !forbidden && needsRequest(activeBasemap) ? activeBasemap.url : null;
 
 	const failureText = useCallback((name, status) => t(basemapFailureKey(basemaps, name, status), { status }), [basemaps, t]);
 	const describeFailure = useCallback(name => failures[name] ? failureText(name, failures[name].status) : null, [failures, failureText]);
@@ -179,7 +192,7 @@ export const useBasemap = ({ config, settings, update, enabled = true }) => {
 		if (!enabled || !offlineAreas.loaded || !url || fetched[url]) return undefined;
 
 		let canceled = false;
-		(activeBasemap.onlineOnly ? loadUnstoredStyle(activeBasemap) : loadStoredStyle(active, url, err => refuseLate(active, url, err.status)))
+		(activeBasemap.onlineOnly ? loadUnstoredStyle(activeBasemap) : loadStoredStyle(activeBasemap, err => refuseLate(active, url, err.status)))
 			.then(style => !canceled && setFetched(current => ({ ...current, [url]: style })))
 			.catch(err => {
 				if (canceled) return;
@@ -207,8 +220,8 @@ export const useBasemap = ({ config, settings, update, enabled = true }) => {
 		retries.current[target.url] = { count: count + 1, at: Date.now() };
 		recovering.current = true;
 		try {
-			const drawnFromAreas = wanted === OPENFREEMAP_NAME && offlineAreas.style;
-			const style = !drawnFromAreas && typeof target.style === 'string' ? await fetchAnew(wanted, target) : null;
+			const drawnFromAreas = drawsSavedAreas(wanted) && styleFor(target);
+			const style = !drawnFromAreas && needsRequest(target) ? await fetchAnew(target) : null;
 			// A new config or a choice of the user may have settled it meanwhile.
 			if (!failureLogRef.current[target.url]) return;
 
@@ -276,7 +289,7 @@ export const useBasemap = ({ config, settings, update, enabled = true }) => {
 		}
 	}, [config, basemaps, settings.basemap, showToast, t, update]);
 
-	// A tile or glyph request failing later reaches us from the native map, without a status.
+	// The native map reports only a style it cannot read, without a status. Tiles, glyphs and sources that fail are never reported.
 	const handleStyleFailed = useCallback(() => fail(active), [fail, active]);
 
 	const loading = !readyStyle;

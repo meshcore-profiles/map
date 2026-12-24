@@ -1,6 +1,25 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { MAP_PROVIDERS } from '../src/basemap-config.js';
 import { esriSourceCredits, tidyEsriStyle, toUnstoredStyle } from '../src/vector-styles.js';
+import darkStyle from '../src/openfreemap-dark.json' with { type: 'json' };
+import topoStyle from '../src/opentopomap.json' with { type: 'json' };
+
+const GLYPH_SERVER_FONTS = ['Noto Sans Regular', 'Noto Sans Bold', 'Noto Sans Italic'];
+
+test('our own styles use only the fonts of the OpenFreeMap glyph server', () => {
+	for (const { glyphs, layers } of [darkStyle, topoStyle]) {
+		assert.match(glyphs, /^https:\/\/tiles\.openfreemap\.org\/fonts\//);
+		for (const { id, layout } of layers.filter(layer => layer.layout?.['text-field'])) {
+			assert.ok(layout['text-font']?.every(font => GLYPH_SERVER_FONTS.includes(font)), id);
+		}
+	}
+});
+
+test('the dark OpenFreeMap style takes everything from the source the app checks before showing it', () => {
+	const { tileJson, tileSource } = MAP_PROVIDERS.openFreeMap;
+	assert.deepEqual(darkStyle.sources, { [tileSource]: { type: 'vector', url: tileJson } });
+});
 
 const style = {
 	version: 8,

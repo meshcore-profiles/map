@@ -39,7 +39,7 @@
 	"deleteTitle": "Usunąć pobrany obszar?",
 	"deleteMessage": "Pobrany obszar „{{name}}” zostanie usunięty z urządzenia.",
 	"dataDate": "Dane pobranych map pochodzą z {{date}}. Aby je odświeżyć, usuń wszystkie pobrane obszary i pobierz je ponownie po połączeniu z internetem.",
-	"done": "Pobrano obszar. Jest dostępny offline na mapie OpenFreeMap.",
+	"done": "Pobrano obszar. Jest dostępny offline na mapach OpenFreeMap.",
 	"failed": "Nie udało się pobrać obszaru. Sprawdź połączenie z internetem i spróbuj ponownie.",
 	"pauseFailed": "Nie udało się wstrzymać pobierania.",
 	"tooLargeStopped": "Pobieranie wstrzymano z powodu przekroczenia limitu rozmiaru. Usuń ten obszar i wybierz mniejszy.",
@@ -47,13 +47,13 @@
 	"sizeLabel": "Rozmiar",
 	"detailLabel": "Poziom szczegółowości",
 	"zoomForDetail": "Przybliż mapę, aby zwiększyć poziom szczegółowości.",
-	"mapNote": "Pobieranie obszarów jest dostępne wyłącznie dla mapy OpenFreeMap.",
+	"mapNote": "Pobieranie obszarów jest dostępne wyłącznie dla map OpenFreeMap.",
 	"mapNoteReturns": "Podczas wyboru obszaru wyświetlana jest mapa OpenFreeMap. Po zamknięciu tego widoku aplikacja powróci do mapy {{map}}.",
 	"mapLoading": "Wczytywanie mapy OpenFreeMap...",
 	"mapFailed": "Nie udało się wczytać mapy OpenFreeMap. Sprawdź połączenie z internetem.",
 	"savedFrames": "Prostokąty na mapie oznaczają wcześniej pobrane obszary.",
-	"otherMap": "Pobrane obszary działają tylko na mapie OpenFreeMap, a teraz wybrana jest mapa {{map}}.",
+	"otherMap": "Pobrane obszary działają tylko na mapach OpenFreeMap, a teraz wybrana jest mapa {{map}}.",
 	"switchMap": "Przełącz na OpenFreeMap",
 	"switched": "Przełączono na OpenFreeMap. Pobrane obszary są teraz widoczne na mapie.",
-	"intro": "Pobrany obszar działa bez internetu na mapie OpenFreeMap."
+	"intro": "Pobrany obszar działa bez internetu na jasnej i ciemnej mapie OpenFreeMap."
 }

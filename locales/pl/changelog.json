@@ -1,6 +1,21 @@
 {
 	"entries": [
 		{
+			"version": "0.18.0",
+			"date": "23.12.2026",
+			"changes": [
+				"Dodano widok globusa i terenu 3D. W terenie 3D węzły stoją na masztach z nazwami, a mapę można obracać i pochylać.",
+				"Wyszukiwarka znajduje teraz także miejsca i współrzędne.",
+				"Kliknięcie mapy prawym przyciskiem myszy (na telefonie przytrzymanie palca) otwiera menu, z którego można sprawdzić zasięg lub profil terenu z wybranego miejsca.",
+				"W ustawieniach dodano sekcję „Wygląd”, a w niej m.in. kolor akcentu, kształt narożników, nieprzezroczyste panele i przypinanie paska do góry strony.",
+				"Po przybliżeniu mapy obok ikon węzłów mogą być widoczne ich nazwy.",
+				"Dodano mapy OpenFreeMap Dark, VersaTiles, VersaTiles Dark, MapTiler Topo i MapTiler Topo Dark, a listę map podzielono na więcej kategorii.",
+				"Niektóre mapy nie są już dostępne w krajach i regionach wykluczonych przez ich dostawców. Strona informuje o tym i wyświetla inną mapę.",
+				"Naprawiono skróty z klawiszem Shift, np. Shift+Tab, które niepotrzebnie przenosiły do wyszukiwarki.",
+				"Poprawiono teksty, zaktualizowano zależności i wprowadzono drobne usprawnienia."
+			]
+		},
+		{
 			"version": "0.17.0",
 			"date": "22.12.2026",
 			"changes": [

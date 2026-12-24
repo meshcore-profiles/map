@@ -18,6 +18,9 @@ const ALL_BASEMAPS = Object.entries(MAP_PROVIDERS).flatMap(([provider, { maps }]
 export const KNOWN_BASEMAPS = BASEMAP_CATEGORIES.flatMap(category => ALL_BASEMAPS.filter(basemap => basemap.category === category));
 export const BASEMAPS = KNOWN_BASEMAPS.filter(basemap => !basemap.suspended);
 
+// The maps that draw the areas saved by the app; all of them share the tiles and fonts of one provider.
+export const drawsSavedAreas = name => BASEMAPS.some(basemap => basemap.name === name && MAP_PROVIDERS[basemap.provider].offline);
+
 // The names of the maps whose provider does not allow them where the visitor is. places: ISO 3166 codes of the country and, when known, its region.
 export const forbiddenBasemaps = places => BASEMAPS.filter(({ forbiddenIn }) => forbiddenIn?.some(place => places.includes(place))).map(({ name }) => name);
 
@@ -111,7 +114,7 @@ export const createBasemapCatalog = (options = {}) => {
 	const isForbidden = definition => Boolean(options.forbidden?.includes(definition.name));
 	// The server withholds the key of a forbidden map, which must not look like a map that only lacks one.
 	const isAvailable = definition => !keyOf(definition) || Boolean(keys[keyOf(definition)]) || isForbidden(definition);
-	const isOffline = definition => Boolean(options.cachesTiles && providerOf(definition).offline && definition.name === OPENFREEMAP_NAME);
+	const isOffline = definition => Boolean(options.cachesTiles && drawsSavedAreas(definition.name));
 	const urlOf = definition => fillUrl(definition.url, {
 		key: keys[keyOf(definition)],
 		language: options.mapLanguage || 'local',

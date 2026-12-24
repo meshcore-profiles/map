@@ -5,6 +5,7 @@
   "type": "module",
   "exports": {
     "./*": "./src/*.js",
+    "./openfreemap-dark.json": "./src/openfreemap-dark.json",
     "./opentopomap.json": "./src/opentopomap.json"
   },
   "directories": {

@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Camera, Map as MapView } from '@maplibre/maplibre-react-native';
-import { OPENFREEMAP_NAME } from '@meshcore-map/core/basemaps';
+import { drawsSavedAreas, OPENFREEMAP_NAME } from '@meshcore-map/core/basemaps';
 import { SITES, toMaplibreView } from '@meshcore-map/core/sites';
 import { motionDuration } from '@mobile/ui/motion';
 import { ApiKeysSheet } from '../components/ApiKeysSheet';
@@ -217,9 +217,9 @@ export const MapScreen = () => {
 	const openOfflineSheet = useCallback(() => openSheet('offline'), [openSheet]);
 	const openOfflineFromBasemaps = useCallback(() => openSheet('basemapOffline'), [openSheet]);
 	const openKeysSheet = useCallback(() => openSheet('keys'), [openSheet]);
-	// Saved areas are drawn on OpenFreeMap only, so showing them replaces the user's map, which is said out loud.
+	// Saved areas are drawn on the OpenFreeMap maps only, so showing them replaces the user's map, which is said out loud.
 	const switchToOfflineMap = useCallback(() => {
-		if (basemapView.own === OPENFREEMAP_NAME) return;
+		if (drawsSavedAreas(basemapView.own)) return;
 
 		selectBasemap(OPENFREEMAP_NAME);
 		showToast(t('offlineAreas:switched'), { status: 'info', group: 'basemap' });

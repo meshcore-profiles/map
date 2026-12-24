@@ -75,7 +75,7 @@
 		"CyclOSM": "Mapa rowerowa oparta na danych OpenStreetMap. Korzysta z serwera społecznościowego openstreetmap.fr, dlatego należy zachować umiarkowany poziom ruchu.",
 		"Humanitarian OSM": "Styl mapy OpenStreetMap opracowany przez HOT na potrzeby działań humanitarnych. Korzysta z serwera społecznościowego openstreetmap.fr, dlatego należy unikać generowania dużego ruchu.",
 		"OpenFreeMap": "Wektorowa mapa uliczna wyświetlana przez MapLibre. Bezpłatna, bez klucza API i bez deklarowanego limitu zapytań. Wymaga obsługi WebGL i może bardziej obciążać urządzenie.",
-		"OpenFreeMap Dark": "Ciemna mapa uliczna OpenFreeMap dostępna online.",
+		"OpenFreeMap Dark": "Ciemna wersja mapy OpenFreeMap w naszych kolorach. Bezpłatna i bez klucza API.",
 		"VersaTiles": "Jasna mapa uliczna VersaTiles w stylu Colorful.",
 		"VersaTiles Dark": "Ciemna mapa uliczna VersaTiles w stylu Colorful Dark.",
 		"MapTiler Topo": "Mapa topograficzna z poziomicami. Wymaga klucza MapTiler.",

@@ -38,6 +38,8 @@ export const createElement = () => {
 		// One element per selector, whatever the HTML holds.
 		querySelector: selector => children[selector] ??= createElement(),
 		setAttribute(name, value) { attributes[name] = value; },
+		append: () => undefined,
+		contains: () => false,
 		addEventListener: events.listen,
 		dispatch: events.emit,
 	};
@@ -45,8 +47,17 @@ export const createElement = () => {
 
 export const createEventTarget = extra => {
 	const events = createEvents();
+	const once = (type, handler) => {
+		let done = false;
+		events.listen(type, event => {
+			if (done) return;
 
-	return { on: events.listen, fire: events.emit, ...extra };
+			done = true;
+			handler(event);
+		});
+	};
+
+	return { on: events.listen, once, fire: events.emit, ...extra };
 };
 
 export const shownMarkers = new Set();

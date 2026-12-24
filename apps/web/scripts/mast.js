@@ -2,8 +2,8 @@ import { writeFileSync } from 'node:fs';
 import path from 'node:path';
 
 // Draws the lattice mast of the 3D view as a strip of frames, one for each heading. A square mast looks the same after a quarter turn.
-// The size of a frame and their number are also in public/css/map/masts.css and public/js/node-masts.js.
-const FRAMES = 12;
+// The size of a frame and their number are also in public/css/map/masts.css, public/js/node-markers.js and public/js/mast-sprites.js.
+const FRAMES = 36;
 const FRAME = { width: 44, height: 142, centerX: 22, groundY: 128 };
 
 // How much of the depth is left at the pitch the masts are drawn for (cos 60°).
@@ -14,7 +14,7 @@ const FOOT = 12.5;
 const TOP = 2.6;
 const TOP_HEIGHT = 120;
 const LEVELS = [0, 27, 50, 69, 85, 98, 109.5, TOP_HEIGHT];
-const DECK_LEVEL = 5;
+const CAP = { scale: 1.5, thickness: 2 };
 
 // From the lower left of the screen, like the light MapLibre puts on buildings.
 const LIGHT = [-0.8, -0.6];
@@ -80,9 +80,10 @@ const drawFrame = turn => {
 		return sides.join('') + polygon('#d5dae3', [0, 1, 2, 3].map(k => at(k, 1.5)));
 	};
 
-	const drawDeck = (height, scale, thickness) => {
+	const drawCap = () => {
+		const { scale, thickness } = CAP;
 		const at = (k, lift) => {
-			const [x, y] = corner(k, height, scale);
+			const [x, y] = corner(k, TOP_HEIGHT, scale);
 			return [x, y - lift];
 		};
 		const sides = faces.filter(({ direction }) => isFront(direction)).map(({ i, direction }) => polygon(shade([150, 159, 176], direction), [at(i, 0), at(i + 1, 0), at(i + 1, thickness), at(i, thickness)]));
@@ -100,8 +101,7 @@ const drawFrame = turn => {
 		...corners.filter(back).map(drawLeg),
 		...faces.filter(front).map(drawFace),
 		...corners.filter(front).map(drawLeg),
-		drawDeck(LEVELS[DECK_LEVEL], 1.7, 2),
-		drawDeck(TOP_HEIGHT, 1.5, 2),
+		drawCap(),
 		stroke(hex(DARK), 3, `M${FRAME.centerX} ${FRAME.groundY - TOP_HEIGHT - 2}V2`),
 		stroke('#e9edf3', 1.8, `M${FRAME.centerX} ${FRAME.groundY - TOP_HEIGHT - 2}V2`),
 	].join('');
@@ -109,7 +109,7 @@ const drawFrame = turn => {
 
 const frames = Array.from({ length: FRAMES }, (_, i) => `\t<g transform="translate(${i * FRAME.width})">${drawFrame(BASE_TURN + i * 90 / FRAMES)}</g>`);
 
-writeFileSync(path.join(import.meta.dirname, '../public/icons/mast.svg'), `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${FRAMES * FRAME.width} ${FRAME.height}" preserveAspectRatio="none" fill="none" stroke-linecap="round" stroke-linejoin="round">
+writeFileSync(path.join(import.meta.dirname, '../public/icons/mast.svg'), `<svg xmlns="http://www.w3.org/2000/svg" width="${FRAMES * FRAME.width}" height="${FRAME.height}" viewBox="0 0 ${FRAMES * FRAME.width} ${FRAME.height}" preserveAspectRatio="none" fill="none" stroke-linecap="round" stroke-linejoin="round">
 ${frames.join('\n')}
 </svg>
 `);

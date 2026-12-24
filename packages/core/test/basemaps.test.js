@@ -3,6 +3,8 @@ import assert from 'node:assert/strict';
 import { BASEMAP_PRIORITY, MAP_PROVIDERS } from '../src/basemap-config.js';
 import { BASEMAP_CATEGORIES, BASEMAPS, basemapFailureKey, basemapFailureReason, basemapItemState, basemapPixelRatio, basemapRetryDelay, CARTO_DARK_NAME, createBasemapCatalog, ESRI_HYBRID_NAME, FORBIDDEN_STATUS, forbiddenBasemaps, isPublicKeyFailure, MAPTILER_HYBRID_NAME, mergeApiKeys, normalizeBasemapSelection, OPENFREEMAP_NAME, OPENSTREETMAP_NAME, rasterTileUrls, resolveBasemap, sanitizeApiKey, sanitizeCustomApiKeys, withBasemapFailure, withoutBasemapFailure } from '../src/basemaps.js';
 
+const OPENFREEMAP_DARK_NAME = MAP_PROVIDERS.openFreeMap.maps.dark.name;
+
 test('basemap config: names are unique, categories and priorities exist, and only a cacheable map may be offered offline', () => {
 	const maps = Object.values(MAP_PROVIDERS).flatMap(provider => Object.values(provider.maps));
 	const names = maps.map(map => map.name);
@@ -39,14 +41,14 @@ test('a map gets a denser canvas only where MapLibre would blur its "@2x" tiles'
 test('the offline mark follows the provider terms and only applies to a client that keeps tiles', () => {
 	const keys = { maptilerApiKey: 'abcdefgh', cartoApiKey: 'abcdefgh' };
 	const offline = createBasemapCatalog({ ...keys, cachesTiles: true }).listed.filter(item => item.offline).map(item => item.name);
-	assert.deepEqual(offline, [OPENFREEMAP_NAME]);
+	assert.deepEqual(offline, [OPENFREEMAP_NAME, OPENFREEMAP_DARK_NAME]);
 	assert.ok(createBasemapCatalog(keys).listed.every(item => !item.offline));
 });
 
-test('basemap catalog without keys defaults to the keyless OpenFreeMap', () => {
+test('basemap catalog without keys defaults to the keyless OpenFreeMap Dark', () => {
 	const catalog = createBasemapCatalog({});
-	assert.equal(catalog.defaultName, OPENFREEMAP_NAME);
-	assert.deepEqual(catalog.fallbackChain, [OPENFREEMAP_NAME, OPENSTREETMAP_NAME]);
+	assert.equal(catalog.defaultName, OPENFREEMAP_DARK_NAME);
+	assert.deepEqual(catalog.fallbackChain, [OPENFREEMAP_DARK_NAME, OPENSTREETMAP_NAME]);
 	assert.equal(catalog.byName(ESRI_HYBRID_NAME), undefined);
 	assert.equal(catalog.isMissingKey(ESRI_HYBRID_NAME), true);
 	assert.equal(catalog.isMissingKey(OPENSTREETMAP_NAME), false);
@@ -54,24 +56,24 @@ test('basemap catalog without keys defaults to the keyless OpenFreeMap', () => {
 
 	const esri = catalog.listed.find(item => item.name === ESRI_HYBRID_NAME);
 	assert.equal(esri.disabled, true);
-	assert.deepEqual(catalog.listed.find(item => item.name === OPENFREEMAP_NAME), { name: OPENFREEMAP_NAME, group: 'vector', category: 'maps', offline: false, onlineOnly: false, disabled: false, isDefault: true });
+	assert.deepEqual(catalog.listed.find(item => item.name === OPENFREEMAP_NAME), { name: OPENFREEMAP_NAME, group: 'vector', category: 'maps', offline: false, onlineOnly: false, disabled: false, isDefault: false });
 });
 
-test('the default is the first available map by priority: Esri, MapTiler Hybrid, CARTO Dark, OpenFreeMap, OpenStreetMap', () => {
+test('the default is the first available map by priority: Esri, MapTiler Hybrid, OpenFreeMap Dark, OpenStreetMap, CARTO Dark', () => {
 	const all = createBasemapCatalog({ esriApiKey: ' abc ', maptilerApiKey: 'm&t', cartoApiKey: 'ct', maptilerHybridMapId: 'id', mapLanguage: 'pl' });
 	assert.equal(all.defaultName, ESRI_HYBRID_NAME);
-	assert.deepEqual(all.fallbackChain, [ESRI_HYBRID_NAME, MAPTILER_HYBRID_NAME, CARTO_DARK_NAME, OPENFREEMAP_NAME, OPENSTREETMAP_NAME]);
+	assert.deepEqual(all.fallbackChain, [ESRI_HYBRID_NAME, MAPTILER_HYBRID_NAME, OPENFREEMAP_DARK_NAME, OPENSTREETMAP_NAME, CARTO_DARK_NAME]);
 	assert.match(all.byName(ESRI_HYBRID_NAME).url, /language=pl&token=abc$/);
 	assert.match(all.byName(MAPTILER_HYBRID_NAME).url, /maps\/id\/style\.json\?key=m%26t$/);
 
-	assert.equal(createBasemapCatalog({ cartoApiKey: 'abcdefgh' }).defaultName, CARTO_DARK_NAME);
+	assert.equal(createBasemapCatalog({ cartoApiKey: 'abcdefgh' }).defaultName, OPENFREEMAP_DARK_NAME);
 	assert.equal(createBasemapCatalog({ maptilerApiKey: 'abcdefgh' }).defaultName, MAPTILER_HYBRID_NAME);
 });
 
 test('the app defaults to the map it can save for use without a connection, with or without keys', () => {
 	for (const keys of [{}, { esriApiKey: 'abcdefgh', maptilerApiKey: 'abcdefgh', cartoApiKey: 'abcdefgh' }]) {
 		const catalog = createBasemapCatalog({ ...keys, cachesTiles: true });
-		assert.equal(catalog.defaultName, OPENFREEMAP_NAME);
+		assert.equal(catalog.defaultName, OPENFREEMAP_DARK_NAME);
 		assert.equal(catalog.byName(catalog.defaultName).offline, true);
 		// Online-only maps come after all the maps that can be kept.
 		const onlineOnly = catalog.fallbackChain.map(name => catalog.byName(name).onlineOnly);
@@ -95,7 +97,7 @@ test('vector variants respect keys, offline area support and platform availabili
 	const app = createBasemapCatalog({ cachesTiles: true, maptilerApiKey: 'key&test' });
 	for (const name of ['VersaTiles', 'VersaTiles Dark', 'OpenFreeMap Dark']) {
 		assert.equal(web.byName(name).group, 'vector');
-		assert.equal(app.byName(name).offline, false);
+		assert.equal(app.byName(name).offline, name === OPENFREEMAP_DARK_NAME);
 		assert.equal(app.byName(name).onlineOnly, name.startsWith('VersaTiles'));
 	}
 	for (const name of ['MapTiler Topo', 'MapTiler Topo Dark']) {
@@ -122,12 +124,12 @@ test('a map that fails is replaced by the next one by priority', () => {
 	assert.equal(resolveBasemap({ catalog, selected: 'No such map' }).wanted, ESRI_HYBRID_NAME);
 
 	let failures = withBasemapFailure({}, ESRI_HYBRID_NAME, 403);
-	assert.deepEqual(resolveBasemap({ catalog, selected: null, failures }), { wanted: ESRI_HYBRID_NAME, active: CARTO_DARK_NAME, usingFallback: true, followsDefault: true });
+	assert.deepEqual(resolveBasemap({ catalog, selected: null, failures }), { wanted: ESRI_HYBRID_NAME, active: OPENFREEMAP_DARK_NAME, usingFallback: true, followsDefault: true });
 	assert.equal(withBasemapFailure(failures, ESRI_HYBRID_NAME, 500), failures);
 
-	failures = withBasemapFailure(failures, CARTO_DARK_NAME, 403);
-	assert.equal(resolveBasemap({ catalog, selected: null, failures }).active, OPENFREEMAP_NAME);
-	failures = withBasemapFailure(withBasemapFailure(failures, OPENFREEMAP_NAME, 0), OPENSTREETMAP_NAME, 0);
+	failures = withBasemapFailure(failures, OPENFREEMAP_DARK_NAME, 0);
+	assert.equal(resolveBasemap({ catalog, selected: null, failures }).active, OPENSTREETMAP_NAME);
+	failures = withBasemapFailure(withBasemapFailure(failures, OPENSTREETMAP_NAME, 0), CARTO_DARK_NAME, 403);
 	assert.equal(resolveBasemap({ catalog, selected: null, failures }).active, ESRI_HYBRID_NAME);
 });
 
@@ -136,7 +138,7 @@ test('maps are grouped by what they show and an empty selection means no choice'
 	const categories = catalog.listed.map(item => item.category);
 	assert.deepEqual([...new Set(categories)], BASEMAP_CATEGORIES);
 	assert.deepEqual(categories, [...categories].sort((a, b) => BASEMAP_CATEGORIES.indexOf(a) - BASEMAP_CATEGORIES.indexOf(b)));
-	assert.deepEqual(catalog.listed.filter(item => item.isDefault).map(item => item.name), [CARTO_DARK_NAME]);
+	assert.deepEqual(catalog.listed.filter(item => item.isDefault).map(item => item.name), [OPENFREEMAP_DARK_NAME]);
 
 	assert.equal(normalizeBasemapSelection(''), null);
 	assert.equal(normalizeBasemapSelection(undefined), null);
@@ -152,7 +154,7 @@ test('a client that keeps tiles stores nothing it may not keep: such maps are on
 	assert.deepEqual([cached.byName(CARTO_DARK_NAME).onlineOnly, cached.byName(CARTO_DARK_NAME).offline], [true, false]);
 	assert.deepEqual([cached.byName(MAPTILER_HYBRID_NAME).onlineOnly, cached.byName(MAPTILER_HYBRID_NAME).offline], [true, false]);
 	assert.equal(cached.byName(OPENSTREETMAP_NAME).onlineOnly, false);
-	assert.deepEqual(cached.fallbackChain, [OPENFREEMAP_NAME, OPENSTREETMAP_NAME, MAPTILER_HYBRID_NAME, CARTO_DARK_NAME]);
+	assert.deepEqual(cached.fallbackChain, [OPENFREEMAP_DARK_NAME, OPENSTREETMAP_NAME, MAPTILER_HYBRID_NAME, CARTO_DARK_NAME]);
 	assert.ok(createBasemapCatalog(options).basemaps.every(basemap => !basemap.onlineOnly));
 	assert.ok(cached.byName(MAPTILER_HYBRID_NAME));
 });

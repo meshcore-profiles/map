@@ -84,7 +84,7 @@
 		"download": "Pobierz mapę (ok. {{size}} MB)",
 		"areaName": "Moja okolica",
 		"saved": "Mapa została pobrana",
-		"savedInfo": "Mapa jest dostępna offline po wybraniu podkładu OpenFreeMap.",
+		"savedInfo": "Mapa jest dostępna offline po wybraniu podkładu OpenFreeMap lub OpenFreeMap Dark.",
 		"received": "Zapisano {{size}}"
 	},
 	"consent": {

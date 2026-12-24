@@ -57,10 +57,7 @@ export const initNodeView = ({ map, nodeLayer, onChange }) => {
 	const liftPopup = () => {
 		if (!popupNode) return;
 
-		const element = popupMarker.getElement();
-		const { top, height } = element.getBoundingClientRect();
-		const iconTop = element.querySelector('svg').getBoundingClientRect().top;
-		const offset = Math.max(POPUP_OFFSET, Math.round(top + height / 2 - iconTop));
+		const offset = Math.max(POPUP_OFFSET, Math.round(nodeLayer.iconTopOf(popupNode, popupMarker)));
 		if (offset === popupOffset) return;
 
 		popupOffset = offset;

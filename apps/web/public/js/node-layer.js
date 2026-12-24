@@ -1,6 +1,7 @@
 import { PALETTE } from '/core/colors.js';
 import { convexHull, createClusterIndex, spreadOffsets } from './cluster-index.js';
 import { getSize, getZoom, onBackgroundClick, zoomInto } from './map-view.js';
+import { createMastCanvas } from './mast-canvas.js';
 import { createClusterMarker, createNodeMarker } from './node-markers.js';
 import { createNodeMasts } from './node-masts.js';
 import { createNodeNames } from './node-names.js';
@@ -68,7 +69,11 @@ export const createNodeLayer = ({ map, overlays, clusterLabel, animate = true })
 	let moveTimer = null;
 
 	const entries = () => [...drawn, ...(spread?.parts ?? [])];
-	const masts = createNodeMasts({ map, entries });
+	const canvas = createMastCanvas(map);
+	// All the markers can be hidden at once in it, which costs the browser far less than hiding each of them.
+	const layer = document.createElement('div');
+	map.getCanvasContainer().append(layer);
+	const masts = createNodeMasts({ map, entries, layer, canvas });
 	const names = createNodeNames({ map, entries, masts });
 
 	const finishMoves = () => {
@@ -117,7 +122,14 @@ export const createNodeLayer = ({ map, overlays, clusterLabel, animate = true })
 		reportHidden(key);
 	};
 
-	const placeNode = (node, position) => createNodeMarker(node, () => nodeClick?.(node), position).addTo(map);
+	const addMarker = marker => {
+		marker.addTo(map);
+		layer.append(marker.getElement());
+
+		return marker;
+	};
+
+	const placeNode = (node, position) => addMarker(createNodeMarker(node, () => nodeClick?.(node), position));
 
 	const drawNode = node => {
 		const marker = placeNode(node);
@@ -175,7 +187,7 @@ export const createNodeLayer = ({ map, overlays, clusterLabel, animate = true })
 		const marker = createClusterMarker(cluster, clusterLabel(count), () => activateCluster(id));
 		marker.getElement().addEventListener('mouseenter', () => showOutline(id));
 		marker.getElement().addEventListener('mouseleave', hideOutline);
-		drawn.set(id, marker.addTo(map));
+		drawn.set(id, addMarker(marker));
 	};
 
 	const splitMoves = (gone, added, steps) => [...gone].filter(key => typeof key === 'number').flatMap(key => {
@@ -279,6 +291,7 @@ export const createNodeLayer = ({ map, overlays, clusterLabel, animate = true })
 			masts.setShown(shown);
 			names.refresh();
 		},
+		iconTopOf: (node, marker) => masts.iconTopOf(marker, node.type),
 		setNames: names.setEnabled,
 		release(node) {
 			if (held?.node === node) held = null;

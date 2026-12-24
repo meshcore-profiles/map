@@ -1,3 +1,10 @@
+.mast-canvas {
+	position: absolute;
+	top: 0;
+	left: 0;
+	pointer-events: none;
+}
+
 .node-masts .svg-node-icon {
 	--mast-top: calc(var(--mast-height) * var(--mast-scale, 1) * var(--mast-rise, 1));
 	--mast-icon-scale: max(0.6, var(--mast-scale, 1) * 0.9);
@@ -26,7 +33,7 @@
 	height: calc(var(--mast-height) * 142 / 128);
 	margin-left: calc(var(--mast-height) * -22 / 128);
 	border-radius: 0;
-	background: url("/icons/mast.svg") calc(var(--mast-frame, 0) * 100% / 11) 0 / 1200% 100% no-repeat;
+	background: url("/icons/mast.svg") calc(var(--mast-frame, 0) * 100% / 35) 0 / 3600% 100% no-repeat;
 	transform-origin: 50% calc(100% * 128 / 142);
 }
 

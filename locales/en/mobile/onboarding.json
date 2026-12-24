@@ -84,7 +84,7 @@
 		"download": "Download map (approx. {{size}} MB)",
 		"areaName": "My area",
 		"saved": "Map downloaded",
-		"savedInfo": "The map is available offline when the OpenFreeMap basemap is selected.",
+		"savedInfo": "The map is available offline when the OpenFreeMap or OpenFreeMap Dark basemap is selected.",
 		"received": "Saved {{size}}"
 	},
 	"consent": {

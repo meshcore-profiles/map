@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { StyleSheet, useWindowDimensions, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { OPENFREEMAP_NAME } from '@meshcore-map/core/basemaps';
+import { drawsSavedAreas, OPENFREEMAP_NAME } from '@meshcore-map/core/basemaps';
 import { toMegabytes } from '@meshcore-map/core/map-cache';
 import { detailLevel, MAX_DETAIL_ZOOM, OFFLINE_DOWNLOAD, planOfflineArea } from '@meshcore-map/core/offline-areas';
 import { Button } from '@mobile/ui/Button';
@@ -38,6 +38,8 @@ export const OfflineAreaTool = ({ ctx }) => {
 	const { width, height } = useWindowDimensions();
 	const [bounds, setBounds] = useState(undefined);
 	const [name, setName] = useState('');
+	// Settled on opening: a map that fails meanwhile must not swap the one under the frame.
+	const [offlineMap] = useState(() => drawsSavedAreas(basemap.own) ? basemap.own : OPENFREEMAP_NAME);
 
 	const frame = useMemo(() => {
 		const top = insets.top + TOP_BAR_HEIGHT + spacing.sm;
@@ -54,10 +56,10 @@ export const OfflineAreaTool = ({ ctx }) => {
 	useOverlayCleanup(setOverlay);
 
 	useEffect(() => {
-		previewBasemap(OPENFREEMAP_NAME);
+		previewBasemap(offlineMap);
 
 		return () => previewBasemap(null);
-	}, [previewBasemap]);
+	}, [previewBasemap, offlineMap]);
 
 	useEffect(() => {
 		setOverlay(areas.flatMap(area => areaFeatures(area.bounds, accentBright)));
@@ -77,8 +79,8 @@ export const OfflineAreaTool = ({ ctx }) => {
 	const plan = planOfflineArea(bounds);
 	const defaultName = t('offlineAreas:defaultName', { number: areas.length + 1 });
 	// A failed OpenFreeMap leaves another map under the frame, and its download would fail as well.
-	const mapFailed = Boolean(basemap.failures[OPENFREEMAP_NAME]);
-	const mapLoading = !mapFailed && (basemap.active !== OPENFREEMAP_NAME || basemap.loading);
+	const mapFailed = Boolean(basemap.failures[offlineMap]);
+	const mapLoading = !mapFailed && (basemap.active !== offlineMap || basemap.loading);
 
 	const startDownload = () => {
 		void start({ name: name.trim() || defaultName, bounds, maxZoom: plan.maxZoom });
@@ -104,7 +106,7 @@ export const OfflineAreaTool = ({ ctx }) => {
 			{mapFailed && <ErrorText>{t('offlineAreas:mapFailed')}</ErrorText>}
 			{download && <Hint>{t('offlineAreas:busy')}</Hint>}
 			{mapFailed
-				? <Button label={t('common:retry')} onPress={() => previewBasemap(OPENFREEMAP_NAME)} />
+				? <Button label={t('common:retry')} onPress={() => previewBasemap(offlineMap)} />
 				: <Button label={t('offlineAreas:download')} disabled={!plan || Boolean(download)} onPress={startDownload} />}
 		</>
 	);
@@ -115,7 +117,7 @@ export const OfflineAreaTool = ({ ctx }) => {
 			<ToolPanel icon="download" title={t('offlineAreas:pickTitle')} onClose={onClose} footer={footer}>
 				<Hint>{t('offlineAreas:pickHint')}</Hint>
 				<View style={styles.card}>{renderSize()}</View>
-				<Hint>{basemap.own === OPENFREEMAP_NAME ? t('offlineAreas:mapNote') : t('offlineAreas:mapNoteReturns', { map: basemap.own })}</Hint>
+				<Hint>{basemap.own === offlineMap ? t('offlineAreas:mapNote') : t('offlineAreas:mapNoteReturns', { map: basemap.own })}</Hint>
 				{mapLoading && <Hint>{t('offlineAreas:mapLoading')}</Hint>}
 				<Field label={t('offlineAreas:name')} value={name} placeholder={defaultName} onChangeText={setName} maxLength={60} autoCapitalize="sentences" />
 				{areas.length > 0 && <Hint>{t('offlineAreas:savedFrames')}</Hint>}

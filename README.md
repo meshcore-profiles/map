@@ -80,11 +80,11 @@ By default, the web version selects the first available basemap in the following
 
 1. Esri Hybrid (`ESRI_API_KEY`)
 2. MapTiler Hybrid (`MAPTILER_API_KEY`)
-3. CartoDB Dark (`CARTO_API_KEY`)
-4. OpenFreeMap (no key required)
-5. OpenStreetMap (no key required)
+3. OpenFreeMap Dark (no key required)
+4. OpenStreetMap (no key required)
+5. CartoDB Dark (`CARTO_API_KEY`)
 
-The mobile app defaults to OpenFreeMap, the only basemap you can save for offline use. The app receives separate API keys (`*_MOBILE`) and displays Esri, MapTiler, CARTO, and VersaTiles basemaps only when online.
+The mobile app defaults to OpenFreeMap Dark. Areas saved for offline use work on both OpenFreeMap basemaps, light and dark. The app receives separate API keys (`*_MOBILE`) and displays Esri, MapTiler, CARTO, and VersaTiles basemaps only when online.
 
 You can enter your own Esri, MapTiler, or CARTO API key in the settings to override the server's key for that provider. The map remembers your basemap selection.
 

@@ -1,6 +1,21 @@
 {
 	"entries": [
 		{
+			"version": "0.18.0",
+			"date": "2026-12-23",
+			"changes": [
+				"Added globe and 3D terrain views. In 3D terrain, nodes stand on masts with their names, and the map can be rotated and tilted.",
+				"Search now also finds places and coordinates.",
+				"Right-clicking the map (or touching and holding it on a phone) opens a menu for checking the coverage or terrain profile from that place.",
+				"Added an \"Appearance\" section to the settings, with options such as the accent color, corner shape, opaque panels and pinning the bar to the top of the page.",
+				"Node names can now be shown next to their icons when you zoom in.",
+				"Added the OpenFreeMap Dark, VersaTiles, VersaTiles Dark, MapTiler Topo and MapTiler Topo Dark maps, and split the map list into more categories.",
+				"Some maps are no longer available in countries and regions excluded by their providers. The website says so and shows another map instead.",
+				"Fixed shortcuts with the Shift key, such as Shift+Tab, which moved the focus to the search field by mistake.",
+				"Improved texts, updated dependencies and made minor enhancements."
+			]
+		},
+		{
 			"version": "0.17.0",
 			"date": "2026-12-22",
 			"changes": [

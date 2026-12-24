@@ -10,7 +10,11 @@ const RAISED_Z = 1_000_000;
 
 // In pixels, by node type: companions and sensors stand on a pole, repeaters and room servers on a lattice mast (css/map/masts.css).
 export const MAST_HEIGHTS = { 1: 30, 2: 96, 3: 76, 4: 42 };
-const LATTICE_TYPES = [2, 3];
+export const isOnLattice = type => type === 2 || type === 3;
+export const MAX_MAST_SCALE = 1.4;
+// icons/mast.svg (scripts/mast.js) holds a quarter turn of the lattice mast; the other three look the same.
+// So many that a step moves the feet by less than a pixel, or the masts would jerk on a smoothly turning map.
+export const MAST_FRAMES = 36;
 
 // As in css/map/maplibre.css.
 export const ICON_HALF_PX = 16;
@@ -22,8 +26,10 @@ const stackingOrder = lat => Math.round((90 - lat) * LATITUDE_Z_STEPS);
 
 const raisedMarkers = new WeakSet();
 
+export const stackingOf = (marker, order) => order + (raisedMarkers.has(marker) ? RAISED_Z : 0);
+
 export const setStacking = (marker, order) => {
-	marker.getElement().style.zIndex = order + (raisedMarkers.has(marker) ? RAISED_Z : 0);
+	marker.getElement().style.zIndex = stackingOf(marker, order);
 };
 
 export const resetStacking = marker => setStacking(marker, stackingOrder(marker.getLngLat().lat));
@@ -62,7 +68,7 @@ export const createNodeMarker = (node, onActivate, position = null) => {
 	const marker = createMarker({
 		...(position ?? node),
 		label: node.adv_name,
-		className: ['svg-node-icon', node.type !== 1 && `update-${node.status}`, LATTICE_TYPES.includes(node.type) && 'on-lattice'].filter(Boolean).join(' '),
+		className: ['svg-node-icon', node.type !== 1 && `update-${node.status}`, isOnLattice(node.type) && 'on-lattice'].filter(Boolean).join(' '),
 		html: `${nodeIconSvg(node, 'width="32" height="32"')}<span class="map-label node-name" aria-hidden="true">${escapeHtml(node.adv_name)}</span>`,
 		onActivate,
 		raised: position !== null,

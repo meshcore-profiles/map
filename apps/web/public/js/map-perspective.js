@@ -85,9 +85,13 @@ export const initMapPerspective = ({ map, menu, closeMenu, showCredits, notify, 
 			map.touchPitch.disable();
 			map.touchZoomRotate.disableRotation();
 			map.keyboard.disableRotation();
-			map.setMaxPitch(0);
 		}
 	};
+
+	// Lowering the limit flattens the map at once, so it waits until the map has been laid flat or the movement was cut short.
+	const forbidTiltAfterMove = () => map.once('moveend', () => {
+		if (mode === 'flat') map.setMaxPitch(0);
+	});
 
 	const showHeights = shown => {
 		if (shown === Boolean(map.getSource(DEM))) return;
@@ -133,14 +137,15 @@ export const initMapPerspective = ({ map, menu, closeMenu, showCredits, notify, 
 	const select = next => {
 		if (!base) return;
 		closeMenu();
-		map.stop();
 		mode = next;
+		map.stop();
 		heightsFailed = false;
 		apply();
 		map.setMinZoom(mode === 'globe' ? toMaplibreZoom(0) : toMaplibreZoomLimits().minZoom);
 		map.setMaxZoom(toMaplibreZoomLimits(maxZoomOf(base)).maxZoom);
 		allowTilt(mode !== 'flat');
 		viewHandler?.(mode);
+		if (mode === 'flat') forbidTiltAfterMove();
 		map.easeTo({ pitch: defaultPitch(), bearing: 0, animate: !potatoMode, duration: 650 });
 		saveView(mode);
 		if (mode !== 'flat') notify('hint');

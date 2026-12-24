@@ -12,10 +12,12 @@ const NAME_WIDTH = 100;
 const createNode = (name, x, y, type = 2) => ({ adv_name: name, type, status: 'recent', lon: x, lat: y });
 
 // Positions are pixels of the screen, so the tests place the nodes directly. zoom: the one of links.
-const setup = (nodes, { pitch = 60, zoom = 15, clusters = [], onMasts = true } = {}) => {
+const setup = (nodes, { pitch = 60, zoom = 15, clusters = [], onMasts = true, canvasReady = false } = {}) => {
 	const container = Object.assign(createElement(), { clientHeight: HEIGHT });
+	const surface = createElement();
 	const map = createEventTarget({
 		getContainer: () => container,
+		getCanvasContainer: () => surface,
 		getPitch: () => pitch,
 		getBearing: () => 0,
 		getZoom: () => zoom - 1,
@@ -31,14 +33,25 @@ const setup = (nodes, { pitch = 60, zoom = 15, clusters = [], onMasts = true } =
 	});
 
 	const entries = () => [...markers];
-	const masts = createNodeMasts({ map, entries });
+	const layer = createElement();
+	const drawings = [];
+	const canvas = {
+		shown: false,
+		load: () => undefined,
+		isReady: () => canvasReady,
+		show() { this.shown = true; },
+		hide() { this.shown = false; },
+		draw: items => drawings.push(items.map(({ key }) => key)),
+	};
+	const masts = createNodeMasts({ map, entries, layer, canvas });
 	const names = createNodeNames({ map, entries, masts });
 	masts.setShown(onMasts);
 	names.setEnabled(true);
 	const elementOf = node => markers.get(node).getElement();
 
 	return {
-		map, container, masts, names, elementOf,
+		map, container, surface, masts, names, elementOf, layer, canvas, drawings,
+		iconTopOf: node => masts.iconTopOf(markers.get(node), node.type),
 		scaleOf: node => Number(elementOf(node).style['--mast-scale']),
 		hasName: node => !elementOf(node).querySelector('.node-name').classes.has('node-name-hidden'),
 	};
@@ -70,8 +83,8 @@ test('masts rise with the tilt of the map', () => {
 });
 
 test('masts turn with the map and look the same after a quarter turn', () => {
-	assert.deepEqual([0, 7.5, 45, 86, 90, 97.5, 180].map(mastFrame), [0, 1, 6, 11, 0, 1, 0]);
-	assert.deepEqual([-1, -7.5, -90, -180].map(mastFrame), [0, 11, 0, 0]);
+	assert.deepEqual([0, 2.5, 45, 87, 90, 92.5, 180].map(mastFrame), [0, 1, 18, 35, 0, 1, 0]);
+	assert.deepEqual([-1, -2.5, -90, -180].map(mastFrame), [0, 35, 0, 0]);
 });
 
 test('the mast in front covers the others and keeps its name', () => {
@@ -147,4 +160,75 @@ test('masts follow the map only while they are shown, and leave no trace', () =>
 	masts.setShown(false);
 	assert.ok(!container.classes.has('node-masts'));
 	assert.equal(elementOf(node).style.zIndex, flatOrder);
+});
+
+test('while the map moves the masts are painted from the back to the front, and their markers come back once it stops', () => {
+	const front = createNode('front', 100, 430);
+	const behind = createNode('behind', 120, 420);
+	const covered = createNode('covered', 400, 425);
+	const { map, masts, names, layer, canvas, drawings, elementOf, scaleOf, hasName } = setup([front, behind, covered], { canvasReady: true });
+	const scale = scaleOf(front);
+	elementOf(covered).classList.add('maplibregl-marker-covered');
+
+	map.getPitch = () => 70;
+	map.fire('move');
+	assert.ok(layer.hidden && canvas.shown);
+	assert.deepEqual(drawings, [[behind, front]]);
+	names.refresh();
+	assert.equal(scaleOf(front), scale);
+
+	map.fire('moveend');
+	assert.ok(!layer.hidden && !canvas.shown && !masts.isPainting());
+	names.refresh();
+	assert.ok(scaleOf(front) > scale);
+	assert.deepEqual([front, behind].map(hasName), [true, false]);
+});
+
+test('the markers themselves move until the pictures of the masts are loaded', () => {
+	const node = createNode('a', 100, 430);
+	const { map, layer, drawings, scaleOf } = setup([node]);
+	const scale = scaleOf(node);
+
+	map.getPitch = () => 70;
+	map.fire('move');
+	assert.ok(!layer.hidden);
+	assert.deepEqual(drawings, []);
+	assert.ok(scaleOf(node) > scale);
+});
+
+test('leaving the 3D view on the way brings the markers back', () => {
+	const { map, masts, layer, canvas } = setup([createNode('a', 100, 430)], { canvasReady: true });
+
+	map.fire('move');
+	masts.setShown(false);
+	assert.ok(!layer.hidden && !canvas.shown);
+});
+
+test('a click that stopped a gliding map reaches the mast under the pointer, any other is left alone', t => {
+	const { map, surface, layer } = setup([createNode('a', 100, 430)], { canvasReady: true });
+	const clicks = [];
+	const mast = { contains: () => false, click: () => clicks.push('mast') };
+	layer.contains = element => element === mast;
+	globalThis.document.elementFromPoint = () => ({ closest: () => mast });
+	t.after(() => delete globalThis.document.elementFromPoint);
+	const click = () => surface.dispatch('click', { clientX: 100, clientY: 400, stopPropagation: () => clicks.push('stopped') });
+
+	surface.dispatch('pointerdown');
+	click();
+	assert.deepEqual(clicks, []);
+
+	map.fire('move');
+	surface.dispatch('pointerdown');
+	map.fire('moveend');
+	click();
+	click();
+	assert.deepEqual(clicks, ['stopped', 'mast']);
+});
+
+test('a popup opens above the icon, which stands at the top of the mast', () => {
+	const node = createNode('a', 100, HEIGHT / 2);
+
+	assert.equal(setup([node], { onMasts: false }).iconTopOf(node), 16);
+	// The mast of 96, then the icon at 0.9 of its size: its center 14 higher, its edge another 16.
+	assert.ok(Math.abs(setup([node]).iconTopOf(node) - (96 + 0.9 * 30)) < 0.001);
 });

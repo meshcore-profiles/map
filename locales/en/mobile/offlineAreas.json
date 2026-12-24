@@ -39,7 +39,7 @@
 	"deleteTitle": "Delete downloaded area?",
 	"deleteMessage": "This will remove \"{{name}}\" from your device.",
 	"dataDate": "Your downloaded areas use map data from {{date}}. To refresh the data, delete all downloaded areas and download them again while online.",
-	"done": "Area downloaded and available offline in OpenFreeMap.",
+	"done": "Area downloaded and available offline on the OpenFreeMap maps.",
 	"failed": "Could not download the area. Check your internet connection and try again.",
 	"pauseFailed": "Could not pause the download.",
 	"tooLargeStopped": "The download was paused because the size limit was exceeded. Delete this area and select a smaller one.",
@@ -47,13 +47,13 @@
 	"sizeLabel": "Size",
 	"detailLabel": "Level of detail",
 	"zoomForDetail": "Zoom in to download more detailed map data.",
-	"mapNote": "Offline area downloads are available only in OpenFreeMap.",
+	"mapNote": "Offline area downloads are available only for the OpenFreeMap maps.",
 	"mapNoteReturns": "The app shows OpenFreeMap while you select an area. It will switch back to {{map}} when you close this view.",
 	"mapLoading": "Loading OpenFreeMap...",
 	"mapFailed": "Could not load OpenFreeMap. Check your internet connection.",
 	"savedFrames": "Rectangles on the map indicate previously downloaded areas.",
-	"otherMap": "Downloaded areas work only on the OpenFreeMap map, but {{map}} is currently selected.",
+	"otherMap": "Downloaded areas work only on the OpenFreeMap maps, but {{map}} is currently selected.",
 	"switchMap": "Switch to OpenFreeMap",
 	"switched": "Switched to OpenFreeMap. Your downloaded areas are now visible.",
-	"intro": "A downloaded area works without internet on the OpenFreeMap map."
+	"intro": "A downloaded area works without internet on the light and dark OpenFreeMap maps."
 }

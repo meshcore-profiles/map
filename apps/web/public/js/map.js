@@ -205,7 +205,7 @@ const showNodesHighlight = (nodes, message, onClose = clearHighlight) => {
 
 	focusedNodes = nodes;
 	refreshMap();
-	fitPoints(map, nodes.map(({ lat, lon }) => ({ lat, lng: lon })), { maxZoom: 15 });
+	fitPoints(map, nodes.map(({ lat, lon }) => ({ lat, lng: lon })), { padding: { top: 120, right: 60, bottom: 120, left: 60 }, maxZoom: 15 });
 
 	message ??= t('map:nodes.highlighted', { count: nodes.length });
 	highlightToast = showActionToast(message, { status: 'info', onClose });
