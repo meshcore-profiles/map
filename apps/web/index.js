@@ -9,6 +9,7 @@ import { parseAppVersion } from '@meshcore-map/core/version';
 import { BANDWIDTHS, COVERAGE_DEFAULTS, RESOLUTION_LABEL_KEYS } from '@meshcore-map/core/coverage';
 import { DEFAULT_ANTENNA_HEIGHTS } from '@meshcore-map/core/los';
 import { PLACE_SEARCH_ORIGIN } from '@meshcore-map/core/places';
+import { sitePrivacyUrl, termsUrl } from '@meshcore-map/core/sites';
 
 // Site configuration
 import features from './config/features.js';
@@ -83,6 +84,7 @@ app.locals.v = release.version;
 app.locals.releaseDate = release.date;
 app.locals.features = features;
 app.locals.toolForms = { BANDWIDTHS, COVERAGE_DEFAULTS, RESOLUTION_LABEL_KEYS, DEFAULT_ANTENNA_HEIGHTS };
+app.locals.policies = { sitePrivacyUrl, termsUrl };
 app.locals.buildSeo = buildSeo;
 app.locals.modules = modules;
 

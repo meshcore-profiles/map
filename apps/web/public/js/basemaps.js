@@ -1,5 +1,6 @@
 import { basemapPixelRatio, createBasemapCatalog, ESRI_HYBRID_NAME, FORBIDDEN_STATUS, mergeApiKeys, rasterTileUrls } from '/core/basemaps.js';
 import { localizeMapStyle } from '/core/map-language.js';
+import { createRequestPauses } from '/core/request-pauses.js';
 import { toMaplibreZoomLimits } from '/core/sites.js';
 import { ESRI_POWERED_BY, esriSourceCredits, tidyEsriStyle } from '/core/vector-styles.js';
 import { loadCustomApiKeys } from './api-keys.js';
@@ -31,14 +32,19 @@ const rasterStyle = basemap => ({
 	layers: [{ id: 'base', type: 'raster', source: 'base' }],
 });
 
+const pauses = createRequestPauses();
+
 // The error carries the HTTP status (0 = no answer), which the fallback toast turns into an explanation.
 const fetchStyleJson = async url => {
+	if (pauses.isPaused(url)) throw Object.assign(new Error('Map style request held back after a 429'), { status: 429 });
+
 	let response;
 	try {
 		response = await fetch(url, { referrerPolicy: REFERRER_POLICY });
 	} catch {
 		throw Object.assign(new Error('Map style request failed (no connection)'), { status: 0 });
 	}
+	if (response.status === 429) pauses.pause(url, response.headers.get('Retry-After'));
 	if (!response.ok) throw Object.assign(new Error(`Map style request failed (${response.status})`), { status: response.status });
 
 	const style = await response.json();

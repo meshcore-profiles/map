@@ -3,6 +3,12 @@
 export const GITHUB_URL = 'https://github.com/meshcore-profiles/map';
 export const PLAY_URL = 'https://play.google.com/store/apps/details?id=com.sefinek.meshcoremap';
 
+const policyUrl = (page, language) => `https://sefinek.net${language === 'pl' ? '/pl' : ''}/projects/meshcore/map/${page}`;
+
+export const termsUrl = language => policyUrl('terms-of-service', language);
+export const sitePrivacyUrl = language => policyUrl('privacy-policy', language);
+export const appPrivacyUrl = language => policyUrl('mobile-app/privacy-policy', language);
+
 export const SITES = {
 	pl: {
 		region: 'pl',

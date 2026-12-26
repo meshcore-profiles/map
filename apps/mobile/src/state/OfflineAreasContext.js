@@ -1,12 +1,13 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import { AppState } from 'react-native';
-import { pinStyle, reachesSizeLimit } from '@meshcore-map/core/offline-areas';
+import { nearsSizeLimit, pinStyle, reachesSizeLimit } from '@meshcore-map/core/offline-areas';
 import { areaStatus, createArea, deleteArea, dropPin, followCurrentTiles, limitRequests, listAreas, pauseArea, readPin, resumeArea } from '../data/offlineAreas';
 import { useI18n } from '../i18n';
 import { useToast } from '../ui/Toast';
 import { useOnResume } from './useOnResume';
 
 const POLL_MS = 1000;
+const FAST_POLL_MS = 200;
 
 const OfflineAreasContext = createContext(null);
 const OfflineDownloadContext = createContext(null);
@@ -82,9 +83,14 @@ export const OfflineAreasProvider = ({ children }) => {
 		if (!activeId) return undefined;
 
 		let stopped = false;
+		let left = false;
+		let timer;
+		let bytes = 0;
 		const poll = async () => {
 			const status = await areaStatus(activeId);
 			if (stopped || !status) return;
+
+			bytes = status.completedResourceSize;
 
 			if (status.state === 'complete') {
 				stopped = true;
@@ -111,11 +117,18 @@ export const OfflineAreasProvider = ({ children }) => {
 			}
 		};
 
-		const timer = setInterval(() => poll().catch(err => console.warn('Offline download status unavailable:', err.message)), POLL_MS);
+		const schedule = () => {
+			timer = setTimeout(async () => {
+				await poll().catch(err => console.warn('Offline download status unavailable:', err.message));
+				if (!left) schedule();
+			}, nearsSizeLimit(bytes) ? FAST_POLL_MS : POLL_MS);
+		};
+		schedule();
 
 		return () => {
 			stopped = true;
-			clearInterval(timer);
+			left = true;
+			clearTimeout(timer);
 		};
 	}, [activeId, finish, reload, report, showToast, t]);
 

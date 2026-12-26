@@ -1,6 +1,6 @@
 import { Text } from 'react-native';
 import { Button } from '@mobile/ui/Button';
-import { PrivacyPolicyButton } from '../components/PrivacyPolicyButton';
+import { PolicyButtons } from '../components/PolicyButtons';
 import { useI18n } from '../i18n';
 import { typography } from '../theme';
 import { StepLayout } from './StepLayout';
@@ -9,7 +9,7 @@ export const PrivacyStep = ({ progress, nextLabel, onNext }) => {
 	const { t } = useI18n();
 	const footer = (
 		<>
-			<PrivacyPolicyButton />
+			<PolicyButtons />
 			<Button label={nextLabel} onPress={onNext} />
 		</>
 	);

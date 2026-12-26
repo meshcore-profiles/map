@@ -18,7 +18,7 @@ const styles = StyleSheet.create({
 	inlineCentered: { alignSelf: 'center', alignItems: 'center' },
 	box: { backgroundColor: colors.attributionBg, borderRadius: radius.sm, paddingHorizontal: 6, paddingVertical: 3 },
 	logo: { marginBottom: spacing.xs },
-	text: { color: colors.text, fontSize: 7.5, lineHeight: 11 },
+	text: { color: colors.text, fontSize: 10, lineHeight: 14 },
 	textCentered: { textAlign: 'center' },
 });
 

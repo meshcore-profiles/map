@@ -11,7 +11,7 @@ import { colors, spacing } from '../theme';
 import { ValueRow } from '../ui/Layout';
 import { Collapsible, Group } from '../ui/Section';
 import { TextLink } from '../ui/TextLink';
-import { PrivacyPolicyButton } from './PrivacyPolicyButton';
+import { PolicyButtons } from './PolicyButtons';
 
 const styles = StyleSheet.create({
 	rows: { gap: spacing.sm },
@@ -101,7 +101,7 @@ export const AboutSection = ({ onOpenPage }) => {
 			<View key="links" style={styles.rows}>
 				<Button variant="secondary" label={t('mobile:info.app.license')} onPress={() => onOpenPage('license')} />
 				<Button variant="secondary" label={t('legend:iconLicenses')} onPress={() => onOpenPage('iconLicenses')} />
-				<PrivacyPolicyButton />
+				<PolicyButtons />
 				<Button variant="ghost" icon="github" label={t('mobile:info.app.sourceCode')} onPress={() => openLink(GITHUB_URL)} />
 			</View>
 		</Group>

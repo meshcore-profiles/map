@@ -185,6 +185,13 @@ test('a map forbidden where the visitor is stays listed, and says so instead of 
 	assert.equal(isPublicKeyFailure(catalog, ESRI_HYBRID_NAME, FORBIDDEN_STATUS), false);
 });
 
+test('without knowing the country, maps with excluded ones are held back even with a key', () => {
+	const catalog = createBasemapCatalog({ esriApiKey: 'abcdefgh', maptilerApiKey: 'abcdefgh', cartoApiKey: 'abcdefgh', placeUnknown: true });
+
+	for (const { name, forbiddenIn } of BASEMAPS) assert.equal(Boolean(catalog.byName(name)), !forbiddenIn, name);
+	assert.ok(catalog.defaultName);
+});
+
 test('every order of preference has a map allowed in every country', () => {
 	const maps = Object.values(MAP_PROVIDERS).flatMap(provider => Object.values(provider.maps));
 	const everywhere = forbiddenBasemaps(maps.flatMap(map => map.forbiddenIn ?? []));

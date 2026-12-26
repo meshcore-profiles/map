@@ -83,7 +83,7 @@ export const useBasemap = ({ config, settings, update, enabled = true }) => {
 
 	const attributions = useMemo(() => tRaw('basemap:attribution') ?? {}, [tRaw]);
 	const language = settings.mapLanguage ?? SITES[settings.region].mapLanguage;
-	const basemaps = useMemo(() => createBasemaps(mergeApiKeys(config?.basemaps, settings.apiKeys), settings.region, language, attributions, mapPrefetches), [config, settings.apiKeys, settings.region, language, attributions]);
+	const basemaps = useMemo(() => createBasemaps({ ...mergeApiKeys(config?.basemaps, settings.apiKeys), placeUnknown: !config || Boolean(config.isFallback) }, settings.region, language, attributions, mapPrefetches), [config, settings.apiKeys, settings.region, language, attributions]);
 	// Addresses that failed to load in this session. The wanted map is replaced only for the session: saving the fallback would keep the app on it for good, even after the keys are fixed or the network is back.
 	const [failureLog, setFailureLog] = useState({});
 	// The native side can report one failing style several times, so a failure is recognized against the latest value, not the one of the last render.

@@ -8,9 +8,12 @@ export const OFFLINE_STYLE_URL = openFreeMap.maps.light.url;
 export const OFFLINE_TILEJSON_URL = openFreeMap.tileJson;
 
 // A running download is checked only now and then, so it is stopped this far short of the provider's size limit.
-const STOP_MARGIN_BYTES = 2_000_000;
+const STOP_MARGIN_BYTES = 4_000_000;
 
 export const reachesSizeLimit = bytes => bytes > OFFLINE_DOWNLOAD.maxBytes - STOP_MARGIN_BYTES;
+
+// From here on a fast connection could pass the limit between two checks a second apart.
+export const nearsSizeLimit = bytes => bytes > OFFLINE_DOWNLOAD.maxBytes / 2;
 
 // The most detailed vector tiles (closer zooms enlarge them), and the least detail still worth saving.
 export const MAX_DETAIL_ZOOM = 14;

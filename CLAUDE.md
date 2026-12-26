@@ -14,6 +14,7 @@ One codebase serves two sites, chosen by request host (`apps/web/config/sites.js
 - Pages carry only the translations `apps/web/utils/clientBundle.js` picks; a new app-only locale file or a namespace needed by `/embed` goes there.
 - From the root: `npm test` (core, web and app tests; app tests cover only modules free of React Native; web tests must not need Redis, MongoDB or a listening port), `npm run lint`.
 - The web release version (`x.y.z+YYYYMMDD`) lives in the root `package.json`, the app's in `apps/mobile/app.json`.
+- The privacy policies of the website and the app and their shared terms of service are pages of `sefinek.net` (`D:\Projects\www\sefinek.net`, `locales/{pl,en}/meshcoreMap*.json`, dates in `data/appPolicies.js`). They name every provider that gets requests from visitors, so a new or removed one (maps, heights, fonts, place search) has to be changed there too. Esri and MapTiler require the terms to bind users to theirs.
 - `.env` sits in the repo root and is documented in `.env.example`. Scripts reading environment variables import `loadEnv.js` first.
 - Production: PM2 process `mcmap` (`ecosystem.config.js`), deployed with `npm run update`.
 - `npm run indexnow` (manual, after a deploy) submits the sitemaps of both domains to IndexNow with the key file `apps/web/public/<key>.txt`; it calls an external service, so it needs explicit user authorization.

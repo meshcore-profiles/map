@@ -20,7 +20,6 @@ html, body, #map {
 	color: var(--text-muted);
 	font-size: 10px;
 	line-height: 1.4;
-	white-space: nowrap;
 	-webkit-backdrop-filter: blur(6px);
 	backdrop-filter: blur(6px);
 }

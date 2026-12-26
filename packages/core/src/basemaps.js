@@ -101,8 +101,9 @@ export const mergeApiKeys = (serverKeys, customKeys) => {
 // Replaces the placeholders named in values; those of the tiles ({z}, {s}, {r}...) stay.
 const fillUrl = (url, values) => url.replace(/\{(\w+)\}/g, (placeholder, name) => Object.hasOwn(values, name) ? encodeURIComponent(values[name]) : placeholder);
 
-// options: { esriApiKey, cartoApiKey, maptilerApiKey, ownKeys, maptilerHybridMapId, mapLanguage, forbidden, cachesTiles, prefetches }.
-// forbidden: the names from forbiddenBasemaps; such maps stay in the catalog, so that choosing one can be answered with the reason. prefetches: the client fetches tiles
+// options: { esriApiKey, cartoApiKey, maptilerApiKey, ownKeys, maptilerHybridMapId, mapLanguage, forbidden, placeUnknown, cachesTiles, prefetches }.
+// forbidden: the names from forbiddenBasemaps; such maps stay in the catalog, so that choosing one can be answered with the reason. placeUnknown: nobody could
+// say what is forbidden here, so the maps with excluded countries are held back even from a user with a key of their own. prefetches: the client fetches tiles
 // ahead of the view and cannot stop, so the maps whose provider forbids that do not exist for it. Maps whose key is missing are left out of "basemaps",
 // A client that caches tiles (cachesTiles, the app, which also has its own order of preference) shows the maps that forbid it as online only.
 export const createBasemapCatalog = (options = {}) => {
@@ -113,7 +114,7 @@ export const createBasemapCatalog = (options = {}) => {
 	const isOnlineOnly = definition => Boolean(options.cachesTiles && !providerOf(definition).permanentCache);
 	const isForbidden = definition => Boolean(options.forbidden?.includes(definition.name));
 	// The server withholds the key of a forbidden map, which must not look like a map that only lacks one.
-	const isAvailable = definition => !keyOf(definition) || Boolean(keys[keyOf(definition)]) || isForbidden(definition);
+	const isAvailable = definition => !(options.placeUnknown && definition.forbiddenIn) && (!keyOf(definition) || Boolean(keys[keyOf(definition)]) || isForbidden(definition));
 	const isOffline = definition => Boolean(options.cachesTiles && drawsSavedAreas(definition.name));
 	const urlOf = definition => fillUrl(definition.url, {
 		key: keys[keyOf(definition)],
