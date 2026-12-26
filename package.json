@@ -24,6 +24,7 @@
     "indexnow": "cd apps/web && node ../../global/IndexNow.js map.meshcoreprofiles.com mapa.meshcorepolska.org",
     "lint": "eslint .",
     "m": "ncu -u --workspaces --root --reject \"react,react-native,react-native-svg,react-native-safe-area-context,@react-native-community/netinfo,expo,expo-*\" && npm install && npm update && npm run vendor && npm run mobile:deps",
+    "mast": "node apps/web/scripts/mast.js",
     "mobile:bundle": "npm exec -w apps/mobile -- expo export --platform android",
     "mobile:deps": "npm exec -w apps/mobile -- expo install --check",
     "mobile:dev": "node global/tools/adb-wifi.js --reverse && npm start -w apps/mobile",
@@ -36,7 +37,6 @@
     "start": "npm start -w apps/web",
     "test": "npm test --workspaces --if-present",
     "update": "npm run pull && npm ci --omit=dev -w apps/web -w packages/core && pm2 restart mcmap",
-    "mast": "node apps/web/scripts/mast.js",
     "vendor": "node apps/web/scripts/vendor.js"
   },
   "allowScripts": {
