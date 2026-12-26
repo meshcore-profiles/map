@@ -5,8 +5,10 @@ import { readmeVersion } from '../../../global/tools/vendor.js';
 import web from '../package.json' with { type: 'json' };
 import mobile from '../../mobile/package.json' with { type: 'json' };
 
+const versions = { ...web.dependencies, ...web.devDependencies };
+
 test('the website and the app use the same versions of their shared libraries', () => {
-	for (const name of ['msgpackr', 'uqr']) assert.equal(mobile.dependencies[name].replace(/^[\^~]/, ''), web.devDependencies[name], name);
+	for (const name of ['msgpackr', 'uqr']) assert.equal(mobile.dependencies[name].replace(/^[\^~]/, ''), versions[name], name);
 });
 
 test('the vendor README names the pinned versions', async () => {
@@ -19,5 +21,5 @@ test('the vendor README names the pinned versions', async () => {
 		'uqr': 'uqr',
 	};
 
-	for (const [label, name] of Object.entries(libraries)) assert.equal(readmeVersion(readme, label), web.devDependencies[name], name);
+	for (const [label, name] of Object.entries(libraries)) assert.equal(readmeVersion(readme, label), versions[name], name);
 });
