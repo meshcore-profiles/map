@@ -61,6 +61,7 @@
 		"warning": {
 			"title": "Pobrać dane z całego świata?",
 			"message": "Dane węzłów z całego świata zajmują {{size}}, czyli znacznie więcej niż dane samych węzłów z Polski. Na starszych urządzeniach mapa może działać wolniej.",
+			"messageUnknownSize": "Nie można oszacować rozmiaru danych węzłów z całego świata. Jest ich znacznie więcej niż danych samych węzłów z Polski, więc pobieranie może potrwać dłużej. Na starszych urządzeniach mapa może działać wolniej.",
 			"confirm": "Pobierz mimo to"
 		}
 	},

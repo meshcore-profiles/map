@@ -248,9 +248,10 @@ const seo = buildSeo(locals); %>
 			<span class="modal-warning-icon"><svg class="icon" aria-hidden="true"><use href="/icons/icons.svg#warning"></use></svg></span>
 			<div class="modal-title" id="region-warning-title"><%= t('map:region.warning.title') %></div>
 		</div>
-		<p id="region-warning-text">
-			<%- t('map:region.warning.message', { size: `<span id="region-warning-size">${t('map:size.unknown')}</span>` }) %>
+		<p id="region-warning-text" hidden>
+			<%- t('map:region.warning.message', { size: '<span id="region-warning-size"></span>' }) %>
 		</p>
+		<p id="region-warning-text-unknown"><%= t('map:region.warning.messageUnknownSize') %></p>
 		<div id="region-warning-actions">
 			<button type="button" class="region-warning-btn" id="region-warning-cancel"><%= t('common:cancel') %></button>
 			<button type="button" class="region-warning-btn" id="region-warning-confirm"><%= t('map:region.warning.confirm') %></button>

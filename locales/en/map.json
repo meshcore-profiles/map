@@ -57,6 +57,7 @@
 		"warning": {
 			"title": "Download worldwide data?",
 			"message": "Worldwide node data takes up {{size}}, considerably more than data for Poland alone. The map may also run more slowly on older devices.",
+			"messageUnknownSize": "The size of worldwide node data can't be estimated. There is considerably more of it than data for Poland alone, so the download may take longer. The map may also run more slowly on older devices.",
 			"confirm": "Download anyway"
 		}
 	},
