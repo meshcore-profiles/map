@@ -1,3 +1,11 @@
+:root {
+	--icon-scale: 1;
+	--cluster-scale: 1;
+	--cluster-fill: var(--red-dark);
+	--cluster-border: 0px;
+	--cluster-stroke: transparent;
+}
+
 .maplibregl-canvas-container {
 	isolation: isolate;
 }
@@ -16,7 +24,7 @@
 
 #map-compass {
 	order: -1;
-	margin: 0 0 12px 10px;
+	margin: 0 0 12px var(--compass-offset, 10px);
 	padding: 0;
 }
 
@@ -34,7 +42,7 @@
 }
 
 :root:has(#measure-panel:not([hidden])) #map-compass {
-	margin-left: 450px;
+	--compass-offset: 450px;
 }
 
 @media (max-width: 560px) {
@@ -185,17 +193,11 @@
 
 .map-marker.svg-node-icon svg {
 	display: block;
-	transform: scale(calc(1 + 0.14 * var(--node-hover, 0)));
+	transform: scale(calc(var(--icon-scale) * (1 + 0.14 * var(--node-hover, 0))));
 }
 
 .maplibregl-marker.node-moving {
 	transition: transform 0.25s ease-out, opacity 0.25s ease-out;
-}
-
-@media (prefers-reduced-motion: reduce) {
-	.maplibregl-marker.node-moving {
-		transition: none;
-	}
 }
 
 .marker-cluster {
@@ -213,13 +215,15 @@
 	justify-content: center;
 	width: var(--size);
 	height: var(--size);
+	border: var(--cluster-border) solid var(--cluster-stroke);
 	border-radius: 50%;
-	background: var(--red-dark);
+	background: var(--cluster-fill);
+	transform: scale(var(--cluster-scale));
 	transition: transform 0.15s var(--ease);
 }
 
 .marker-cluster:hover div, .marker-cluster:focus-visible div {
-	transform: scale(1.12);
+	transform: scale(calc(var(--cluster-scale) * 1.12));
 }
 
 .marker-cluster span {
@@ -247,12 +251,6 @@
 .marker-cluster-huge div {
 	--size: 50px;
 	font-size: 14px;
-}
-
-@media (prefers-reduced-motion: reduce) {
-	.marker-cluster div {
-		transition: none;
-	}
 }
 
 .map-dot {
@@ -315,7 +313,7 @@
 }
 
 .maplibregl-popup-content a:active {
-	color: var(--red-dark);
+	color: var(--text);
 	text-decoration: none;
 }
 

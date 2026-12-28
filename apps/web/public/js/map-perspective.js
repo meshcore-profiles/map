@@ -1,7 +1,8 @@
 import { MAX_TILT } from '/core/links.js';
 import { MAX_VIEW_ZOOM, toMaplibreZoom, toMaplibreZoomLimits } from '/core/sites.js';
 import { getZoom } from './map-view.js';
-import { MAP_PERSPECTIVE_KEY, MAP_RELIEF_KEY, potatoMode } from './preferences.js';
+import { cameraMotion } from './motion.js';
+import { MAP_PERSPECTIVE_KEY, MAP_RELIEF_KEY } from './preferences.js';
 import { readStored, readStoredJson, removeStored, writeStored } from './storage.js';
 
 const DEM = 'meshcore-terrain';
@@ -146,7 +147,7 @@ export const initMapPerspective = ({ map, menu, closeMenu, showCredits, notify, 
 		allowTilt(mode !== 'flat');
 		viewHandler?.(mode);
 		if (mode === 'flat') forbidTiltAfterMove();
-		map.easeTo({ pitch: defaultPitch(), bearing: 0, animate: !potatoMode, duration: 650 });
+		map.easeTo({ pitch: defaultPitch(), bearing: 0, duration: 650, ...cameraMotion() });
 		saveView(mode);
 		if (mode !== 'flat') notify('hint');
 	};

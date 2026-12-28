@@ -29,27 +29,51 @@
 		"controls": "Controls",
 		"performance": "Performance",
 		"header": "Navigation bar",
-		"style": "Colors and shapes",
+		"style": "Interface",
 		"onMap": "On the map"
 	},
 	"dockedHeader": {
 		"label": "Pin the bar to the top of the page",
 		"desc": "The bar spans the full width of the window along the top edge."
 	},
-	"hideCounts": {
-		"label": "Hide node counts in the bar",
-		"desc": "Frees up space for the search box, especially on phones."
+	"compactHeader": {
+		"label": "Compact bar",
+		"desc": "A smaller bar leaves more room for the map."
+	},
+	"hideHeader": {
+		"label": "Hide the bar while dragging the map",
+		"desc": "The bar returns when you release the map."
+	},
+	"counts": {
+		"label": "Node counts",
+		"desc": "Change how counts look or hide them to make room for the search box.",
+		"badges": "Colored background",
+		"plain": "Plain text",
+		"hidden": "Hidden"
+	},
+	"scheme": {
+		"label": "Interface theme",
+		"desc": "Background color of the bar, menus, and dialogs. You can choose the accent color separately.",
+		"graphite": "Graphite",
+		"charcoal": "Charcoal",
+		"oled": "OLED black",
+		"navy": "Navy"
 	},
 	"accent": {
 		"label": "Accent color",
 		"desc": "The color of buttons, node clusters, and selected items.",
 		"default": "Default",
 		"red": "Red",
+		"coral": "Coral",
 		"orange": "Orange",
+		"amber": "Amber",
 		"green": "Green",
 		"teal": "Teal",
+		"cyan": "Sky blue",
 		"blue": "Blue",
 		"indigo": "Indigo",
+		"violet": "Violet",
+		"orchid": "Orchid",
 		"pink": "Pink"
 	},
 	"corners": {
@@ -59,9 +83,47 @@
 		"slight": "Slightly rounded",
 		"sharp": "Sharp"
 	},
-	"solidPanels": {
-		"label": "Opaque panels",
-		"desc": "The map does not show through the bar, menus, and windows, which makes text easier to read."
+	"panels": {
+		"label": "Panel transparency",
+		"desc": "Choose how much of the map shows through the bar, menus, and dialogs.",
+		"solid": "None",
+		"subtle": "Subtle",
+		"standard": "Standard",
+		"high": "High"
+	},
+	"density": {
+		"label": "Interface density",
+		"desc": "Spacing between items in the bar, menus, and settings.",
+		"compact": "Compact",
+		"standard": "Standard",
+		"spacious": "Spacious"
+	},
+	"motion": {
+		"label": "Interface animations",
+		"desc": "Applies to panels, buttons, markers, and map movements. Potato mode always disables animations.",
+		"system": "Use system setting",
+		"on": "On",
+		"off": "Off"
+	},
+	"sizes": {
+		"small": "Small",
+		"standard": "Standard",
+		"large": "Large"
+	},
+	"iconSize": {
+		"label": "Node icon size",
+		"desc": "Also applies to icons on masts in the 3D terrain view."
+	},
+	"clusterSize": {
+		"label": "Node cluster size",
+		"desc": "Resizes the numbered circles without changing how nodes are grouped."
+	},
+	"clusterStyle": {
+		"label": "Node cluster style",
+		"desc": "An outline makes clusters easier to spot on satellite imagery.",
+		"filled": "Filled",
+		"outlined": "Outlined",
+		"translucent": "Translucent"
 	},
 	"closeFilters": {
 		"label": "Close filter panel after applying",
@@ -73,15 +135,25 @@
 	},
 	"showScale": {
 		"label": "Show map scale",
-		"desc": "The scale bar in the lower-left corner shows distance in meters or kilometers. When the map is tilted, it shows the scale at the center of the screen."
+		"desc": "The scale bar shows distance in meters or kilometers. When the map is tilted, it shows the scale at the center of the screen."
 	},
 	"showNodeNames": {
 		"label": "Show node names",
 		"desc": "Node names appear next to icons when you zoom in and on masts in the 3D terrain view. Overlapping labels are hidden."
 	},
+	"nameSize": {
+		"label": "Node name size",
+		"desc": "Fewer names fit on the map when the text is larger."
+	},
+	"toolsSide": {
+		"label": "Tool button position",
+		"desc": "The compass, scale, and map credits appear on the opposite side.",
+		"left": "Left",
+		"right": "Right"
+	},
 	"showAddButton": {
 		"label": "Show add node button",
-		"desc": "Plus button in the bottom-right corner of the map that opens instructions for adding a node."
+		"desc": "The plus button opens instructions for adding a node."
 	},
 	"haptics": {
 		"label": "Haptic feedback",

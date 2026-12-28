@@ -209,7 +209,7 @@ body:has(.modal-overlay:not([hidden])) .modal-overlay[hidden]:not(.modal-stacked
 
 #region-warning-confirm:hover {
 	border-color: var(--red-bright);
-	background: var(--red-bright);
+	background: var(--red-dark);
 	color: #fff;
 }
 

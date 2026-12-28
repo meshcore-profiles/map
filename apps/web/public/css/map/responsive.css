@@ -1,3 +1,15 @@
+@media (max-width: 800px) {
+	.stats-total-label {
+		display: none;
+	}
+
+	#stats-counts .icon {
+		width: 16px;
+		height: 16px;
+		margin-left: 4px;
+	}
+}
+
 @media (max-width: 700px) {
 	#stats-bar {
 		justify-content: center;
@@ -13,22 +25,16 @@
 		order: 3;
 	}
 
-	#brand, #stats-divider {
-		display: none;
+	.header-actions {
+		display: contents;
 	}
 
-	.stats-total-label {
+	#brand, #stats-divider {
 		display: none;
 	}
 
 	#stats-counts {
 		order: 1;
-	}
-
-	#stats-counts .icon {
-		width: 16px;
-		height: 16px;
-		margin-left: 4px;
 	}
 
 	#search-form {
@@ -67,5 +73,16 @@
 	#github-link .icon {
 		width: 21px;
 		height: 21px;
+	}
+}
+
+@media (max-width: 400px) {
+	#stats-counts {
+		gap: 2px;
+		font-size: 12px;
+	}
+
+	#stats-counts b {
+		padding-inline: 3px;
 	}
 }

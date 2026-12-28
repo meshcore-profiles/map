@@ -55,35 +55,37 @@ const seo = buildSeo(locals); %>
 		<svg class="icon" aria-hidden="true"><use href="/icons/icons.svg#chart"></use></svg>
 	</button>
 
-	<span class="spacer" id="spacer-1"></span>
-	<form id="search-form">
-		<svg class="icon" id="search-icon" aria-hidden="true"><use href="/icons/icons.svg#search"></use></svg>
-		<input type="text" class="text-input" id="search-input" placeholder="<%= t('map:search.placeholderWithPlaces') %>" aria-label="<%= t('map:search.fieldAriaLabel') %>" role="combobox" aria-expanded="false" aria-controls="search-results" aria-autocomplete="list" autocomplete="off" spellcheck="false">
-		<button type="button" id="filter-toggle" title="<%= t('filters:toggleTooltip') %>" aria-label="<%= t('filters:toggleTooltip') %>" aria-expanded="false" aria-controls="node-filter">
-			<svg class="icon" aria-hidden="true"><use href="/icons/icons.svg#filter"></use></svg>
-			<span id="filter-active-dot" hidden></span>
-		</button>
-	</form>
+	<div class="header-actions">
+		<span class="spacer" id="spacer-1"></span>
+		<form id="search-form">
+			<svg class="icon" id="search-icon" aria-hidden="true"><use href="/icons/icons.svg#search"></use></svg>
+			<input type="text" id="search-input" class="text-input" placeholder="<%= t('map:search.placeholderWithPlaces') %>" autocomplete="off" spellcheck="false" role="combobox" aria-label="<%= t('map:search.fieldAriaLabel') %>" aria-expanded="false" aria-controls="search-results" aria-autocomplete="list">
+			<button type="button" id="filter-toggle" title="<%= t('filters:toggleTooltip') %>" aria-label="<%= t('filters:toggleTooltip') %>" aria-expanded="false" aria-controls="node-filter">
+				<svg class="icon" aria-hidden="true"><use href="/icons/icons.svg#filter"></use></svg>
+				<span id="filter-active-dot" hidden></span>
+			</button>
+		</form>
 
-	<span class="spacer" id="spacer-2"></span>
-	<% if (site.showRegionToggle) { %>
-		<button type="button" class="region-toggle-btn" id="region-toggle" title="<%= t('map:region.showAllTooltip') %>" aria-label="<%= t('map:region.showAllTooltip') %>">
-			<svg class="icon" aria-hidden="true"><use href="/icons/icons.svg#globe"></use></svg>
-			<span id="region-toggle-label"><%= t('map:region.polandOnly') %></span>
+		<span class="spacer" id="spacer-2"></span>
+		<% if (site.showRegionToggle) { %>
+			<button type="button" id="region-toggle" class="region-toggle-btn" title="<%= t('map:region.showAllTooltip') %>" aria-label="<%= t('map:region.showAllTooltip') %>">
+				<svg class="icon" aria-hidden="true"><use href="/icons/icons.svg#globe"></use></svg>
+				<span id="region-toggle-label"><%= t('map:region.polandOnly') %></span>
+			</button>
+		<% } %>
+		<button type="button" id="basemap-toggle" class="region-toggle-btn" title="<%= t('basemap:change') %>" aria-label="<%= t('basemap:change') %>" aria-expanded="false" aria-controls="basemap-menu">
+			<svg class="icon" aria-hidden="true"><use href="/icons/icons.svg#layers"></use></svg>
+			<span id="basemap-toggle-label"><%= t('basemap:change') %></span>
 		</button>
-	<% } %>
-	<button type="button" class="region-toggle-btn" id="basemap-toggle" title="<%= t('basemap:change') %>" aria-label="<%= t('basemap:change') %>" aria-expanded="false" aria-controls="basemap-menu">
-		<svg class="icon" aria-hidden="true"><use href="/icons/icons.svg#layers"></use></svg>
-		<span id="basemap-toggle-label"><%= t('basemap:change') %></span>
-	</button>
-	<% if (site.languageSwitcher === 'dropdown') { %>
-		<button type="button" id="lang-toggle" class="region-toggle-btn lang-toggle" aria-label="<%= t('common:language') %>" aria-expanded="false" aria-controls="lang-menu">
-			<%= _curMeta.name %>
-		</button>
-	<% } %>
-	<a href="<%= site.githubUrl %>" id="github-link" title="<%= t('common:githubTooltip') %>" aria-label="<%= t('common:githubTooltip') %>" target="_blank" rel="noopener">
-		<svg class="icon" aria-hidden="true"><use href="/icons/icons.svg#github"></use></svg>
-	</a>
+		<% if (site.languageSwitcher === 'dropdown') { %>
+			<button type="button" id="lang-toggle" class="region-toggle-btn lang-toggle" aria-label="<%= t('common:language') %>" aria-expanded="false" aria-controls="lang-menu">
+				<%= _curMeta.name %>
+			</button>
+		<% } %>
+		<a href="<%= site.githubUrl %>" id="github-link" title="<%= t('common:githubTooltip') %>" aria-label="<%= t('common:githubTooltip') %>" target="_blank" rel="noopener">
+			<svg class="icon" aria-hidden="true"><use href="/icons/icons.svg#github"></use></svg>
+		</a>
+	</div>
 </header>
 
 <section id="node-filter" aria-labelledby="filters-title" hidden>
@@ -373,37 +375,42 @@ const promo = site.playBanner
 					<div class="settings-group-title"><%= t('settings:groups.style') %></div>
 					<div class="settings-card">
 						<% const siteAccent = { poland: 'red', global: 'indigo' }[site.theme];
-						if (siteAccent) { %>
+						if (siteAccent) {
+							const accents = ['red', 'coral', 'orange', 'amber', 'green', 'teal', 'cyan', 'blue', 'indigo', 'violet', 'orchid', 'pink'];
+							const start = accents.indexOf(siteAccent); %>
+						<%- include('partials/appearance-select.ejs', { name: 'scheme', key: 'scheme', choices: ['graphite', 'charcoal', 'oled', 'navy'], initial: 'graphite' }) %>
 						<div class="settings-row">
-							<div class="settings-row-label" id="setting-accent-label"><%= t('settings:accent.label') %></div>
-							<p class="setting-desc" id="setting-accent-desc"><%= t('settings:accent.desc') %></p>
+							<div id="setting-accent-label" class="settings-row-label"><%= t('settings:accent.label') %></div>
+							<p id="setting-accent-desc" class="setting-desc"><%= t('settings:accent.desc') %></p>
 							<div class="accent-options" role="radiogroup" aria-labelledby="setting-accent-label" aria-describedby="setting-accent-desc">
-								<% [siteAccent, ...['red', 'orange', 'green', 'teal', 'blue', 'indigo', 'pink'].filter(accent => accent !== siteAccent)].forEach(accent => {
+								<% [...accents.slice(start), ...accents.slice(0, start)].forEach(accent => {
 								const label = accent === siteAccent ? t('settings:accent.default') : t(`settings:accent.${accent}`); %>
-								<input type="radio" name="accent" value="<%= accent === siteAccent ? '' : accent %>" data-appearance="accent" data-accent="<%= accent %>" title="<%= label %>" aria-label="<%= label %>">
+								<input type="radio" name="accent" value="<%= accent === siteAccent ? '' : accent %>" title="<%= label %>" aria-label="<%= label %>" data-appearance="accent" data-accent="<%= accent %>">
 								<% }) %>
 							</div>
 						</div>
 						<% } %>
-						<div class="settings-row">
-							<label for="setting-corners" class="settings-row-label"><%= t('settings:corners.label') %></label>
-							<p class="setting-desc" id="setting-corners-desc"><%= t('settings:corners.desc') %></p>
-							<select class="date-input" id="setting-corners" data-appearance="corners" aria-describedby="setting-corners-desc">
-								<option value=""><%= t('settings:corners.rounded') %></option>
-								<option value="slight"><%= t('settings:corners.slight') %></option>
-								<option value="sharp"><%= t('settings:corners.sharp') %></option>
-							</select>
-						</div>
-						<%- include('partials/setting-switch.ejs', { name: 'solid-panels', key: 'solidPanels', appearance: 'panels', value: 'solid' }) %>
+						<%- include('partials/appearance-select.ejs', { name: 'corners', key: 'corners', choices: ['rounded', 'slight', 'sharp'], initial: 'rounded' }) %>
+						<%- include('partials/appearance-select.ejs', { name: 'panels', key: 'panels', choices: ['solid', 'subtle', 'standard', 'high'], initial: 'standard' }) %>
+						<%- include('partials/appearance-select.ejs', { name: 'density', key: 'density', choices: ['compact', 'standard', 'spacious'], initial: 'standard' }) %>
+						<%- include('partials/appearance-select.ejs', { name: 'motion', key: 'motion', choices: ['system', 'on', 'off'], initial: 'system' }) %>
 					</div>
 					<div class="settings-group-title"><%= t('settings:groups.header') %></div>
 					<div class="settings-card">
 						<%- include('partials/setting-switch.ejs', { name: 'docked-header', key: 'dockedHeader', appearance: 'header', value: 'docked' }) %>
-						<%- include('partials/setting-switch.ejs', { name: 'hide-counts', key: 'hideCounts', appearance: 'counts', value: 'hidden' }) %>
+						<%- include('partials/setting-switch.ejs', { name: 'compact-header', key: 'compactHeader', appearance: 'compactHeader', value: 'compact' }) %>
+						<%- include('partials/setting-switch.ejs', { name: 'hide-header', key: 'hideHeader', appearance: 'hideHeader', value: 'drag' }) %>
+						<%- include('partials/appearance-select.ejs', { name: 'counts', key: 'counts', choices: ['badges', 'plain', 'hidden'], initial: 'badges' }) %>
 					</div>
 					<div class="settings-group-title"><%= t('settings:groups.onMap') %></div>
 					<div class="settings-card">
+						<% const sizes = { choices: ['small', 'standard', 'large'], initial: 'standard', choiceKey: 'sizes' }; %>
+						<%- include('partials/appearance-select.ejs', { name: 'icon-size', key: 'iconSize', ...sizes }) %>
+						<%- include('partials/appearance-select.ejs', { name: 'cluster-size', key: 'clusterSize', ...sizes }) %>
+						<%- include('partials/appearance-select.ejs', { name: 'cluster-style', key: 'clusterStyle', choices: ['filled', 'outlined', 'translucent'], initial: 'filled' }) %>
 						<%- include('partials/setting-switch.ejs', { name: 'show-node-names', key: 'showNodeNames' }) %>
+						<%- include('partials/appearance-select.ejs', { name: 'name-size', key: 'nameSize', ...sizes }) %>
+						<%- include('partials/appearance-select.ejs', { name: 'tools-side', key: 'toolsSide', choices: ['left', 'right'], initial: 'right' }) %>
 						<%- include('partials/setting-switch.ejs', { name: 'show-scale', key: 'showScale' }) %>
 						<%- include('partials/setting-switch.ejs', { name: 'show-add-button', key: 'showAddButton' }) %>
 					</div>

@@ -1,6 +1,6 @@
 import { LngLatBounds } from 'maplibre-gl';
 import { fromMaplibreZoom, toMaplibreZoom } from '/core/sites.js';
-import { potatoMode } from './preferences.js';
+import { cameraMotion } from './motion.js';
 
 // Zoom levels here are those of links and saved views (packages/core/src/sites.js), not MapLibre's.
 
@@ -28,7 +28,8 @@ export const getCenter = map => map.getCenter().wrap();
 
 export const moveTo = (map, { lat, lng, zoom }, { animate = true } = {}) => {
 	const camera = { center: [lng, lat], zoom: toMaplibreZoom(zoom) };
-	if (animate && !potatoMode) map.flyTo({ ...camera, speed: FLY_SPEED });
+	const motion = cameraMotion(animate);
+	if (motion.animate) map.flyTo({ ...camera, ...motion, speed: FLY_SPEED });
 	else map.jumpTo(camera);
 };
 
@@ -38,7 +39,7 @@ export const boundsOf = points => points.reduce((bounds, { lat, lng }) => bounds
 export const fitPoints = (map, points, { padding = 60, maxZoom, animate = true } = {}) => map.fitBounds(boundsOf(points), {
 	padding,
 	linear: true,
-	animate: animate && !potatoMode,
+	...cameraMotion(animate),
 	...(maxZoom !== undefined && { maxZoom: toMaplibreZoom(maxZoom) }),
 });
 
@@ -58,7 +59,7 @@ export const zoomInto = (map, points, { padding, minZoom, maxZoom }) => {
 	const bounds = boundsOf(points);
 	// There is no such zoom when the map is smaller than the padding.
 	const fitting = fromMaplibreZoom(map.cameraForBounds(bounds, { padding })?.zoom ?? 0);
-	map.easeTo({ center: bounds.getCenter(), zoom: toMaplibreZoom(Math.min(Math.max(fitting, minZoom), maxZoom)), animate: !potatoMode });
+	map.easeTo({ center: bounds.getCenter(), zoom: toMaplibreZoom(Math.min(Math.max(fitting, minZoom), maxZoom)), ...cameraMotion() });
 };
 
 // On the elements of markers that take their own clicks.

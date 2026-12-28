@@ -55,13 +55,3 @@
 		box-shadow: 0 0 0 18px transparent, 0 0 0 9px transparent;
 	}
 }
-
-@media (prefers-reduced-motion: reduce) {
-	.map-marker.svg-node-icon svg, .map-marker .node-name {
-		transition: none;
-	}
-
-	.map-marker.svg-node-icon:hover svg {
-		animation: none;
-	}
-}

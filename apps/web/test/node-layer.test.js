@@ -42,12 +42,12 @@ const AWAY = { west: 100, south: -10, east: 110, north: 0 };
 const node = (id, lat, lon) => ({ public_key: id, adv_name: id, type: 2, status: 'recent', lat, lon });
 const NODES = [node('a', 52, 21), node('b', 52.001, 21.001), node('c', 52.002, 21.002), node('far', -33, 151)];
 
-const setup = () => {
+const setup = animationsEnabled => {
 	shown.clear();
 	const map = createMap();
 	const overlays = new Map();
 	overlays.remove = overlays.delete;
-	const layer = createNodeLayer({ map, overlays, clusterLabel: count => `${count} nodes` });
+	const layer = createNodeLayer({ map, overlays, clusterLabel: count => `${count} nodes`, animationsEnabled });
 	const clicked = [];
 	layer.onNodeClick(clickedNode => clicked.push(clickedNode));
 
@@ -209,6 +209,19 @@ test('markers split out of a cluster when zooming in and join it when zooming ou
 	assert.deepEqual(titles(), ['3 nodes']);
 });
 
+test('turning off motion skips the cluster transition on the next zoom', () => {
+	let enabled = true;
+	const { map, layer } = setup(() => enabled);
+	layer.setNodes(NODES.slice(0, 3), 11);
+	map.move(WORLD, 10);
+	enabled = false;
+	map.move(WORLD, 11);
+	assert.deepEqual(titles(), ['a', 'b', 'c']);
+	assert.ok([...shown].every(marker => !marker.getElement().classes.has('node-moving')));
+	map.move(WORLD, 10);
+	assert.deepEqual(titles(), ['3 nodes']);
+});
+
 test('a map set in motion ends the transitions, which would lag behind it', context => {
 	context.mock.timers.enable({ apis: ['setTimeout'] });
 	const { map, layer } = setup();
@@ -270,6 +283,23 @@ test('nodes sharing a spot stay one cluster at every zoom, and one of them is pi
 	assert.deepEqual(titles(), ['2 nodes', 'x', 'y', 'z']);
 	map.clickBackground();
 	assert.deepEqual(titles(), ['2 nodes', 'z']);
+});
+
+test('a size change keeps a spread cluster open and moves the same markers apart', () => {
+	const { layer } = setup();
+	const twins = [node('x', 52, 21), node('y', 52, 21)];
+	layer.setNodes(twins, 11);
+	const cluster = markerOf('2 nodes');
+	const center = cluster.getLngLat();
+	click(cluster);
+	const marker = layer.reveal(twins[0]);
+	const distance = () => Math.hypot(marker.lngLat.lng - center.lng, marker.lngLat.lat - center.lat);
+	const before = distance();
+	layer.setMarkerLayout({ icon: 1.25, cluster: 1, nameHeight: 20 });
+	assert.equal(markerOf('x'), marker);
+	assert.ok(Math.abs(distance() / before - 1.25) < 1e-9);
+	layer.setMarkerLayout({ icon: 1, cluster: 1.2, nameHeight: 20 });
+	assert.equal(distance(), before);
 });
 
 test('spread nodes keep apart, however many there are', () => {

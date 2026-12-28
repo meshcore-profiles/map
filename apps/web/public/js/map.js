@@ -13,7 +13,8 @@ import { initMeshCoreMapBanner, initPlayBanner } from './app-banner.js';
 import { initTouchHints } from './touch-hints.js';
 import { initDataSettings } from './settings-data.js';
 import { initSettingsTabs } from './settings-tabs.js';
-import { initMapLanguageSetting, initPotatoModeSetting, potatoMode, readFlag, readSavedView, saveView, writeFlag } from './preferences.js';
+import { animationsEnabled } from './motion.js';
+import { initMapLanguageSetting, initPotatoModeSetting, readFlag, readSavedView, saveView, writeFlag } from './preferences.js';
 import { initNodeDeletionDialog } from './node-deletion.js';
 import { initRadioFilters } from './radio-filters.js';
 import { loadRadioFilters } from '/core/radio-filter-utils.js';
@@ -61,6 +62,7 @@ const regionWarning = initRegionWarning({ apiUrl });
 initNodeDeletionDialog();
 initNodeActions();
 const statsCounts = document.getElementById('stats-counts');
+const statsBar = document.getElementById('stats-bar');
 const regionToggle = document.getElementById('region-toggle');
 const regionToggleLabel = document.getElementById('region-toggle-label');
 const basemapToggle = document.getElementById('basemap-toggle');
@@ -281,7 +283,7 @@ let openedNode = null;
 // The address follows what came last: an opened node or a text typed into the search.
 let nodeCameLast = false;
 
-const nodeLayer = createNodeLayer({ map, overlays, clusterLabel, animate: !potatoMode });
+const nodeLayer = createNodeLayer({ map, overlays, clusterLabel, animationsEnabled });
 basemapManager.onView(view => nodeLayer.setMasts(view === 'terrain'));
 
 const nodeView = initNodeView({
@@ -586,7 +588,10 @@ const bindFlagSetting = (id, key, fallback, onChange) => {
 };
 
 bindFlagSetting('setting-show-scale', 'showScale', false, toggleScale);
-bindFlagSetting('setting-show-node-names', 'showNodeNames', true, nodeLayer.setNames);
+bindFlagSetting('setting-show-node-names', 'showNodeNames', true, enabled => {
+	document.getElementById('setting-name-size').disabled = !enabled;
+	nodeLayer.setNames(enabled);
+});
 bindFlagSetting('setting-show-add-button', 'showAddButton', true, enabled => {
 	document.getElementById('fab-primary').hidden = !enabled;
 });
@@ -599,7 +604,20 @@ bindFlagSetting('setting-haptics', 'haptics', true, enabled => {
 });
 if (!navigator.vibrate) document.getElementById('setting-haptics-row').hidden = true;
 
-initAppearanceSettings(document.querySelectorAll('[data-appearance]'));
+map.on('dragstart', () => {
+	if (document.documentElement.dataset.hideHeader) statsBar.classList.add('dragging');
+});
+map.on('dragend', () => statsBar.classList.remove('dragging'));
+
+initAppearanceSettings(document.querySelectorAll('[data-appearance]'), () => {
+	const style = getComputedStyle(map.getContainer());
+	nodeLayer.setMarkerLayout({
+		icon: Number(style.getPropertyValue('--icon-scale')),
+		cluster: Number(style.getPropertyValue('--cluster-scale')),
+		nameHeight: parseFloat(style.getPropertyValue('--node-name-height')),
+	});
+	nodeView.refreshPopupPosition();
+});
 initMapLanguageSetting(document.getElementById('setting-map-language'));
 initPotatoModeSetting(document.getElementById('setting-potato-mode'));
 initDataSettings({

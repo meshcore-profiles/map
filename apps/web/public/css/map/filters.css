@@ -174,8 +174,8 @@
 }
 
 .filter-section + .filter-section {
-	margin-top: 16px;
-	padding-top: 16px;
+	margin-top: calc(16px + 2 * var(--spacing-adjust));
+	padding-top: calc(16px + 2 * var(--spacing-adjust));
 	border-top: 1px solid var(--border);
 }
 
@@ -193,7 +193,7 @@
 .filter-type-grid {
 	display: flex;
 	flex-wrap: wrap;
-	gap: 6px;
+	gap: calc(6px + var(--spacing-adjust));
 }
 
 .filter-type-grid .filter-chip {
@@ -210,7 +210,7 @@
 .filter-chip-grid {
 	display: grid;
 	grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
-	gap: 6px;
+	gap: calc(6px + var(--spacing-adjust));
 }
 
 .filter-chip {
@@ -466,7 +466,7 @@
 
 .filters-footer .filters-actions > .apply-filters-btn:hover {
 	border-color: var(--red-bright);
-	background: var(--red-bright);
+	background: var(--red-dark);
 	color: #fff;
 }
 
@@ -579,7 +579,7 @@
 
 .apply-filters-btn:hover {
 	border-color: var(--red-bright);
-	background: var(--red-bright);
+	background: var(--red-dark);
 }
 
 .clear-filters-btn {
@@ -589,6 +589,7 @@
 
 .clear-filters-btn:hover {
 	background: var(--red-glow);
+	color: var(--red-light);
 }
 
 .clear-filters-btn:disabled, .filters-icon-btn:disabled {

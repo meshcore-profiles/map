@@ -1,6 +1,6 @@
 import { NODE_TYPE_ICON_NAMES, STATUS_COLORS } from '/core/colors.js';
 import { CLIENT_ICON, clientIconFontSize, getColorForName, getNameIconLabel } from '/core/node-utils.js';
-import { ICON_HALF_PX, MAST_FRAMES, MAX_MAST_SCALE } from './node-markers.js';
+import { clusterTierOf, ICON_HALF_PX, MAST_FRAMES, MAX_MAST_SCALE } from './node-markers.js';
 
 const ICONS_URL = '/icons/node-types.svg';
 const LATTICE_URL = '/icons/mast.svg';
@@ -16,10 +16,15 @@ export const LATTICE = { width: 44 / 128, height: 142 / 128 };
 export const POLE_WIDTH = 5;
 
 // As in css/map/node-names.css.
-const NAME = { height: 20, maxWidth: 170, sidePadding: 8, radius: 6, font: '600 12px' };
+const NAME = { maxWidth: 170, sidePadding: 8, radius: 6 };
 
 // Everything css/map colors the masts with, so another theme draws them again.
-const STYLE_VARIABLES = ['--bg-panel', '--border-strong', '--text', '--font-body', '--font-mono', '--red-dark', '--status-recent', '--status-stale', '--status-old', '--status-extinct'];
+const STYLE_VARIABLES = [
+	'--bg-panel', '--border-strong', '--text', '--font-body', '--font-mono',
+	'--icon-scale', '--cluster-scale', '--cluster-fill', '--cluster-border', '--cluster-stroke',
+	'--node-name-size', '--node-name-height',
+	'--status-recent', '--status-stale', '--status-old', '--status-extinct',
+];
 
 const loadImage = async src => {
 	const image = new Image();
@@ -103,6 +108,7 @@ export const createMastSprites = async container => {
 	let style = '';
 	let colors = null;
 	let density = 1;
+	let iconDensity = 1;
 	let shared = new Map();
 	let labels = new WeakMap();
 
@@ -111,12 +117,12 @@ export const createMastSprites = async container => {
 		return shared.get(key);
 	};
 
-	const paintIcon = (node, element) => {
+	const paintIcon = node => {
 		if (node.type === 1) {
 			const label = getNameIconLabel(node.adv_name);
 			const color = getColorForName(node.adv_name);
 
-			return once(`client ${color} ${label}`, () => bake(ICON_SIZE, ICON_SIZE, density * MAX_MAST_SCALE, context => {
+			return once(`client ${color} ${label}`, () => bake(ICON_SIZE, ICON_SIZE, iconDensity, context => {
 				context.scale(ICON_SIZE / CLIENT_ICON.size, ICON_SIZE / CLIENT_ICON.size);
 				const center = CLIENT_ICON.size / 2;
 				context.fillStyle = color;
@@ -129,8 +135,8 @@ export const createMastSprites = async container => {
 			}));
 		}
 
-		return once(`icon ${node.type} ${node.status}`, () => bake(ICON_SIZE, ICON_SIZE, density * MAX_MAST_SCALE, context => {
-			const color = getComputedStyle(element).getPropertyValue('--node-color').trim() || STATUS_COLORS.none;
+		return once(`icon ${node.type} ${node.status}`, () => bake(ICON_SIZE, ICON_SIZE, iconDensity, context => {
+			const color = colors[`--status-${node.status}`] || STATUS_COLORS.none;
 			context.scale(ICON_SIZE / GLYPH_SIZE, ICON_SIZE / GLYPH_SIZE);
 			for (const { shape, rule, fill } of glyphs.get(node.type)) {
 				context.fillStyle = fill ?? color;
@@ -140,38 +146,47 @@ export const createMastSprites = async container => {
 	};
 
 	const paintName = name => {
-		const font = `${NAME.font} ${colors['--font-body']}`;
+		const font = `600 ${colors['--node-name-size']} ${colors['--font-body']}`;
+		const height = parseFloat(colors['--node-name-height']);
 		const ruler = once('ruler', () => new OffscreenCanvas(1, 1).getContext('2d'));
 		ruler.font = font;
 		const text = shorten(ruler, name, NAME.maxWidth - 2 * NAME.sidePadding);
 		const width = ruler.measureText(text).width + 2 * NAME.sidePadding;
 
-		return bake(width, NAME.height, density, context => {
+		return bake(width, height, density, context => {
 			context.beginPath();
-			context.roundRect(0.5, 0.5, width - 1, NAME.height - 1, NAME.radius - 0.5);
+			context.roundRect(0.5, 0.5, width - 1, height - 1, NAME.radius - 0.5);
 			context.fillStyle = colors['--bg-panel'];
 			context.fill();
 			context.strokeStyle = colors['--border-strong'];
 			context.stroke();
 			context.fillStyle = colors['--text'];
 			context.font = font;
-			fillCentered(context, text, width / 2, NAME.height / 2);
+			fillCentered(context, text, width / 2, height / 2);
 		});
 	};
 
-	const paintCluster = element => {
-		const disc = getComputedStyle(element.querySelector('div'));
-		const { fontWeight, fontFamily, color } = getComputedStyle(element.querySelector('span'));
-		const size = parseFloat(disc.width);
+	const paintCluster = marker => {
+		const tier = clusterTierOf(marker);
+		const scale = Number(colors['--cluster-scale']);
+		const size = tier.size * scale;
+		const border = parseFloat(colors['--cluster-border']) * scale;
 
 		return bake(size, size, density, context => {
-			context.fillStyle = disc.backgroundColor;
+			context.fillStyle = colors['--cluster-fill'];
 			context.beginPath();
 			context.arc(size / 2, size / 2, size / 2, 0, 2 * Math.PI);
 			context.fill();
-			context.fillStyle = color;
-			context.font = `${fontWeight} ${disc.fontSize} ${fontFamily}`;
-			fillCentered(context, element.textContent, size / 2, size / 2);
+			if (border) {
+				context.beginPath();
+				context.arc(size / 2, size / 2, (size - border) / 2, 0, 2 * Math.PI);
+				context.lineWidth = border;
+				context.strokeStyle = colors['--cluster-stroke'];
+				context.stroke();
+			}
+			context.fillStyle = '#fff';
+			context.font = `800 ${tier.fontSize * scale}px ${colors['--font-mono']}`;
+			fillCentered(context, marker.getElement().textContent, size / 2, size / 2);
 		});
 	};
 
@@ -191,12 +206,13 @@ export const createMastSprites = async container => {
 			style = next;
 			colors = current;
 			density = pixelRatio;
+			iconDensity = density * MAX_MAST_SCALE * Number(colors['--icon-scale']);
 			shared = new Map();
 			labels = new WeakMap();
 		},
 		icon: paintIcon,
 		name: (marker, node) => ofMarker(marker, () => paintName(node.adv_name)),
-		cluster: marker => ofMarker(marker, () => paintCluster(marker.getElement())),
+		cluster: marker => ofMarker(marker, () => paintCluster(marker)),
 		shadow: onLattice => once(`shadow ${onLattice}`, () => (onLattice
 			? { ...LATTICE_SHADOW, ...bake(LATTICE_SHADOW.width, LATTICE_SHADOW.height, density, paintLatticeShadow) }
 			: { ...POLE_SHADOW, ...bake(POLE_SHADOW.width, POLE_SHADOW.height, density, paintPoleShadow) })),

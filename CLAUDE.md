@@ -1,4 +1,4 @@
-# CLAUDE.md
+# Development notes
 
 Map of MeshCore network nodes. Node.js/Express backend (ESM), plain-JS frontend (ES modules, no framework or bundler) on MapLibre GL JS, and an Expo app. Node data comes from `map.meshcore.io`, cached in Redis by `meshcore-profiles/cronjobs`.
 
@@ -64,6 +64,7 @@ Shared verbatim by every MeshCore backend repo (`cronjobs`, `meshcoreprofiles.co
 - In the 3D terrain view nodes stand as masts with their names (`public/js/node-masts.js`, `css/map/masts.css`): drawn with CSS on the ordinary markers, not as WebGL models, so clicks, focus and popups stay the same. Moving hundreds of elements in every frame is too slow for a browser, whatever their CSS, so while the map moves the markers are hidden and `mast-canvas.js` paints the same masts from the pictures of `mast-sprites.js`: a change of their look belongs in both, and nothing may measure a marker on the page during a movement. The size of the icon and the place of the name are in both `masts.css` and `node-masts.js`; `public/js/node-names.js` (with `css/map/node-names.css`) decides which names fit, there and on a 2D map.
 - The hover effect of a node (`css/map/node-hover.css`) animates only the registered property `--node-hover`, never `transform`: the masts follow the map through `transform`, so a transition there would lag behind it.
 - Every choice of the "Appearance" settings is a `data-*` attribute of `<html>` styled in `css/components/appearance.css`; the script in the head of `views/index.ejs` applies the saved ones before the first paint. The accent color never overrides the mourning theme. It replaces every `--red*` variable, so errors, warnings and deletion use `--danger*` instead.
+- Animated camera moves take their options from `cameraMotion` of `public/js/motion.js`: MapLibre knows only the motion setting of the system, not the visitor's own choice.
 - The search for places (`packages/core/src/places.js`) uses the public Photon server, whose terms ask for fair use: wait for a pause in typing, and never send typed coordinates or node keys there (the center of the map goes rounded to 0.1 degree).
 - The view, tilt and heading in a link (`parseCamera` in `packages/core/src/links.js`) are not saved as the visitor's own choice.
 - The app shows CARTO, Esri, MapTiler and VersaTiles online only (MapTiler allows a "temporary" cache, which the app does not have): their sources are `volatile`, and for a vector style `packages/core/src/vector-styles.js` also keeps its other documents out of the native cache (icons are dropped with the sprite). MapTiler forbids changing its maps, so its style keeps its own fonts and icons.

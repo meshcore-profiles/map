@@ -94,4 +94,5 @@
 
 #loading-cancel-btn:hover {
 	background: var(--red-glow);
+	color: var(--red-light);
 }

@@ -1,5 +1,5 @@
 import { getSize, getZoom, MARKER_CLASS } from './map-view.js';
-import { CLUSTER_HALF_PX, ICON_HALF_PX, MAST_FRAMES, MAST_HEIGHTS, MAX_MAST_SCALE, resetStacking, setStacking, squareAround, stackingOf } from './node-markers.js';
+import { clusterTierOf, ICON_HALF_PX, MAST_FRAMES, MAST_HEIGHTS, MAX_MAST_SCALE, resetStacking, setStacking, squareAround, stackingOf } from './node-markers.js';
 
 // The pitch at which a mast has its full height; seen from straight above it has none.
 const FULL_HEIGHT_PITCH = 60;
@@ -27,8 +27,8 @@ export const createMastScale = ({ height, pitch, fov, zoom }) => {
 };
 
 // The numbers are those of css/map/masts.css.
-const measureMast = ({ y, scale, rise }, type) => {
-	const iconScale = Math.max(0.6, scale * 0.9);
+const measureMast = ({ y, scale, rise }, type, iconFactor) => {
+	const iconScale = Math.max(0.6, scale * 0.9) * iconFactor;
 	const top = y - MAST_HEIGHTS[type] * scale * rise;
 
 	return { top, iconScale, iconCenter: top - 14 * iconScale * rise, nameBottom: top - 34 * iconScale };
@@ -48,7 +48,7 @@ export const mastFrame = bearing => ((Math.round(bearing / FRAME_TURN) % MAST_FR
 const isCovered = marker => marker.getElement().classList.contains('maplibregl-marker-covered');
 
 // entries: () => [[node or cluster id, marker]] of everything drawn. layer: the element which holds the markers. canvas: what replaces it while the map moves.
-export const createNodeMasts = ({ map, entries, layer, canvas }) => {
+export const createNodeMasts = ({ map, entries, layer, canvas, scales }) => {
 	const container = map.getContainer();
 	const written = new WeakMap();
 	let shown = false;
@@ -92,7 +92,7 @@ export const createNodeMasts = ({ map, entries, layer, canvas }) => {
 			if (isCovered(marker)) continue;
 
 			const position = locate(marker);
-			items.push({ key, marker, order: stackingOf(marker, position.y), ...position, ...(typeof key === 'object' && measureMast(position, key.type)) });
+			items.push({ key, marker, order: stackingOf(marker, position.y), ...position, ...(typeof key === 'object' && measureMast(position, key.type, scales.icon)) });
 		}
 		canvas.draw(items.sort((a, b) => a.order - b.order), mastFrame(map.getBearing()));
 	};
@@ -157,19 +157,19 @@ export const createNodeMasts = ({ map, entries, layer, canvas }) => {
 		},
 		// How far above its place on the map the icon of a node reaches.
 		iconTopOf(marker, type) {
-			if (!shown) return ICON_HALF_PX;
+			if (!shown) return ICON_HALF_PX * scales.icon;
 
 			const position = createLocator().locate(marker);
-			const { iconCenter, iconScale } = measureMast(position, type);
+			const { iconCenter, iconScale } = measureMast(position, type, scales.icon);
 			return position.y - iconCenter + ICON_HALF_PX * iconScale;
 		},
 		// The ones in front come first, because node-names.js lets the earlier ones cover the later.
 		layOut() {
 			return place().filter(({ marker }) => !isCovered(marker)).map(item => {
 				const { key, marker, x, y, scale } = item;
-				if (typeof key !== 'object') return { marker, x, y, named: false, bodies: [squareAround(x, y, CLUSTER_HALF_PX)] };
+				if (typeof key !== 'object') return { marker, x, y, named: false, bodies: [squareAround(x, y, clusterTierOf(marker).size * scales.cluster / 2)] };
 
-				const mast = measureMast(item, key.type);
+				const mast = measureMast(item, key.type, scales.icon);
 				return { marker, x, y, named: scale >= NAME_MIN_SCALE, bodies: bodiesOf({ ...item, ...mast }), nameBottom: mast.nameBottom };
 			}).sort((a, b) => b.y - a.y);
 		},

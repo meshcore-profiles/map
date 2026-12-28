@@ -12,7 +12,7 @@ const NAME_WIDTH = 100;
 const createNode = (name, x, y, type = 2) => ({ adv_name: name, type, status: 'recent', lon: x, lat: y });
 
 // Positions are pixels of the screen, so the tests place the nodes directly. zoom: the one of links.
-const setup = (nodes, { pitch = 60, zoom = 15, clusters = [], onMasts = true, canvasReady = false } = {}) => {
+const setup = (nodes, { pitch = 60, zoom = 15, clusters = [], onMasts = true, canvasReady = false, scales = { icon: 1, cluster: 1 } } = {}) => {
 	const container = Object.assign(createElement(), { clientHeight: HEIGHT });
 	const surface = createElement();
 	const map = createEventTarget({
@@ -43,8 +43,8 @@ const setup = (nodes, { pitch = 60, zoom = 15, clusters = [], onMasts = true, ca
 		hide() { this.shown = false; },
 		draw: items => drawings.push(items.map(({ key }) => key)),
 	};
-	const masts = createNodeMasts({ map, entries, layer, canvas });
-	const names = createNodeNames({ map, entries, masts });
+	const masts = createNodeMasts({ map, entries, layer, canvas, scales });
+	const names = createNodeNames({ map, entries, masts, scales });
 	masts.setShown(onMasts);
 	names.setEnabled(true);
 	const elementOf = node => markers.get(node).getElement();
@@ -141,6 +141,45 @@ test('masts stay without the names when these are turned off', () => {
 
 	assert.ok(container.classes.has('node-masts'));
 	assert.ok(!container.classes.has('node-names'));
+});
+
+test('resizing icons and clusters updates label collisions without replacing markers', () => {
+	const node = createNode('a', 100, 100);
+	const scales = { icon: 1, cluster: 1 };
+	const { names, hasName, iconTopOf } = setup([node], { onMasts: false, clusters: [[100, 153]], scales });
+	assert.ok(hasName(node));
+	scales.cluster = 1.2;
+	names.refresh();
+	assert.ok(!hasName(node));
+	scales.cluster = 1;
+	scales.icon = 1.25;
+	names.refresh();
+	assert.equal(iconTopOf(node), 20);
+	assert.ok(!hasName(node));
+});
+
+test('the moving and stationary 3D views use the same icon size and name position', () => {
+	const node = createNode('a', 100, HEIGHT / 2);
+	const scales = { icon: 1.25, cluster: 1 };
+	const { map, masts, canvas, iconTopOf } = setup([node], { canvasReady: true, scales });
+	const [still] = masts.layOut();
+	const top = iconTopOf(node);
+	let moving;
+	canvas.draw = items => { [moving] = items; };
+	map.fire('move');
+	assert.equal(moving.iconScale, 0.9 * scales.icon);
+	assert.equal(moving.nameBottom, still.nameBottom);
+	assert.equal(moving.y - moving.iconCenter + 16 * moving.iconScale, top);
+});
+
+test('a change in text size replaces the cached widths of visible names', () => {
+	const nodes = [createNode('a', 100, 100), createNode('b', 210, 100)];
+	const { names, hasName, elementOf } = setup(nodes, { onMasts: false });
+	assert.deepEqual(nodes.map(hasName), [true, true]);
+	for (const node of nodes) elementOf(node).querySelector('.node-name').offsetWidth = 120;
+	names.setHeight(23);
+	names.refresh();
+	assert.deepEqual(nodes.map(hasName), [true, false]);
 });
 
 test('masts follow the map only while they are shown, and leave no trace', () => {

@@ -24,7 +24,7 @@
 	max-width: 660px;
 }
 
-body:has(.node-popup, #node-overlay:not([hidden])) .promo-banner {
+body:has(.node-popup, .modal-overlay:not([hidden])) :is(#app-banner, .promo-banner) {
 	display: none;
 }
 
@@ -129,7 +129,7 @@ body:has(.node-popup, #node-overlay:not([hidden])) .promo-banner {
 
 .app-banner-open:hover {
 	border-color: var(--red-bright);
-	background: var(--red-bright);
+	background: var(--red-dark);
 	color: #fff;
 	text-decoration: none;
 }

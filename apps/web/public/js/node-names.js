@@ -1,27 +1,29 @@
 import { getZoom } from './map-view.js';
-import { CLUSTER_HALF_PX, ICON_HALF_PX, squareAround } from './node-markers.js';
+import { clusterTierOf, ICON_HALF_PX, squareAround } from './node-markers.js';
 
 // Zoomed out further, a 2D map has too many nodes to name them.
 const NAMES_ZOOM = 12;
 // As in css/map/node-names.css.
-const NAME_HEIGHT_PX = 20;
-const NAME_GAP_PX = 17;
+const NAME_GAP_PX = 1;
 const REPEATER = 2;
 
 const overlaps = (a, b) => a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom;
 
 // entries: () => [[node or cluster id, marker]] of everything drawn.
-export const createNodeNames = ({ map, entries, masts }) => {
+export const createNodeNames = ({ map, entries, masts, scales }) => {
 	const container = map.getContainer();
-	const widths = new WeakMap();
+	let widths = new WeakMap();
+	let height = 20;
 	let enabled = false;
 
 	const layOutFlat = () => {
+		const iconHalf = ICON_HALF_PX * scales.icon;
 		const items = entries().map(([key, marker]) => {
 			const { x, y } = map.project(marker.getLngLat());
 			const named = typeof key === 'object';
+			const half = named ? iconHalf : clusterTierOf(marker).size * scales.cluster / 2;
 
-			return { marker, named, first: named && key.type === REPEATER, x, y, bodies: [squareAround(x, y, named ? ICON_HALF_PX : CLUSTER_HALF_PX)], nameBottom: y + NAME_GAP_PX + NAME_HEIGHT_PX };
+			return { marker, named, first: named && key.type === REPEATER, x, y, bodies: [squareAround(x, y, half)], nameBottom: y + iconHalf + NAME_GAP_PX + height };
 		});
 
 		return items.sort((a, b) => b.first - a.first || b.y - a.y);
@@ -37,7 +39,7 @@ export const createNodeNames = ({ map, entries, masts }) => {
 		items.forEach(({ marker, named, x, nameBottom, bodies }, i) => {
 			if (labels[i]) {
 				const half = widths.get(marker) / 2;
-				const box = { left: x - half, right: x + half, top: nameBottom - NAME_HEIGHT_PX, bottom: nameBottom };
+				const box = { left: x - half, right: x + half, top: nameBottom - height, bottom: nameBottom };
 				const fits = named && !taken.some(other => overlaps(box, other));
 				if (fits) taken.push(box);
 				labels[i].classList.toggle('node-name-hidden', !fits);
@@ -72,6 +74,11 @@ export const createNodeNames = ({ map, entries, masts }) => {
 
 	return {
 		refresh,
+		setHeight(value) {
+			if (value === height) return;
+			height = value;
+			widths = new WeakMap();
+		},
 		setEnabled(value) {
 			enabled = value;
 			refresh();

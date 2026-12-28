@@ -52,7 +52,7 @@ const paddedBounds = map => {
 };
 
 // The nodes on the map, clustered. Markers exist only for what is in view, so the number of nodes does not decide how many objects the map holds.
-export const createNodeLayer = ({ map, overlays, clusterLabel, animate = true }) => {
+export const createNodeLayer = ({ map, overlays, clusterLabel, animationsEnabled = () => true }) => {
 	const drawn = new Map();
 	let index = createClusterIndex([], 1);
 	let clusteringZoom = 1;
@@ -73,8 +73,9 @@ export const createNodeLayer = ({ map, overlays, clusterLabel, animate = true })
 	// All the markers can be hidden at once in it, which costs the browser far less than hiding each of them.
 	const layer = document.createElement('div');
 	map.getCanvasContainer().append(layer);
-	const masts = createNodeMasts({ map, entries, layer, canvas });
-	const names = createNodeNames({ map, entries, masts });
+	const scales = { icon: 1, cluster: 1 };
+	const masts = createNodeMasts({ map, entries, layer, canvas, scales });
+	const names = createNodeNames({ map, entries, masts, scales });
 
 	const finishMoves = () => {
 		clearTimeout(moveTimer);
@@ -152,22 +153,28 @@ export const createNodeLayer = ({ map, overlays, clusterLabel, animate = true })
 		}
 	};
 
-	const spreadOut = (id, cluster) => {
+	const positionSpread = ({ id, cluster, parts }) => {
 		const nodes = index.nodesOf(id);
 		const center = cluster.getLngLat();
 		const origin = map.project(center);
-		const parts = new Map();
+		const spacing = Math.max(1, scales.icon);
 		const legs = spreadOffsets(nodes.length).map(([x, y], i) => {
-			const { lat, lng } = map.unproject([origin.x + x, origin.y + y]);
-			parts.set(nodes[i], placeNode(nodes[i], { lat, lon: lng }));
+			const { lat, lng } = map.unproject([origin.x + x * spacing, origin.y + y * spacing]);
+			const marker = parts.get(nodes[i]);
+			if (marker) marker.setLngLat([lng, lat]);
+			else parts.set(nodes[i], placeNode(nodes[i], { lat, lon: lng }));
 
 			return lineFeature([center, { lat, lng }]);
 		});
 
 		overlays.set(LEGS_ID, { order: OVERLAY_ORDER.spiderLegs, source: geojsonSource(legs), layers: LEGS_LAYERS });
+	};
+
+	const spreadOut = (id, cluster) => {
+		spread = { id, cluster, parts: new Map() };
+		positionSpread(spread);
 		cluster.setOpacity(SPREAD_CLUSTER_OPACITY);
 		cluster.getElement().setAttribute('aria-expanded', 'true');
-		spread = { id, cluster, parts };
 		names.refresh();
 	};
 
@@ -214,7 +221,7 @@ export const createNodeLayer = ({ map, overlays, clusterLabel, animate = true })
 		finishMoves();
 		if (spread && (zoom !== drawnZoom || !visible.has(spread.id))) unspread();
 		const steps = drawnZoom === null ? 0 : zoom - drawnZoom;
-		const animated = animate && steps !== 0 && Math.abs(steps) <= MAX_ANIMATED_STEPS;
+		const animated = steps !== 0 && Math.abs(steps) <= MAX_ANIMATED_STEPS && animationsEnabled();
 		drawnZoom = zoom;
 
 		const gone = new Set([...drawn.keys()].filter(key => !visible.has(key) && !(key === held?.node && zoom >= clusteringZoom)));
@@ -292,6 +299,14 @@ export const createNodeLayer = ({ map, overlays, clusterLabel, animate = true })
 			names.refresh();
 		},
 		iconTopOf: (node, marker) => masts.iconTopOf(marker, node.type),
+		setMarkerLayout({ icon, cluster, nameHeight }) {
+			const resizeSpread = spread && icon !== scales.icon;
+			scales.icon = icon;
+			scales.cluster = cluster;
+			if (resizeSpread) positionSpread(spread);
+			names.setHeight(nameHeight);
+			names.refresh();
+		},
 		setNames: names.setEnabled,
 		release(node) {
 			if (held?.node === node) held = null;

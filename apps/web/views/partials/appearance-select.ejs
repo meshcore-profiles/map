@@ -1,0 +1,10 @@
+<% const id = `setting-${name}`; -%>
+<div class="settings-row">
+	<label class="settings-row-label" for="<%= id %>"><%= t(`settings:${key}.label`) %></label>
+	<p id="<%= id %>-desc" class="setting-desc"><%= t(`settings:${key}.desc`) %></p>
+	<select id="<%= id %>" class="date-input" aria-describedby="<%= id %>-desc" data-appearance="<%= key %>">
+		<% for (const option of choices) { %>
+		<option value="<%= option === initial ? '' : option %>"><%= t(`settings:${locals.choiceKey ?? key}.${option}`) %></option>
+		<% } %>
+	</select>
+</div>

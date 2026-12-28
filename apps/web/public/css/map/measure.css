@@ -412,11 +412,11 @@
 	background: var(--brand-gradient, var(--red));
 	background-origin: border-box;
 	color: #fff;
-	transition: filter 0.15s ease, transform 0.15s var(--ease);
 }
 
 #measure-share-btn:hover {
-	filter: brightness(1.15);
+	border-color: var(--red-bright);
+	background: var(--red-dark);
 }
 
 #measure-share-btn:active {

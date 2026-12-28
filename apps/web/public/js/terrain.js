@@ -12,16 +12,10 @@ import { describePoint, pointFromCoords, pointFromLink, pointFromNode, pointFrom
 import { analyzeLineOfSight, clearanceAt, LOS_MIN_DISTANCE_M, LOS_SAMPLE_COUNT, sampleLine, tooCloseForSight } from '/core/los.js';
 import { ELEVATION_PROVIDER, fetchElevations, requireFeature } from './elevation.js';
 
-const getCssVar = (name, fallback) => getComputedStyle(document.documentElement).getPropertyValue(name).trim() || fallback;
-
 const COLOR_TERRAIN = PALETTE.textMuted;
 const COLOR_BORDER = 'rgba(148, 166, 204, 0.25)';
 const COLOR_TEXT = NEUTRALS.text;
 const COLOR_TEXT_MUTED = PALETTE.textMuted;
-const COLOR_GREEN = PALETTE.green;
-const COLOR_RED_BRIGHT = getCssVar('--red-bright', PALETTE.redBright);
-const COLOR_RED = getCssVar('--red', PALETTE.red);
-const COLOR_BLUE = PALETTE.blue;
 
 const buildChartSvg = ({ samples, distances, total, elevA, elevB, obstructed }) => {
 	const width = 640, height = 220;
@@ -41,12 +35,12 @@ const buildChartSvg = ({ samples, distances, total, elevA, elevB, obstructed }) 
 	const terrainPoints = samples.map((e, i) => `${x(distances[i]).toFixed(1)},${y(e).toFixed(1)}`).join(' ');
 	const terrainArea = `${x(0).toFixed(1)},${(padT + plotH).toFixed(1)} ${terrainPoints} ${x(total).toFixed(1)},${(padT + plotH).toFixed(1)}`;
 
-	const sightColor = obstructed ? COLOR_RED_BRIGHT : COLOR_GREEN;
+	const sightColor = obstructed ? 'var(--danger-bright)' : 'var(--green-bright)';
 
 	const obstructionDots = samples.map((e, i) => {
 		const d = distances[i];
 		if (clearanceAt({ elevation: e, d, total, elevA, elevB }) >= 0) return '';
-		return `<circle cx="${x(d).toFixed(1)}" cy="${y(e).toFixed(1)}" r="3.2" fill="${COLOR_RED_BRIGHT}" />`;
+		return `<circle cx="${x(d).toFixed(1)}" cy="${y(e).toFixed(1)}" r="3.2" fill="var(--danger-bright)" />`;
 	}).join('');
 
 	const gridLines = [0, 0.25, 0.5, 0.75, 1].map(frac => {
@@ -61,8 +55,8 @@ const buildChartSvg = ({ samples, distances, total, elevA, elevB, obstructed }) 
 		<polygon points="${terrainArea}" fill="${COLOR_TERRAIN}" fill-opacity="0.18" stroke="${COLOR_TERRAIN}" stroke-width="1.5"/>
 		<line x1="${x(0).toFixed(1)}" y1="${y(elevA).toFixed(1)}" x2="${x(total).toFixed(1)}" y2="${y(elevB).toFixed(1)}" stroke="${sightColor}" stroke-width="2.2" stroke-dasharray="5 4"/>
 		${obstructionDots}
-		<circle cx="${x(0).toFixed(1)}" cy="${y(elevA).toFixed(1)}" r="4.5" fill="${COLOR_BLUE}"/>
-		<circle cx="${x(total).toFixed(1)}" cy="${y(elevB).toFixed(1)}" r="4.5" fill="${COLOR_RED}"/>
+		<circle cx="${x(0).toFixed(1)}" cy="${y(elevA).toFixed(1)}" r="4.5" fill="var(--blue)"/>
+		<circle cx="${x(total).toFixed(1)}" cy="${y(elevB).toFixed(1)}" r="4.5" fill="var(--danger)"/>
 		<text x="${x(0).toFixed(1)}" y="${height - 6}" font-size="14" font-weight="700" fill="${COLOR_TEXT}" font-family="monospace">A</text>
 		<text x="${x(total).toFixed(1)}" y="${height - 6}" font-size="14" font-weight="700" fill="${COLOR_TEXT}" font-family="monospace" text-anchor="end">B</text>
 	</svg>`;

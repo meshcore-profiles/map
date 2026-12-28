@@ -57,7 +57,7 @@
 	align-items: center;
 	gap: 12px;
 	width: 100%;
-	padding: 10px 12px;
+	padding: calc(10px + var(--spacing-adjust)) 12px;
 	border: none;
 	border-radius: var(--radius-sm);
 	background: transparent;
@@ -158,7 +158,7 @@
 	display: grid;
 	grid-template-columns: minmax(0, 1fr) auto;
 	gap: 3px 24px;
-	padding: 14px 16px;
+	padding: calc(14px + 2 * var(--spacing-adjust)) 16px;
 }
 
 .settings-row > .setting-desc {
@@ -345,7 +345,7 @@ label.settings-row-label {
 		flex: 1 0 auto;
 		justify-content: center;
 		width: auto;
-		padding: 8px 12px;
+		padding: calc(8px + var(--spacing-adjust)) 12px;
 		white-space: nowrap;
 	}
 

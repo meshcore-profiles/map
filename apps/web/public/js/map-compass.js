@@ -1,4 +1,4 @@
-import { potatoMode } from './preferences.js';
+import { cameraMotion } from './motion.js';
 
 // Below this many degrees the map counts as facing north, or as seen from straight above.
 const TOLERANCE = 0.1;
@@ -17,6 +17,6 @@ export const initMapCompass = ({ map, button }) => {
 
 	map.on('rotate', update);
 	map.on('pitch', update);
-	button.addEventListener('click', () => map.easeTo({ ...(isTurned() ? { bearing: 0 } : { pitch: 0 }), duration: 450, animate: !potatoMode }));
+	button.addEventListener('click', () => map.easeTo({ ...(isTurned() ? { bearing: 0 } : { pitch: 0 }), duration: 450, ...cameraMotion() }));
 	update();
 };

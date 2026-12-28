@@ -54,12 +54,6 @@
 	}
 }
 
-@media (prefers-reduced-motion: reduce) {
-	.owner-card.is-loading::after {
-		animation: none;
-	}
-}
-
 .owner-avatar {
 	display: flex;
 	flex-shrink: 0;
@@ -435,12 +429,6 @@ a.node-spotlight:hover, .maplibregl-popup-content a.node-spotlight:hover {
 	transform: translateX(3px);
 }
 
-@media (prefers-reduced-motion: reduce) {
-	.node-spotlight, .node-spotlight::before, .node-spotlight__cta .icon {
-		transition: none;
-	}
-}
-
 .node-layout > .owner-card {
 	flex: 1 1 0;
 	min-width: 0;
@@ -596,13 +584,6 @@ a.node-spotlight:hover, .maplibregl-popup-content a.node-spotlight:hover {
 	background: rgb(255 255 255 / 0.12);
 	color: #fff;
 	font-size: 13px;
-}
-
-@media (prefers-reduced-motion: reduce) {
-	.lightbox, .owner-gallery img {
-		animation: none;
-		transition: none;
-	}
 }
 
 @media (pointer: coarse) {

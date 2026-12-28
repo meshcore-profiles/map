@@ -41,7 +41,7 @@
 	align-items: center;
 	gap: 10px;
 	width: 100%;
-	padding: 9px 10px;
+	padding: var(--menu-padding) 10px;
 	border: none;
 	border-radius: var(--radius-sm);
 	background: none;

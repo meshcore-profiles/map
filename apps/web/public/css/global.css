@@ -1,10 +1,11 @@
 :root {
 	color-scheme: only dark;
-	--bg-panel: rgba(26, 29, 38, 0.88);
+	--panel-rgb: 26 29 38;
+	--bg-panel: rgb(var(--panel-rgb) / var(--panel-opacity, 0.88));
 	--bg-panel-solid: #1c2029;
 	--bg-panel-hover: #262b38;
-	--bg-control: rgba(26, 29, 38, 0.65);
-	--bg-control-hover: rgba(38, 43, 56, 0.75);
+	--bg-control: rgb(var(--panel-rgb) / var(--control-opacity, 0.65));
+	--bg-control-hover: color-mix(in srgb, var(--bg-panel-hover) var(--control-hover, 75%), transparent);
 	--border: rgba(148, 166, 204, 0.16);
 	--border-strong: rgba(148, 166, 204, 0.3);
 	--chip-bg: rgba(148, 166, 204, 0.12);
@@ -29,6 +30,8 @@
 	--status-text-extinct: #9a9a9a;
 	--radius: 12px;
 	--radius-sm: 8px;
+	--spacing-adjust: 0px;
+	--menu-padding: calc(9px + var(--spacing-adjust));
 	--shadow: 0 0 28px rgba(0, 0, 0, 0.4);
 	--shadow-lg: 0 0 40px rgba(0, 0, 0, 0.5);
 	--font-body: 'Archivo', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
@@ -89,7 +92,7 @@ a:hover {
 }
 
 a:active {
-	color: var(--red-dark);
+	color: var(--text);
 	text-decoration: none;
 }
 
@@ -128,7 +131,7 @@ a:active {
 
 .btn-outline:hover {
 	background: var(--red-glow);
-	color: var(--red-bright);
+	color: var(--red-light);
 }
 
 .icon {
@@ -247,14 +250,14 @@ html.potato-mode {
 	backdrop-filter: none !important;
 }
 
-.potato-mode *,
-.potato-mode *::before,
-.potato-mode *::after {
+:is(.potato-mode, .reduce-motion) *,
+:is(.potato-mode, .reduce-motion) *::before,
+:is(.potato-mode, .reduce-motion) *::after {
 	transition: none !important;
 }
 
-.potato-mode *:not(#spinner, .toast-spinner),
-.potato-mode *::before,
-.potato-mode *::after {
+:is(.potato-mode, .reduce-motion) *:not(#spinner, .toast-spinner),
+:is(.potato-mode, .reduce-motion) *::before,
+:is(.potato-mode, .reduce-motion) *::after {
 	animation: none !important;
 }

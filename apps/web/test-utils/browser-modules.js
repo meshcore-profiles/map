@@ -142,7 +142,8 @@ class Popup {
 
 export const maplibre = { Marker, LngLatBounds, Popup };
 globalThis.maplibreStub = maplibre;
-globalThis.document = { createElement };
+globalThis.document = { createElement, documentElement: createElement() };
+globalThis.matchMedia = () => ({ ...createElement(), matches: false });
 
 const MAPLIBRE_URL = `data:text/javascript,${encodeURIComponent(`export const { ${Object.keys(maplibre).join(', ')} } = globalThis.maplibreStub;`)}`;
 

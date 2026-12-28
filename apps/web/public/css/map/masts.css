@@ -7,7 +7,7 @@
 
 .node-masts .svg-node-icon {
 	--mast-top: calc(var(--mast-height) * var(--mast-scale, 1) * var(--mast-rise, 1));
-	--mast-icon-scale: max(0.6, var(--mast-scale, 1) * 0.9);
+	--mast-icon-scale: calc(max(0.6, var(--mast-scale, 1) * 0.9) * var(--icon-scale));
 	outline: none;
 	pointer-events: none;
 }

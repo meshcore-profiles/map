@@ -2,6 +2,7 @@ import { GPUInitializationError, Map as MapLibreMap } from 'maplibre-gl';
 import { MAX_VIEW_ZOOM, toMaplibreView, toMaplibreZoomLimits } from '/core/sites.js';
 import { followPixelRatio, REFERRER_POLICY } from './basemaps.js';
 import { t } from './i18n.js';
+import { isMotionReduced } from './motion.js';
 import { potatoMode } from './preferences.js';
 
 const showUnsupported = container => {
@@ -33,6 +34,7 @@ export const createMap = ({ view, ...options }) => {
 			// The default 4096 lowers the pixel ratio on 5K screens, which blurs the map.
 			maxCanvasSize: [5120, 5120],
 			locale: { 'Popup.Close': t('common:close') },
+			reduceMotion: isMotionReduced(),
 			transformRequest: url => ({ url, referrerPolicy: REFERRER_POLICY }),
 			...(potatoMode && { fadeDuration: 0, pixelRatio: 1, dragPan: { maxSpeed: 0 } }),
 			...options,

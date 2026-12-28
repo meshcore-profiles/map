@@ -18,10 +18,7 @@
 }
 
 .tool-panel-total {
-	background: var(--brand-gradient, var(--red-bright));
-	-webkit-background-clip: text;
-	background-clip: text;
-	color: transparent;
+	color: var(--red-bright);
 	font-family: var(--font-mono);
 	font-size: 15px;
 	font-weight: 700;
@@ -202,7 +199,7 @@
 }
 
 .tool-point-b {
-	background: var(--red);
+	background: var(--danger);
 }
 
 .tool-pick-btn {
@@ -277,7 +274,7 @@
 }
 
 .tool-stat-value.status-blocked {
-	color: var(--red-bright);
+	color: var(--danger-bright);
 }
 
 .terrain-chart-wrap {

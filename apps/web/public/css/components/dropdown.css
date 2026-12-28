@@ -31,7 +31,7 @@
 }
 
 #basemap-menu li.basemap-option, #lang-menu a {
-	padding: 9px 10px;
+	padding: var(--menu-padding) 10px;
 	border-radius: var(--radius-sm);
 	color: var(--text);
 	font-size: 14px;
@@ -157,7 +157,7 @@
 }
 
 #basemap-menu li.locked {
-	padding: 9px 10px;
+	padding: var(--menu-padding) 10px;
 	color: var(--text-muted);
 	font-size: 14px;
 	cursor: pointer;

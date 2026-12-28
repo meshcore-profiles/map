@@ -2,9 +2,9 @@ import { Popup } from 'maplibre-gl';
 import { renderSVG as renderQrSvg } from '../vendor/uqr/uqr.mjs';
 import { getSize, onBackgroundClick } from './map-view.js';
 import { initModal } from './modal.js';
+import { cameraMotion } from './motion.js';
 import { getNodePopupHTML } from './node-popup.js';
 import { hydrateOwnerCard, loadOwner, peekOwner } from './owner-card.js';
-import { potatoMode } from './preferences.js';
 
 const POPUP_VIEW_PADDING = 10;
 const POPUP_MARKER_CLEARANCE = 40;
@@ -99,7 +99,7 @@ export const initNodeView = ({ map, nodeLayer, onChange }) => {
 		const from = previous ?? map.project(lngLat);
 		const nodePan = { node: popupNode, center, x: from.x - dx, y: from.y - dy, correctionsLeft: previous ? previous.correctionsLeft - 1 : MAX_PAN_CORRECTIONS };
 		const { width, height } = getSize(map);
-		map.easeTo({ center: lngLat, offset: [nodePan.x - width / 2, nodePan.y - height / 2], animate: !center && !potatoMode }, { nodePan });
+		map.easeTo({ center: lngLat, offset: [nodePan.x - width / 2, nodePan.y - height / 2], ...cameraMotion(!center) }, { nodePan });
 	};
 
 	map.on('moveend', ({ nodePan }) => {
@@ -183,5 +183,13 @@ export const initNodeView = ({ map, nodeLayer, onChange }) => {
 		if (openedNode) forget();
 	};
 
-	return { show, close };
+	return {
+		show,
+		close,
+		refreshPopupPosition() {
+			if (!popupNode) return;
+			popup.setLngLat(popupMarker.getLngLat());
+			liftPopup();
+		},
+	};
 };

@@ -18,7 +18,9 @@ export const MAST_FRAMES = 36;
 
 // As in css/map/maplibre.css.
 export const ICON_HALF_PX = 16;
-export const CLUSTER_HALF_PX = 20;
+
+const clusterTiers = new WeakMap();
+export const clusterTierOf = marker => clusterTiers.get(marker);
 
 export const squareAround = (x, y, half) => ({ left: x - half, right: x + half, top: y - half, bottom: y + half });
 
@@ -80,11 +82,16 @@ export const createNodeMarker = (node, onActivate, position = null) => {
 	return marker;
 };
 
-export const createClusterMarker = ({ count, lat, lon }, label, onActivate) => createMarker({
-	lat,
-	lon,
-	label,
-	className: `marker-cluster marker-cluster-${clusterTier(count).name}`,
-	html: `<div><span>${formatClusterCount(count)}</span></div>`,
-	onActivate,
-});
+export const createClusterMarker = ({ count, lat, lon }, label, onActivate) => {
+	const tier = clusterTier(count);
+	const marker = createMarker({
+		lat,
+		lon,
+		label,
+		className: `marker-cluster marker-cluster-${tier.name}`,
+		html: `<div><span>${formatClusterCount(count)}</span></div>`,
+		onActivate,
+	});
+	clusterTiers.set(marker, tier);
+	return marker;
+};

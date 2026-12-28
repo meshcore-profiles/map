@@ -53,7 +53,7 @@ export const createMastCanvas = map => {
 		const element = marker.getElement();
 		drawMast(key, item, frame);
 
-		const icon = sprites.icon(key, element);
+		const icon = sprites.icon(key);
 		paint(icon, x - icon.width / 2 * iconScale, iconCenter - icon.height / 2 * iconScale, iconScale);
 
 		if (!named || element.querySelector('.node-name').classList.contains('node-name-hidden')) return;
