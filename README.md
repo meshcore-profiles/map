@@ -8,7 +8,7 @@ MeshCore Map is an interactive map of MeshCore network nodes. Both versions shar
 MeshCore Map is also available on Android. You can browse downloaded maps and node data offline, which is especially useful in emergencies and on trips beyond cellular coverage.
 
 <a href="https://play.google.com/store/apps/details?id=com.sefinek.meshcoremap">
-  <img src="apps/web/public/images/google-play-badge-en.png" alt="Get MeshCore Map on Google Play" width="200">
+  <img src="https://cdn.sefinek.net/images/google-play/en/Badge_GetItOnGP_enus_Digital_Fullcolor_GooglePlay.png" alt="Get MeshCore Map on Google Play" width="200">
 </a>
 
 The project includes a frontend (HTML, CSS, ESM) and a backend (Node.js, ESM).

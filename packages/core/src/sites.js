@@ -25,8 +25,8 @@ export const SITES = {
 		brandAccent: 'Polska',
 		brandUrl: 'https://meshcorepolska.org',
 		logo: 'https://meshcorepolska.org/images/brand/logo-1-80.jpg',
-		icon192: 'https://meshcorepolska.org/images/brand/logo-3-192.jpg',
-		mobileLogo: 'https://meshcorepolska.org/images/logo/android-chrome-192x192.png',
+		icon192: 'https://meshcorepolska.org/images/logo/android-chrome-192x192.png',
+		mobileLogo: 'https://meshcorepolska.org/images/logo/app-logo-192x192.png',
 	},
 	all: {
 		region: 'all',
@@ -40,8 +40,8 @@ export const SITES = {
 		brandName: 'MeshCore Map',
 		brandAccent: '',
 		brandUrl: 'https://meshcoreprofiles.com',
-		logo: '/images/logo-512.svg',
-		icon192: '/images/icon-192.png',
+		logo: '/images/logo/icon-16.svg',
+		icon192: '/images/logo/android-chrome-192x192.png',
 	},
 };
 

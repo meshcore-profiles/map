@@ -29,6 +29,7 @@ const resolveSite = req => {
 };
 
 // CORS and content security policy
+const CDN_ORIGIN = 'https://cdn.sefinek.net';
 const TURNSTILE_ORIGIN = 'https://challenges.cloudflare.com';
 const SAFE_ORIGINS = [
 	'https://flasher.meshcorepolska.org',
@@ -104,11 +105,11 @@ app.use(helmet({
 			defaultSrc: ['\'self\''],
 			baseUri: ['\'self\''],
 			objectSrc: ['\'none\''],
-			scriptSrc: ['\'self\'', 'https://cdn.sefinek.net', TURNSTILE_ORIGIN, (req, res) => `'nonce-${res.locals.cspNonce}'`],
+			scriptSrc: ['\'self\'', CDN_ORIGIN, TURNSTILE_ORIGIN, (req, res) => `'nonce-${res.locals.cspNonce}'`],
 			scriptSrcAttr: ['\'none\''],
 			styleSrc: ['\'self\'', 'https://fonts.googleapis.com', (req, res) => `'nonce-${res.locals.cspNonce}'`],
 			fontSrc: ['\'self\'', 'https://fonts.gstatic.com'],
-			imgSrc: ['\'self\'', 'data:', 'blob:', 'https://meshcorepolska.org', PROFILES_ORIGIN, FLASHER_ORIGIN, ...TILE_HOSTS],
+			imgSrc: ['\'self\'', 'data:', 'blob:', CDN_ORIGIN, 'https://meshcorepolska.org', PROFILES_ORIGIN, FLASHER_ORIGIN, ...TILE_HOSTS],
 			connectSrc: ['\'self\'', TURNSTILE_ORIGIN, 'https://meshcorepolska.org', ...(process.env.SEFINEK_API ? [process.env.SEFINEK_API] : []), PLACE_SEARCH_ORIGIN, ...TILE_HOSTS],
 			workerSrc: ['\'self\'', 'blob:'],
 			childSrc: ['\'self\'', 'blob:'],

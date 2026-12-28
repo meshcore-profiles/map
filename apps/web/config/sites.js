@@ -17,6 +17,7 @@ const poland = {
 	defaultLanguage: 'pl',
 	theme: 'poland',
 	themeColor: '#95010b',
+	backgroundColor: '#14171f',
 	languageSwitcher: 'none',
 	showRegionToggle: true,
 	domain: new URL(SITES.pl.origin).host,
@@ -26,8 +27,9 @@ const poland = {
 	organization: ORGANIZATIONS.pl,
 	currency: 'PLN',
 	favicon: 'https://meshcorepolska.org/favicon.ico',
-	icon512: 'https://meshcorepolska.org/images/brand/logo-3-512.jpg',
-	appleIcon: 'https://meshcorepolska.org/images/brand/logo-3-180.jpg',
+	icon512: 'https://meshcorepolska.org/images/logo/android-chrome-512x512.png',
+	iconMaskable: 'https://meshcorepolska.org/images/logo/maskable-512x512.png',
+	appleIcon: 'https://meshcorepolska.org/images/logo/apple-touch-icon.png',
 };
 
 const global = {
@@ -35,6 +37,7 @@ const global = {
 	defaultLanguage: 'en',
 	theme: 'global',
 	themeColor: '#4f46e5',
+	backgroundColor: '#050822',
 	languageSwitcher: 'dropdown',
 	showRegionToggle: false,
 	domain: new URL(SITES.all.origin).host,
@@ -45,9 +48,9 @@ const global = {
 	organization: ORGANIZATIONS.global,
 	currency: 'USD',
 	favicon: '/favicon.ico',
-	faviconSvg: '/favicon.svg',
-	icon512: '/images/icon-512.png',
-	appleIcon: '/apple-touch-icon.png',
+	icon512: '/images/logo/android-chrome-512x512.png',
+	iconMaskable: '/images/logo/maskable-512x512.png',
+	appleIcon: '/images/logo/apple-touch-icon.png',
 };
 
 const HOSTS = {

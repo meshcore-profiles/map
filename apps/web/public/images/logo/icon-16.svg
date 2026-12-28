@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="800" viewBox="0 0 800 800" role="img" aria-label="MeshCore Map">
+	<defs>
+		<radialGradient id="sky" cx="400" cy="330" r="560" gradientUnits="userSpaceOnUse">
+			<stop offset="0" stop-color="#1d6cf5"/>
+			<stop offset=".6" stop-color="#1a2f96"/>
+			<stop offset="1" stop-color="#0a1040"/>
+		</radialGradient>
+		<linearGradient id="land" x1="0" y1="520" x2="0" y2="800" gradientUnits="userSpaceOnUse">
+			<stop offset="0" stop-color="#5ff5d8"/>
+			<stop offset="1" stop-color="#1692e6"/>
+		</linearGradient>
+		<clipPath id="tile">
+			<rect width="800" height="800" rx="176"/>
+		</clipPath>
+	</defs>
+	<g clip-path="url(#tile)">
+		<path id="background" fill="url(#sky)" d="M0 0h800v800H0z"/>
+		<circle id="earth" cx="400" cy="1010" r="490" fill="url(#land)"/>
+		<path id="pin" fill="#fff" stroke="#0d1c66" stroke-width="44" stroke-linejoin="round" paint-order="stroke" fill-rule="evenodd" d="M400 96A226 226 0 0 1 626 322C626 446 512 508 422 662Q400 694 378 662C288 508 174 446 174 322A226 226 0 0 1 400 96ZM400 224A98 98 0 1 0 400 420A98 98 0 1 0 400 224Z"/>
+	</g>
+</svg>

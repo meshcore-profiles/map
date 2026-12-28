@@ -14,8 +14,7 @@ const seo = buildSeo(locals); %>
 
 	<!-- Icons & manifest -->
 	<link rel="icon" href="<%= site.favicon %>" sizes="16x16 32x32 48x48 64x64 128x128 256x256">
-	<% if (site.faviconSvg) { %><link rel="icon" href="<%= site.faviconSvg %>" type="image/svg+xml"><% } %>
-	<link rel="icon" href="<%= site.icon192 %>" sizes="192x192">
+	<link rel="icon" href="<%= site.icon192 %>" type="image/png" sizes="192x192">
 	<link rel="apple-touch-icon" href="<%= site.appleIcon %>" sizes="180x180">
 	<link rel="manifest" href="/manifest.webmanifest">
 
@@ -295,7 +294,7 @@ const seo = buildSeo(locals); %>
 	</div>
 </div>
 
-<% const playBadge = `/images/google-play-badge-${languageCode === 'pl' ? 'pl' : 'en'}.png`; %>
+<% const playBadge = `https://cdn.sefinek.net/images/google-play/${languageCode === 'pl' ? 'pl/Badge_GetItOnGP_plpl_Digital_Fullcolor_GooglePlay.png' : 'en/Badge_GetItOnGP_enus_Digital_Fullcolor_GooglePlay.png'}`; %>
 <%
 const promo = site.playBanner
 	? { key: 'play', url: site.playUrl, releasesUrl: `${site.githubUrl}/releases` }

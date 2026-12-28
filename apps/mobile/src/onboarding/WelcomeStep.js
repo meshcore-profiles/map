@@ -1,12 +1,13 @@
+import { useMemo } from 'react';
 import { Image, StyleSheet, Text, View } from 'react-native';
 import { SITES } from '@meshcore-map/core/sites';
 import appIcon from '../../Assets/icon.png';
 import sefinekLogo from '../../Assets/credits/sefinek.png';
-import meshCorePolskaLogo from '../../Assets/credits/meshcore-polska.png';
 import meshCoreProfilesLogo from '../../Assets/credits/meshcore-profiles.png';
 import { Button } from '@mobile/ui/Button';
 import { openLink } from '@mobile/ui/openLink';
 import { Touchable } from '@mobile/ui/Touchable';
+import { apiHeaders } from '../data/http';
 import { canDownloadAreas } from '../data/offlineAreas';
 import { useI18n } from '../i18n';
 import { languageOptions } from '../i18n/languages';
@@ -18,7 +19,7 @@ import { StepDescription, StepLayout } from './StepLayout';
 
 const getCredits = t => [
 	{ name: 'Sefinek', url: 'https://sefinek.net', logo: sefinekLogo, size: 36 },
-	{ name: t('onboarding:welcome.meshCorePoland'), url: SITES.pl.brandUrl, logo: meshCorePolskaLogo, size: 42 },
+	{ name: t('onboarding:welcome.meshCorePoland'), url: SITES.pl.brandUrl, logo: { uri: SITES.pl.mobileLogo, headers: apiHeaders() }, size: 42 },
 	{ name: 'MeshCore Profiles', url: SITES.all.brandUrl, logo: meshCoreProfilesLogo, size: 56 },
 ];
 
@@ -41,6 +42,7 @@ const styles = StyleSheet.create({
 export const WelcomeStep = ({ progress, nextLabel, onNext }) => {
 	const { t } = useI18n();
 	const { settings, update } = useSettings();
+	const credits = useMemo(() => getCredits(t), [t]);
 
 	return (
 		<StepLayout
@@ -68,7 +70,7 @@ export const WelcomeStep = ({ progress, nextLabel, onNext }) => {
 			<View style={styles.section}>
 				<Text style={styles.sectionTitle} accessibilityRole="header">{t('onboarding:welcome.supportedBy')}</Text>
 				<View style={styles.credits}>
-					{getCredits(t).map(({ name, url, logo, size }) => (
+					{credits.map(({ name, url, logo, size }) => (
 						<Touchable key={url} style={styles.credit} accessibilityRole="link" accessibilityLabel={name} onPress={() => openLink(url)}>
 							<View style={styles.logo}>
 								<Image source={logo} style={{ width: size, height: size }} resizeMode="contain" accessibilityIgnoresInvertColors />

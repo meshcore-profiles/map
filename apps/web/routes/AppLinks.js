@@ -1,4 +1,5 @@
 import { Router } from 'express';
+import { SITES } from '@meshcore-map/core/sites';
 import appJson from '../../mobile/app.json' with { type: 'json' };
 
 const router = Router();
@@ -19,5 +20,8 @@ const assetLinks = [{
 router.get('/.well-known/assetlinks.json', (req, res) => {
 	res.set('Cache-Control', 'public, max-age=3600').type('application/json').json(assetLinks);
 });
+
+// Released versions of the app (up to 0.1.6) load their header logo from the old address.
+router.get('/images/icon-192.png', (req, res) => res.redirect(301, SITES.all.icon192));
 
 export default router;

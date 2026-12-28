@@ -25,17 +25,20 @@ router.get('/manifest.webmanifest', (req, res) => {
 	const shortName = site.shortName || site.brandName;
 
 	res.type('application/manifest+json').json({
+		id: '/',
 		name: req.t('meta:title', { brand: shortName }),
 		short_name: shortName,
 		description: req.t('meta:description', { context: site.region }),
 		lang: site.defaultLanguage,
 		start_url: '/',
+		scope: '/',
 		display: 'standalone',
-		background_color: site.themeColor,
+		background_color: site.backgroundColor,
 		theme_color: site.themeColor,
 		icons: [
-			{ src: site.icon192, sizes: '192x192', purpose: 'any maskable' },
-			{ src: site.icon512, sizes: '512x512', purpose: 'any maskable' },
+			{ src: site.icon192, sizes: '192x192', type: 'image/png' },
+			{ src: site.icon512, sizes: '512x512', type: 'image/png' },
+			{ src: site.iconMaskable, sizes: '512x512', type: 'image/png', purpose: 'maskable' },
 		],
 	});
 });

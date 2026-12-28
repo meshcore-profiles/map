@@ -6,6 +6,7 @@
   "main": "index.js",
   "scripts": {
     "android": "expo run:android",
+    "app-icon": "node scripts/generate-app-icon.mjs",
     "badges": "node scripts/generate-badges.mjs",
     "icons": "node scripts/generate-icons.mjs",
     "ios": "expo run:ios",
