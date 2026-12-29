@@ -2,8 +2,6 @@ import { useMemo } from 'react';
 import { Image, StyleSheet, Text, View } from 'react-native';
 import { SITES } from '@meshcore-map/core/sites';
 import appIcon from '../../Assets/icon.png';
-import sefinekLogo from '../../Assets/credits/sefinek.png';
-import meshCoreProfilesLogo from '../../Assets/credits/meshcore-profiles.png';
 import { Button } from '@mobile/ui/Button';
 import { openLink } from '@mobile/ui/openLink';
 import { Touchable } from '@mobile/ui/Touchable';
@@ -17,10 +15,12 @@ import { SegmentedControl } from '../ui/Choice';
 import { InfoCard, InfoRow, Surface, translucent } from './parts';
 import { StepDescription, StepLayout } from './StepLayout';
 
+const SEFINEK_URL = 'https://sefinek.net';
+
 const getCredits = t => [
-	{ name: 'Sefinek', url: 'https://sefinek.net', logo: sefinekLogo, size: 36 },
+	{ name: 'Sefinek', url: SEFINEK_URL, logo: { uri: `${SEFINEK_URL}/images/logo/app-logo-192x192.png`, headers: apiHeaders() }, size: 36 },
 	{ name: t('onboarding:welcome.meshCorePoland'), url: SITES.pl.brandUrl, logo: { uri: SITES.pl.mobileLogo, headers: apiHeaders() }, size: 42 },
-	{ name: 'MeshCore Profiles', url: SITES.all.brandUrl, logo: meshCoreProfilesLogo, size: 56 },
+	{ name: 'MeshCore Profiles', url: SITES.all.brandUrl, logo: { uri: `${SITES.all.brandUrl}/images/logo/app-logo-192x192.png`, headers: apiHeaders() }, size: 56 },
 ];
 
 const FEATURES = [

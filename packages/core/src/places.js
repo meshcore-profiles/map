@@ -1,9 +1,9 @@
-// Search for towns, streets, peaks and other places in OpenStreetMap data, with Photon (https://photon.komoot.io). It is free as long as the use is fair,
-// so callers wait until the user stops typing.
+// Search for towns, streets, peaks and other places in OpenStreetMap data, with Photon (https://photon.komoot.io). It is a demo server for very occasional
+// searches, so callers wait until the user stops typing.
 import { parseCoordinates } from './geo.js';
 
 export const PLACE_SEARCH_ORIGIN = 'https://photon.komoot.io';
-export const PLACE_SEARCH_DELAY_MS = 250;
+export const PLACE_SEARCH_DELAY_MS = 600;
 
 const MIN_QUERY_LENGTH = 3;
 const MAX_QUERY_LENGTH = 100;
