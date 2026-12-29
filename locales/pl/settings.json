@@ -9,19 +9,19 @@
 		},
 		"appearance": {
 			"label": "Wygląd",
-			"desc": "Dopasuj wygląd strony do siebie. Zmiany widać od razu."
+			"desc": "Dostosuj wygląd strony do swoich preferencji. Zmiany są widoczne od razu."
 		},
 		"tools": {
 			"label": "Narzędzia",
-			"desc": "Wygląd narzędzi do analizy terenu i zasięgu."
+			"desc": "Wybierz, jak wyświetlać zasięg radiowy na mapie."
 		},
 		"maps": {
 			"label": "Mapy",
-			"desc": "Mapy bazowe i powiązane z nimi klucze API."
+			"desc": "Mapy bazowe i ich klucze API."
 		},
 		"data": {
 			"label": "Dane",
-			"desc": "Dane zapisane w przeglądarce i opcje ich usuwania."
+			"desc": "Zarządzanie danymi zapisanymi w przeglądarce."
 		}
 	},
 	"groups": {
@@ -33,20 +33,20 @@
 		"onMap": "Elementy na mapie"
 	},
 	"dockedHeader": {
-		"label": "Przypnij pasek do góry strony",
-		"desc": "Pasek zajmuje całą szerokość okna i przylega do jego górnej krawędzi, zamiast unosić się nad mapą."
+		"label": "Przypnij pasek do górnej krawędzi okna",
+		"desc": "Pasek zajmuje całą szerokość okna i przylega do górnej krawędzi, zamiast unosić się nad mapą."
 	},
 	"compactHeader": {
 		"label": "Kompaktowy pasek",
-		"desc": "Mniejszy pasek zostawia więcej miejsca na mapę."
+		"desc": "Mniejszy pasek zapewnia więcej miejsca na mapę."
 	},
 	"hideHeader": {
 		"label": "Ukrywaj pasek podczas przesuwania mapy",
-		"desc": "Pasek wraca po puszczeniu mapy."
+		"desc": "Pasek pojawia się ponownie po zakończeniu przesuwania mapy."
 	},
 	"counts": {
 		"label": "Liczniki węzłów",
-		"desc": "Możesz zmienić wygląd liczników lub ukryć je, żeby zrobić miejsce na wyszukiwarkę.",
+		"desc": "Dostosuj wygląd liczników lub ukryj je, aby zyskać więcej miejsca na wyszukiwarkę.",
 		"badges": "Kolorowe tło",
 		"plain": "Sam tekst",
 		"hidden": "Ukryte"
@@ -73,34 +73,34 @@
 		"blue": "Niebieski",
 		"indigo": "Indygo",
 		"violet": "Fioletowy",
-		"orchid": "Orchidowy",
+		"orchid": "Storczykowy",
 		"pink": "Różowy"
 	},
 	"corners": {
 		"label": "Narożniki",
-		"desc": "Kształt paneli, okien i przycisków.",
+		"desc": "Kształt narożników paneli, okien i przycisków.",
 		"rounded": "Zaokrąglone",
 		"slight": "Lekko zaokrąglone",
 		"sharp": "Ostre"
 	},
 	"panels": {
 		"label": "Przezroczystość paneli",
-		"desc": "Wybierz, jak mocno mapa prześwituje przez pasek, menu i okna.",
+		"desc": "Określa, w jakim stopniu mapa jest widoczna przez pasek, menu i okna.",
 		"solid": "Brak",
-		"subtle": "Subtelna",
+		"subtle": "Mała",
 		"standard": "Standardowa",
-		"high": "Wyraźna"
+		"high": "Duża"
 	},
 	"density": {
-		"label": "Gęstość interfejsu",
+		"label": "Odstępy w interfejsie",
 		"desc": "Odstępy między elementami paska, menu i ustawień.",
-		"compact": "Kompaktowa",
-		"standard": "Standardowa",
-		"spacious": "Przestronna"
+		"compact": "Małe",
+		"standard": "Standardowe",
+		"spacious": "Duże"
 	},
 	"motion": {
 		"label": "Animacje interfejsu",
-		"desc": "Dotyczy paneli, przycisków, znaczników i ruchów mapy. Tryb ziemniakowy zawsze wyłącza animacje.",
+		"desc": "Dotyczy animacji paneli, przycisków, znaczników i ruchu mapy. Tryb ziemniakowy zawsze wyłącza animacje.",
 		"system": "Jak w systemie",
 		"on": "Włączone",
 		"off": "Wyłączone"
@@ -112,38 +112,38 @@
 	},
 	"iconSize": {
 		"label": "Rozmiar ikon węzłów",
-		"desc": "Dotyczy też ikon na masztach w widoku terenu 3D."
+		"desc": "Dotyczy również ikon na masztach w widoku terenu 3D."
 	},
 	"clusterSize": {
-		"label": "Rozmiar grup węzłów",
-		"desc": "Zmienia wielkość kółek z liczbami. Sposób grupowania pozostaje taki sam."
+		"label": "Rozmiar znaczników grup węzłów",
+		"desc": "Zmienia rozmiar znaczników grup bez wpływu na sposób grupowania węzłów."
 	},
 	"clusterStyle": {
-		"label": "Styl grup węzłów",
-		"desc": "Obwódka ułatwia dostrzeżenie grup na zdjęciach satelitarnych.",
-		"filled": "Pełne",
+		"label": "Styl znaczników grup węzłów",
+		"desc": "Obwódka poprawia widoczność znaczników na zdjęciach satelitarnych.",
+		"filled": "Wypełnione",
 		"outlined": "Z obwódką",
 		"translucent": "Półprzezroczyste"
 	},
 	"closeFilters": {
-		"label": "Zamykaj panel filtrów po zastosowaniu",
+		"label": "Zamykaj panel po zastosowaniu filtrów",
 		"desc": "Automatycznie zamyka panel po kliknięciu „Zastosuj filtry”."
 	},
 	"rememberView": {
 		"label": "Zapamiętuj ostatni widok mapy",
-		"desc": "Przy kolejnym otwarciu strony przywraca ostatni widok mapy. Pozycja podana w linku ma pierwszeństwo."
+		"desc": "Przywraca ostatni widok mapy przy kolejnym otwarciu strony. Pozycja określona w linku ma pierwszeństwo."
 	},
 	"showScale": {
 		"label": "Pokaż podziałkę mapy",
-		"desc": "Podziałka pokazuje odległość w metrach lub kilometrach. Przy nachylonej mapie wskazuje skalę na środku ekranu."
+		"desc": "Podziałka pokazuje odległość w metrach lub kilometrach. Gdy mapa jest pochylona, podziałka wskazuje skalę na środku ekranu."
 	},
 	"showNodeNames": {
 		"label": "Pokaż nazwy węzłów",
-		"desc": "Po przybliżeniu mapy nazwy pojawiają się przy ikonach węzłów, a w widoku terenu 3D na masztach. Etykiety, które na siebie nachodzą, są ukrywane."
+		"desc": "Po przybliżeniu mapy nazwy pojawiają się obok ikon węzłów, a w widoku terenu 3D na masztach. Nakładające się etykiety są ukrywane."
 	},
 	"nameSize": {
 		"label": "Rozmiar nazw węzłów",
-		"desc": "Przy większych napisach na mapie zmieści się mniej nazw."
+		"desc": "Im większe napisy, tym mniej nazw zmieści się na mapie."
 	},
 	"toolsSide": {
 		"label": "Położenie przycisków narzędzi",
@@ -156,48 +156,48 @@
 		"desc": "Przycisk z plusem otwiera instrukcję dodawania węzła."
 	},
 	"haptics": {
-		"label": "Wibracje przy dotknięciu",
-		"desc": "Krótka wibracja przy naciskaniu przycisków na urządzeniach obsługujących tę funkcję."
+		"label": "Wibracje przy dotyku",
+		"desc": "Urządzenie krótko wibruje po naciśnięciu przycisku, jeśli obsługuje tę funkcję."
 	},
 	"potatoMode": {
 		"label": "Tryb ziemniakowy",
-		"desc": "Dla słabszych urządzeń. Wyłącza animacje interfejsu, efekty rozmycia i cienie oraz obniża rozdzielczość map wektorowych. Zmiana tego ustawienia spowoduje ponowne wczytanie strony."
+		"desc": "Tryb dla mniej wydajnych urządzeń. Wyłącza animacje interfejsu, efekty rozmycia i cienie oraz zmniejsza rozdzielczość map wektorowych. Zmiana tego ustawienia powoduje ponowne wczytanie strony."
 	},
 	"coverageStyle": {
 		"label": "Wygląd warstwy zasięgu",
-		"desc": "Kafelki: im ciemniejszy kafelek, tym większa szansa odbioru. Linie pokazują granice zasięgu optycznego i strefy Fresnela.",
+		"desc": "Im ciemniejszy kafelek, tym większa szansa na odbiór sygnału. Linie pokazują granice zasięgu optycznego i strefy Fresnela.",
 		"tiles": "Kafelki",
 		"lines": "Linie zasięgu"
 	},
 	"mapAppearance": "Wygląd",
 	"mapLanguage": {
 		"label": "Język nazw na mapie",
-		"desc": "Język nazw miejsc na mapach wektorowych (OpenFreeMap, MapTiler, Esri). Zmiana tego ustawienia spowoduje ponowne wczytanie strony.",
+		"desc": "Określa język nazw miejsc na mapach wektorowych (OpenFreeMap, VersaTiles, MapTiler, Esri). Zmiana tego ustawienia powoduje ponowne wczytanie strony.",
 		"auto": "Domyślny dla serwisu",
 		"local": "Lokalne nazwy miejsc"
 	},
 	"apiKeys": {
 		"label": "Własne klucze API",
-		"desc": "Możesz używać własnych kluczy API do map wymienionych poniżej. Zastąpią one wbudowane klucze, których limity są współdzielone przez wszystkich użytkowników. Własne klucze są zapisywane w tej przeglądarce i wysyłane wyłącznie do dostawcy danej mapy. Korzystaj z nich zgodnie z regulaminem dostawcy. Klucz Esri wygeneruj w ArcGIS Location Platform - korzystanie z kluczy ArcGIS Online nie jest tutaj dozwolone przez Esri.",
-		"placeholder": "Pozostaw puste, aby użyć wbudowanego klucza",
+		"desc": "Możesz używać własnych kluczy API do poniższych map. Zastępują one wbudowane klucze, których limity są współdzielone przez wszystkich użytkowników. Własne klucze są przechowywane na tym urządzeniu i wysyłane wyłącznie do odpowiednich dostawców map. Korzystaj z nich zgodnie z regulaminami dostawców. Klucz Esri należy wygenerować w ArcGIS Location Platform, ponieważ Esri nie zezwala tutaj na korzystanie z kluczy ArcGIS Online.",
+		"placeholder": "Pozostaw pole puste, aby użyć wbudowanego klucza",
 		"get": "uzyskaj klucz",
 		"active": "Używasz własnego klucza API.",
-		"invalid": "Klucz API musi zawierać od 8 do 512 znaków. Dozwolone znaki: litery A-Z i a-z, cyfry oraz - _ . ~",
+		"invalid": "Klucz API musi zawierać od 8 do 512 znaków. Dozwolone znaki to litery A-Z i a-z, cyfry oraz - _ . ~",
 		"save": "Zapisz klucze",
 		"saved": "Zapisano klucze."
 	},
 	"reset": {
 		"label": "Przywróć ustawienia domyślne",
-		"desc": "Przywraca domyślne ustawienia i domyślną mapę bazową oraz usuwa własne klucze API i ostatni widok mapy. Zachowuje filtry i zapisane dane narzędzi.",
+		"desc": "Przywraca domyślne ustawienia oraz domyślną mapę bazową. Usuwa własne klucze API i zapamiętany widok mapy. Filtry i zapisane dane narzędzi pozostaną bez zmian.",
 		"button": "Zresetuj ustawienia"
 	},
 	"clearData": {
-		"label": "Usuń wszystkie zapisane dane",
-		"desc": "Usuwa wszystkie dane zapisane przez serwis w tej przeglądarce, w tym ustawienia, filtry, pomiary i trasy.",
+		"label": "Usuń zapisane dane mapy",
+		"desc": "Usuwa z tej przeglądarki ustawienia mapy, własne klucze API, filtry, pomiary i trasy. Wybrany język strony pozostaje bez zmian.",
 		"button": "Usuń dane"
 	},
 	"confirmAgain": "Na pewno?",
-	"storageUsage": "Rozmiar zapisanych danych: {{size}}",
+	"storageUsage": "Zajęte miejsce: {{size}}",
 	"release": {
 		"version": "MeshCore Map v{{version}}",
 		"date": "Wydano {{date}}",

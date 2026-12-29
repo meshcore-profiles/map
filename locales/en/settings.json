@@ -5,23 +5,23 @@
 		"ariaLabel": "Settings sections",
 		"general": {
 			"label": "General",
-			"desc": "Map and panel behavior."
+			"desc": "Map behavior and panel settings."
 		},
 		"appearance": {
 			"label": "Appearance",
-			"desc": "Make the site look the way you like. Changes show right away."
+			"desc": "Customize the look of the website. Changes take effect immediately."
 		},
 		"tools": {
 			"label": "Tools",
-			"desc": "Appearance of terrain and coverage analysis tools."
+			"desc": "Choose how to display radio coverage on the map."
 		},
 		"maps": {
 			"label": "Maps",
-			"desc": "Basemaps and their associated API keys."
+			"desc": "Basemaps and their API keys."
 		},
 		"data": {
 			"label": "Data",
-			"desc": "Data stored in the browser and options for clearing it."
+			"desc": "Manage data stored in your browser."
 		}
 	},
 	"groups": {
@@ -30,30 +30,30 @@
 		"performance": "Performance",
 		"header": "Navigation bar",
 		"style": "Interface",
-		"onMap": "On the map"
+		"onMap": "Map elements"
 	},
 	"dockedHeader": {
-		"label": "Pin the bar to the top of the page",
-		"desc": "The bar spans the full width of the window along the top edge."
+		"label": "Dock the navigation bar",
+		"desc": "The navigation bar spans the full width of the window and sits flush with the top edge instead of floating above the map."
 	},
 	"compactHeader": {
-		"label": "Compact bar",
-		"desc": "A smaller bar leaves more room for the map."
+		"label": "Compact navigation bar",
+		"desc": "A smaller navigation bar leaves more room for the map."
 	},
 	"hideHeader": {
-		"label": "Hide the bar while dragging the map",
-		"desc": "The bar returns when you release the map."
+		"label": "Hide the navigation bar while panning",
+		"desc": "The navigation bar reappears when you stop moving the map."
 	},
 	"counts": {
-		"label": "Node counts",
-		"desc": "Change how counts look or hide them to make room for the search box.",
+		"label": "Node counters",
+		"desc": "Customize the appearance of the counters or hide them to make more room for the search field.",
 		"badges": "Colored background",
 		"plain": "Plain text",
 		"hidden": "Hidden"
 	},
 	"scheme": {
 		"label": "Interface theme",
-		"desc": "Background color of the bar, menus, and dialogs. You can choose the accent color separately.",
+		"desc": "Background color of the navigation bar, menus, and dialogs. The accent color can be customized separately.",
 		"graphite": "Graphite",
 		"charcoal": "Charcoal",
 		"oled": "OLED black",
@@ -61,7 +61,7 @@
 	},
 	"accent": {
 		"label": "Accent color",
-		"desc": "The color of buttons, node clusters, and selected items.",
+		"desc": "Color of buttons, node clusters, and selected elements.",
 		"default": "Default",
 		"red": "Red",
 		"coral": "Coral",
@@ -69,7 +69,7 @@
 		"amber": "Amber",
 		"green": "Green",
 		"teal": "Teal",
-		"cyan": "Sky blue",
+		"cyan": "Cyan",
 		"blue": "Blue",
 		"indigo": "Indigo",
 		"violet": "Violet",
@@ -77,23 +77,23 @@
 		"pink": "Pink"
 	},
 	"corners": {
-		"label": "Corners",
-		"desc": "The shape of panels, windows, and buttons.",
+		"label": "Corner style",
+		"desc": "Shape of the corners on panels, dialogs, and buttons.",
 		"rounded": "Rounded",
 		"slight": "Slightly rounded",
-		"sharp": "Sharp"
+		"sharp": "Square"
 	},
 	"panels": {
 		"label": "Panel transparency",
-		"desc": "Choose how much of the map shows through the bar, menus, and dialogs.",
+		"desc": "Controls how much of the map is visible through the navigation bar, menus, and dialogs.",
 		"solid": "None",
-		"subtle": "Subtle",
+		"subtle": "Low",
 		"standard": "Standard",
 		"high": "High"
 	},
 	"density": {
-		"label": "Interface density",
-		"desc": "Spacing between items in the bar, menus, and settings.",
+		"label": "Interface spacing",
+		"desc": "Spacing between elements in the navigation bar, menus, and settings.",
 		"compact": "Compact",
 		"standard": "Standard",
 		"spacious": "Spacious"
@@ -101,9 +101,9 @@
 	"motion": {
 		"label": "Interface animations",
 		"desc": "Applies to panels, buttons, markers, and map movements. Potato mode always disables animations.",
-		"system": "Use system setting",
-		"on": "On",
-		"off": "Off"
+		"system": "Follow system settings",
+		"on": "Enabled",
+		"off": "Disabled"
 	},
 	"sizes": {
 		"small": "Small",
@@ -115,89 +115,89 @@
 		"desc": "Also applies to icons on masts in the 3D terrain view."
 	},
 	"clusterSize": {
-		"label": "Node cluster size",
-		"desc": "Resizes the numbered circles without changing how nodes are grouped."
+		"label": "Cluster marker size",
+		"desc": "Changes the size of cluster markers without affecting how nodes are grouped."
 	},
 	"clusterStyle": {
-		"label": "Node cluster style",
-		"desc": "An outline makes clusters easier to spot on satellite imagery.",
+		"label": "Cluster marker style",
+		"desc": "Outlines improve marker visibility on satellite imagery.",
 		"filled": "Filled",
 		"outlined": "Outlined",
 		"translucent": "Translucent"
 	},
 	"closeFilters": {
-		"label": "Close filter panel after applying",
-		"desc": "Automatically closes the panel when you click \"Apply filters\"."
+		"label": "Close the panel after applying filters",
+		"desc": "Automatically closes the filter panel when you click 'Apply filters'."
 	},
 	"rememberView": {
-		"label": "Remember last map view",
-		"desc": "Restores the last map view when you reopen the page. The location specified in the URL takes precedence."
+		"label": "Remember the last map view",
+		"desc": "Restores the last map view when you reopen the website. The position specified in the URL takes precedence."
 	},
 	"showScale": {
 		"label": "Show map scale",
-		"desc": "The scale bar shows distance in meters or kilometers. When the map is tilted, it shows the scale at the center of the screen."
+		"desc": "The scale bar shows distances in meters or kilometers. When the map is tilted, it reflects the scale at the center of the screen."
 	},
 	"showNodeNames": {
 		"label": "Show node names",
-		"desc": "Node names appear next to icons when you zoom in and on masts in the 3D terrain view. Overlapping labels are hidden."
+		"desc": "Node names appear next to their icons when zooming in, or on masts in the 3D terrain view. Overlapping labels are hidden."
 	},
 	"nameSize": {
-		"label": "Node name size",
-		"desc": "Fewer names fit on the map when the text is larger."
+		"label": "Node label size",
+		"desc": "Larger labels leave room for fewer node names on the map."
 	},
 	"toolsSide": {
 		"label": "Tool button position",
-		"desc": "The compass, scale, and map credits appear on the opposite side.",
+		"desc": "The compass, scale bar, and map information appear on the opposite side.",
 		"left": "Left",
 		"right": "Right"
 	},
 	"showAddButton": {
-		"label": "Show add node button",
+		"label": "Show the add node button",
 		"desc": "The plus button opens instructions for adding a node."
 	},
 	"haptics": {
 		"label": "Haptic feedback",
-		"desc": "Brief vibration when pressing buttons on supported devices."
+		"desc": "Provides a short vibration when pressing buttons on supported devices."
 	},
 	"potatoMode": {
 		"label": "Potato mode",
-		"desc": "For low-end devices. Disables UI animations, blur effects, and shadows, and reduces vector map resolution. Changing this setting will reload the page."
+		"desc": "Designed for less powerful devices. Disables interface animations, blur effects, and shadows, and reduces the resolution of vector maps. Changing this setting reloads the page."
 	},
 	"coverageStyle": {
 		"label": "Coverage layer style",
-		"desc": "Tiles: the darker the tile, the higher the likelihood of reception. Lines show the boundaries of line-of-sight coverage and the Fresnel zone.",
+		"desc": "Darker tiles indicate a higher likelihood of signal reception. Lines show the boundaries of line-of-sight coverage and the Fresnel zone.",
 		"tiles": "Tiles",
 		"lines": "Coverage lines"
 	},
 	"mapAppearance": "Appearance",
 	"mapLanguage": {
 		"label": "Map label language",
-		"desc": "Language of place names on vector maps (OpenFreeMap, MapTiler, Esri). Changing this setting will reload the page.",
-		"auto": "Site default",
+		"desc": "Controls the language of place names on vector maps (OpenFreeMap, VersaTiles, MapTiler, Esri). Changing this setting reloads the page.",
+		"auto": "Website default",
 		"local": "Local place names"
 	},
 	"apiKeys": {
 		"label": "Custom API keys",
-		"desc": "You can use your own API keys for the maps listed below. They replace the built-in keys, whose usage limits are shared across all users. Custom keys are stored in this browser and sent only to the respective map provider. Use them in accordance with the provider's terms of service. Generate your Esri key through ArcGIS Location Platform - Esri does not permit the use of ArcGIS Online keys here.",
+		"desc": "You can use your own API keys for the maps listed below. These replace the built-in keys, whose usage limits are shared among all users. Custom keys are stored on this device and sent only to the respective map providers. Use them in accordance with each provider's terms of service. Esri API keys must be generated through ArcGIS Location Platform, as Esri does not permit the use of ArcGIS Online keys here.",
 		"placeholder": "Leave blank to use the built-in key",
-		"get": "get a key",
-		"active": "You are using your own API key.",
-		"invalid": "The API key must be between 8 and 512 characters long. Allowed characters: A-Z, a-z, digits, and - _ . ~",
+		"get": "get an API key",
+		"active": "You are using a custom API key.",
+		"invalid": "The API key must be between 8 and 512 characters long. Allowed characters are A-Z, a-z, digits, and - _ . ~",
 		"save": "Save keys",
 		"saved": "API keys saved."
 	},
 	"reset": {
 		"label": "Restore default settings",
-		"desc": "Restores default settings and the default basemap, and removes custom API keys and the last map view. Keeps filters and saved tool data.",
+		"desc": "Restores the default settings and basemap. Removes custom API keys and the saved map view. Filters and saved tool data are preserved.",
 		"button": "Reset settings"
 	},
 	"clearData": {
-		"label": "Clear all stored data",
-		"desc": "Removes all data stored by this site in the browser, including settings, filters, measurements, and routes.",
+		"label": "Clear saved map data",
+		"desc": "Removes map settings, custom API keys, filters, measurements, and routes from this browser. Your website language stays the same.",
 		"button": "Clear data"
 	},
 	"confirmAgain": "Are you sure?",
-	"storageUsage": "Stored data size: {{size}}",
+	"storageUsage": "Storage used: {{size}}",
 	"release": {
 		"version": "MeshCore Map v{{version}}",
 		"date": "Released on {{date}}",
