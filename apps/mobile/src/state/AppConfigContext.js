@@ -1,4 +1,4 @@
-import { createContext, useCallback, useContext, useEffect, useState } from 'react';
+import { createContext, useCallback, useContext, useEffect, useRef, useState } from 'react';
 import { AppState } from 'react-native';
 import { loadAppConfig } from '../data/appConfig';
 import { useOnResume } from './useOnResume';
@@ -6,13 +6,16 @@ import { useOnResume } from './useOnResume';
 const AppConfigContext = createContext(null);
 const RETRY_MS = 60 * 1000;
 
-// The server's config for the whole app; null until it is known. A launch that had to use the built-in defaults tries again while the app is open and on
-// return to it.
 export const AppConfigProvider = ({ children }) => {
 	const [config, setConfig] = useState(null);
+	const loading = useRef(false);
 
 	const load = useCallback(() => {
-		loadAppConfig().then(next => setConfig(current => (current && next.isFallback ? current : next)));
+		if (loading.current) return;
+		loading.current = true;
+		loadAppConfig(saved => setConfig(current => current ?? saved))
+			.then(next => setConfig(current => (current && next.isFallback ? current : next)))
+			.finally(() => { loading.current = false; });
 	}, []);
 
 	useEffect(load, [load]);

@@ -1,0 +1,20 @@
+<en-US>
+• Updated the app icon.
+• OpenFreeMap Dark is now the default and works with saved areas.
+• Added light and dark versions of VersaTiles and MapTiler Topo.
+• Refreshed the welcome screen and added a privacy section.
+• If a map is unavailable in your region, you'll see another one.
+• The app now remembers your settings, map position, and zoom level even if you switch apps right after a change.
+• You'll now see a message if copying to the clipboard fails.
+• Other fixes and improvements.
+</en-US>
+<pl-PL>
+• Zmieniono ikonę aplikacji.
+• Domyślna mapa to teraz OpenFreeMap Dark. Działa też offline.
+• Dodano jasne i ciemne wersje VersaTiles i MapTiler Topo.
+• Odświeżono ekran powitalny i dodano sekcję o prywatności.
+• Gdy mapa jest niedostępna w Twoim regionie, zobaczysz inną.
+• Od teraz aplikacja pamięta ustawienia, położenie i przybliżenie mapy, nawet gdy zminimalizujesz ją tuż po zmianie.
+• Od teraz zobaczysz komunikat, jeśli kopiowanie do schowka się nie uda.
+• Inne poprawki i ulepszenia.
+</pl-PL>

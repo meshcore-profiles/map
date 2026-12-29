@@ -10,7 +10,7 @@ const CONFIG_FILE = 'app-config.json';
 // Only a usable answer replaces the saved copy, which is what the app starts with without a network.
 const fetchAndSaveConfig = async () => {
 	const data = await getJson(`${getApiBase()}${CONFIG_PATH}`);
-	if (!data || typeof data !== 'object') throw new Error('Unusable app config.');
+	if (!data || typeof data !== 'object' || Array.isArray(data)) throw new Error('Unusable app config.');
 
 	writeJson(CONFIG_FILE, data).catch(err => console.warn('App config not saved:', err.message));
 
@@ -22,17 +22,15 @@ const DEFAULT_CONFIG = { features: { terrain: true, coverage: true }, sefinekApi
 
 const withDefaults = data => ({ ...DEFAULT_CONFIG, ...data, features: { ...DEFAULT_CONFIG.features, ...data?.features }, sefinekApi: data?.sefinekApi ?? DEFAULT_CONFIG.sefinekApi });
 
-// The saved copy is used at once and refreshed in the background (changed keys apply on the next launch), so the map never waits for the network.
-// With neither a copy nor an answer the built-in defaults are returned, marked isFallback so that the caller can try again later.
-export const loadAppConfig = async () => {
-	try {
-		const cached = await readJson(CONFIG_FILE);
-		if (!cached) return withDefaults(await fetchAndSaveConfig());
+export const loadAppConfig = async onSaved => {
+	const cached = await readJson(CONFIG_FILE).catch(err => console.warn('Saved app config unavailable:', err.message));
+	if (cached) onSaved({ ...withDefaults(cached), isFallback: true });
 
-		fetchAndSaveConfig().catch(err => console.warn('App config not refreshed:', err.message));
-		return withDefaults(cached);
+	try {
+		const data = await fetchAndSaveConfig();
+		return { ...withDefaults(data), isFallback: !Array.isArray(data.basemaps?.forbidden) };
 	} catch (err) {
-		console.warn('App config unavailable, using built-in defaults:', err.message);
+		console.warn('App config unavailable:', err.message);
 		return { ...DEFAULT_CONFIG, isFallback: true };
 	}
 };
