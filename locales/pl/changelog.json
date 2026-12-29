@@ -4,14 +4,14 @@
 			"version": "0.18.0",
 			"date": "28.12.2026",
 			"changes": [
-				"Dodano widok globusa i terenu 3D. W terenie 3D węzły stoją na masztach z nazwami, a mapę można obracać i pochylać.",
-				"Wyszukiwarka znajduje teraz także miejsca i współrzędne.",
-				"Kliknięcie mapy prawym przyciskiem myszy (na telefonie przytrzymanie palca) otwiera menu, z którego można sprawdzić zasięg lub profil terenu z wybranego miejsca.",
-				"W ustawieniach dodano sekcję „Wygląd”, a w niej m.in. motyw i kolor akcentu, przezroczystość paneli, animacje, układ paska oraz rozmiar ikon i nazw węzłów.",
-				"Po przybliżeniu mapy obok ikon węzłów mogą być widoczne ich nazwy.",
-				"Dodano mapy OpenFreeMap Dark, VersaTiles, VersaTiles Dark, MapTiler Topo i MapTiler Topo Dark, a listę map podzielono na więcej kategorii.",
-				"Niektóre mapy nie są już dostępne w krajach i regionach wykluczonych przez ich dostawców. Strona informuje o tym i wyświetla inną mapę.",
-				"Naprawiono skróty z klawiszem Shift, np. Shift+Tab, które niepotrzebnie przenosiły do wyszukiwarki.",
+				"Dodano widok globusa oraz terenu 3D z możliwością obracania i pochylania mapy. W widoku 3D węzły umieszczone są na masztach.",
+				"Po odpowiednim przybliżeniu mapy obok ikon węzłów mogą być wyświetlane ich nazwy.",
+				"Wyszukiwarka pozwala teraz wyszukiwać również miejsca i współrzędne geograficzne.",
+				"Kliknięcie mapy prawym przyciskiem myszy lub przytrzymanie palca na ekranie dotykowym otwiera menu umożliwiające sprawdzenie zasięgu lub profilu terenu z wybranego punktu.",
+				"W ustawieniach pojawiła się sekcja „Wygląd”, w której można dostosować m.in. motyw, kolor akcentu, przezroczystość paneli, animacje, układ paska oraz rozmiar ikon i nazw węzłów.",
+				"Rozszerzono listę dostępnych map o OpenFreeMap Dark, VersaTiles, VersaTiles Dark, MapTiler Topo i MapTiler Topo Dark oraz uporządkowano ją w większej liczbie kategorii.",
+				"Uwzględniono ograniczenia regionalne dostawców map. Jeśli wybrana mapa nie jest dostępna w danym regionie, strona wyświetla stosowny komunikat i przełącza się na inną mapę.",
+				"Naprawiono błąd, przez który niektóre skróty klawiaturowe z klawiszem Shift, np. Shift+Tab, niepotrzebnie przenosiły fokus do wyszukiwarki.",
 				"Odświeżono ikony strony, poprawiono teksty, zaktualizowano zależności i wprowadzono drobne usprawnienia."
 			]
 		},
@@ -19,10 +19,10 @@
 			"version": "0.17.0",
 			"date": "22.12.2026",
 			"changes": [
-				"Mapa na stronie oraz mapa osadzana na innych stronach korzystają teraz w całości z MapLibre GL JS, który zastąpił Leaflet.",
-				"Strona wymaga teraz obsługi WebGL. Jeśli przeglądarka go nie obsługuje, zamiast mapy wyświetlany jest odpowiedni komunikat.",
-				"W przypadku problemów z mapą bazową wyświetlany jest jeden, czytelniejszy komunikat informujący o przyczynie problemu.",
-				"Odświeżono baner aplikacji MeshCore Map i dodano odnośnik do jej wydań w serwisie GitHub.",
+				"Bibliotekę Leaflet zastąpiono MapLibre GL JS zarówno w głównej mapie, jak i w jej wersji osadzanej na innych stronach.",
+				"Mapa wymaga teraz obsługi WebGL. Jeśli przeglądarka nie obsługuje tej technologii, zamiast mapy pojawia się odpowiedni komunikat.",
+				"Ujednolicono komunikaty o problemach z mapami bazowymi, aby czytelniej informować o przyczynach błędów.",
+				"Odświeżono baner aplikacji MeshCore Map i dodano odnośnik do jej wydań na GitHubie.",
 				"Zakończono zapisy do zamkniętych testów MeshCore Flashera.",
 				"Zaktualizowano zależności i wprowadzono drobne poprawki."
 			]

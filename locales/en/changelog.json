@@ -2,29 +2,29 @@
 	"entries": [
 		{
 			"version": "0.18.0",
-			"date": "2026-12-28",
+			"date": "2026-12-29",
 			"changes": [
-				"Added globe and 3D terrain views. In 3D terrain, nodes stand on masts with their names, and the map can be rotated and tilted.",
-				"Search now also finds places and coordinates.",
-				"Right-clicking the map (or touching and holding it on a phone) opens a menu for checking the coverage or terrain profile from that place.",
-				"Added an \"Appearance\" section to the settings, with options such as the theme and accent color, panel transparency, animations, bar layout, and the size of node icons and names.",
-				"Node names can now be shown next to their icons when you zoom in.",
-				"Added the OpenFreeMap Dark, VersaTiles, VersaTiles Dark, MapTiler Topo and MapTiler Topo Dark maps, and split the map list into more categories.",
-				"Some maps are no longer available in countries and regions excluded by their providers. The website says so and shows another map instead.",
-				"Fixed shortcuts with the Shift key, such as Shift+Tab, which moved the focus to the search field by mistake.",
-				"Refreshed the site icons, improved texts, updated dependencies and made minor enhancements."
+				"Added globe and 3D terrain views with the ability to rotate and tilt the map. In the 3D terrain view, nodes are displayed on masts.",
+				"Node names can now appear next to their icons when zooming in on the map.",
+				"Search now also supports place names and geographic coordinates.",
+				"Right-clicking the map or long-pressing on a touchscreen opens a context menu for checking coverage or viewing the terrain profile from the selected location.",
+				"Added an Appearance section to the settings, with options to customize the theme, accent color, panel opacity, animations, toolbar layout, and the size of node icons and labels.",
+				"Added OpenFreeMap Dark, VersaTiles, VersaTiles Dark, MapTiler Topo, and MapTiler Topo Dark, and reorganized the map list into more categories.",
+				"Added support for regional restrictions imposed by map providers. If the selected map is unavailable in a particular region, the website displays a message and switches to an alternative map.",
+				"Fixed an issue where keyboard shortcuts involving the Shift key, such as Shift+Tab, unnecessarily moved focus to the search field.",
+				"Refreshed website icons, improved wording, updated dependencies, and made other minor improvements."
 			]
 		},
 		{
 			"version": "0.17.0",
 			"date": "2026-12-22",
 			"changes": [
-				"Both the main website map and the embeddable map now run entirely on MapLibre GL JS, replacing Leaflet.",
-				"The website now requires WebGL support. If the browser does not support it, a message is displayed instead of the map.",
-				"If the base map fails to load, a single, clearer message explaining the cause is displayed.",
-				"Updated the MeshCore Map app banner and added a link to its GitHub releases.",
-				"Registration for MeshCore Flasher closed alpha testing has ended.",
-				"Updated dependencies and made minor improvements."
+				"Replaced Leaflet with MapLibre GL JS across both the main map and its embedded version.",
+				"The map now requires WebGL support. If the browser does not support WebGL, a message is displayed instead of the map.",
+				"Simplified basemap error messages to provide clearer information about the underlying issue.",
+				"Refreshed the MeshCore Map app banner and added a link to its releases on GitHub.",
+				"Closed registrations for MeshCore Flasher closed testing.",
+				"Updated dependencies and made minor fixes."
 			]
 		},
 		{
